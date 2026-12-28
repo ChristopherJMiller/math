@@ -1,13 +1,12 @@
 # Short product collisions in normal sets of primes
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** A set of odd primes is normal if no member divides another member minus one. In any finite normal set of at least three primes we compare the residues of short products of the other members modulo $p-1$ and modulo $p$. We show that the primes at which the first residue always determines the second have reciprocal sum less than one half. Counting products below $p(p-1)$ gives a quadratic restriction on the positions of these primes.
+**Abstract.** A set of odd primes is normal if no member divides another member minus one. For a finite normal set of at least three primes, compare the residues of short products of the other members modulo $p-1$ and modulo $p$. The primes at which the first residue always determines the second have reciprocal sum less than one half. Counting products below $p(p-1)$ gives a quadratic restriction on the positions of these primes.
 
 ## 1. The problem
 
-In the normal set $\{3,5,17,23\}$ set aside 5. The two products $17$ and $3\cdot23=69$ agree modulo four and disagree modulo five. By contrast, in $\{5,19,59\}$ both other primes are minus one modulo 20, so 5 admits no such pair.
+In the normal set $\{3,5,17,23\}$ take $p=5$. The two products $17$ and $3\cdot23=69$ agree modulo four and disagree modulo five. By contrast, in $\{5,19,59\}$ both other primes are minus one modulo 20, so 5 admits no such pair.
 
 **Theorem.** Let $S$ be a finite set of at least three odd primes such that no member divides another member minus one. Call $p$ in $S$ exceptional if any two products $A$ and $B$ of at most two distinct members of $S\setminus\{p\}$, including the empty product, satisfy
 
@@ -21,7 +20,7 @@ $$
                          \sum_{p\text{ exceptional}}1/p<1/2.
 $$
 
-The theorem does not assume a solution of the Agoh–Giuga congruences. Any witness to a failure of the implication may be taken with coprime products, since all eligible factors are units modulo both moduli.
+Any witness to a failure of the implication may be taken with coprime products, since all eligible factors are units modulo both moduli.
 
 ## 2. Counting smaller products
 
@@ -37,7 +36,7 @@ In particular if $p_i$ is the ith exceptional prime in increasing order then $p_
 
 Three cannot be exceptional since every other member is odd and cannot be one modulo three. Write p for the least exceptional prime, assuming there is one. No other member can be one modulo $p-1$ since comparison with the empty product would give one modulo p. For p equal to five or seven this leaves only the class minus one modulo $p-1$. All other members therefore agree modulo p. A product of two of them is one modulo $p-1$ and hence modulo p. Their common residue must be minus one modulo p. They are consequently minus one modulo $p(p-1)$.
 
-The following table lower bounds the initial exceptional primes. Add the reciprocals of the listed bounds to the tail bound $1/j$, j the length of the list. If fewer exist the same upper bound works.
+The table gives lower bounds for the first exceptional primes. Add the reciprocals of the listed bounds to the tail bound $1/j$, j the length of the list. If fewer exist the same upper bound works.
 
 | Least p | Initial lower bounds | Strict upper bound on sum |
 |---|---|---|
@@ -57,7 +56,3 @@ For a hypothetical composite Agoh–Giuga solution $N$, the [classical prime-div
 ## 5. Formal scope
 
 The accompanying Lean proof establishes the quadratic bound $p\ge3+h(h+1)$, the strict reciprocal tail bound and the theorem, using slightly different bounds on the small primes in some cases. The applications above are separate from those formal statements.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

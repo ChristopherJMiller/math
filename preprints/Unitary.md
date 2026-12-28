@@ -1,9 +1,8 @@
 # Positive trace twists and a single reflection in cyclotomic unitary groups
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** Let $d$ be odd and squarefree with at least two prime factors, let $K=\mathbb Q(\zeta_d)$, and let $q$ be an odd prime not dividing $d$. We construct a totally positive twist of the trace form on $K(\zeta_q)$ that is isometric over $K$ to the standard Hermitian form. Multiplication by $\zeta_q$ therefore gives a unitary matrix of order $q$ in dimension $q-1$, even when $q$ is not a norm from $K$ to its real subfield. We give explicit examples at $(d,q)=(133,3)$ and $(69,5)$. If the permutation of the nonzero labels $i\mapsto-i$ must conjugate the matrix to its inverse, existence is equivalent to $q$ being a norm. We apply this distinction to rational isometries on products of prime digit sets.
+**Abstract.** Let $d$ be odd and squarefree with at least two prime factors, let $K=\mathbb Q(\zeta_d)$, and let $q$ be an odd prime not dividing $d$. There exists a totally positive twist of the trace form on $K(\zeta_q)$ that is isometric over $K$ to the standard Hermitian form. Multiplication by $\zeta_q$ therefore gives a unitary matrix of order $q$ in dimension $q-1$, even when $q$ is not a norm from $K$ to its real subfield. Explicit examples occur at $(d,q)=(133,3)$ and $(69,5)$. If the permutation of the nonzero labels $i\mapsto-i$ must conjugate the matrix to its inverse, existence is equivalent to $q$ being a norm. The final section applies the criterion to rational isometries of products of prime digit sets.
 
 ## 1. The two existence questions
 
@@ -14,9 +13,9 @@ $$
  L=K(\zeta_q),\qquad E=L^+ ,
 $$
 
-where the superscript $+$ indicates the fixed field of complex conjugation. We call $d$ a mixed order when it is a product of at least two distinct primes. Throughout, $d$ is odd, squarefree and mixed, and $q$ is an odd prime coprime to $d$. A norm from $K$ means $z\bar z$ for $z\in K^\times$. The standard Hermitian form is $h(x,y)=\sum_i\bar x_i y_i$, linear in the second argument. A totally positive scalar in a real field has positive image at every real embedding. Write $C^{\ast}=\bar C^{\top}$.
+where the superscript $+$ indicates the fixed field of complex conjugation. The order $d$ is mixed when it is a product of at least two distinct primes. Throughout, $d$ is odd, squarefree and mixed, and $q$ is an odd prime coprime to $d$. A norm from $K$ means $z\bar z$ for $z\in K^\times$. The standard Hermitian form is $h(x,y)=\sum_i\bar x_i y_i$, linear in the second argument. A totally positive scalar in a real field has positive image at every real embedding. Write $C^{\ast}=\bar C^{\top}$.
 
-Index the standard basis of $K^{q-1}$ by $i\in\mathbb F_q^\times$, and put $Je_i=e_{-i}$. We study
+Index the standard basis of $K^{q-1}$ by $i\in\mathbb F_q^\times$, and put $Je_i=e_{-i}$. Consider
 
 $$
  C^{\ast} C=I,\qquad C^q=I,\qquad C\ne I. \tag{1}
@@ -45,7 +44,7 @@ $$
  \quad(a\in\mathbb F_q^\times).
 $$
 
-Theorem 1 concerns isometry of spaces over a field. It does not require the isometry to preserve the standard integral lattice. We use the classical Hasse–Minkowski theorem for quadratic forms over number fields, elementary facts on completions and finite fields, and the cyclotomic degree and automorphism formulas. In the classical classification of Hermitian spaces over a quadratic extension of number fields, dimension, determinant modulo norms and signatures determine the isometry class. We give the needed totally positive case below to specify precisely where local solvability enters. The construction of the twisting scalar is separate from that criterion.
+Theorem 1 concerns isometry of spaces over a field. It does not require the isometry to preserve the standard integral lattice. The proof uses the classical Hasse–Minkowski theorem for quadratic forms over number fields, elementary facts on completions and finite fields, and the cyclotomic degree and automorphism formulas. In the classical classification of Hermitian spaces over a quadratic extension of number fields, dimension, determinant modulo norms and signatures determine the isometry class. The proof below treats the totally positive case and specifies the local conditions. The construction of the twisting scalar is separate from that criterion.
 
 ## 2. Norms and the determinant criterion
 
@@ -65,7 +64,7 @@ $$
 
 has unit discriminant $-a$, even at places over two. If the reduction splits, its distinct roots lift and the local algebra is split, with every nonzero scalar a norm. Otherwise the reduction gives a quadratic extension of the residue field. In this case the local norms are exactly the elements of even valuation.
 
-To see the latter assertion, use the basis $1,\zeta_d$. An element with integral coordinates, at least one a unit, has nonzero reduction and unit norm. Scaling by a uniformizer $\pi$ now shows that the norm valuation is even. The finite-field norm is onto by cyclicity of the multiplicative groups. To lift a norm approximation one digit further, multiply by $1+\pi^j u$ for $j\ge1$. The norm changes by the factor $1+\pi^j\operatorname{Tr}(u)$ modulo $\pi^{j+1}$. The residue trace is onto, also in characteristic two, where the trace of an element outside the base field is nonzero. Completeness gives an element of the required norm for each local unit. In the field basis $1,\eta$ the norm is $z^2+aw^2$. We do not need this latter basis to be integral at two.
+To see the latter assertion, use the basis $1,\zeta_d$. An element with integral coordinates, at least one a unit, has nonzero reduction and unit norm. Scaling by a uniformizer $\pi$ now shows that the norm valuation is even. The finite-field norm is onto by cyclicity of the multiplicative groups. To lift a norm approximation one digit further, multiply by $1+\pi^j u$ for $j\ge1$. The norm changes by the factor $1+\pi^j\operatorname{Tr}(u)$ modulo $\pi^{j+1}$. The residue trace is onto, also in characteristic two, where the trace of an element outside the base field is nonzero. Completeness gives an element of the required norm for each local unit. In the field basis $1,\eta$ the norm is $z^2+aw^2$. The latter basis need not be integral at two.
 
 **Lemma.** A Hermitian space over $K/F$ positive definite at every real place of $F$ is standard if and only if its determinant is a norm from $K$.
 
@@ -77,7 +76,7 @@ $$
 
 At a real or split place one term suffices. At a nonsplit finite place one term also suffices if one coefficient has even valuation. When both coefficients have odd valuation, prescribe the two weighted terms to be $\pi^{-1}$ and $1-\pi^{-1}$. Both have valuation $-1$, so division by their respective coefficients gives two norms.
 
-We use Hasse–Minkowski in the form that a nonsingular quadratic form over a number field is isotropic if it is isotropic at every completion. Homogenizing (3) by subtracting a fifth square gives such a form. A nontrivial global solution must have nonzero last coordinate by positive definiteness at a real place. Division gives a vector of norm one. Split off that line and repeat. The remaining line has coefficient in the given norm class and can be scaled to norm one. This proves the lemma.
+The Hasse–Minkowski theorem states that a nonsingular quadratic form over a number field is isotropic if it is isotropic at every completion. Homogenizing (3) by subtracting a fifth square gives such a form. A nontrivial global solution must have nonzero last coordinate by positive definiteness at a real place. Division gives a vector of norm one. Split off that line and repeat. The remaining line has coefficient in the given norm class and can be scaled to norm one. This proves the lemma.
 
 ## 3. Constructing the trace twist
 
@@ -89,7 +88,7 @@ $$
 
 This class of forms exhausts the invariant metrics in (1). Indeed $\Phi_q$ is irreducible over $K$, so a nonidentity matrix of period $q$ in dimension $q-1$ has characteristic polynomial $\Phi_q$. Identifying its module with $L$ makes it multiplication by $\zeta_q$. Unitarity makes the adjoint of this multiplication its inverse. Together with scalar adjoints this gives the adjoint of every multiplication by $x\in L$ as multiplication by $\bar x$. Thus an invariant form is determined by the linear functional $y\mapsto h(1,y)$. Nondegeneracy of the trace pairing writes it uniquely as $\operatorname{Tr}_{L/K}(cy)$. Hermitian symmetry makes $c$ real, and the diagonal weights in the complex embedding decomposition show that $c$ is totally positive for a metric isometric to the standard one.
 
-We will use the product identity
+The required product identity is
 
 $$
  \prod_{j=1}^{q-1}(\zeta_q^j-\zeta_q^{-j})=q. \tag{5}
@@ -120,7 +119,7 @@ $$
 
 Pairing opposite exponents in (5) gives $g^2=-q$ and $\bar g=-g$. Thus $\theta\in E$, $\theta^2=aq$, and the automorphism fixing $K$ and inverting $\zeta_q$ negates $\theta$. In particular $[F(\theta):F]=2$.
 
-We claim there are $z,w,y\in F$ with
+There exist $z,w,y\in F$ with
 
 $$
  q=z^2+aw^2+ay^2. \tag{6}
@@ -195,7 +194,7 @@ satisfies $B^{\ast}=-B$ and $B^2=-(7+133+7)I/49=-3I$. Consequently $C=(B-I)/2$ i
 
 ### An exact coordinate transition in dimension four
 
-Take $d=69=3\cdot23$ and $q=5$. Here $5^{11}\equiv-1\pmod{69}$. Even though five fails the norm test, we can require one basis vector to move exactly to another. Put
+Take $d=69=3\cdot23$ and $q=5$. Here $5^{11}\equiv-1\pmod{69}$. Five fails the norm test. Nevertheless, a unitary matrix can send one prescribed basis vector exactly to another. Put
 
 $$
  \rho=-\frac{11+\sqrt{-23}}{22},\qquad
@@ -232,7 +231,7 @@ $$
  W_U=\prod_{p\in U}p-1-\sum_{p\in U}(p-1).
 $$
 
-If even one frequency of order $d$ occurs in the complementary space, all $\varphi(d)$ of them occur by rational conjugacy. Thus at most $r-r_0$ of the displayed frequencies can be covered. Write $u_{a,x}$ for the coordinate unit at digit $a\ne0$ and label $x$. For any two distinct nonzero digits $a,b$ and any integer $i$ we obtain
+If even one frequency of order $d$ occurs in the complementary space, all $\varphi(d)$ of them occur by rational conjugacy. Thus at most $r-r_0$ of the displayed frequencies can be covered. Write $u_{a,x}$ for the coordinate unit at digit $a\ne0$ and label $x$. For any two distinct nonzero digits $a,b$ and any integer $i$ it follows that
 
 $$
  \|T^i u_{a,x}-u_{b,x}\|^2
@@ -248,7 +247,3 @@ Let $N$ be an odd squarefree product of at least four primes with $N/p\equiv1\pm
 On those $b$ primes orient the edge from $q$ to $p$ if $q$ is a nonsquare modulo $p$. Each pair has exactly one orientation by quadratic reciprocity. At most three vertices have outdegree at most one, because any $t$ such vertices would satisfy $t(t-1)/2\le t$. Thus at least $b-3$ choices of the final prime $q$ have two or more outgoing neighbors. At each neighbor the order of $q$ has 2-adic valuation one by Euler's criterion and $p\equiv3\pmod4$. Taking $D=N/q$ and $U$ the outgoing neighbors in (7) gives a positive lower bound when $r=r_0$.
 
 This last application assumes the specified rational representation and its covariance under the reflection. The arithmetic congruences alone do not produce that action or require an exact coordinate transition. They give no contradiction to the existence of such an integer $N$.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

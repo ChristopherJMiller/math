@@ -1,63 +1,57 @@
-# Formal statements and proofs
+# Lean proofs
 
-Each file is a standalone Lean 4 program. The 33 files contain 70 checked statement bindings. Some files reuse definitions and proofs. They should be compiled individually. A binding counts a statement, including auxiliary results and alternative formulations, rather than a distinct discovery.
+The 33 standalone files contain 70 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
 
-## Reproduce the checks
+## Reproduction
 
-Use [Lean with elan](https://lean-lang.org/install/). In this folder run the following commands. The first two obtain Mathlib and its dependencies at the pinned revision.
+Use [elan](https://lean-lang.org/install/) with Lean 4.28.0 and [Mathlib at bb467361](https://github.com/leanprover-community/mathlib4/tree/bb4673611f3fc40318e250422015a5cf122c9ca4). From this directory, run
 
 ```sh
 lake update
 lake exe cache get
-lake env lean Normal.lean
+sh check.sh Normal.lean
 ```
 
-To check the entire collection sequentially, run `sh check.sh` in this directory after setup. For a single file use `sh check.sh Contact.lean`. The large numerical certificates can take many minutes each. The toolchain is Lean 4.28.0, with Mathlib at [bb467361](https://github.com/leanprover-community/mathlib4/tree/bb4673611f3fc40318e250422015a5cf122c9ca4).
+Use `sh check.sh` to run all files sequentially. The large factor certificates can take several minutes each. Compile the files separately because they reuse definitions.
 
-## Read the statements first
+## Verification record
 
-The definitions in `AgohLock` near the start of a file specify its exact targets. The final theorems bind the proofs to them and print their axioms. Look for the prefix `locked_` followed by the names below. Definitions such as `NoFullTarget` state propositions. A declaration of such a proposition does not prove it. The universal extension implication and the Agoh–Giuga conjecture remain open.
+The initial release compiled 27 files. For six large certificates, the released source matched a previously compiled input byte for byte. The release checks also compared the recorded statement and log digests. The reported axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`.
 
-The release checks report only standard Lean axioms from `propext`, `Classical.choice` and `Quot.sound`. For six large certificates we matched the exact public Lean source bytes to the previously compiled inputs and verified the original source, statement and log digests. All other listed files were compiled during release preparation. Raw local run logs are excluded.
+The scope of each check is the proposition in `AgohLock`. A definition alone proves nothing. For example, the orbit criterion requires an orbit with the stated properties. Its existence for every candidate composite remains unresolved.
 
 | File and subject | Checked bindings | Release check |
 |---|---|---|
-| [Normal.lean](Normal.lean) · Short products and the exceptional reciprocal sum | `NormalCount`, `NormalTail`, `NormalMass` | Compiled |
-| [Contact.lean](Contact.lean) · Cyclotomic divisibility, the two classical congruences and the open implication | `ContactRows`, `ContactOne`, `ContactTwoSum`, `ContactTwoAgoh`, `ContactThree`, `ExtensionCriteria` | Compiled |
-| [Rounded.lean](Rounded.lean) · The quadratic representation criterion, coordinates and positivity | `RoundedRows`, `RoundedAxes`, `RoundedGiuga`, `RoundedAgoh`, `RoundedPositive` | Compiled |
-| [Count8146.lean](Count8146.lean) · At least 8,146 prime factors in a composite solution | `Final8146`, `Agoh8146` | Verified source hash |
-| [Largest.lean](Largest.lean) · At least 8,154 factors if none exceeds 10^4800 | `Final8154`, `Agoh8154` | Verified source hash |
-| [Second.lean](Second.lean) · At least 8,154 factors if at most one exceeds 10^2200 | `FinalSecond`, `AgohSecond` | Verified source hash |
-| [Third.lean](Third.lean) · At least 8,154 factors if at most two exceed 10^750 | `FinalThird`, `AgohThird` | Verified source hash |
-| [Fourth.lean](Fourth.lean) · At least 8,154 factors if at most three exceed 10^220 | `FinalFourth`, `AgohFourth` | Verified source hash |
-| [Height.lean](Height.lean) · A size restriction when there are fewer than 8,154 factors | `FinalHeight`, `AgohHeight` | Verified source hash |
-| [Pairs.lean](Pairs.lean) · Pair bounds from two cofactor conditions | `EndpointBound`, `GiugaPair`, `AgohPair` | Compiled |
-| [Transitive.lean](Transitive.lean) · Rigidity under equality of column multisets | `TransitiveRigidity`, `TransitiveRank` | Compiled |
-| [Orbit.lean](Orbit.lean) · Orthogonality, dimension and the small-orbit criterion | `OrbitOrthogonal`, `OrbitDimension`, `SmallOrbitIffPrime` | Compiled |
-| [Moments.lean](Moments.lean) · Integer consequences under the MomentData assumptions | `MomentBalance`, `MomentRigid` | Compiled |
-| [Shell.lean](Shell.lean) · Representation of one and two in the specified integral form | `ShellUnit`, `ShellAxes`, `ShellTwo` | Compiled |
-| [Trace.lean](Trace.lean) · Matrix trace obstruction under explicit row and column assumptions | `TraceGap`, `TraceNoPeriod`, `LinearTracePeriod` | Compiled |
-| [Gluing.lean](Gluing.lean) · Kernel and defect of the gluing map | `GluingKernel`, `GluingDefect` | Compiled |
-| [Completions.lean](Completions.lean) · Separation of candidate two-prime products | `ProductGap`, `TwoPossibleProducts` | Compiled |
-| [Charge.lean](Charge.lean) · Exact valuation and avoidance statements for deletion charges | `CarryAvoid`, `CarryOutside`, `CarryCharge` | Compiled |
-| [Outside.lean](Outside.lean) · Lower bounds for primes outside the selected support | `OutsidePower`, `Outside8146` | Compiled |
-| [ChargeTransfer.lean](ChargeTransfer.lean) · Transferring divisibility in the square-class test | `ChargeTransfer` | Compiled |
-| [LocalSquares.lean](LocalSquares.lean) · A local quadratic-residue test under specified Pell conditions | `LocalSquares` | Compiled |
-| [PeriodCut.lean](PeriodCut.lean) · Estimates for a common multiple of the specified periods | `PeriodCut`, `PeriodRate` | Compiled |
-| [Compression.lean](Compression.lean) · Compression of simultaneous integer images | `Compression` | Compiled |
-| [Separation.lean](Separation.lean) · An auxiliary separation inequality | `SeparationBound` | Compiled |
-| [Grid.lean](Grid.lean) · Divisor grid and weighted version | `Grid`, `GridWeighted` | Compiled |
-| [SupportCauchy.lean](SupportCauchy.lean) · Cauchy estimates on the full support | `SupportCauchyFactorial`, `SupportCauchyPower`, `SupportCauchyCompressed` | Compiled |
-| [JointCauchy.lean](JointCauchy.lean) · Cauchy comparison for the joint data | `JointCauchy` | Compiled |
-| [Cauchy.lean](Cauchy.lean) · Cauchy products and nonsingularity | `CauchyProduct`, `CauchyNonsingular` | Compiled |
-| [WeightedSigns.lean](WeightedSigns.lean) · Weighted sign bound | `WeightedSigns` | Compiled |
-| [SignBound.lean](SignBound.lean) · Sign bound | `SignBound` | Compiled |
-| [Winding.lean](Winding.lean) · Odd winding obstruction | `OddWindingGap` | Compiled |
-| [Dual.lean](Dual.lean) · Binary dual detection | `DualDetection` | Compiled |
-| [GapSum.lean](GapSum.lean) · Correlation sum identity | `GapSum` | Compiled |
-
-## Limits
-
-The primary formal results accompany the normal-set, contact, factor-bound, and rigidity papers. Several other files are auxiliary lemmas from investigations of the same equations. Standard identities and classical reductions within the proofs are included for reproducibility. The declarations can have substantial hypotheses. In particular `Moments.lean` checks the integer implications, and `Orbit.lean` does not construct the required orbit on every composite input.
-
-No claim of Lean verification is made for the other PDF results unless a matching formal statement is identified here. All files were developed with extensive AI assistance.
+| [Normal.lean](Normal.lean) · Short products and the exceptional reciprocal sum | [`NormalCount`](Normal.lean#L25), [`NormalTail`](Normal.lean#L59), [`NormalMass`](Normal.lean#L69) | Compiled |
+| [Contact.lean](Contact.lean) · Cyclotomic divisibility, the two classical congruences and the open implication | [`ContactRows`](Contact.lean#L136), [`ContactOne`](Contact.lean#L140), [`ContactTwoSum`](Contact.lean#L144), [`ContactTwoAgoh`](Contact.lean#L147), [`ContactThree`](Contact.lean#L150), [`ExtensionCriteria`](Contact.lean#L157) | Compiled |
+| [Rounded.lean](Rounded.lean) · The quadratic representation criterion, coordinates and positivity | [`RoundedRows`](Rounded.lean#L144), [`RoundedAxes`](Rounded.lean#L149), [`RoundedGiuga`](Rounded.lean#L153), [`RoundedAgoh`](Rounded.lean#L157), [`RoundedPositive`](Rounded.lean#L161) | Compiled |
+| [Count8146.lean](Count8146.lean) · At least 8,146 prime factors in a composite solution | [`Final8146`](Count8146.lean#L36), [`Agoh8146`](Count8146.lean#L67) | Prior compilation, hash matched |
+| [Largest.lean](Largest.lean) · At least 8,154 factors if none exceeds 10^4800 | [`Final8154`](Largest.lean#L42), [`Agoh8154`](Largest.lean#L76) | Prior compilation, hash matched |
+| [Second.lean](Second.lean) · At least 8,154 factors if at most one exceeds 10^2200 | [`FinalSecond`](Second.lean#L56), [`AgohSecond`](Second.lean#L62) | Prior compilation, hash matched |
+| [Third.lean](Third.lean) · At least 8,154 factors if at most two exceed 10^750 | [`FinalThird`](Third.lean#L44), [`AgohThird`](Third.lean#L50) | Prior compilation, hash matched |
+| [Fourth.lean](Fourth.lean) · At least 8,154 factors if at most three exceed 10^220 | [`FinalFourth`](Fourth.lean#L45), [`AgohFourth`](Fourth.lean#L51) | Prior compilation, hash matched |
+| [Height.lean](Height.lean) · A size restriction when there are fewer than 8,154 factors | [`FinalHeight`](Height.lean#L43), [`AgohHeight`](Height.lean#L50) | Prior compilation, hash matched |
+| [Pairs.lean](Pairs.lean) · Pair bounds from two cofactor conditions | [`EndpointBound`](Pairs.lean#L29), [`GiugaPair`](Pairs.lean#L36), [`AgohPair`](Pairs.lean#L43) | Compiled |
+| [Transitive.lean](Transitive.lean) · Rigidity under equality of column multisets | [`TransitiveRigidity`](Transitive.lean#L35), [`TransitiveRank`](Transitive.lean#L43) | Compiled |
+| [Orbit.lean](Orbit.lean) · Orthogonality, dimension and the small-orbit criterion | [`OrbitOrthogonal`](Orbit.lean#L29), [`OrbitDimension`](Orbit.lean#L34), [`SmallOrbitIffPrime`](Orbit.lean#L40) | Compiled |
+| [Moments.lean](Moments.lean) · Integer consequences under the MomentData assumptions | [`MomentBalance`](Moments.lean#L27), [`MomentRigid`](Moments.lean#L32) | Compiled |
+| [Shell.lean](Shell.lean) · Representation of one and two in the specified integral form | [`ShellUnit`](Shell.lean#L41), [`ShellAxes`](Shell.lean#L47), [`ShellTwo`](Shell.lean#L54) | Compiled |
+| [Trace.lean](Trace.lean) · Matrix trace obstruction under explicit row and column assumptions | [`TraceGap`](Trace.lean#L23), [`TraceNoPeriod`](Trace.lean#L30), [`LinearTracePeriod`](Trace.lean#L37) | Compiled |
+| [Gluing.lean](Gluing.lean) · Kernel and defect of the gluing map | [`GluingKernel`](Gluing.lean#L32), [`GluingDefect`](Gluing.lean#L36) | Compiled |
+| [Completions.lean](Completions.lean) · Separation of candidate two-prime products | [`ProductGap`](Completions.lean#L26), [`TwoPossibleProducts`](Completions.lean#L20) | Compiled |
+| [Charge.lean](Charge.lean) · Exact valuation and avoidance statements for deletion charges | [`CarryAvoid`](Charge.lean#L15), [`CarryOutside`](Charge.lean#L26), [`CarryCharge`](Charge.lean#L39) | Compiled |
+| [Outside.lean](Outside.lean) · Lower bounds for primes outside the selected support | [`OutsidePower`](Outside.lean#L40), [`Outside8146`](Outside.lean#L46) | Compiled |
+| [ChargeTransfer.lean](ChargeTransfer.lean) · Transferring divisibility in the square-class test | [`ChargeTransfer`](ChargeTransfer.lean#L7) | Compiled |
+| [LocalSquares.lean](LocalSquares.lean) · A local quadratic-residue test under specified Pell conditions | [`LocalSquares`](LocalSquares.lean#L14) | Compiled |
+| [PeriodCut.lean](PeriodCut.lean) · Estimates for a common multiple of the specified periods | [`PeriodCut`](PeriodCut.lean#L33), [`PeriodRate`](PeriodCut.lean#L40) | Compiled |
+| [Compression.lean](Compression.lean) · Compression of simultaneous integer images | [`Compression`](Compression.lean#L46) | Compiled |
+| [Separation.lean](Separation.lean) · An auxiliary separation inequality | [`SeparationBound`](Separation.lean#L10) | Compiled |
+| [Grid.lean](Grid.lean) · Divisor grid and weighted version | [`Grid`](Grid.lean#L38), [`GridWeighted`](Grid.lean#L52) | Compiled |
+| [SupportCauchy.lean](SupportCauchy.lean) · Cauchy estimates on the full support | [`SupportCauchyFactorial`](SupportCauchy.lean#L37), [`SupportCauchyPower`](SupportCauchy.lean#L43), [`SupportCauchyCompressed`](SupportCauchy.lean#L70) | Compiled |
+| [JointCauchy.lean](JointCauchy.lean) · Cauchy comparison for the joint data | [`JointCauchy`](JointCauchy.lean#L19) | Compiled |
+| [Cauchy.lean](Cauchy.lean) · Cauchy products and nonsingularity | [`CauchyProduct`](Cauchy.lean#L16), [`CauchyNonsingular`](Cauchy.lean#L23) | Compiled |
+| [WeightedSigns.lean](WeightedSigns.lean) · Weighted sign bound | [`WeightedSigns`](WeightedSigns.lean#L16) | Compiled |
+| [SignBound.lean](SignBound.lean) · Sign bound | [`SignBound`](SignBound.lean#L13) | Compiled |
+| [Winding.lean](Winding.lean) · Odd winding obstruction | [`OddWindingGap`](Winding.lean#L7) | Compiled |
+| [Dual.lean](Dual.lean) · Binary dual detection | [`DualDetection`](Dual.lean#L6) | Compiled |
+| [GapSum.lean](GapSum.lean) · Correlation sum identity | [`GapSum`](GapSum.lean#L6) | Compiled |

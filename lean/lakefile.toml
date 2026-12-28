@@ -1,4 +1,4 @@
-name = "muaddibmath"
+name = "number_theory"
 version = "1.0.0"
 
 [[require]]

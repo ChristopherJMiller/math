@@ -1,9 +1,8 @@
 # Sharp trace inequalities for cyclotomic periods with prescribed local coefficients
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** For an odd squarefree composite integer $N$, we construct a totally real abelian field of degree $N$ and impose a local condition on one algebraic integer at every place above every prime dividing $N$. We determine all possible traces and the exact minimum of the mean square at each trace. The minimizers at a fixed trace form one Galois orbit. After adding scalar tests, trace $N$ is attainable precisely when the power-sum congruence in the Agoh–Giuga problem holds. In that case a natural cyclotomic power sum has the correct trace and supplies all the required local coefficients after separate relative traces, yet fails the simultaneous test. We also compute the minimum with stronger local precision at any chosen set of primes and no prescribed global trace. Strengthening the condition at even one prime raises the minimum above the arithmetic index.
+**Abstract.** For an odd squarefree composite integer $N$, consider a totally real abelian field of degree $N$ with a local condition on one algebraic integer at every place above every prime dividing $N$. The trace and the minimum mean square at each trace have explicit formulas. The minimizers at a fixed trace form one Galois orbit. After adding scalar tests, trace $N$ is attainable precisely when the power-sum congruence in the Agoh–Giuga problem holds. In that case a natural cyclotomic power sum has the correct trace and supplies all the required local coefficients after separate relative traces, yet fails the simultaneous test. A second minimization allows stronger local precision at a chosen set of primes and leaves the trace free. Strengthening the condition at even one prime raises the minimum above the arithmetic index.
 
 ## 1. The trace problem
 
@@ -77,7 +76,7 @@ $$
 
 by comparison with the sum over all odd integers at least three. $\square$
 
-Theorem 1 requires neither of the arithmetic divisibilities in advance. Its proof will give an integral array whose line sums express the local conditions. In Section 5 we compare the minimizing elements with a power sum which fails the line tests. Section 6 uses the same array to solve a problem with higher local precision.
+Theorem 1 requires neither of the arithmetic divisibilities in advance. Its proof will give an integral array whose line sums express the local conditions. Section 5 compares the minimizing elements with a power sum which fails the line tests. Section 6 uses the same array to solve a problem with higher local precision.
 
 ## 2. A product basis of periods
 
@@ -89,7 +88,7 @@ $$
 
 In particular $H_p$ and this cyclic kernel give a direct product decomposition of the local unit group.
 
-We recall the degree argument for the cyclotomic fields used here. For a primitive root of order $d$, let $f$ be its monic minimal polynomial. For a prime $\ell\nmid d$, suppose that the $\ell$th power of the root had a different minimal polynomial $g$. Both $f$ and $g$ are monic integral factors of $X^d-1$ by Gauss’s lemma. Then $f$ would divide $g(X^\ell)$ over the integers by monic division. Modulo $\ell$ the latter is $g(X)^\ell$, so the two factors would have a common factor in the reduction of $X^d-1$, which is separable. Thus raising to any exponent prime to $d$ preserves the minimal polynomial. All primitive roots are conjugate, the degree is $\varphi(d)$, and the automorphisms act on the chosen root by all exponents prime to $d$, taken modulo $d$.
+The degree calculation uses the following facts. For a primitive root of order $d$, let $f$ be its monic minimal polynomial. For a prime $\ell\nmid d$, suppose that the $\ell$th power of the root had a different minimal polynomial $g$. Both $f$ and $g$ are monic integral factors of $X^d-1$ by Gauss’s lemma. Then $f$ would divide $g(X^\ell)$ over the integers by monic division. Modulo $\ell$ the latter is $g(X)^\ell$, so the two factors would have a common factor in the reduction of $X^d-1$, which is separable. Thus raising to any exponent prime to $d$ preserves the minimal polynomial. All primitive roots are conjugate, the degree is $\varphi(d)$, and the automorphisms act on the chosen root by all exponents prime to $d$, taken modulo $d$.
 
 By the Galois correspondence the fixed field of $H_p$ is real of degree $p$. It is the only subfield of that degree, since an order-$(p-1)$ subgroup must be contained in $H_p$. The Chinese remainder theorem identifies the automorphisms of $\mathbb Q(\xi)$ with the product of the local unit groups. Fixing all the $K_p$ amounts to belonging to $\prod_p H_p$. Hence
 
@@ -107,7 +106,7 @@ $$
        \beta_{p,j}=1+\sum_{a\in H_p}\zeta_{p^2}^{a(1-p)^j}.
 $$
 
-These are algebraic integers in $K_p$. The automorphism indexed by $1-p$ shifts their indices by one. For the field trace $\operatorname{Tr}_p$ to $\mathbb Q$ we have
+These are algebraic integers in $K_p$. The automorphism indexed by $1-p$ shifts their indices by one. For the field trace $\operatorname{Tr}_p$ to $\mathbb Q$ the result is
 
 $$
  \sum_j\beta_{p,j}=p,\qquad
@@ -139,7 +138,7 @@ $$
  \tag{7}
 $$
 
-There are $N$ nonzero orthogonal vectors for the positive trace pairing, so they form a rational basis. We do not assume they form an integral basis of the full ring of integers. Writing $y=\sum_x c_x B_x$ gives
+There are $N$ nonzero orthogonal vectors for the positive trace pairing, so they form a rational basis. The proof does not require an integral basis of the full ring of integers. Writing $y=\sum_x c_x B_x$ gives
 
 $$
   T=\sum_x c_x,\qquad
@@ -151,7 +150,7 @@ The automorphism indexed by $1-N$ acts on these labels by $x_p\mapsto x_p+e_p$ s
 
 ## 3. From valuations to integer arrays
 
-We use all embeddings into a splitting field of $X^{N^2}-1$ over $\mathbb Q_p$ to implement the tests above $p$. They capture all the valuations in question. Indeed each embedding of $K$ extends to its containing cyclotomic field over an algebraic closure, and all local images are contained in this splitting field.
+The tests use all embeddings into a splitting field of $X^{N^2}-1$ over $\mathbb Q_p$ above $p$. They capture all the valuations in question. Indeed each embedding of $K$ extends to its containing cyclotomic field over an algebraic closure, and all local images are contained in this splitting field.
 
 For clarity, a finite extension $F/\mathbb Q_p$ has a unique normalized absolute value. The formula
 
@@ -159,7 +158,7 @@ $$
           |x|_F=|\operatorname{Norm}_{F/\mathbb Q_p}(x)|_p^{1/[F:\mathbb Q_p]}
 $$
 
-is multiplicative and comparable to the maximum of the coordinate absolute values in any fixed basis. This follows by continuity and the positive minimum on the compact coordinate unit sphere, followed by scaling by powers of $p$. Compactness follows by successive extraction of subsequences with fixed residues at each precision. The comparison gives a constant times the maximum bound for a sum of any finite number of terms. Applying this to the binomial expansion of $(x+y)^n$ and taking $n$th roots gives the ultrametric inequality. Any extending absolute value is continuous by the coordinate upper bound, so the same compactness argument compares it to this one. Applying the comparison to powers gives uniqueness. Conversely, for any valuation on $K$ over $p$, the completion contains $\mathbb Q_p$ and is spanned over it by the images of a rational basis of $K$. Indeed this span is finite dimensional and closed by the same coordinate comparison, and contains the dense image of $K$. It therefore embeds into a splitting field as above. We write $v(x)=-\log_p|x|_F$, with $v(0)=+\infty$. Algebraic integers have nonnegative valuation, by their monic equations.
+is multiplicative and comparable to the maximum of the coordinate absolute values in any fixed basis. This follows by continuity and the positive minimum on the compact coordinate unit sphere, followed by scaling by powers of $p$. Compactness follows by successive extraction of subsequences with fixed residues at each precision. The comparison gives a constant times the maximum bound for a sum of any finite number of terms. Applying this to the binomial expansion of $(x+y)^n$ and taking $n$th roots gives the ultrametric inequality. Any extending absolute value is continuous by the coordinate upper bound, so the same compactness argument compares it to this one. Applying the comparison to powers gives uniqueness. Conversely, for any valuation on $K$ over $p$, the completion contains $\mathbb Q_p$ and is spanned over it by the images of a rational basis of $K$. Indeed this span is finite dimensional and closed by the same coordinate comparison, and contains the dense image of $K$. It therefore embeds into a splitting field as above. Write $v(x)=-\log_p|x|_F$, with $v(0)=+\infty$. Algebraic integers have nonnegative valuation, by their monic equations.
 
 ### A local basis with distinct valuations
 
@@ -177,7 +176,7 @@ $$
  \tag{9}
 $$
 
-Let $\Delta$ be the difference of the automorphism indexed by $1-p$ and the identity on $K_p$, using the same automorphism on its containing cyclotomic field. We claim
+Let $\Delta$ be the difference of the automorphism indexed by $1-p$ and the identity on $K_p$, using the same automorphism on its containing cyclotomic field. The claim is
 
 $$
                     v(\Delta^j\beta)=(j+1)/p
@@ -237,7 +236,7 @@ Subtracting $a^p(y^p+N)$ from the expression in (2) leaves $N(a^N-a^p)$. Under (
 
 ### An array estimate
 
-We give the argument for general prescribed line residues, since more precise local conditions will change them. Let $V$ be a squarefree product of primes, and let an integer array $c$ on the product of these digit sets have all its $q$-line sums congruent to $r_q$ modulo $q$, where $0\le r_q<q$. Put $T_c=\sum_x c_x$ and $s'=\sum_{q\mid V}r_q/q$, with sums over primes.
+The argument allows arbitrary prescribed line residues. The stronger local conditions later change these residues. Let $V$ be a squarefree product of primes, and let an integer array $c$ on the product of these digit sets have all its $q$-line sums congruent to $r_q$ modulo $q$, where $0\le r_q<q$. Put $T_c=\sum_x c_x$ and $s'=\sum_{q\mid V}r_q/q$, with sums over primes.
 
 Summing the $V/q$ lines gives $T_c\equiv(V/q)r_q\pmod q$. Hence
 
@@ -252,7 +251,7 @@ $$
           \sum_j n_j=T_c/(V/q)-q a_0\equiv r_q\pmod q,
 $$
 
-where the denominators on the left are prime to $q$. Subtracting a common integer from all the $n_j$ and adding it to the offset, we may take $\sum n_j=r_q$. By $n_j^2\ge n_j$ for integers the variance of this list, with uniform weights, is at least $r_q(q-r_q)/q^2$, with equality precisely for $r_q$ ones and the rest zero in the adjusted integer list.
+where the denominators on the left are prime to $q$. Subtract a common integer from all the $n_j$ and add it to the offset to obtain $\sum n_j=r_q$. By $n_j^2\ge n_j$ for integers the variance of this list, with uniform weights, is at least $r_q(q-r_q)/q^2$, with equality precisely for $r_q$ ones and the rest zero in the adjusted integer list.
 
 The centered conditional averages are the orthogonal projections of the centered array onto the spaces of mean-zero single-digit functions. These spaces are mutually orthogonal by uniform counting. Consequently
 
@@ -334,7 +333,7 @@ $$
                     =1+p^2\frac{e_p-1}{p(p-1)}.
 $$
 
-Since $p\equiv1\pmod{p-1}$, the shifts give $p-1\mid e_p-1$, so the last quotient is integral. At a selected prime we use the local value
+Since $p\equiv1\pmod{p-1}$, the shifts give $p-1\mid e_p-1$, so the last quotient is integral. At a selected prime take the local value
 
 $$
         J_p=1+h_p\sum_{a=1}^{p-1}\zeta_{p^2}^{a^N}
@@ -429,7 +428,7 @@ $$
  \qquad C=m+\sum_{q\ne p}j_q.
 $$
 
-Since $e_p p s'$ is an integer multiple of $p$, we have $C e_p\equiv a\pmod p$. Thus $C\equiv a\pmod p$ by (17). It follows that $p s'$ differs from $b$ by a multiple of $p$. The term $K_R(x)$ is one modulo $p$ for the one digit $x_p=0$ and zero otherwise. This gives (22).
+Since $e_p p s'$ is an integer multiple of $p$, $C e_p\equiv a\pmod p$. Thus $C\equiv a\pmod p$ by (17). It follows that $p s'$ differs from $b$ by a multiple of $p$. The term $K_R(x)$ is one modulo $p$ for the one digit $x_p=0$ and zero otherwise. This gives (22).
 
 For each $q\ne p$, the minimum of $r_q(q-r_q)$ on the permitted residues is $q-1$. Hence
 
@@ -452,7 +451,3 @@ are at least $(1-1/q)/p$, and the larger is at least $1/2$. Their product times 
 Under (17), the trace-$N$ problem with the first local tests has minimum strictly below $m$. Strengthening even one prime as in (19) puts the minimum strictly above $m$, even if the trace is allowed to vary. These two conclusions refer to different precision requirements on a common field. There is no reason in the argument that a minimizer for the first requirement must pass the second.
 
 In particular, a construction satisfying (2) at trace $N$ with energy at most $3/4$ would contradict (5) for every positive index. Proposition 3 explains why the natural low-energy power sum fails that requirement. The argument supplies no such construction and leaves the Agoh–Giuga conjecture open.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

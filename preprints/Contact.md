@@ -1,9 +1,8 @@
 # Cyclotomic contact and a quadratic form for the Agoh–Giuga congruences
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** We prescribe the values of a single integral polynomial at the nontrivial roots of unity of prime orders dividing $N$, together with its value at $1$. Contact of order one is equivalent to the divisibilities $p-1\mid N-1$. Order two is equivalent to both Giuga’s power-sum congruence and Agoh’s Bernoulli congruence. Order three is equivalent to primality. We also give a positive definite integral quadratic form with one variable per prime divisor and one additional variable. It represents one exactly when the order-two condition holds. Its integral representations of one, when they exist, form a single opposite pair. The results hold for every $N\ge2$. Whether existence at order two always implies existence at order three remains open.
+**Abstract.** Consider the values of a single integral polynomial at the nontrivial roots of unity of prime orders dividing $N$, together with its value at $1$. Contact of order one is equivalent to the divisibilities $p-1\mid N-1$. Order two is equivalent to both Giuga’s power-sum congruence and Agoh’s Bernoulli congruence. Order three is equivalent to primality. A related criterion uses a positive definite integral quadratic form with one variable per prime divisor and one additional variable. This form represents one exactly when the order-two condition holds. Its integral representations of one, when they exist, form a single opposite pair. The results hold for every $N\ge2$. Whether existence at order two always implies existence at order three remains open.
 
 ## 1. Two criteria
 
@@ -98,7 +97,7 @@ The first condition alone excludes repeated prime factors.
 
 ## 3. The classical congruences
 
-The prime-divisor criterion for the power sum goes back to Giuga [1]. Agoh studied the Bernoulli formulation [2], and Kellner proved the equivalence of the two formulations [3]. We include the reductions to specify the rational congruence and cover all boundary cases.
+The prime-divisor criterion for the power sum goes back to Giuga [1]. Agoh studied the Bernoulli formulation [2], and Kellner proved the equivalence of the two formulations [3]. The reductions below specify the rational congruence and cover all boundary cases.
 
 Put $n=N-1$. Modulo each $p\in S$, the sum in (2) is $e_p$ times the sum of the $n$th powers in $\mathbb F_p$, since adding the term at zero changes nothing. The latter sum is $-1$ when $p-1\mid n$ and zero otherwise, by summing a geometric progression on the cyclic group $\mathbb F_p^\times$. Thus the power-sum condition implies (4). Conversely (4) gives squarefreeness and the required congruences at every prime, which combine modulo $N$.
 
@@ -108,7 +107,7 @@ $$
  \frac{v}{\exp(v)-1}=\sum_{j\ge0}B_j\frac{v^j}{j!}.
 $$
 
-Fix an odd prime $p$. We show by induction that $pB_n$ has denominator prime to $p$ and for $n\ge1$ satisfies
+Fix an odd prime $p$. Induction shows that $pB_n$ has denominator prime to $p$ and for $n\ge1$ satisfies
 
 $$
                  pB_n\equiv\sum_{b=0}^{p-1} b^n\pmod p .
@@ -183,7 +182,3 @@ The accompanying Lean 4 proofs cover (1) for every positive order, the criteria 
 1. G. Giuga, “Su una presumibile proprietà caratteristica dei numeri primi,” *Ist. Lombardo Sci. Lett. Rend. A* **83** (1950), 511–528.
 2. T. Agoh, “On Giuga’s conjecture,” *Manuscripta Mathematica* **87** (1995), 501–510.
 3. B. C. Kellner, [The equivalence of Giuga’s and Agoh’s conjectures](https://arxiv.org/abs/math/0409259), 2004.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

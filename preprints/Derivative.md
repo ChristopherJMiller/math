@@ -1,9 +1,8 @@
 # Denominators of logarithmic derivatives at a product of primes
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** Let $N$ be a product of $k$ distinct odd primes, with least factor $P$, and let $f$ be the monic polynomial whose roots are those primes. Assume the two divisibility conditions of the Agoh–Giuga problem, with positive index $m$. For $k\ge8146$ we prove that the reduced denominator of $N^2(N-1)f'(N)/f(N)$ exceeds $\exp(5Pkm/9)$. We also give a lower bound of $(1-o(1))k\log\log k$ for its logarithm as $k$ tends to infinity. The bounds extend to signed integer weights, with explicit dependence on their sizes. The proof isolates pairwise coprime factors that survive addition, using the common divisors of the prime predecessors to bound cancellation.
+**Abstract.** Let $N$ be a product of $k$ distinct odd primes, with least factor $P$, and let $f$ be the monic polynomial whose roots are those primes. Assume the two divisibility conditions of the Agoh–Giuga problem, with positive index $m$. For $k\ge8146$ the reduced denominator of $N^2(N-1)f'(N)/f(N)$ exceeds $\exp(5Pkm/9)$. As $k$ tends to infinity the logarithm of the denominator is at least $(1-o(1))k\log\log k$. The bounds extend to signed integer weights, with explicit dependence on their sizes. The proof isolates pairwise coprime factors that survive addition, using the common divisors of the prime predecessors to bound cancellation.
 
 ## 1. The rational number and the hypotheses
 
@@ -90,7 +89,7 @@ $$
                  c_p=\frac{e_p-1}{p s_p}
 $$
 
-are positive integers. We have
+are positive integers. Thus
 
 $$
         N-p=p^2 s_p c_p,\qquad M/s_p=1+p^2c_p .
@@ -141,7 +140,7 @@ $$
           \frac{q-p}{g_{pq}} .
 $$
 
-The first factor divides $M/s_p$, which is coprime to $c_p$. We conclude that
+The first factor divides $M/s_p$, which is coprime to $c_p$. It follows that
 
 $$
                  \gcd(c_p,c_q)\mid\frac{|p-q|}{g_{pq}} .
@@ -160,7 +159,7 @@ In particular all $k-1$ factors in the numerator of this product are at least tw
 
 ## 3. Proof of Theorem 1
 
-We first bound the contribution of the leading factor of (9). Since $p/N\le1/2$, we have
+The leading factor of (9) satisfies the following bound since $p/N\le1/2$
 
 $$
  \sum_p\frac{\log(p s_p)-\log(1-p/N)}p
@@ -177,7 +176,7 @@ $$
 
 Divided by $k$, this upper bound decreases for $k\ge8146$, as differentiation shows. At the endpoint $\log(2k+1)<10$, and $N\ge3^k$ suffices for the remaining term.
 
-We also have $p_j\ge5j/2$. For the primes 3 and 5 the bound is immediate. If 7 occurs then 3 is absent, since no support prime can divide another prime's predecessor by (1). For $x\ge11$, counting the odd primes among 3 and the integers $6i\pm1$ with $i\ge1$ gives at most $(x+2)/3\le2x/5$. Consequently for every nonnegative decreasing integrable function $H$,
+Also $p_j\ge5j/2$. For the primes 3 and 5 the bound is immediate. If 7 occurs then 3 is absent, since no support prime can divide another prime's predecessor by (1). For $x\ge11$, counting the odd primes among 3 and the integers $6i\pm1$ with $i\ge1$ gives at most $(x+2)/3\le2x/5$. Consequently for every nonnegative decreasing integrable function $H$,
 
 $$
           \sum_{q\in S} H(q/p)
@@ -224,11 +223,11 @@ $$
              (1-1/8146)\log2-0.1345>5/9,
 $$
 
-we obtain the strict bound (3). The numerical comparisons follow, for instance, from $0.693<\log2<0.694$ and $\log(1+e^{-1})<0.32$, using the exponential series. $\square$
+the strict bound (3) follows. The numerical comparisons follow, for instance, from $0.693<\log2<0.694$ and $\log(1+e^{-1})<0.32$, using the exponential series. $\square$
 
 ## 4. The first primes and the proof of Theorem 2
 
-Let $h$ be the number of support primes at most $k^2$. We prove the two finite inequalities
+Let $h$ be the number of support primes at most $k^2$. The two finite inequalities needed here are
 
 $$
  (2h)^{2^h-1}\ge k/2,\qquad
@@ -275,7 +274,3 @@ $$
 is $2831457149744$ for $u=1$ and $176966071859$ for $u=8$. Scaling the second term absorbs three factors of two and addition cancels one more. This example fails three required cofactor congruences and illustrates only the local computation.
 
 These estimates apply after all cancellations in a single rational number. To obtain a contradiction by this method one would need an incompatible upper bound for that same denominator. No such upper bound is proved here, and the Agoh–Giuga conjecture remains open.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

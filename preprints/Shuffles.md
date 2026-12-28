@@ -1,11 +1,10 @@
 # Mixed-radix shuffles, integral projections and fixed-site tests
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
+**Abstract.** For a squarefree composite $N$ compare two readings of a site $x$ on the interval from $0$ to $N-1$. One reads $x$ modulo each prime divisor $p$ and the other records the interval of length $N/p$ containing $x$. A rational matrix encodes these readings. A positive power has integer entries if and only if that power is idempotent. The matrix itself is integral precisely when $N/p$ is one modulo $p$ for every $p$. At an odd prime a single fiber of a circle-valued discrepancy detects this congruence together with $p-1\mid N-1$. An intersection formula over abelian groups gives the saturation index of the integral sum. On a support satisfying the Agoh–Giuga conditions, two short products of shuffles can agree on the full fixed set of a prime shuffle while their normalized count matrices differ by rank at least $(p-1)/2$. A separate theorem on normal sets bounds the reciprocal sum of exceptions by $1/2$. A final estimate gives the minimum energy defect of an extension to the whole grid. These comparisons do not resolve the Agoh–Giuga conjecture.
 
-**Abstract.** For a squarefree composite $N$ we compare two readings of a site $x$ on the interval from $0$ to $N-1$. One reads $x$ modulo each prime divisor $p$ and the other records the interval of length $N/p$ containing $x$. We construct a rational matrix whose integral powers are exactly its idempotent powers. The matrix itself is integral precisely when $N/p$ is one modulo $p$ for every $p$. At an odd prime a single fiber of a circle-valued discrepancy detects this congruence together with $p-1\mid N-1$. We compute the intersection of the residue space with its shuffled copy over arbitrary abelian groups, and the saturation index of the integral sum. On a support satisfying the Agoh–Giuga conditions, two short products of shuffles can agree on the full fixed set of a prime shuffle while their normalized count matrices differ by rank at least $(p-1)/2$. A separate theorem on normal sets bounds the reciprocal sum of exceptions by $1/2$. Finally, we determine the least energy defect for extending the integral form on interval functions to the entire grid. These comparisons do not resolve the Agoh–Giuga conjecture.
-
-## 1. The two readings of a site
+## 1. Two readings of a site
 
 Let $N$ be a squarefree composite, $S$ the set of its prime divisors, and
 
@@ -20,13 +19,13 @@ $$
  l_p(x)=[x]_p,\qquad d_p(x)=\lfloor x/e_p\rfloor .
 $$
 
-Both readings have $p$ values, each occurring $e_p$ times. We use the terms **weak row** and **shift** for the respective conditions
+Both readings have $p$ values, each occurring $e_p$ times. Use the terms **weak row** and **shift** for the respective conditions
 
 $$
  e_p\equiv1\pmod p,\qquad p-1\mid M. \tag{1}
 $$
 
-Define the rational number $m=\sum_{p\in S}1/p-1/N$. Multiplying by $N$ and reducing at each prime shows that $m$ is integral exactly when every weak row holds. In that case $m\ge1$. We refer to the case where both conditions in (1) hold for all primes in $S$ as the full system.
+Define the rational number $m=\sum_{p\in S}1/p-1/N$. Multiplying by $N$ and reducing at each prime shows that $m$ is integral exactly when every weak row holds. In that case $m\ge1$. The full system consists of both conditions in (1) for every prime of $S$.
 
 The connection to the power sum is elementary. Modulo $p$ the sum of $x^M$ over all sites equals $-e_p$ if $p-1\mid M$ and zero otherwise, by summing powers in the multiplicative group of the field. Thus the full system is equivalent, on the present domain, to
 
@@ -44,9 +43,9 @@ $$
  R_a(bj+t)=at+j,\qquad 0\le j<a,\quad 0\le t<b
 $$
 
-transposes an $a$ by $b$ rectangle. It fixes $M$ and acts on the first $M$ sites by multiplication by $a$ modulo $M$. Indeed $a(bj+t)=Nj+at\equiv j+at\pmod M$, and only the last site has image $M$. Thus these permutations commute, $R_b=R_a^{-1}$, and $R_a$ is the product of the $R_p$ for $p\mid a$. In particular the product over $S$ is the identity. We have $l_p\circ R_p=d_p$.
+transposes an $a$ by $b$ rectangle. It fixes $M$ and acts on the first $M$ sites by multiplication by $a$ modulo $M$. Indeed $a(bj+t)=Nj+at\equiv j+at\pmod M$, and only the last site has image $M$. Thus these permutations commute, $R_b=R_a^{-1}$, and $R_a$ is the product of the $R_p$ for $p\mid a$. In particular the product over $S$ is the identity. Thus $l_p\circ R_p=d_p$.
 
-The trace formula for a rectangular commutation matrix is given by [Magnus and Neudecker, Theorem 3.1(v)](https://www.janmagnus.nl/papers/JRM005.pdf). In our notation the number of fixed sites of $R_p$ is
+The trace formula for a rectangular commutation matrix is given by [Magnus and Neudecker, Theorem 3.1(v)](https://www.janmagnus.nl/papers/JRM005.pdf). Here the number of fixed sites of $R_p$ is
 
 $$
      1+\gcd(p-1,e_p-1)=1+\gcd(p-1,M).
@@ -181,7 +180,7 @@ write $L^{\mathrm{sat}}=(\mathbb Q L)\cap\mathbb Z^N$. Then $L^{\mathrm{sat}}/L$
 
 ### Proof
 
-We use a periodic continuation principle. The underlying length $1+\sum_p(p-1)$ for distinct prime periods is the one in [Zhi-Wei Sun's local-global theorem for periodic maps](https://arxiv.org/abs/math/0404137). Here there is a direct recurrence proof. On sequences let $Z$ act by the forward shift. The monic polynomial
+The argument uses periodic continuation. The underlying length $1+\sum_p(p-1)$ for distinct prime periods is the one in [Zhi-Wei Sun's local-global theorem for periodic maps](https://arxiv.org/abs/math/0404137). Here there is a direct recurrence proof. On sequences let $Z$ act by the forward shift. The monic polynomial
 
 $$
  (Z-1)\prod_{p\in S}(1+Z+\cdots+Z^{p-1})
@@ -225,7 +224,7 @@ $$
  n\le kP<2kN^{1/3}<\sqrt N .
 $$
 
-For every proper nontrivial factorization at least one orientation therefore meets the size threshold. In particular for $a=p$ prime we have $e_p>\sqrt N$. The integral saturation defect is then cyclic of order $e_p$. For a factorization into two composite blocks the sum is already saturated. Under the full system these conclusions also describe the sum of $XW_{\mathbb Z}$ and its shuffle.
+For every proper nontrivial factorization at least one orientation therefore meets the size threshold. In particular for $a=p$ prime, $e_p>\sqrt N$. The integral saturation defect is then cyclic of order $e_p$. For a factorization into two composite blocks the sum is already saturated. Under the full system these conclusions also describe the sum of $XW_{\mathbb Z}$ and its shuffle.
 
 ## 4. Detecting both arithmetic rows on a single fiber
 
@@ -244,7 +243,7 @@ $$
 
 Every fixed point has discrepancy zero since $\xi_p=\eta_p\circ R_p$.
 
-**Theorem 3.** Both conditions in (1) hold at $p$ if and only if there exists a fiber of $\rho_p$ containing one site $x_j$ of each residue $j=0,\ldots,p-1$ modulo $p$ such that all the integers $x_j-j$ agree modulo $p^2$. This fiber is then unique. We call it a straight fiber. It has value zero and consists exactly of the fixed sites $jh_p$. The conclusion does not require $e\ge n$.
+**Theorem 3.** Both conditions in (1) hold at $p$ if and only if there exists a fiber of $\rho_p$ containing one site $x_j$ of each residue $j=0,\ldots,p-1$ modulo $p$ such that all the integers $x_j-j$ agree modulo $p^2$. This fiber is then unique. Call this a straight fiber. It has value zero and consists exactly of the fixed sites $jh_p$. The conclusion does not require $e\ge n$.
 
 **Proof.** Write $x_j=p b_j+j$ with $0\le b_j<e$. A common value $t$ requires
 
@@ -260,7 +259,7 @@ $$
 
 since $0<H<N$ and $s>1$. The two possible steps differ modulo $p^2$ by squarefreeness. The hypothesis on $x_j-j$ requires every step to be one modulo $p^2$, so the same step must occur throughout. All steps cannot be negative since $s(N-H)=(s-m')N+1>N-1$. Increasing steps require $sH\le N-1$, hence $m'=1$, $H=M/s$ and $x_0=0$. This proves the shift. Now $H-1=p(e-1)/s$ is divisible by $p^2$ exactly when $p\mid e-1$.
 
-Conversely the two rows give $e=1+psu$ and $h_p=1+p^2u$ for a positive integer $u$. At $x_j=jh_p$ we have $b_j=jpu$ and $s b_j+j=je$, verifying both the fiber condition and the second digit. These are precisely the fixed sites.
+Conversely the two rows give $e=1+psu$ and $h_p=1+p^2u$ for a positive integer $u$. At $x_j=jh_p$, $b_j=jpu$ and $s b_j+j=je$, verifying both the fiber condition and the second digit. These are precisely the fixed sites.
 
 With the shift alone the same calculation with $e=1+sc$ and $h_p=1+pc$ identifies the zero fiber with the fixed sites. When both rows hold, every other fiber gives exactly two different residues of $x_j-j$ modulo $p^2$. The increasing progression of step $h_p$ has total span $M$, so starting at any nonzero $x_0$ forces exactly one wrap modulo $N$. This changes the residue of $x_j-j$ by $-N\bmod p^2$ and leaves it constant between wraps.
 
@@ -278,7 +277,7 @@ In any constant integral linear combination, subtracting the first differences a
 
 ## 5. Short products with the same fixed-site action
 
-A fixed-site reading of a shuffle gives less information than its action on the whole interval. We quantify the difference using a matrix on one digit. For $p\in S$ and $Q\mid e_p$, put $T=e_p/Q$. The pullback $U_Q$ on functions of the sites is $U_Q f=f\circ R_Q$. In this section $L_p,D_p$ are the full indicator matrices on all $p$ digit values, and the transpose $L_p^\top$ takes full residue sums. Define
+A fixed-site reading of a shuffle gives less information than its action on the whole interval. A matrix on one digit measures the difference. For $p\in S$ and $Q\mid e_p$, put $T=e_p/Q$. The pullback $U_Q$ on functions of the sites is $U_Q f=f\circ R_Q$. In this section $L_p,D_p$ are the full indicator matrices on all $p$ digit values, and the transpose $L_p^\top$ takes full residue sums. Define
 
 $$
  C_Q=Q^{-1}L_p^\top U_QD_p. \tag{6}
@@ -306,14 +305,14 @@ If the weak row at $p$ holds, then $T\equiv Q^{-1}\pmod p$. Thus (2) identifies 
 
 ### The arithmetic input
 
-We use the reciprocal-sum bound in the [companion paper on normal sets](Normal.md). In a finite normal set $S$ of at least three odd primes, let $p$ be exceptional if all pairs of products $A,B$ of at most two distinct members of $S\setminus\{p\}$ satisfy
+The following argument uses the reciprocal-sum bound in the [companion paper on normal sets](Normal.md). In a finite normal set $S$ of at least three odd primes, let $p$ be exceptional if all pairs of products $A,B$ of at most two distinct members of $S\setminus\{p\}$ satisfy
 
 $$
  A\equiv B\pmod{p-1}\quad\Longrightarrow\quad
  A\equiv B\pmod p .
 $$
 
-The empty product is allowed. The sum of $1/p$ over exceptional primes is strictly below $1/2$. This is the only result we use without proof beyond standard elementary facts. To see the source of the restriction, suppose $p$ has $j$ smaller labels. The products of zero, one or two distinct smaller labels are different integers in $[1,p(p-1))$ by unique factorization. At an exceptional $p$ they are distinct modulo $p-1$ since an agreement would also hold modulo $p$ and hence modulo $p(p-1)$. They are all units modulo $p-1$. Thus $1+j+\binom j2\le\varphi(p-1)$. The cited result includes the estimates for the first few exceptional primes that yield the stated reciprocal bound.
+The empty product is allowed. The sum of $1/p$ over exceptional primes is strictly below $1/2$. This is the only additional input beyond elementary facts. To see the source of the restriction, suppose $p$ has $j$ smaller labels. The products of zero, one or two distinct smaller labels are different integers in $[1,p(p-1))$ by unique factorization. At an exceptional $p$ they are distinct modulo $p-1$ since an agreement would also hold modulo $p$ and hence modulo $p(p-1)$. They are all units modulo $p-1$. Thus $1+j+\binom j2\le\varphi(p-1)$. The cited result includes the estimates for the first few exceptional primes that yield the stated reciprocal bound.
 
 **Theorem 4.** Under the full system there is a subset of $S$ of reciprocal sum greater than $m-1/2+1/N$ such that each prime $p$ in this subset admits two coprime divisors $A,B$ of $e_p$ with the following properties.
 
@@ -324,7 +323,7 @@ The empty product is allowed. The sum of $1/p$ over exceptional primes is strict
 
 The pair of divisors may depend on $p$.
 
-**Proof.** Normality and the reciprocal sum $m+1/N$ allow us to take the nonexceptional primes. At such a prime choose $A,B$ with
+**Proof.** Normality and the reciprocal sum $m+1/N$ give the required bound on the nonexceptional primes. At such a prime choose $A,B$ with
 
 $$
  A\equiv B\pmod{p-1},\qquad A\not\equiv B\pmod p.
@@ -424,7 +423,3 @@ $$
 Their column sums are $187$ and $17$, distinct modulo three. At $N=595=5\cdot7\cdot17$ the weak row at $17$ holds since $35\equiv1\pmod{17}$, but $16\nmid594$. Theorem 3 rules out a straight fiber there. At $N=30$ all weak rows hold with $m=1$, and the shifts at 3 and 5 both fail.
 
 The examples separate the uses of the two arithmetic conditions. The interval projection organizes the weak rows into one integral comparison. The fixed-site tests record the shifts and the extra congruence of the spacings. Theorem 4 shows that identical actions at fixed sites cannot in general determine the normalized count operators. Theorem 5 excludes an invariant extension of a specific positive form. An arithmetic contradiction would require a further implication from (1), such as equality of those normalized operators or invariance of that form. The two congruences have not been shown to force either implication.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

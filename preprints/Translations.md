@@ -1,9 +1,8 @@
 # Rational translations on products of prime digit sets
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** Consider the coordinate model for a family of integral unit vectors in which one residue class of a designated prime is omitted. We determine the sharp squared error in moving a retained vector to a different retained slice by a rational isometry of the prescribed period commuting with complementary translations and their simultaneous negation. We also classify exact consecutive transitions when the period requirement is removed. In that case the order increases and a nontrivial denominator is forced at the last step.
+**Abstract.** Consider the coordinate model for a family of integral unit vectors in which one residue class of a designated prime is omitted. The first result determines the minimum squared error in moving a retained vector to a different retained slice by a rational isometry of the prescribed period commuting with complementary translations and their simultaneous negation. The second classifies exact consecutive transitions without the period requirement. In that case the order increases and a nontrivial denominator is forced at the last step.
 
 ## 1. The marked configuration
 
@@ -120,7 +119,3 @@ where the bold matrix is all ones. Multiplying by p and reducing proves the crit
 Condition (2) requires $p\in B$ by taking the empty set. It forbids any other member of B by taking that singleton and comparing with the mixed sign. Thus at most one p works. When it works $B=\{p\}$ and the omitted slice has entries $[y_p=x_p]/(D/p)$, so $D/p$ suffices everywhere. If none works D is necessary. This proof uses the observed coordinates against retained units for necessity and works separately for every last unit. Taking $B=\{p\}$ and all signs positive realizes $D/p$ for any p. Taking B empty realizes D.
 
 For example with two active primes the eight possible operators come from two singleton bits and one mixed sign. With the positive sign and just one moving singleton the denominator equals the other prime. No construction here gives the required period on the whole span.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

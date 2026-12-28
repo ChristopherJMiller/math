@@ -1,9 +1,8 @@
 # Denominators of rational cyclic Gram matrices with long orthonormal windows
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** Consider a rational cyclic Gram matrix of $N$ unit vectors in which every $h$ consecutive vectors are orthonormal. How small can the common denominator of their pairings be if the rank is less than $N$? For odd squarefree $N$, write $w=N-2h$. If $0<w<N/2$ and a clearing denominator $b$ satisfies $bw\tan(\pi w/N)<1$, then $b$ is even. A double zero of an integral Laurent polynomial gives divisibility by a prime square at neighboring orders of roots of unity. Given an odd squarefree composite satisfying the Agoh–Giuga conditions with at least 8,146 factors, we construct rational examples of rank $N-\varphi(rst)$ with $h>N/2-N^{0.335}$, where $r<s<t$ are the three smallest prime factors. Every even $b\ge128t^{12}$ occurs as the exact denominator. For fixed $r,s,t$ and $w$ of order $N^{1/3}$, the construction of odd denominators matches the lower bound in its exponent of $N$. Finally, under the shift divisibilities and a spectral normalization, we give a full-rank criterion using integral squared lengths of subgroup sums when the denominator is coprime to $N$. The existence of such an arithmetic support remains open.
+**Abstract.** Consider a rational cyclic Gram matrix of $N$ unit vectors in which every $h$ consecutive vectors are orthonormal. The denominator of the pairings constrains the length of such a window when the rank is less than $N$. For odd squarefree $N$, write $w=N-2h$. If $0<w<N/2$ and a clearing denominator $b$ satisfies $bw\tan(\pi w/N)<1$, then $b$ is even. A double zero of an integral Laurent polynomial gives divisibility by a prime square at neighboring orders of roots of unity. For an odd squarefree composite satisfying the Agoh–Giuga conditions with at least 8,146 factors, the construction yields rational examples of rank $N-\varphi(rst)$ with $h>N/2-N^{0.335}$, where $r<s<t$ are the three smallest prime factors. Every even $b\ge128t^{12}$ occurs as the exact denominator. For fixed $r,s,t$ and $w$ of order $N^{1/3}$, the construction of odd denominators matches the lower bound in its exponent of $N$. Under the shift divisibilities and a spectral normalization, integrality of selected squared subgroup sums forces full rank when the denominator is coprime to $N$. The existence of such an arithmetic support remains open.
 
 ## 1. The problem and main results
 
@@ -19,7 +18,7 @@ $$
  F(z)=\sum_{j=0}^{N-1}f_j z^j,\qquad w=N-2h.
 $$
 
-The eigenvalues are $F(z)$ on the $N$th roots of unity. We call an order $d\mid N$ **missing** if $F$ vanishes at a primitive $d$th root. Rationality makes this independent of the choice of primitive root by irreducibility of the cyclotomic polynomial $\Phi_d$. Several results assume the normalization
+The eigenvalues are $F(z)$ on the $N$th roots of unity. An order $d\mid N$ is **missing** if $F$ vanishes at a primitive $d$th root. Rationality makes this independent of the choice of primitive root by irreducibility of the cyclotomic polynomial $\Phi_d$. Several results assume the normalization
 
 $$
  F(z)=1\quad\text{if the order of }z\text{ is }1\text{ or a prime dividing }N. \tag{1}
@@ -31,9 +30,9 @@ $$
  \sum_{p\in S}e_p=mN+1,\qquad p-1\mid N-1\quad(p\in S), \tag{2}
 $$
 
-where $m$ is a positive integer. We call the divisibilities on the right the shifts. The power sum $\sum_{x=0}^{N-1}x^{N-1}$ is $-1$ modulo $N$ exactly under (2) in this squarefree composite setting. Indeed, modulo $p$ every digit occurs $e_p$ times. Summing over the nonzero residues gives $-e_p$ when the shift holds, and zero otherwise. The conditions $e_p\equiv1\pmod p$ for all $p$ are equivalent to the first equality in (2) for some integer $m$, by reduction at each prime. Positivity follows since the sum exceeds one.
+where $m$ is a positive integer. The divisibilities on the right are the shifts. The power sum $\sum_{x=0}^{N-1}x^{N-1}$ is $-1$ modulo $N$ exactly under (2) in this squarefree composite setting. Indeed, modulo $p$ every digit occurs $e_p$ times. Summing over the nonzero residues gives $-e_p$ when the shift holds, and zero otherwise. The conditions $e_p\equiv1\pmod p$ for all $p$ are equivalent to the first equality in (2) for some integer $m$, by reduction at each prime. Positivity follows since the sum exceeds one.
 
-For our explicit size estimates we **assume** $k\ge8146$ in addition to (2). We give all inequalities needed in this range and make no use of a lower-bound theorem for $k$. Write $r<s<t$ for the first three factors, $P$ for the largest, and $d=rst$. Elsewhere $d$ can denote any specified divisor of $N$.
+The explicit size estimates **assume** $k\ge8146$ in addition to (2). The estimates below use this as a hypothesis. Write $r<s<t$ for the first three factors, $P$ for the largest, and $d=rst$. Elsewhere $d$ can denote any specified divisor of $N$.
 
 **Theorem 1 (prescribed denominators).** Under (2) and $k\ge8146$, there is a rational cyclic Gram matrix of exact denominator $b$ for every integer $b$ satisfying either of the bounds
 
@@ -87,7 +86,7 @@ The proofs use finite Fourier diagonalization, an elementary trigonometric estim
 
 For a symmetric list $f$, the vectors with entries $z^j$, $z^N=1$, diagonalize the matrix $(f_{j-i})$. They are mutually orthogonal by the finite geometric sum. Thus positivity is equivalent to $F(z)\ge0$ at those roots, and the number of positive values is the rank. A rational positive realization is obtained by equipping $\mathbb Q^N$ with this Gram and passing to the quotient by the kernel. The standard generators descend to unit vectors $u_j$. Translation of the generators preserves the form and kernel. Its order is $N$ if every prime order survives, since the least common multiple of these primes is $N$.
 
-We also allow the signed conditions $e_p\equiv\sigma_p\pmod p$ with $\sigma_p\in\{1,-1\}$. Put
+The argument also allows the signed conditions $e_p\equiv\sigma_p\pmod p$ with $\sigma_p\in\{1,-1\}$. Put
 
 $$
  m_0=\sum_p\sigma_p/p-1/N,\qquad
@@ -142,7 +141,7 @@ $$
  F(z)=1-\Re(z^a)H(z).
 $$
 
-We interpret $|A_p|^2$ as $A_p(z)A_p(z^{-1})$, and real parts by half the sum with the reversed Laurent polynomial. Coefficients of $F$ are read modulo $z^N-1$.
+Interpret $|A_p|^2$ as $A_p(z)A_p(z^{-1})$, and real parts by half the sum with the reversed Laurent polynomial. Coefficients of $F$ are read modulo $z^N-1$.
 
 Each factor of $H$ lies between zero and one. At order $p$ the corresponding $A_p$ equals one. At any composite order dividing $d$, every $z^p$ is nontrivial of order dividing $\ell_p$, so all $A_p$ vanish. As $\gcd(a,N)=d$, the only zeros of $F$ on the grid of $N$th roots occur at the composite orders dividing $d$, and all those orders are missing. The rank is
 
@@ -158,7 +157,7 @@ $$
 
 certifies the exact denominator, which clears all the other coefficients too. The constant coefficient is one. In particular, if $d$ is a product of two primes, the rank deficiency is $\varphi(d)$.
 
-There is flexibility even at this fixed run length. Given any subset $J\subseteq\{1\}\cup S$, we can attain the extra rank (8) with this same orbit rank and first failed lag. For a selected prime $p$, use $s=p$ if $p\mid d$, and otherwise let $s$ be the least prime dividing $d$. Define
+There is flexibility even at this fixed run length. Given any subset $J\subseteq\{1\}\cup S$, the extra rank (8) is attainable with this same orbit rank and first failed lag. For a selected prime $p$, use $s=p$ if $p\mid d$, and otherwise let $s$ be the least prime dividing $d$. Define
 
 $$
  G_p=|A_s|^2\prod_{i\in S\setminus\{p\}}\frac{|1-z^i|^2}{4}.
@@ -185,16 +184,16 @@ For a numerical illustration take $N=595455=3\cdot5\cdot7\cdot53\cdot107$. The s
 
 ## 4. A bound on the samples and the double-contact theorem
 
-We prove Theorem 2. Set
+**Proof of Theorem 2.** Set
 
 $$
  H_b(z)=b+\sum_{j=h}^{N-h}bf_jz^{2j-N},\qquad
  A(x)=H_b(e^{ix})/b-1,\qquad M=\max_x|A(x)|.
 $$
 
-All the exponents of $A$ are odd, so $A(x+\pi)=-A(x)$. Symmetry makes $A$ real of trigonometric degree at most $w$. At the samples $x=2\pi l/N$ we have $1+A(x)=F(e^{2ix})\ge0$. Squaring permutes the $N$th roots, so the rank defect gives $M\ge1$.
+All the exponents of $A$ are odd, so $A(x+\pi)=-A(x)$. Symmetry makes $A$ real of trigonometric degree at most $w$. At the samples $x=2\pi l/N$, $1+A(x)=F(e^{2ix})\ge0$. Squaring permutes the $N$th roots, so the rank defect gives $M\ge1$.
 
-We need the [Bernstein–Szegő inequality](https://publicatio.bibl.u-szeged.hu/3240/1/2150364.pdf#page=4) for real trigonometric polynomials. In the notation above it gives
+The argument uses the [Bernstein–Szegő inequality](https://publicatio.bibl.u-szeged.hu/3240/1/2150364.pdf#page=4) for real trigonometric polynomials. In the notation above it gives
 
 $$
  |A'(x)|\le w\sqrt{M^2-A(x)^2}.
@@ -243,7 +242,7 @@ by $pq>b$ and $(p-q)^2<b$. This proves Theorem 2.
 
 ### A denominator bound without the contact hypothesis
 
-Let the rank be below $N$ and assume only $F(1)>0$ in place of (1), retaining the cyclic Gram and window assumptions. With $r$ the least prime divisor of $N$, we have
+Let the rank be below $N$ and assume only $F(1)>0$ in place of (1), retaining the cyclic Gram and window assumptions. With $r$ the least prime divisor of $N$, the result is
 
 $$
  b^2\ge\frac{(r-1)h}{N-h}.
@@ -266,7 +265,7 @@ Indeed $r_p$ is the sum of the nontrivial order-$p$ characters. Here $f_0=1$, $f
 
 ## 5. The even denominator construction
 
-We return to (2), $k\ge8146$, $r<s<t$ the three smallest factors and $d=rst$. We first construct a family of filters that will be used for both parities of $b$.
+Assume (2) with $k\ge8146$, $r<s<t$ the three smallest factors and $d=rst$. The same filters apply to both parities of $b$.
 
 ### Grouping the prime factors
 
@@ -317,7 +316,7 @@ $$
 
 This convex combination for $H$ ensures $F\ge0$ on the circle. At an $N$th root a zero requires $z^a=1$ and $H=1$. Since $\gcd(a,N)=d$, the primitive $d$th roots are precisely the zeros. The values at the trivial and prime orders are one.
 
-Put $h=a-B$. We have
+Put $h=a-B$. Thus
 
 $$
  N/2-h=d/2+B<11t^4N^{1/3}<N^{0.335}.
@@ -329,7 +328,7 @@ In particular $N-1$ itself is permitted since $N-1\ge3^k-1>128(3k)^{12}$ in the 
 
 ## 6. The odd denominator construction
 
-The symmetric translated terms in Section 5 naturally give a factor of two. For odd $b$ we introduce one term of odd weight. Two additional oscillations keep the resulting eigenvalues positive on the discrete grid where needed.
+The symmetric translated terms in Section 5 naturally give a factor of two. For odd $b$ introduce one term of odd weight. Two additional oscillations keep the resulting eigenvalues positive on the discrete grid where needed.
 
 Use the groups and choice vectors of Section 5 and put
 
@@ -358,7 +357,7 @@ $$
  A(z)=2\Re(z^a\alpha(z))W(z).
 $$
 
-This has integral Laurent coefficients and $|A|\le Cd$. At primitive $d$th roots $A=1$. For $\cos\theta\ge0$ we claim
+This has integral Laurent coefficients and $|A|\le Cd$. At primitive $d$th roots $A=1$. For $\cos\theta\ge0$ the claim is
 
 $$
  A\le\cos\theta+3Cd|\theta|. \tag{11}
@@ -446,7 +445,7 @@ For any prescribed finite set of primes one may take a sufficiently high power o
 
 ## 7. Subgroup sums and full rank
 
-We prove Theorem 3. Suppose the rank is below $N$. For $e\mid N$ let
+**Proof of Theorem 3.** Suppose the rank is below $N$. For $e\mid N$ let
 
 $$
  G_e=\sum_{j\equiv0\bmod e} f_j
@@ -491,7 +490,7 @@ Choose $q$ largest in $d$. As $P$ is either $q$ or $y$, $qy\ge Pr$. Thus $s\le Y
 
 ### The sharper cutoff
 
-For completeness we give the prime size estimate behind the improvement. Let $Q<P$ be the last two primes and $R=N/(QP)$. Let $D(R)=\sum_{p\mid R}R/p$ over prime divisors and $c=mR-D(R)$. Both rows in (2) give positive integers $u,v$ with
+The improvement uses the following prime size estimate. Let $Q<P$ be the last two primes and $R=N/(QP)$. Let $D(R)=\sum_{p\mid R}R/p$ over prime divisors and $c=mR-D(R)$. Both rows in (2) give positive integers $u,v$ with
 
 $$
  PR-1=Q(Q-1)u,\qquad QR-1=P(P-1)v.
@@ -503,7 +502,7 @@ $$
  cQP=R(Q+P)-1,\qquad cP=R+(Q-1)u,\qquad cQ=R+(P-1)v.
 $$
 
-In particular $0<v<c$. For $g=\gcd(Q-1,P-1)$ these identities imply $c\equiv 2R-1\equiv R\pmod g$, so $g\le c-1$. Subtracting gives $(c+v)(P-1)=(c+u)(Q-1)$. Hence $(Q-1)/g\mid c+v$ and $Q\le1+(c-1)(2c-1)<2c^2$. Since $c<2R/Q$, this implies $Q^3<8R^2$. Together with $P^2<2QR$ we get $QP<4R^{3/2}$, or $Q<4^{1/5}N^{3/10}<2N^{3/10}$.
+In particular $0<v<c$. For $g=\gcd(Q-1,P-1)$ these identities imply $c\equiv 2R-1\equiv R\pmod g$, so $g\le c-1$. Subtracting gives $(c+v)(P-1)=(c+u)(Q-1)$. Hence $(Q-1)/g\mid c+v$ and $Q\le1+(c-1)(2c-1)<2c^2$. Since $c<2R/Q$, this implies $Q^3<8R^2$. Together with $P^2<2QR$ this gives $QP<4R^{3/2}$, or $Q<4^{1/5}N^{3/10}<2N^{3/10}$.
 
 In the range $0<w<2N^{0.335}$ and $k\ge8146$, $N\ge3^k$ gives $w<N/3$, $\sec(\pi w/N)-1<1/N$ and $Y<5N^{0.335}$. Here one can use $\sec x-1\le x^2$ for $0\le x\le1$. A missing order must have at least three prime factors. If at most two primes lie outside it, the bounds on $Q$ and $P$ give
 
@@ -518,7 +517,3 @@ contradicting (13). Thus both $q$ and $y$ are at least $t$, and $qy\ge Pt$. This
 In Theorem 1 take $b=N-1$, so the denominator is coprime to $N$. Each of the three pair divisors $e$ of $d=rst$ fails (6). Indeed the spectral values at the proper divisor orders of $e$ are one. If (6) held at $e$, then $G_e$ would be integral and the bound of Section 7 would force $G_e=1$. The missing order $d$ would then force the remaining prime $d/e$ to divide $(N-1)\varphi(e)$. This contradicts the shifts. Thus even the subgroup sums associated with the smallest three primes distinguish a window from the full-rank conclusion.
 
 The constructions preserve all the individual vertex pairings, the exact period and long orthonormal windows. They give no reason that a hypothetical arithmetic support must supply all the integral subgroup lengths. Conversely, no argument here removes the rank defect solely from local integrality of the correlations at primes dividing $N$.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

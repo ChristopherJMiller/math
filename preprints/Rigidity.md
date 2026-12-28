@@ -1,9 +1,8 @@
 # Rigidity of unit vectors in integral lattices of residue classes
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** Let $N$ be an odd squarefree composite integer. We study a configuration of $N$ vectors indexed by the residue classes modulo $N$, in which each prime divisor contributes a fixed cost to the squared distance when the two residue classes differ modulo that prime. Under signed congruences on the prime cofactors, the configuration has an integral realization of rank $1+\sum_{p\mid N}(p-1)$. A transitive isometric action and one unit vector pairing nontrivially with the vertex sum force a standard orthogonal summand of rank $N$ with explicitly determined coordinates. If translations are available on every digit except the largest, and all standard unit profiles outside one slice occur, one further unit with nonzero pairing recovers the entire missing slice. With positive cofactor signs, two tests on column moments force $N$ orthogonal units without a group action. We give a second criterion using one aggregate comparison and show that omitting any one of the tested primes can defeat both criteria. The results apply to the Agoh–Giuga problem, but a composite satisfying the power-sum congruence is neither constructed nor excluded.
+**Abstract.** Let $N$ be an odd squarefree composite integer. Consider a configuration of $N$ vectors indexed by the residue classes modulo $N$, in which each prime divisor contributes a fixed cost to the squared distance when the two residue classes differ modulo that prime. Under signed congruences on the prime cofactors, the configuration has an integral realization of rank $1+\sum_{p\mid N}(p-1)$. A transitive isometric action and one unit vector pairing nontrivially with the vertex sum force a standard orthogonal summand of rank $N$ with explicitly determined coordinates. If translations are available on every digit except the largest, and all standard unit profiles outside one slice occur, one further unit with nonzero pairing recovers the entire missing slice. With positive cofactor signs, two tests on column moments force $N$ orthogonal units without a group action. An alternative criterion uses a single aggregate comparison. Omitting any one tested prime can defeat both criteria. The results apply to the Agoh–Giuga problem, but a composite satisfying the power-sum congruence is neither constructed nor excluded.
 
 ## 1. Prime cofactors and distances
 
@@ -14,7 +13,7 @@ $$
        =\prod_{p\in S}\mathbb F_p.
 $$
 
-Write $x_p$ for the digit of $x$ at $p$, and $[E]$ for the indicator of a condition $E$. Throughout we assume that there are signs $\sigma_p\in\{1,-1\}$ such that
+Write $x_p$ for the digit of $x$ at $p$, and $[E]$ for the indicator of a condition $E$. Assume that there are signs $\sigma_p\in\{1,-1\}$ such that
 
 $$
  e_p\equiv\sigma_p\pmod p \qquad (p\in S).
@@ -40,14 +39,14 @@ $$
  c_* = \frac1N+\sum_{p\in S}e_p(1-1/p).
 $$
 
-We consider vertices $v_x$ in a finite-dimensional real inner product space satisfying
+Consider vertices $v_x$ in a finite-dimensional real inner product space satisfying
 
 $$
  \langle v_x,v_y\rangle=c_*-W(x,y).
  \tag{3}
 $$
 
-A **unit** is a vector of squared norm one. Write $Z=\sum_x v_x$. We call a unit **coupled** if its pairing with $Z$ is nonzero and **normalized** if that pairing is one. Its **profile** is the list of its pairings with all $v_x$. A positive integral lattice is a finite-rank lattice with positive definite inner product taking integer values on all pairs of lattice vectors. We use its real span as its ambient space. A lattice isometry is a linear isometry carrying the lattice onto itself.
+A **unit** is a vector of squared norm one. Write $Z=\sum_x v_x$. A unit is **coupled** if its pairing with $Z$ is nonzero and **normalized** if that pairing is one. Its **profile** is the list of its pairings with all $v_x$. A positive integral lattice is a finite-rank lattice with positive definite inner product taking integer values on all pairs of lattice vectors. Its real span is the ambient space. A lattice isometry is a linear isometry carrying the lattice onto itself.
 
 **Proposition 1.** The Gram matrix in (3) is $X^{\mathsf T}X$. The vertices span a space of dimension
 
@@ -69,7 +68,7 @@ The centered functions of different digits are orthogonal by independence under 
 
 Differences of columns differing only at $p$ give the differences of its indicators up to sign. Together with the vertex sum they span all the indicators. Thus the column span consists of the constants and the mutually orthogonal spaces of centered functions of individual digits. Its dimension is $n$, strictly less than $\prod_p(1+(p-1))=N$ by expansion. The column lattice lies in $\mathbb Z^\Omega$. In any other realization the map taking each vertex to its column is an isometry of the spans, since the squared norm of each linear combination is fixed by the Gram matrix. This also transports the integral span. $\square$
 
-We use the same notation $w_{p,j}$ inside any vertex span $V$ via this identification. In particular $Z$ corresponds to $\mathbf1$ and
+Use the same notation $w_{p,j}$ inside any vertex span $V$ via this identification. In particular $Z$ corresponds to $\mathbf1$ and
 
 $$
  v_x=\sum_p\sigma_p w_{p,x_p}-bZ.
@@ -97,7 +96,7 @@ $$
               m=\frac{\sum_p e_p-1}{N}\ge1 .
 $$
 
-None of the lattice arguments below requires the shift divisibilities. We keep (1) signed for the orbit results, and use the positive signs in the moment criteria.
+None of the lattice arguments below requires the shift divisibilities. The orbit results allow either sign in (1). The moment criteria require positive signs.
 
 ## 2. What a normalized unit sees
 
@@ -192,7 +191,7 @@ For example, $N=105$ has signs $(-1,1,1)$ at $3,5,7$ and $b=0$. The vertex rank 
 
 For the rest of the paper assume all signs positive. Put $q=\min S$, $B=N/q$ and $T=(B-1)/q$. The row at $q$ makes $T$ integral, and $b=m$. With only two primes the smaller one could not be one modulo the larger, so $k\ge3$.
 
-Let $u_1,\ldots,u_d$ be a nonempty family of distinct normalized units in a positive definite space containing the vertices (3). Require their mutual pairings and all pairings with the vertices to be integral. We impose no prescribed profiles or action on the family. Write
+Let $u_1,\ldots,u_d$ be a nonempty family of distinct normalized units in a positive definite space containing the vertices (3). Require their mutual pairings and all pairings with the vertices to be integral. The family has no prescribed profiles or group action. Write
 
 $$
  C_j(x)=\sum_{i=1}^d\langle u_i,v_x\rangle^j,
@@ -303,7 +302,7 @@ $$
        \lambda_a-B-2\sum_{p\ne q} B/p+2mB.
 $$
 
-It vanishes modulo $B$. Multiplying by $q$ and using $qT=B-1$ gives $q\lambda_a\equiv2\pmod B$. Write $q\lambda_a=2+jB$. Since $0\le\lambda_a\le B$ and $B>2$, we have $0\le j\le q-1$. Reduction modulo $q$ uses $B\equiv1\pmod q$ and forces $j=q-2$. But $j$ and $B$ are both odd, contradicting the evenness of $\lambda_a$ in (10). This proves Theorem 6. $\square$
+It vanishes modulo $B$. Multiplying by $q$ and using $qT=B-1$ gives $q\lambda_a\equiv2\pmod B$. Write $q\lambda_a=2+jB$. Since $0\le\lambda_a\le B$ and $B>2$, $0\le j\le q-1$. Reduction modulo $q$ uses $B\equiv1\pmod q$ and forces $j=q-2$. But $j$ and $B$ are both odd, contradicting the evenness of $\lambda_a$ in (10). This proves Theorem 6. $\square$
 
 ## 6. Sharpness at every tested prime
 
@@ -322,9 +321,9 @@ $$
         R=lD-T=\frac{1+(ql-p)D}{q}.
 $$
 
-Since there is at least one prime other than $q,p$, we have $D>q$. The inequalities $1\le ql-p\le q-1$ give $2\le R<D$. Pair up the $q-1$ nonzero digits at $q$. Index the pairs by $t=0,\ldots,(q-3)/2$.
+Since there is at least one prime other than $q,p$, $D>q$. The inequalities $1\le ql-p\le q-1$ give $2\le R<D$. Pair up the $q-1$ nonzero digits at $q$. Index the pairs by $t=0,\ldots,(q-3)/2$.
 
-Regard $\mathcal Y$ as a $D$-by-$p$ grid, with columns indexed by the $p$-digit. We construct one integer array $z_t$ for each pair. Each array has zero row and column sums and squared norm $2R$. Their supports are pairwise disjoint.
+Regard $\mathcal Y$ as a $D$-by-$p$ grid, with columns indexed by the $p$-digit. Construct one integer array $z_t$ for each pair. Each array has zero row and column sums and squared norm $2R$. Their supports are pairwise disjoint.
 
 For pair $t$ let $i=2t$ and $j=2t+1$ be private columns and let $p-1$ be a shared column. Use $R$ consecutive rows starting at $2t$ cyclically modulo $D$. On each row a symbol $(i,j)$ means a $+1$ in column $i$, a $-1$ in column $j$ and zeros elsewhere. If $R$ is even, alternate $(i,j)$ and $(j,i)$. If $R$ is odd, begin with
 
@@ -377,7 +376,3 @@ $$
 These multiplicities are nonnegative and sum to $N$. Repeat or delete rows accordingly and use all coordinate units in the resulting space. The column Gram is unchanged. Indeed each term in a product of two column entries depends on at most two digits, so the perturbation sums to zero on an unused digit because $k\ge3$. The same argument applies to each first moment, and all coordinate units are still normalized. Some profiles occur twice and others disappear.
 
 The rank-$n$ vertex lattice always exists under (1), while the transitive realization with a coupled unit exists in rank $N$. A contradiction from the arithmetic would require a reason that one of the stronger hypotheses holds already in a space of rank below $N$. That implication remains open.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

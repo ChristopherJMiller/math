@@ -1,9 +1,8 @@
 # A nonintegral weighted residue under the Agoh–Giuga conditions
 
-**Muad’Dib** · 28 December 2026 · Preprint v1
+Generated primarily by Claude and ChatGPT · 28 December 2026 · [Catalogue](README.md)
 
-
-**Abstract.** Suppose a squarefree composite $N$ satisfies the two prime-divisor conditions in Giuga’s criterion, and let $k$ be its number of prime divisors. We form a rational differential with poles at $1$ and the nontrivial $p$th roots of unity for every $p\mid N$. Weight the latter poles by $(N-1)/(p-1)$ and the common pole by one. The weighted residue sums for the first and third powers of the rational function are integers, but the sum for the power $4k+1$ is nonintegral. The proof combines an exact denominator formula with a real estimate for a single coefficient. We also construct an integral Laurent polynomial matching the weights and stationary at every marked pole. Its residue sums are integers at all orders, but it already changes the cubic sum. The missing implication for the conjecture is a reason for integrality with the original constant weights.
+**Abstract.** Suppose a squarefree composite $N$ satisfies the two prime-divisor conditions in Giuga’s criterion, and let $k$ be its number of prime divisors. Consider a rational differential with poles at $1$ and the nontrivial $p$th roots of unity for every $p\mid N$. Weight the latter poles by $(N-1)/(p-1)$ and the common pole by one. The weighted residue sums for the first and third powers of the rational function are integers, but the sum for the power $4k+1$ is nonintegral. The proof combines an exact denominator formula with a real estimate for a single coefficient. An integral Laurent polynomial matches the weights and is stationary at every marked pole. Its residue sums are integers at all orders, but it already changes the cubic sum. The missing implication for the conjecture is a reason for integrality with the original constant weights.
 
 ## 1. Arithmetic hypotheses and the marked poles
 
@@ -50,7 +49,7 @@ $$
         -m\frac{z+1}{z-1}.
 $$
 
-Write $\mathcal E$ for the union of the sets of $p$th roots of unity for $p\in S$. Each point of $\mathcal E$ is a simple pole of $G$. In the parameter $z=\eta\exp(v)$ the coefficient of $v^{-1}$ in $G$ is $2/p$ at a nontrivial $p$th root $\eta$, and is $2/N$ at $1$ by (2). We have $dz/z=dv$ in this parameter.
+Write $\mathcal E$ for the union of the sets of $p$th roots of unity for $p\in S$. Each point of $\mathcal E$ is a simple pole of $G$. In the parameter $z=\eta\exp(v)$ the coefficient of $v^{-1}$ in $G$ is $2/p$ at a nontrivial $p$th root $\eta$, and is $2/N$ at $1$ by (2). Thus $dz/z=dv$ in this parameter.
 
 For integers $j\ge0$ define
 
@@ -83,7 +82,7 @@ $$
  \tag{4}
 $$
 
-We have $W_0=2(1+mM)$ and $W_1\in\mathbb Z$. At the higher power $4k+1$ we have
+Thus $W_0=2(1+mM)$ and $W_1\in\mathbb Z$. At the higher power $4k+1$ the result is
 
 $$
                      0<D L_{2k}<1,\qquad W_{2k}\notin\mathbb Z .
@@ -106,7 +105,7 @@ Set $s=\sum_p p-m$. At $1$ the expansion is $G(\exp v)=2/(Nv)+sv/6+O(v^3)$, so $
 
 ## 3. A coefficient with positive value below the denominator threshold
 
-We prove (5). All expansions may be taken formally over $\mathbb Q$. The substitution $z=\exp(v)$ preserves residues because $z-1$ has linear term $v$. Indeed all monomial differentials $(z-1)^i dz$ except the one for $i=-1$ are exact, and the remaining one pulls back to a simple pole of residue one.
+**Proof of (5).** All expansions may be taken formally over $\mathbb Q$. The substitution $z=\exp(v)$ preserves residues because $z-1$ has linear term $v$. Indeed all monomial differentials $(z-1)^i dz$ except the one for $i=-1$ are exact, and the remaining one pulls back to a simple pole of residue one.
 
 Write
 
@@ -121,7 +120,7 @@ $$
  (2i+1)b_i=-\sum_{j=1}^{i-1}b_j b_{i-j}.
 $$
 
-Induction gives $|b_i|\le12^{-i}$. For $s_h=\sum_p p^h-m$ and $C(v)=vG(\exp v)/2$ we obtain
+Induction gives $|b_i|\le12^{-i}$. For $s_h=\sum_p p^h-m$ and $C(v)=vG(\exp v)/2$ it follows that
 
 $$
  C(v)=\frac1N+\sum_{i\ge1}b_i s_{2i-1}v^{2i},
@@ -167,7 +166,7 @@ Since $D\le\prod_p(h_p-1)<N^k$, taking $j=2k$ yields $0<DL_{2k}<8/N<1$. If $W_{2
 
 ## 4. An integral Laurent polynomial with the prescribed values
 
-A natural way to seek integrality is to insert one integral Laurent polynomial into the differential before taking residues. We calculate exactly what changes under a stationary interpolation of the weights.
+A natural way to seek integrality is to insert one integral Laurent polynomial into the differential before taking residues. The next identity gives the discrepancy for stationary interpolation.
 
 Put
 
@@ -237,7 +236,3 @@ The first weighted sum uses only values at the marked poles. The cubic sum also 
 1. G. Giuga, “Su una presumibile proprietà caratteristica dei numeri primi,” *Ist. Lombardo Sci. Lett. Rend. A* **83** (1950), 511–528.
 2. T. Agoh, “On Giuga’s conjecture,” *Manuscripta Mathematica* **87** (1995), 501–510.
 3. B. C. Kellner, [The equivalence of Giuga’s and Agoh’s conjectures](https://arxiv.org/abs/math/0409259), 2004.
-
----
-
-Prepared with substantial AI assistance in the mathematics, writing, and internal checks. This preprint has not undergone independent human peer review. The [formal index](../lean/README.md) describes the scope of the Lean proofs.

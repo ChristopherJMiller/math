@@ -1,0 +1,48 @@
+# Manuscripts
+
+The titles link to PDFs. Each source is available in Markdown with TeX equations or in Typst. The [formal index](../lean/STATEMENTS.md) gives the exact hypotheses and proofs of selected statements. The [numerical checks](../checks/README.md) cover selected factor bounds.
+
+## Congruences and prime products
+
+| Manuscript | Result | Source and checks |
+|---|---|---|
+| [Short product collisions](Normal.pdf) | In a normal set of at least three odd primes, the exceptional primes have reciprocal sum below $1/2$. | [Markdown](Normal.md) · [Lean](../lean/STATEMENTS.md#normal) |
+| [Cyclotomic contact and a quadratic form](Contact.pdf) | Order two characterizes the Agoh–Giuga congruences. Order three characterizes primality. The implication from two to three remains open. | [Markdown](Contact.md) · [Contact](../lean/STATEMENTS.md#contact) · [Form](../lean/STATEMENTS.md#rounded) |
+| [Logarithmic derivatives at a product of primes](Derivative.pdf) | Lower bounds for reduced denominators of weighted sums. | [Markdown](Derivative.md) |
+| [Trace inequalities for cyclotomic periods](Periods.pdf) | Minimum mean square for simultaneous local coefficients in one field. | [Markdown](Periods.md) |
+| [A nonintegral weighted residue](Residues.pdf) | Nonintegrality of a specified weighted sum and comparison with Laurent interpolation. | [Markdown](Residues.md) |
+
+## Lattices and symmetries
+
+| Manuscript | Result | Source and checks |
+|---|---|---|
+| [Rigidity of unit vectors](Rigidity.pdf) | Rank constraints under transitivity or specified column conditions. | [Markdown](Rigidity.md) · [Transitivity](../lean/STATEMENTS.md#transitive) · [Integer comparison](../lean/STATEMENTS.md#moments) |
+| [Mixed-radix shuffles](Shuffles.pdf) | Integral projection and overlap of digit spaces. | [Markdown](Shuffles.md) |
+| [Rational translations on products of prime digit sets](Translations.pdf) | Minimum squared error for specified symmetries and exact chains without the period constraint. | [Markdown](Translations.md) |
+| [Positive trace twists and a single reflection](Unitary.pdf) | Effect of a reflection on the norm criterion for a unitary action. | [Markdown](Unitary.md) |
+| [Denominators of cyclic Gram matrices](Windows.pdf) | Denominator constraints for orthonormal windows and a sufficient condition for full rank. | [Markdown](Windows.md) |
+
+## Prime factors and counting
+
+| Manuscript | Result | Source and checks |
+|---|---|---|
+| [Prime factor bounds](Count8146.pdf) | A composite solution has at least 8,146 distinct prime factors. Additional bounds concern large factors and pairs. | [Typst](Count8146.typ) · [Count](../lean/STATEMENTS.md#count8146) · [Pairs](../lean/STATEMENTS.md#pairs) · [Programs](../checks/README.md) |
+| [Near-integral sums of prime reciprocals](Counting.pdf) | Counting estimates with and without the shift conditions. | [Typst](Counting.typ) |
+| [Four-prime transition](FourPrime.pdf) | An alternative counting bound. | [Typst](FourPrime.typ) |
+| [Two divisibilities and a trace at zero and one](Pair-trace.pdf) | An estimate for the two-prime parameters. | [Typst](Pair-trace.typ) |
+| [A common-divisor bound](Common-divisor.pdf) | A refinement of the two-prime estimate. | [Typst](Common-divisor.typ) |
+| [Prime divisors at fixed gaps](Fixed-patterns.pdf) | Restrictions on triples, arithmetic progressions and fixed offsets. | [Typst](Fixed-patterns.typ) |
+| [Carmichael numbers satisfying almost all Giuga congruences](FewFailures.pdf) | **Conditional** construction assuming both analytic inputs (S) and (G). | [Typst](FewFailures.typ) |
+
+## Computational reports
+
+The full interpolation and coverage witnesses are absent from the archive. The [Lean height bound](../lean/STATEMENTS.md#height) has a prime-count hypothesis. Independent replication of the full reports remains pending.
+
+| Report | Source |
+|---|---|
+| [Size and prime divisors of an Agoh–Giuga counterexample](Size.pdf) | [Typst](Size.typ) |
+| [Five large primes in the first remaining case of Agoh–Giuga](Fifth.pdf) | [Typst](Fifth.typ) · [Figure](cover.svg) |
+
+## Source formats
+
+GitHub renders the Markdown manuscripts. To build a Typst manuscript, run `typst compile Count8146.typ` from this directory with the relevant filename. The PDFs use Typst 0.15.2, Libertinus Serif and Helvetica Neue. Keep `cover.svg` next to `Fifth.typ`.

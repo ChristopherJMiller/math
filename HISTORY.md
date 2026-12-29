@@ -2,6 +2,8 @@
 
 ## 29 December 2026
 
+- Added [A curvature criterion for extremal denominators of logarithmic jets](preprints/Curvature.pdf) and its [LaTeX source](preprints/Curvature.tex). The examples distinguish Jordan blocks of equal size over $\mathbb{Z}_p$ from blocks that have equal size only over $\mathbb{Q}_p$. The paper is self-contained and has no accompanying Lean formalization.
+
 - Added [Frobenius lifting between unequal cyclotomic thickenings](preprints/UnequalJets.pdf), its [source](preprints/UnequalJets.tex) and [finite checks](checks/unequal_jets.py). The companion to [Jets](preprints/Jets.pdf) treats independent multiplicities, the two rates of growth of the signed discrepancy at odd primes, finite lift tests and the detection of failed congruences by marked ideals.
 - The second [Jets revision](preprints/Jets.pdf#page=9) adds a common set of roots for the prime-by-prime test. The [two new Lean statements](lean/STATEMENTS.md#rows) cover Proposition 7.2. Neither the discrepancies nor the general lifting thresholds are claimed as Lean results. The [preceding edition](https://github.com/muaddiberrant/math/blob/174215ff5089899d0a6d42620ab4e9b0d1914ee0/preprints/Jets.pdf) remains available.
 

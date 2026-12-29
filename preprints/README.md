@@ -19,6 +19,12 @@ The titles link to PDFs. Each LaTeX link opens the complete source for that PDF.
 | [Trace inequalities for cyclotomic periods](Periods.pdf) | Minimum mean square for simultaneous local coefficients in one field. | [LaTeX](Periods.tex) |
 | [A nonintegral weighted residue](Residues.pdf) | Nonintegrality of a specified weighted sum and comparison with Laurent interpolation. | [LaTeX](Residues.tex) |
 
+## $p$-adic differential equations
+
+| Manuscript | Result | Source |
+|---|---|---|
+| [A curvature criterion for extremal denominators of logarithmic jets](Curvature.pdf) | For integral logarithmic connections with nilpotent residue of index at least two, a coefficient of a power of $p$-curvature detects the smallest possible convergence radius and the fastest growth of projector denominators. Two sharp bounds describe the improvement when the induced map is nilpotent. | [LaTeX](Curvature.tex) |
+
 ## Lattices and symmetries
 
 | Manuscript | Result | Source and checks |

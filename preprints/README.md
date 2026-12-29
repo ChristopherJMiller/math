@@ -10,7 +10,7 @@ The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX
 | [Cyclotomic contact and a quadratic form](Contact.pdf) | Order two characterizes the Agoh–Giuga congruences. Order three characterizes primality. The implication from two to three remains open. | [LaTeX](Contact.tex) · [Contact](../lean/STATEMENTS.md#contact) · [Form](../lean/STATEMENTS.md#rounded) |
 | [Logarithmic derivatives at a product of primes](Derivative.pdf) | Lower bounds for reduced denominators of weighted sums. | [LaTeX](Derivative.tex) |
 | [Trace inequalities for cyclotomic periods](Periods.pdf) | Minimum mean square for simultaneous local coefficients in one field. | [Markdown](Periods.md) |
-| [A nonintegral weighted residue](Residues.pdf) | Nonintegrality of a specified weighted sum and comparison with Laurent interpolation. | [Markdown](Residues.md) |
+| [A nonintegral weighted residue](Residues.pdf) | Nonintegrality of a specified weighted sum and comparison with Laurent interpolation. | [LaTeX](Residues.tex) |
 
 ## Lattices and symmetries
 
@@ -20,7 +20,7 @@ The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX
 | [Mixed-radix shuffles](Shuffles.pdf) | Integral projection and overlap of digit spaces. | [Markdown](Shuffles.md) |
 | [Rational translations on products of prime digit sets](Translations.pdf) | Minimum squared error for specified symmetries and exact chains without the period constraint. | [Markdown](Translations.md) |
 | [Positive trace twists and a single reflection](Unitary.pdf) | Effect of a reflection on the norm criterion for a unitary action. | [Markdown](Unitary.md) |
-| [Denominators of cyclic Gram matrices](Windows.pdf) | Denominator constraints for orthonormal windows and a sufficient condition for full rank. | [Markdown](Windows.md) |
+| [Denominators of cyclic Gram matrices](Windows.pdf) | Denominator constraints for orthonormal windows and a sufficient condition for full rank. | [LaTeX](Windows.tex) |
 
 ## Prime factors and counting
 

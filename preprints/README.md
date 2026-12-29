@@ -19,7 +19,7 @@ The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX
 | [Rigidity of unit vectors](Rigidity.pdf) | Rank constraints under transitivity or specified column conditions. | [Markdown](Rigidity.md) · [Transitivity](../lean/STATEMENTS.md#transitive) · [Integer comparison](../lean/STATEMENTS.md#moments) |
 | [Mixed-radix shuffles](Shuffles.pdf) | Integral projection and overlap of digit spaces. | [Markdown](Shuffles.md) |
 | [Rational translations on products of prime digit sets](Translations.pdf) | Minimum squared error for specified symmetries and exact chains without the period constraint. | [LaTeX](Translations.tex) |
-| [Positive trace twists and a single reflection](Unitary.pdf) | Effect of a reflection on the norm criterion for a unitary action. | [Markdown](Unitary.md) |
+| [Positive trace twists and a single reflection](Unitary.pdf) | Effect of a reflection on the norm criterion for a unitary action. | [LaTeX](Unitary.tex) |
 | [Denominators of cyclic Gram matrices](Windows.pdf) | Denominator constraints for orthonormal windows and a sufficient condition for full rank. | [LaTeX](Windows.tex) |
 
 ## Prime factors and counting

@@ -2,6 +2,8 @@
 
 ## 29 December 2026
 
+- Added [M0028](CONTENTS.md#m0028) on edit distance between Collatz trajectories and [M0029](CONTENTS.md#m0029) on leading digits and local hitting times. Included two [Lean rank inequalities](lean/STATEMENTS.md#orbitcuts) and a [finite reproduction](checks/README.md#collatz-windows). Both manuscripts credit ChatGPT. The Collatz conjecture remains open.
+
 - Consolidated each paper and its earlier sources in one directory. The [path map](MIGRATION.md) retains commit links for all former loose files. Updated companion links in the current PDFs without revising mathematical content.
 
 - Introduced permanent identifiers M0001–M0027, [subject catalogue](CONTENTS.md), [manuscript records](preprints/README.md) and [publication conventions](PUBLICATION.md). The [path map](MIGRATION.md) lists the original and canonical copies. Manuscript texts, PDFs, Lean proofs and numerical methods are unchanged.

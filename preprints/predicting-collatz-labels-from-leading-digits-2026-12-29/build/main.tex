@@ -1,0 +1,810 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,xcolor}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{2em}
+\definecolor{ink}{HTML}{152C3B}
+\definecolor{sea}{HTML}{005951}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Predicting Collatz labels from leading digits}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\round}[1]{\lfloor #1\rceil}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tht}{\theta}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\title{Predicting Collatz labels from leading digits}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 11B83, Secondary 60J70, 60K35}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Checks were internal. There has been no independent human peer review and no priority claim is made.}
+\begin{document}
+\begin{abstract}
+Put $K=4^m$. From each $0\le x<K$ look ahead $2^m$ consecutive integers, including $x$. What fraction reach one within $\lfloor\log K/\log(2/\sqrt3)\rfloor$ shortcut steps? We prove that the limiting distribution of these fractions is uniform if every positive integer reaches one. Otherwise its distribution function is strictly above the uniform one at every interior threshold. Thus a single inequality about the median would settle the conjecture. We do not prove that inequality.
+
+The proof identifies the process of predictions as leading binary digits are revealed. Its limit is a Gaussian average of the continuous-space voter model. A comparison of two independent translates of one input controls the joint odd counts. We derive the small-mass tail from a gap probability and include a derivation of fixed-target positivity using Tao's offset estimate.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The question and the limit}
+Let
+\[
+ T(x)=\begin{cases}x/2& x\text{ even},\\ (3x+1)/2&x\text{ odd}.\end{cases}
+\]
+Let $f$ take values in a finite set of colors $\{1,\ldots,r\}$ and satisfy $f(Tx)=f(x)$ outside a finite set of positive integers. Assign $0$ an arbitrary color. A basic example records the first point hit in a finite set, with a separate symbol for missing it. This includes the indicator of visiting one. For a nontrivial test take the first hit of $\{5,85\}$. The two points go directly into powers of two and neither can lead to the other. Each has positive predecessor density by Section~\ref{sec:floor}.
+
+Write $\mathbf f$ for the unit vector of the observed color and $p_s$ for the centered normal density of variance $s>0$. Let $U$ be uniform on $[0,1)$, and let $\cP_j$ denote conditional expectation given the first $j$ binary digits of $U$. For $b\in\N$ and $0\le j\le b$ put
+\[
+ M_b(j/b)=\cP_j\big[\mathbf f(\floor{2^b U})\big]
+\]
+with linear interpolation. At each step we choose one half of a dyadic interval and read its empirical color frequencies.
+
+For a probability vector $\mu$ let $X_s(z)$ denote the one-dimensional continuous-space voter model with homogeneous initial type distribution $\mu$, with standard Brownian motion as migration. For $s>0$ we use a version taking values in unit vectors off its interfaces. For finite samples at positive times, follow independent standard Brownian motions backwards from the sampling positions and times, coalescing on contact. At time zero give the different ancestors independent colors of law $\mu$. This describes the joint sampling law. Integrals do not depend on the values at interfaces. Define
+\begin{equation}\label{eq:limit}
+ M(0)=\mu,\qquad M(s)=\int_{\R}p_{1-s}(z)X_s(z)\dd z\quad(0<s<1).
+\end{equation}
+This is a continuous bounded martingale on $[0,1)$, with an almost surely continuous extension to $1$. We give details in Section~\ref{sec:process}.
+
+\begin{thm}[Revealing digits]\label{t:main}
+Each color has a natural density. Write $\mu$ for the vector of these densities. Then $M_b$ converges in law in $C([0,1],\R^r)$ with the uniform norm to \eqref{eq:limit}. The endpoint $M(1)$ is a unit vector of law $\mu$. If $x=\floor{2^bU}$ and $H_b(s)=\floor{2^{(1-s)b}}$, then
+\begin{equation}\label{eq:windows}
+ \sup_{0\le s\le1}
+ \left\|M_b(s)-\frac1{H_b(s)}\sum_{h=0}^{H_b(s)-1}\mathbf f(x+h)\right\|
+ \xrightarrow{\Prob}0 .
+\end{equation}
+For a real function $g$ of the colors, the variance of $g\cdot M(s)$ equals
+$\Var_\mu(g)(2/\pi)\arcsin\sqrt{s}$.
+\end{thm}
+
+\paragraph{Relation to prior work.}
+The population frequencies, pair synchronization, the arcsine variance curve and coalescing Brownian particles at related integer arguments have precedents. In particular Plasma AI \cite{plasma}, Theorem D and the section on polynomial samples, give a staged particle law. Taking independent shifts of the same argument at fixed powers of its size already prescribes the mixed moments of a finite list of forward averages. Their rank argument also uses a one-time colored Gaussian integral. We make no priority claim for these facts. The questions here are convergence of the whole path, uniform comparison with all forward windows, and the behavior near the final digit. We supply an arithmetic proof for this problem without assuming a polynomial sampling theorem. In two independent draws from a moving interval, the continuously distributed difference itself controls the new intercept. That estimate is unavailable for two prescribed neighboring starts.
+
+\paragraph{Reading guide.}
+Sections~\ref{sec:pair}--\ref{sec:steps} derive the transition from arithmetic to Brownian motion. Section~\ref{sec:start} rules out residual randomness at time zero. Sections~\ref{sec:process}--\ref{sec:application} identify the path and its consequences. Section~\ref{sec:floor} supplies the arithmetic input for the median test in Section~\ref{sec:median}. All probability statements about integers are averages over explicitly specified variables.
+\section{Two inputs with the same unread digits}\label{sec:pair}
+Use $\theta=\log_2 3$ and $\gamma=1-\theta/2>0$. Write $J_v(y)$ for the number of odd inputs in the first $v$ steps and put
+\begin{equation}\label{eq:affine}
+ T^v y=3^{J_v(y)}2^{-v}y+A_v(y).
+\end{equation}
+The first $v$ parities correspond bijectively to residues modulo $2^v$. Indeed after fixing $v$ low bits, the coefficient of the unread quotient in the site is odd, so the next bit decides the next parity bijectively. With uniform low bits each parity is therefore a fresh fair bit. For a fixed count $j$ the integer $2^vA_v$ determines the word. If its ones occur at $0\le i_1<\cdots<i_j<v$, this numerator is $\sum_{a=1}^j2^{i_a}3^{j-a}$. Successively reading the two-adic valuation and subtracting the indicated term recovers all positions. Also $A_v\ge0$ and $\E A_v=v/4$ under uniform bits since its one-step update is $A/2$ or $(3A+1)/2$ with equal probability.
+
+Here and below, uniform unread bits can be implemented by adjoining extra fair bits. A balanced meeting means equality of sites and of counts including any initially prescribed count offsets. Only finitely many bits are needed for a comparison up to a fixed horizon.
+
+\begin{lem}[Pair bound]\label{l:pair}
+Take two sites $x,3^d x+I$ with initial counts $0,d$, where $d\ge0$ and $I$ are integers. With $x$ uniform modulo $2^v$, $v\ge1$, the probability of no balanced meeting by $v$ is at most
+\[
+ C\frac{1+d+\sqrt{\log(2+|I|/3^d)}}{\sqrt v}.
+\]
+\end{lem}
+\begin{proof}
+We include the argument from the pair chain of Leen \cite{leen} with the initial-level dependence made explicit, as in \cite{plasma}. Orient the larger count above the smaller. At level difference $h$ the upper site is $3^h$ times the lower one plus $D$. Put $z=D/3^h$. The next parity of the lower site is fair conditionally on all bits used. The signed count gap is a martingale with increments of magnitude at most one. The two parities disagree exactly when $D$ is odd. At positive levels the successive moves of $h$, with holds deleted, form a simple symmetric walk until zero.
+
+For clarity, the possible new normalized offsets, ordered by lower parity zero or one, are
+\[
+\begin{array}{c|cc}
+ &0&1\\ \hline
+ D\ \mathrm{even}&z/2&3z/2+(3^{-h}-1)/2\\
+ D\ \mathrm{odd},\ h>0&z/2+1/(2\cdot3^{h+1})&3z/2-1/2\\
+ D\ \mathrm{odd},\ h=0&z/2+1/6&-z/2+1/6 .
+\end{array}
+\]
+One obtains these by inserting the two branches and reversing the order if necessary. At positive level $i$, holding for $a$ consecutive steps requires equal parity words and hence equality of the two initial sites modulo $2^a$. The conditional probability is at most $\min(1,2^{v_2(3^i-1)-a})$. The valuation is $1$ at odd $i$ and $2+v_2(i)$ at even $i$ by repeated squaring. Expected time per visit is therefore $O(1+v_2(i))$. Before hitting zero the expected number of visits of the embedded walk to $i$ from $h>0$ is $2\min(i,h)$ by gambler's ruin. Stopping also at $L$ gives expected duration $O(hL)$ since $\sum_{i\le L}v_2(i)\le L$. Taking $L=\lceil\sqrt v\rceil$ and counting the probability $h/L$ of hitting the upper boundary first gives a return-time tail $O(h/\sqrt v)$, trivial if $h\ge L$.
+
+Write $V(z)=\sqrt{|z|}$. The table gives
+$\E[V(z')\mid h,z]\le \rho V(z)+C$ with $\rho=(1+\sqrt3)/(2\sqrt2)<1$.
+For $a<1$ sufficiently close to one the conditional drift of $a^h V(z)$ at positive levels is at most $Ca^{h-1}$. Indeed the multiplicative coefficient on a move is
+$(a/\sqrt2+\sqrt{3/2}/a)/2<1$.
+Summing to the first return, the expected additive cost is bounded uniformly in the initial level by
+$C\sum_{i\ge1} i(1+v_2(i))a^{i-1}<\infty$.
+Stopping first at bounded times and applying Fatou proves the return bound
+$\E V(D_{\rm ret})\le a^h V(z)+C$.
+
+At level zero, a nonzero even $D$ loses one power of two per step until odd. This costs at most $CV(D)$ steps and does not increase the expected $V$. From an odd boundary offset $u$, the first move followed by a return and the ensuing even steps therefore gives a new boundary offset with expected $V$ at most $aV(u)/\sqrt2+C$. Zero is absorbing. We give the details of the resulting integrability claim. Kill this boundary chain upon hitting $V\le R$ with $R$ so large that off this set the expected next $V$ is at most $\eta V$, $\eta<1$. Summing the geometric bound for the surviving chain bounds both the expected number of excursions and the sum of their initial $V$'s by $C V(u)$. The raw return estimate gives the same order for the sum of expected even waiting times.
+
+From each bounded offset a finite word leads to absorption. At an odd offset $u$ of absolute value above one choose lower parity words $01$ for $u\equiv3\bmod4$ or $11$ for $u\equiv1\bmod4$. The new boundary offsets $(3u-1)/4$ and $-(3u+1)/4$, respectively, have smaller absolute value. Use zeros for even offsets and $001,101$ at $1,-1$, respectively. The table verifies each rule. On the finite set of trials success has probability bounded below, and failure leaves one of finitely many states. The preceding return estimate and killed-chain bound give uniformly bounded expected numbers of further departures and even waiting steps before another trial. A geometric sum proves that both totals starting at level zero have expectation $O(1+V(u))$.
+
+Each departure starts an excursion whose duration truncated at $v$ has conditional expectation $O(\sqrt v)$ by the positive-level estimate. A sum of nonnegative times exceeding $v$ still has sum at least $v$ after each is truncated at $v$. Summing at the departure stopping times thus bounds the probability of nonabsorption from $(h,z)$ by $C(1+h+V(z))/\sqrt v$, using the first return bound also. Finally run $m=\lceil C_0\log(2+|z|)\rceil$ steps first. The drift of $V$ makes its expectation bounded for large enough $C_0$, and the martingale gives $\E h_m\le h+\sqrt m$. Apply the bound to the remaining steps if $v\ge 2m$. Otherwise the claimed bound is trivial.
+\end{proof}
+
+In the sequel any scalar function of the colors bounded by one will also be denoted by $f$. We use
+\[
+ F_b(u)=f(\floor{2^b u})\quad (b\ \text{real},\ u\ge0).
+\]
+When several such functions occur we add a superscript. Norms without explicit domains are over $[0,1)$ with Lebesgue measure.
+
+\begin{cor}\label{l:continuity}
+For $b\ge2$, integer $d\ge0$ and $0\le h\le1$,
+\begin{align}
+ \|F_{b+\theta d}-F_b\|_1 &\ll(1+d)/\sqrt b,\label{eq:space}\\
+ \|F_b(\cdot+h)-F_b\|_1 &\ll \sqrt{(1+\log(2+2^bh))/b}.\label{eq:shift}
+\end{align}
+The constants can depend on the finite defect set. For any intervals partitioning $[0,1)$ into cells of equal width $\rho$, the $L^1$ difference from cell means is bounded by twice the supremum of the second bound for $h\le \rho$.
+\end{cor}
+\begin{proof}
+Condition on the fractional part of $2^bU$. The integral part is uniform on consecutive integers up to an endpoint error $O(2^{-b})$. Its lowest $\floor{b/2}$ bits have total variation error $O(2^{-b/2})$. In the first comparison the other site is $3^d$ times the first plus an integer between zero and $3^d-1$. In the second the offset is at most $2^b h+1$. Use Lemma~\ref{l:pair}. The lower bound $T^iy\ge 2^{-i}y$ makes an early visit to the finite defect set negligible, of probability $O_f(2^{-b/2})$. Integrating over pairs in a common cell proves the last assertion. The same arguments work over any fixed bounded interval of positive length in $[0,\infty)$.
+\end{proof}
+
+\section{Random displacements and odd counts}\label{sec:replica}
+
+Here is the arithmetic reason to use a moving interval. A second draw using fresh low digits from a \emph{fixed} dyadic cell retains a constraint on the common input and the displacement. Drawing two independent shifts from a random origin removes this constraint. The resulting estimate controls the conditional distribution of the odd counts on the scale where an orbit contracts a window to length about one.
+
+Let $n\to\infty$, fix $k$ tracks, and take integer exponents $0\le d_i\le n^{0.56}$ and $b\ge4n$. Let
+\[
+ R=2^{\gamma n+n^{0.8}},\qquad \rho=R2^{-b},\qquad
+ x_i(u)=\floor{3^{d_i}2^bu},\qquad
+ W_i(u)=\frac{2J_n(x_i(u))-n}{\sqrt n}.
+\]
+For any bounded $G$, write $\cS_\rho G(u)=\int_0^1 G(u+\rho v)\dd v$.
+Let $B^z$ be the vector of standard Brownian motions starting at $z=(z_i)$ and coalescing on contact. They can be constructed by following the earlier indexed particle upon meeting. The strong Markov property gives consistency under deletion of coordinates.
+
+\begin{prop}[Local count laws]\label{p:count}
+If $2d_i/\sqrt n\to z_i$ then, for every bounded continuous $\phi$,
+\[
+ \left\|\cS_\rho\big[\phi(W)\big]-
+       \E\phi(B^z(1)-z)\right\|_2\longrightarrow0 .
+\]
+For $k=1,2$, let $G$ be a vector of $k$ independent standard normal variables, and put $e=0$ for $k=1$ and $e=\min(1,\sqrt n/(1+|d_1-d_2|))$ for $k=2$. For $\phi$ with bounded continuous derivatives through order three, including order zero,
+\begin{equation}\label{eq:quant}
+ \left\|\cS_\rho\big[\phi(W)\big]-\E\phi(G)\right\|_2
+ \ll \|\phi\|_{C^3}(n^{-0.015}+e).
+\end{equation}
+The second statement is useful for two tracks when their initial separation exceeds $\sqrt n$ by a growing factor.
+\end{prop}
+
+\begin{proof}
+Use two copies of the vector, with common $U$ and independent $V_1,V_2$ uniform on $[0,1)$. For copy $a$ use $u_a=U+\rho V_a$. First and second moments of the local averages are exactly the corresponding one-copy and two-copy expectations. Write $2^bU=y+\varphi$ with $y$ integral and $0\le\varphi<1$. Conditional on $\varphi$, the low $n$ bits of $y$ can be taken uniform at total variation cost $O(2^{n-b})$. This is uniform over $\varphi$, so in this experiment the word is independent of both shifts and of $\varphi$. The sites at time zero are
+\[
+   3^{d_i}y+\floor{3^{d_i}(\varphi+RV_a)} .
+\]
+Given $\varphi,V_1,V_2$ and the low $v$ bits of $y$, every row has odd slope in the unread quotient. Write $\epsilon_i(v)=2\one_{\{T^vx_i\ {\rm odd}\}}-1$, now including the copy in the index. The signs are conditionally fair, and each product of two signs is predictable since both are signs of the same fresh bit, possibly reversed. Thus the predictable cross variation of two unscaled centered count walks is the sum of these products.
+
+\paragraph{Across the two copies.}
+At a block start $v$, write $a_i=d_i+J_v(x_i)$ and choose the order $i,j$ with $a_i\ge a_j$. The higher site equals $3^{a_i-a_j}$ times the lower site plus the integer
+\[
+ I_v=T^v x_i-3^{a_i-a_j}T^v x_j.
+\]
+Both $a_i,a_j$ and $I_v$ are determined by the past. Except on an event of probability $O_k(n^{-9})$, at all times and on all tracks,
+\begin{equation}\label{eq:good}
+ |J_v(x_i)-v/2|\le n^{0.56},\qquad A_v(x_i)\le n^{12}.
+\end{equation}
+Indeed, apply the binomial tail bound and the first moment of $A_v$, then sum over $v$. The same statement holds conditional on the initial intercepts.
+
+For tracks from different copies $c,c'$, equation~\eqref{eq:affine} gives on the good event at $v$
+\begin{equation}\label{eq:free}
+ I_v=2^{-v}3^{a_i}R(V_c-V_{c'})+O(2^{C n^{0.56}}).
+\end{equation}
+The rounding errors at time zero enter with factors at most $2^{C n^{0.56}}$ since $\gamma>0$. The two starting positions in the common input cancel exactly. Set $L_v=R2^{-\gamma v}\ge 2^{n^{0.8}}$. For any fixed counts and order, $|I_v|\le L_v2^{C n^{0.56}}$ and
+\[
+ \Prob(\text{specified counts and order, good bounds at }v,\ I_v=I)
+       \le 2^{C n^{0.56}}/L_v .
+\]
+Here we use the bounded density of the difference of two independent uniforms. This is a bound on the joint event. Conditioning the shifts on the counts would have lost that density bound.
+
+Divide the steps into consecutive blocks of length $l=\lceil n^{0.70}\rceil$, leaving out a final fragment. Given the past at the start, the next $l$ low bits of the lower site are uniform. For the given counts the conditional probability of
+\[
+       \left|\sum_{\rm block}\epsilon_i(v')\epsilon_j(v')\right|>
+              l n^{-0.03}
+\]
+is a nonnegative function of $I_v\bmod 2^l$. Its mean over a complete period is at most $2\exp(-l n^{-0.06}/2)$ since a uniform independent intercept makes the two residues independent. The parity bijection then gives two independent words. Over any interval of at least $2^l$ consecutive intercepts the sum of this function is at most twice the interval length times that mean, by positivity and periodicity. Apply this to the full enclosing interval for $I_v$ and use the joint mass bound. Even after multiplying by $2^{O(n^{0.56})}$ and summing over the polynomially many count pairs and blocks the result is smaller than any inverse power of $n$, since $0.70-0.06>0.56$. Thus outside probability $O_k(n^{-9})$ every full block has the asserted cancellation.
+
+\paragraph{Within one copy.}
+The following counting argument for large slope ratios is adapted from \cite{plasma}, section on several tracks. Now the common real shift cancels in \eqref{eq:free}. Start blocks of length $l=\lceil n^{0.14}\rceil$ after the first $\lceil n^{0.70}\rceil$ steps. We claim the same cancellation for each block starting with $a_i-a_j\ge n^{0.23}$. Set $D=3^{a_i-a_j}$. On \eqref{eq:good}, $D<2^v$, both counts exceed $a_i-a_j$, and $|I_v|\le C D n^{12}$ by the affine formula. For fixed counts,
+\[
+       2^v I_v\equiv 2^v A_v(x_i)\pmod D .
+\]
+For a fixed intercept the allowed numerators lie in $[0,2^v n^{12}]$ in one class modulo $D$. Each determines at most one parity word at the specified count. The joint mass of any such intercept and count pair on the good event at $v$ is at most $n^{12}/D+2^{-v}$. As above, the enclosing interval contains at least $2^l$ integers. The cost of replacing its distribution by uniform for the upper bound is polynomial in $n$. The exponential estimate on a complete period beats that cost. This proves the claim, again outside probability $O_k(n^{-9})$.
+
+\paragraph{A quantitative use of the blocks.}
+For at most two tracks per copy the probability of ever falling below the absolute gap $n^{0.23}$ within either copy is $O(e^2)$ when there are two tracks. Indeed the signed gap minus its initial value is a martingale with second moment at most $n$, so this follows by the maximal inequality when the initial gap exceeds $2\sqrt n$, and otherwise by increasing the constant.
+
+For clarity, compare the final centered walks divided by $\sqrt n$ in all copies to independent normals. Given a smooth test $\psi$, successively replace the last remaining sign vector by independent centered normal increments of the same marginal variances. Taylor expansion through order two with the future Gaussian sum integrated out cancels the constant, first-order and diagonal terms. The total remainder is bounded by $C_k n^{-1/2}\|\psi\|_{C^3}$. For each pair the remaining sum is $1/n$ times the expected sum of sign products weighted by a mixed second derivative of the smoothed test at the current walk. Freeze this weight at the start of each of that pair's blocks. The mean absolute change per term is $O_k(\|\psi\|_{C^3}\sqrt{l/n})$, by the martingale second moment for the walk and coupling the two Gaussian remainders with the longer containing the shorter. The discarded initial and final portions have relative length $O(n^{-0.30})$. The block bounds now give total expectation error $O_k(\|\psi\|_{C^3}(n^{-0.03}+e^2))$. Apply this to the centered product of the two copies of $\phi$ and take square roots to get \eqref{eq:quant}.
+
+\paragraph{The coalescing limit.}
+Interpolate the walks $2(d_i+J_v(x_i)-v/2)/\sqrt n$ at $v/n$. Marginal tightness follows from the ordinary random walk invariance principle and gives joint tightness for finitely many tracks. Include the predictable brackets, which are equi-Lipschitz after interpolation. In any subsequential limit the coordinates are continuous martingales with diagonal brackets $t$ and the limiting cross brackets. Indeed, at grid times the martingale identities for the coordinates and their products minus the brackets hold against bounded continuous tests of the past. The fourth moments are uniformly bounded by the marginal walk law, so these identities pass to the limit. The discretization error tends to zero.
+
+Cross brackets between copies vanish by the first block estimate. Within one copy the second block estimate gives zero change of cross bracket on any closed time interval where the limiting coordinates stay apart. To see this, take a representation with almost sure uniform convergence, pass to a further subsequence with the block estimates eventually valid, and first use intervals with rational endpoints and positive minimum gap. Any initial omitted interval has vanishing relative length.
+
+There can be no splitting at a contact in one copy. For a signed integer gap $D_v^*$ of the adjusted counts, stop at its first absolute value $\le\eta\sqrt n$. On the good bounds \emph{at that stopping time} the normalized intercept has magnitude at most $2^{C n^{0.56}}$, since the common base cancels and $3^{J_v}2^{-v}\le 2^{C n^{0.56}}$ in \eqref{eq:good} for each rounding error. The lower site still has fresh uniform bits. Thus the probability of a stop at least $\delta n$ steps before the end without a balanced meeting in the next $\floor{\delta n}$ steps is at most
+\[
+       O_k(n^{-9})+C(\eta+n^{-0.22})/\sqrt\delta
+\]
+by Lemma~\ref{l:pair}. We used the good event only up to the stop. For a limiting contact before a rational time $t-\delta$, uniform convergence forces a stop before $t-\delta$ for large $n$ at each fixed $\eta>0$. Letting $\eta$ decrease to zero shows equality at $t$ almost surely on that event. Countably many $t,\delta$ and continuity prove persistence, including at time zero.
+
+The continuous martingale characterization of Brownian motion now identifies the law. Until the first within-copy meeting the bracket matrix is the identity times elapsed time. One can continue the stopped process by fresh independent Brownian increments and apply L\'evy's characterization. At the stopping time keep a single representative for each joined group and repeat in the same filtration. The result is two independent coalescing systems. This identifies every subsequential limit. Taking first and second moments over the two copies proves the first assertion.
+\end{proof}
+
+\section{Transporting the labels}\label{sec:steps}
+Keep $n,b,k,d_i,\rho$ as in Proposition~\ref{p:count}, now with $n$ even. The estimates are uniform in real $b\ge4n$. A test $D$ is a measurable function bounded by one on $[0,1]$, extended by zero. Set
+\[
+ \omega(D,\rho)=\sup_{0\le h\le\rho}\int_{\R}|D(u+h)-D(u)|\dd u .
+\]
+If $D$ is constant on level-$j$ dyadic cells then $\omega(D,\rho)\le 2^{j+1}\rho$.
+
+\begin{prop}[Transition]\label{p:transition}
+Put $w=b-\gamma n$. For scalar color functions $f_i$ bounded by one define
+\[
+   Q(\mathbf a,u)=\prod_{i=1}^k F^i_{w+\theta a_i}(u).
+\]
+If $2d_i/\sqrt n\to z_i$ and $\bar a_i=\round{\sqrt n B^z_i(1)/2}$, then
+\begin{equation}\label{eq:transition}
+ \left|\E D(U)\left(\prod_i F^i_{b+\theta d_i}(U)
+                 -\E_{\B} Q(\bar{\mathbf a},U)\right)\right|
+       \ \le\ \omega(D,\rho)+o(1).
+\end{equation}
+For $k=1,2$ there is a quantitative version. Take $\bar a_i=d_i+H_i$ with independent $H_i\sim{\rm Bin}(n,1/2)-n/2$. Then the $o(1)$ in the bound may be replaced by $C(n^{-1/1000}+e^{1/20})$ with $e$ as in \eqref{eq:quant}. No separation assumption is needed for the first assertion.
+\end{prop}
+
+\begin{proof}
+Translate the entire integrand of the original product by $h=\rho v$, $v$ uniform on $[0,1]$, leaving only the test $D(U)$ untranslated. This costs at most $\omega(D,\rho)$ by a change of variables. Put $u=U+h$. The next estimates on individual tracks are marginal, before conditioning on the other tracks. At fixed $h$, $y=2^{b+\theta d_i}u$ runs over a real interval of length $2^{b+\theta d_i}$. Write $J=J_n(\floor y)$. If $r\in[0,n]$ is an integer obtained from $J$ and independent auxiliary randomness, then
+\begin{equation}\label{eq:round}
+ \E| f_i(\floor y)-f_i(\floor{3^r2^{-n}y})|
+        \ll (1+\E |J-r|)/\sqrt b .
+\end{equation}
+Indeed condition on the fractional part of $y$ and the low $n$ bits of its integral part. The next $m=\floor{b/3}$ bits of the quotient may be taken uniform at exponentially small total variation cost. The two sites to compare are $T^n\floor y$ and $\floor{3^r 2^{-n}y}$. They have slopes $3^J,3^r$ in the quotient. In the notation of Lemma~\ref{l:pair} the gap is $|J-r|$ and the normalized offset is bounded by $1+A_n(\floor y)+3^J2^{-n}$, by subtracting the two expressions after matching slopes. Under fair bits $\E 3^J2^{-n}=1$ and $\E\sqrt{A_n}=O(1)$. The latter follows by applying the drift coefficient $(1+\sqrt3)/(2\sqrt2)<1$ to the square root in \eqref{eq:affine}. Thus the square root of the logarithmic cost has bounded mean. Visits to a defect before comparison ends have probability $O_f(2^{n+m-b})$ since both paths are bounded below by $2^{-n-m}y-O(1)$ throughout the times used. This proves \eqref{eq:round}.
+
+We describe the discretization to keep the number of possible tests separate from the arithmetic error. Take $0<\delta<1/4$ and on $[-\delta^{-1},\delta^{-1}]$ use a smooth partition of unity at spacing $\delta$, with weights $u_a$ centered at $a\in\delta\Z$, supported within $2\delta$ of $a$. One can normalize translates of a smooth bump positive on $[-1,1]$ and supported in $[-2,2]$, retaining the translates meeting the indicated interval. The sum is at most one everywhere. Derivatives of order $j\le3$ are $O(\delta^{-j})$. There are $O(\delta^{-2})$ terms. Use products of these weights on the $k$ centered walks $W_i$. The discarded mass averages $O_k(\delta^2)$ by the binomial second moment, up to an exponentially small error. Apply \eqref{eq:round} with $r=n/2+\round{a\sqrt n/2}$ for each row, viewed as a random choice with these weights (on the discarded part use $r=J$). The total expected error is $O_k(\delta+n^{-1/2})$. We use $n$ large enough that the retained $r$ lie in $[0,n]$.
+
+For each retained tuple the rounded sites are rows of height $w+\theta(d_i+\round{a\sqrt n/2})$. Replace $u$ in those rows by $U$, keeping $u$ in the weights. By \eqref{eq:shift} each error is $O(n^{-0.1})$, since the product of the corresponding scale and $\rho$ has logarithm $O(n^{0.8})$. This holds for $\delta\ge n^{-1/1000}$. Summing over tuples costs $O_k(\delta^{-2k} n^{-0.1})$. Now the integral over $v$ acts only on the weights. Apply Proposition~\ref{p:count} to these finitely many tests. With $\delta$ fixed, this gives the coalescing normal law. Undo the rounding under this law using \eqref{eq:space}, the normal marginal tails and $d_i-\sqrt n z_i/2=o(\sqrt n)$. All heights on the retained range are at least $b/2$. The resulting error is $O_k(\delta)+o(1)$, so we can let $\delta$ tend to zero.
+
+For the quantitative assertion, replacing independent normals by independently standardized binomials costs $O_k(n^{-1/2}\|\phi\|_{C^3})$ by Taylor replacement. By \eqref{eq:quant} the sum of the comparison errors over the products of weights is
+$O_k(\delta^{-2k-3}(n^{-0.015}+e))$. Undo the rounding by \eqref{eq:space} with the exact integer counts. Take $\delta=n^{-1/1000}+e^{1/20}$, using the trivial bound if $\delta\ge 1/4$. The displayed errors are $O(\delta)$ for $k\le2$. This proves both assertions.
+\end{proof}
+
+Two useful consequences deserve emphasis. For a scalar row, $b\ge4n$ and $j\le b-\gamma n-2n^{0.8}$,
+\begin{equation}\label{eq:single}
+  \|\cP_j F_b-\E_H\cP_j F_{b-\gamma n+\theta H}\|_1\ll n^{-1/1000}.
+\end{equation}
+Here and later $H$ is a centered binomial at the indicated even time. Take the sign of the difference of conditional means as $D$. Second, \eqref{eq:transition} allows products of a fixed number of lower rows as tests, even at heights $w+O(\sqrt n)$. To check this, telescope the product and use \eqref{eq:shift}. When $w\asymp n$, heights below $w$ by a fixed positive fraction, still comparable with $n$, have the same property. These observations concern averages with tests. They do not condition on a prescribed parity history.
+
+
+\section{The initial distribution}\label{sec:start}
+We must show that predictions at a vanishing proportion of revealed digits lose all randomness. The argument follows the strategy of comparing two short prefixes in \cite{plasma}, with \eqref{eq:quant} furnishing the off-diagonal estimate.
+
+\begin{lem}\label{l:means}
+The mean $A(b)=\int_0^1 F_b(u)\dd u$ has a limit as real $b\to\infty$.
+\end{lem}
+\begin{proof}
+It suffices to compare every $b\ge a$ with a large $a$. Use \eqref{eq:single} at $j=0$. At height $b'$ with $D=b'-a>a^{0.4}$, take the even $n$ nearest $D/10$. Replace the value by the average at $b'-\gamma n+\theta H$. Except with probability $O(\exp(-cD))$, the new excess belongs to $[0.95D,0.995D]$ by binomial concentration. Stop on any failure or at excess $\le a^{0.4}$. The cost of the replacements and of failures is $O(a^{-0.4/1000})$, since along every surviving path the inverse powers sum geometrically from the smallest excess. All steps have $b'\ge4n$.
+
+It remains to compare $A(a+v)$ to $A(a)$ for $0\le v\le a^{0.4}$. By \eqref{eq:space} a step of length $\theta$ costs $O(a^{-1/2})$. A step of length one costs the same by comparing $\floor{2^{b'+1}U}$ with $2\floor{2^{b'}U}$ using the even branch, \eqref{eq:shift} and the finite defect set. Explicitly the mean discrepancy is bounded by the average adjacent discrepancy on the even subsample, at most twice the unconditional adjacent discrepancy, up to endpoint errors. The function $A$ is uniformly Lipschitz, by changing variables and using boundedness. Take the integer part of $v$ in unit steps. Since $\theta$ is irrational, each remaining displacement in $[0,1]$ is within any fixed $\epsilon>0$ of an integer combination of $1,\theta$ from a finite list. The uniform cost is $O(a^{-0.1})+O_\epsilon(a^{-1/2})+O(\epsilon)$. Let $a$ tend to infinity and then $\epsilon$ to zero. This proves the Cauchy criterion. Every cutoff $X$ arises as $2^b$, giving the natural mean $d(f)$. In particular every fixed $\cP_j F_b$ tends to $d(f)$ in $L^2$, by subtraction on its finitely many cells.
+\end{proof}
+
+\begin{lem}[Reduction to a lower height]\label{l:heat}
+Suppose $b^{0.98}\le j\le(1-\eta)b$, with $\eta>0$ fixed and $j$ integral. Choose even $t$ so $w=b-\gamma t=j+4 b^{0.86}+O(1)$ by nearest rounding. Then
+\begin{equation}\label{eq:heat}
+  \left\|\cP_jF_b-\E_{H_t} F_{w+\theta H_t}\right\|_1
+     \ll_\eta b^{-0.0008},\qquad H_t\sim{\rm Bin}(t,1/2)-t/2 .
+\end{equation}
+The same conclusion holds if both endpoints $b,w$ are translated by $O(\sqrt b)$, with the same $t$.
+\end{lem}
+\begin{proof}
+Split the nominal heights between $b$ and $w$ into
+$\lceil50\ln(b/w)\rceil$ geometric steps. Move their cumulative times to the nearest even integers, retaining $0,t$. Each consecutive duration $n$ is between $c_\eta b^{0.98}$ and one fifth of its nominal starting height, by $1-e^{-0.02}<0.02$ and $\gamma>0.2$. For each step use an independent centered binomial increment as in \eqref{eq:single}. Outside probability $O_\eta(\exp(-c b^{0.06}))$ all partial sums have magnitude at most $b^{0.53}$ by binomial concentration and the $O(\log b)$ choices of time. At each stage use \eqref{eq:single} on the good histories up to that stage. The height and cell hypotheses hold because the terminal margin $4b^{0.86}$ dominates both the fluctuations and $2n^{0.8}$. Errors add by the triangle inequality in $L^1$, at cost $O_\eta((\log b)b^{-0.00098})$ plus the failure probabilities. Finally remove $\cP_j$ on the retained final rows by Corollary~\ref{l:continuity}. Their height exceeds $j$ by $O(b^{0.86})$, so the cost is $O(b^{-0.06})$. This proves \eqref{eq:heat}, also with the stated translations.
+\end{proof}
+
+\begin{lem}[Little information at short prefixes]\label{l:small}
+If $b\to\infty$ and $j/b\to0$, then $\cP_j F_b\to d(f)$ in $L^2$.
+\end{lem}
+\begin{proof}
+Write $V_b(j)=\|\cP_j F_b\|_2^2$ and $j'=\floor{1.02j}$. We first prove for all sufficiently large $j\le b/3$ that
+\begin{equation}\label{eq:inc}
+ 0\le V_b(j')-V_b(j)
+       \ll (j/b)^{1/40}+j^{-1/3000}.
+\end{equation}
+Suppose first $j\ge b^{0.98}$. Apply Lemma~\ref{l:heat} at $j'$ and $j$, reaching heights $w'$ and $w$ at times $t$ and $t+n$. Thus $t\asymp b$, $n\asymp j$, and $n\le 0.11j$ for large $j$. Squaring the two approximations in the integral costs $O(b^{-0.0008})$ by boundedness. For the first square take independent centered counts $H,H'$ at time $t$. The integrand consists of two rows at heights $w'+\theta H,w'+\theta H'$. Except with exponentially small probability, $|H|+|H'|\le b^{0.53}$, hence the gap $d=|H-H'|$ is at most $n^{0.56}$, and the smaller height exceeds $4n$. Apply Proposition~\ref{p:transition} with this smaller height as base and the test one. Its independent-binomial comparison gives exactly the second integrated square after averaging. The average additional error is
+\[
+ \ll n^{-1/1000}+\E\min\left(1,\frac{\sqrt n}{1+|H-H'|}\right)^{1/20}
+ \ll n^{-1/1000}+(n/t)^{1/40}.
+\]
+In fact $H-H'$ has atoms at most $C/\sqrt t$ by the central binomial bound. Sum the displayed negative power up to $\sqrt t$ and use its maximum beyond $\sqrt t$. The omitted histories cost their probability. This proves \eqref{eq:inc} in this range.
+
+If $j<b^{0.98}$, put $q=j^{1/0.98}<b$. Until the height first drops below $0.96q$, at height $a$ take the even time nearest $a/10$. With exponentially small failure probability the new height $a'$ is between $0.96a$ and $0.99a$. Stop on failure. Both levels $j,j'$ are below the cutoff for \eqref{eq:single}. Applying the two versions and subtracting, then using boundedness and Jensen's inequality, gives
+\[
+  \|(\cP_{j'}-\cP_j)F_a\|_2^2
+   \le \E\|(\cP_{j'}-\cP_j)F_{a'}\|_2^2+O(a^{-1/1000}).
+\]
+On success the terminal height $a'$ is between $0.9q$ and $q$, so the first case applies. The costs sum to $O(q^{-1/1000})$ by geometric decrease. Since $(j/q)^{1/40}\le j^{-1/3000}$, this proves \eqref{eq:inc} in both ranges.
+
+Start at a large fixed $j_0$, repeatedly take the next level $j'$ and use monotonicity for the last step. The two geometric sums in \eqref{eq:inc} give
+\[
+  V_b(j)-V_b(j_0)\ll (j/b)^{1/40}+j_0^{-1/3000}
+       \qquad(j_0\le j\le b/3).
+\]
+Use Lemma~\ref{l:means} at $j_0$ and then let $j_0$ tend to infinity.
+\end{proof}
+
+\begin{cor}[Spatial averaging at small times]\label{c:entrance}
+Put $\sigma_b=\sqrt{b/(4\gamma)}$. For a fixed normal density $\psi$ of positive variance, if $w_b/b\to s>0$, then
+\[
+ \lim_{s\downarrow0}\limsup_{b\to\infty}
+ \left\|\int_{\R}\psi(z) F_{w_b+\theta\round{\sigma_b z}}\dd z-d(f)\right\|_2=0 .
+\]
+Here the height $w_b$ may depend on $s$ with the stated convergence for each $s$. The result holds also for every fixed $L^1$ weight, with $d(f)$ multiplied by its integral.
+\end{cor}
+\begin{proof}
+For a normal with mean $m$ and variance $v$, take even $t=4v\sigma_b^2+O(1)$ and $h=\round{\sigma_b m}$. Put $a=w_b+\theta h+\gamma t$. Choose $j$ nearest $w_b+\theta h-4a^{0.86}$. For each fixed small $s>0$ and large $b$, $j$ is a positive fraction of $a$ with $j/a\to s/(s+v)$. Lemma~\ref{l:heat} at $a$ compares $\cP_j F_a$ with the average of $F_{w_b+\theta(h+H_t)}$ up to $o(1)$ in $L^2$ by boundedness. The law of $h+H_t$ differs by $o(1)$ in total variation from that of $\round{\sigma_b z}$ for $z$ sampled from $\psi$, by the local central limit theorem for centered binomials (or Stirling on any fixed central range followed by the tail bound). Lemma~\ref{l:small} then applies in the iterated limit by a diagonal choice. Finite linear combinations of translated normals of arbitrary positive variance are dense in $L^1$ by approximate identities and Riemann sums. This proves the extension.
+\end{proof}
+
+\section{The voter model and the whole path}\label{sec:process}
+
+We first identify a spatial limit. Take $b\to\infty$ through integers. At each of a fixed list of distinct times $s\in(0,1]$ choose $w_b(s)=b-\gamma t_b(s)$ with $t_b(s)$ even, nonnegative, and $w_b(s)/b\to s$. These choices need no regularity beyond the stated limits. For real $z$ let
+\[
+  Y_b(s,z)=\mathbf f\left(\floor{2^{w_b(s)}3^{\round{\sigma_b z}}U}\right),
+   \qquad \sigma_b=\tfrac12\sqrt{b/\gamma}.
+\]
+
+\begin{prop}[A field of predictions]\label{p:field}
+The finite-dimensional laws of $Y_b$ converge to the finite sampling laws of $X$ described in Section 1. Separate ancestors receive independent colors although all sampled points use the same $U$.
+\end{prop}
+\begin{proof}
+Test a product of functions of the individual colors. We prove convergence with arbitrary sample locations converging to the specified real locations, including coincident limits. Work backwards to a fixed time $\epsilon$ below the smallest time observed. Refine the list by finitely many intermediate times so each consecutive step $s\to s'$ has $(s-s')/\gamma<s/5$. At inserted times take nearest even times to $(1-s)b/\gamma$. At the latest time use all particles currently present. Their integer indices are $h_i=\round{\sigma_b z_i}$, possibly with moving $z_i$ having fixed limits. Subtract $\min h_i$ from all indices and add $\theta\min h_i$ to the base height. Put $n=t_b(s')-t_b(s)$. Then $n\sim b(s-s')/\gamma$, the base exceeds $4n$ and the nonnegative differences are $O(\sqrt n)$. Observations at lower heights serve as the test $D$ of Proposition~\ref{p:transition}. Its translation error tends to zero by \eqref{eq:shift}. Rows precisely at the next height qualify, since $\log_2\rho=-w_b(s')+o(b)$ and all heights are comparable to $b$.
+
+After the transition the common base is $w_b(s')$ with new indices. Since $\sqrt n/(2\sigma_b)\to\sqrt{s-s'}$, Brownian scaling and translation invariance give coalescing Brownian motions run for $s-s'$ in the $z$ coordinate. The new indices may be obtained by rounding $\sigma_b$ times these limiting Brownian locations. Indeed index changes $o(\sqrt b)$ cost $o(1)$ by \eqref{eq:space}, with truncation to bounded locations first. At $s'$ include new observations and repeat. For any convergent deterministic list of input locations the transition has just been proved with an $o(1)$ error. After replacing by the fixed limiting Brownian experiment, the next step applies pointwise in those locations and bounded convergence suffices. Coincident particles use the same path. The spatial sampling law of the arithmetic rows at time $\epsilon$ remains to be evaluated.
+
+We give details at this boundary because one-point densities alone would leave an unknown correlation. Construct the finite Brownian experiment to time zero. With probability tending to one as $\epsilon\downarrow0$, the partition at $\epsilon$ agrees with the one at zero. A first contact at the exact terminal time has probability zero. More precisely on each partition the subprobability law of the distinct representatives at $\epsilon$ tends in total variation to an absolutely continuous law at zero. Give priority to the earlier indices, each supplied with an independent full Brownian path from its insertion time. Freeze the partition at a small fixed $r>0$ below all insertions and ignore later contacts. At $\epsilon<r$ the surviving positions then have a product Gaussian kernel of variance $r-\epsilon$ conditional on the history, converging in total variation to the kernel of variance $r$. The ignored contacts have probability tending to zero as $r\downarrow0$. This also proves absolute continuity. Coincident particles at the same insertion reduce to one at once.
+
+For each limiting partition approximate this density in $L^1$ by a finite sum of tensor products of one-dimensional $L^1$ functions. Corollary~\ref{c:entrance} applies to each factor, using the product of the sampled color functions for a single ancestor. Boundedness then gives the product of the corresponding means. The total variation replacements are uniform for bounded tests, so after $b\to\infty$, then $\epsilon\downarrow0$, we obtain independent colors of law $\mu$ for the separate ancestors.
+\end{proof}
+
+\paragraph{The limiting process.}
+Use the continuum stepping-stone process of Donnelly, Evans, Fleischmann, Kurtz and Zhou \cite{defkz}, Theorem 4.1 and Corollary 7.3, with real-line Brownian migration, Lebesgue measure and finitely many types. Embed the finite set in the type space, distinguishing its points by continuous functions. The process starts with constant type distribution $\mu$. For each binary projection see also \cite{hov}, Theorems 3.1 and 3.2. The duality applies to integrals, with measure-valued states. The finite sampling interpretation at specified points can equivalently be defined by the Brownian experiment. In particular point values in integrals need only agree almost everywhere. At each fixed positive time the field has a piecewise constant version on locally finite intervals, as is also seen by sampling the coalescing system on a dense grid as in Section~\ref{sec:rare}.
+
+The duality for one particle gives $\E[X_t\mid\cF_s]=p_{t-s}*X_s$ in integrated form for $s<t$. Hence \eqref{eq:limit} is a martingale by heat convolution. Weak continuity against integrable tests and $L^1$ continuity of $p_{1-s}$ give continuous paths before one. Bounded martingale convergence gives an almost sure limit at one, defining a continuous extension.
+
+For two independent samples of positions from $p_{1-s}$ the starting difference has law $\sqrt{2(1-s)}Z$ for a standard normal $Z$. By reflection their meeting probability by time $s$ is
+\[
+ \Prob\{\sqrt{1-s}|Z|\le\sqrt{s}|Z'|\}
+      =\frac2\pi\arcsin\sqrt{s}
+\]
+for an independent copy $Z'$. On meeting they use a common color, otherwise independent colors. This proves the variance formula of Theorem~\ref{t:main}. Its limiting value at $s=1$ forces each terminal coordinate to be zero or one, and the means specify its law. In joint moment calculations we can use the sample at $(1,0)$ for this endpoint. Its ancestor agrees with that of an insertion with position $p_{1-s}$ at time $s$ with probability tending to one as $s\uparrow1$, by the same meeting calculation.
+
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+At each fixed $0<s<1$ apply Lemma~\ref{l:heat} with $j=\floor{sb}$. Use the resulting $w$ as $w_b(s)$ in Proposition~\ref{p:field}. The positions $H_t/\sigma_b$ converge in law to centered normals of variance $1-s$. Express any mixed moment of these conditional means by an independent position per factor, also for repeated factors. The joint law of the positions converges, and the field proposition holds on every converging sequence of positions. Coupling these positions to converge almost surely thus gives the dual moments of \eqref{eq:limit}. At one use $t_b(1)=0$, position zero. At zero use Lemma~\ref{l:means}. All vectors are bounded, so moments identify the joint laws. This gives finite-dimensional convergence at the left grid points.
+
+For tightness, in each coordinate apply Doob's fourth-moment inequality on consecutive intervals of a fixed deterministic mesh with endpoints rounded down to the grid. The probability that the oscillation in any such interval exceeds $\eta$ is bounded by $C\eta^{-4}$ times the sum of the fourth moments of the corresponding endpoint differences. The same bound applies to linear interpolation on that rounded mesh. First let $b\to\infty$. For the limiting continuous martingale the sum of fourth moments tends to zero with mesh size. Indeed
+$\sum(\Delta M)^2=M(1)^2-M(0)^2-2\sum M_{\rm left}\Delta M$
+in a single coordinate. The right side is bounded in $L^2$ uniformly in the mesh by orthogonality of martingale differences. Multiply by $\max|\Delta M|^2$ and use Cauchy--Schwarz and continuity. This proves tightness using equal subdivisions (two adjacent intervals control any sufficiently small increment) and gives convergence in the uniform topology.
+
+Finally work on $[0,2^{b+1})$ with the full process $\widehat M$ on $b+1$ digits, first choosing $x$ uniformly there. Restrict later to its lower half. For a window of integer length $H$ between $1$ and $2^b$, let $k=\floor{b+1-\log_2 H}$, $m=\lceil\delta b\rceil$, and take levels $l=\max(0,k-m)$ and $r'=\min(b+1,k+m+1)$. Conditional on $x<2^b$ all windows fit in the root. Except with probability $O(b2^{-m})$ all these windows lie inside their respective level-$l$ cells. For $l>0$ the fraction near the right boundary is at most $2^{-m}$ up to an absolute factor for the largest window associated to $k$, and there are at most $b+1$ choices. Replacing $\mathbf f$ by its level-$r'$ means changes the window average by $O(2^{-m})$ via the end cells, or by zero at the finest level.
+
+The difference between the averages at the two levels is bounded by the one-sided discrete maximal function, at $x$, of the pointwise maximum difference of $\widehat M$ over grid levels within $2m+1$ of one another. Extend this nonnegative function by zero. Its normalized $\ell^1$ norm tends to zero in the iterated limit $b\to\infty$, $\delta\downarrow0$ by tightness and boundedness. The weak $(1,1)$ maximal inequality therefore controls \emph{all} windows simultaneously in probability, also after restriction to the lower half which costs a factor two. On this half level $k\ge1$ is exactly level $k-1$ of the original process. For $H=H_b(s)$, $|(k-1)/b-s|\le2/b$. Tightness again compares the coarser value at $x$ with $M_b(s)$ uniformly. This proves \eqref{eq:windows}.
+\end{proof}
+
+\section{Rare colors and the nearest boundary}\label{sec:rare}
+
+Fix a subset of the colors with total mass $p\in(0,1)$. Call a point marked if its color belongs to this subset. Write $M_p(s)$ for the corresponding sum of coordinates in \eqref{eq:limit}. Let $Z$ be the indicator of the marked set in the voter model at time one on the line. For $\tau=(1-s)/s$, Brownian scaling gives the single-time law
+\begin{equation}\label{eq:mass}
+ M_p(s)\ \stackrel{\rm law}{=}\ W_\tau
+       :=\int_{\R}p_\tau(z)Z(z)\dd z .
+\end{equation}
+The right hand side can use the same $Z$ for all $\tau$ when studying marginal limits. We do not identify this particular coupling with the martingale in time.
+
+Take coalescing standard Brownian paths for duration one starting at all rational points. Their ordered endpoint map extends by right limits, and its constant intervals are called ancestral intervals. Write $\Pi$ for the set of boundaries between successive ancestral intervals, retaining a boundary even if the two colors agree. Color the intervals independently with probability $p$ of being marked. Let $N(I)=\#(\Pi\cap I)$ and
+\[
+    G_p(L)=\E(1-p)^{N((0,L))}.
+\]
+We use natural logarithms below.
+
+\begin{thm}[Probability of small mass]\label{t:rare}
+For every $\tau>0$ the law of $W_\tau$ has no atoms, is supported in $[0,1]$, and
+\begin{equation}\label{eq:rare}
+ \Prob(W_\tau\le u)\ \sim\ (1-p)\,G_p\bigl(2\sqrt{2\tau\log(1/u)}\bigr)
+        \quad (u\downarrow0).
+\end{equation}
+In particular with $\kappa_2(p)$ the constant in \cite{ftz}, Corollary 7 at time one, and
+\begin{equation}\label{eq:rate}
+ \kappa(p)=\frac{\mathrm{Li}_{3/2}(4p(1-p))}{4\sqrt\pi}
+   +\one_{\{p>1/2\}}\sqrt{-\log(4p(1-p))},
+\end{equation}
+the right hand side is asymptotic to
+$(1-p)\exp\{\kappa_2(p)-2\kappa(p)\sqrt{2\tau\log(1/u)}\}$.
+The upper tail at one uses $1-p$ in place of $p$. For each fixed $s\in(0,1)$ the small-mass asymptotic applies to the limiting fraction of starting positions with marked frequency at most $u$ among their next $\floor{2^{(1-s)b}}$ positions including themselves. The limit in $b$ comes first.
+\end{thm}
+
+\begin{proof}
+For an interval of length $l$, a uniform grid of $m+1$ points has expected number of distinct endpoints
+$1+m\operatorname{erf}(l/(2m))$, by order and reflection. More generally one sums the corresponding expression for successive gaps. Refine grids to include a countable dense set. Monotone convergence gives finite expectation $1+l/\sqrt\pi$. Bracketing any fixed start by rational points and using reflection shows it lies in the interior of a constant interval almost surely, also simultaneously for countably many specified starts. The finite laws are thus unchanged by the extension. The endpoint map is unbounded in either direction by Gaussian tails along integer starts. This constructs locally finite ancestral intervals, with infinitely many to color. The dual sample law shows that this coloring realizes $Z$ in \eqref{eq:mass}.
+
+The boundary process has the law of coalescing Brownian particles at time one from the maximal entrance law. Indeed the event of no boundary in any of finitely many disjoint intervals is exactly equality of the two endpoint images for each interval. This is the empty-interval duality for the maximal entrance law, see \cite{tz}, Section 2.2, equation (6) and its backward coalescing construction. These void probabilities determine a simple locally finite point process. Hence $G_p$ is the void probability after independent retention of each particle with probability $p$. The Pfaffian kernel for coalescence in \cite{tz}, Theorem 2, is the maximal kernel in \cite{ftz}, Section 3.2, with the normal difference of variance two. Thinning multiplies its kernel by $p$. Corollary 7 there gives
+\begin{equation}\label{eq:pf}
+     G_p(L)=\exp\{-\kappa(p)L+\kappa_2(p)+o(1)\}.
+\end{equation}
+The probability a deterministic interval of length $L$ contains no marked color is $(1-p)G_p(L)$, since there is one more interval to color than there are internal boundaries.
+
+To see atomlessness, condition on the intervals and on the colors of all but $m$ intervals with positive Gaussian weights. Any subsets of the $m$ marks giving the same sum form an antichain. Their Bernoulli probability is at most the largest binomial atom, by taking a random ordering of the $m$ intervals and observing that at most one initial segment can be in the antichain. This bound is $O_p(m^{-1/2})$. Now send $m$ to infinity.
+
+We prove \eqref{eq:rare} with its multiplicative constant. Set
+$R=\sqrt{2\tau\log(1/u)}$. No marked point inside $[-R,R]$ suffices, by the Gaussian tail bound for large $R$. Conversely let $a=R^{-1/10}$. On $W_\tau\le u$ any marked ancestral interval meeting $[-R+a,R-a]$ in its interior must have length at most
+\[
+       d_R=\sqrt{2\pi\tau}\exp\bigl(-(R^2-(R-a/2)^2)/(2\tau)\bigr)
+                    \le \exp(-c_\tau R^{9/10}).
+\]
+Indeed its intersection with $[-R+a/2,R-a/2]$ has at most this length by the minimum of the heat kernel there. Since $d_R<a/2$, the interval cannot extend outside this larger interval.
+
+We must control this small interval relative to the exponentially rare void event. For any interval $I$ of length $l\le1$,
+\[
+ \Prob(N(I)\ge2)\le \E N(I)-\Prob(N(I)>0)
+      =l/\sqrt\pi-\operatorname{erf}(l/2)\ll l^3 .
+\]
+Consequently the probability of a pair of boundaries at distance $\le d_R$ in an interval of length $D\ge1$ is $O(Dd_R^2)$, by covering with overlapping intervals of length $3d_R$. We also use the following independence estimate. The joint colored and uncolored partitions restricted to $m$ ordered intervals separated by gaps at least $G$ can be coupled to independent copies there with error at most
+$(m-1)\operatorname{erfc}(G/2)$. For finite grids including the endpoints, run the systems independently up to the first contact between intervals. Such contact first occurs between the nearest endpoint paths by order, and reflection gives the bound. Couple the colors on distinct ancestors as well. Passing to countably many samples by increasing finite grids gives the estimate on restrictions, retaining boundaries between like colors.
+
+Cover $[-R+a,R-a]$ by $O(R)$ possible unit intervals. If it contains a marked point in an interval of length at most $d_R$, one of these unit intervals enlarged by one at each end contains a close pair. Fix this enlarged interval. In the rest of the inner region choose consecutive test intervals of length $D=R^{3/4}$ separated from one another and the enlarged interval by gaps $G=C\sqrt R$. Greedy placement on either side gives total tested length at least $2R-O_C(R^{3/4})$, since there are $O(R^{1/4})$ gaps and at most two discarded end pieces of length $O(D+G)$. On each test interval, $W_\tau\le u$ requires its central part of length $D-2$ to have no marked color or for the full test interval to contain a close pair. The probability under the separate copy is at most
+\[
+      (1-p)G_p(D-2)+O(Dd_R^2)\le C_p e^{-\kappa(p) D}
+\]
+for large $R$ by \eqref{eq:pf}. The enlarged interval costs $O(d_R^2)$. By the coupling, after summing over its $O(R)$ possible locations, the probability of a small mass with a mark in the inner region is at most
+\[
+ O\left(Rd_R^2 e^{-2\kappa(p)R+O_{p,C}(R^{3/4})}
+       +R^{5/4}e^{-C^2 R/4}\right)
+       =o(e^{-2\kappa(p)R})
+\]
+upon choosing $C$ large. Thus the upper bound uses the inner void probability up to a negligible error. By \eqref{eq:pf}, $G_p(2R-2a)/G_p(2R)\to1$. This proves the equivalence. The transfer follows from Theorem~\ref{t:main} and atomlessness.
+\end{proof}
+
+\begin{cor}[The last fraction of the digits]\label{c:distance}
+Let $D$ be the distance from zero to the nearest marked interval of $Z$, including distance zero when the origin is marked. Then
+\[
+ \Prob(D>r)=(1-p)G_p(2r)\quad(r\ge0),\qquad
+ -2\,\frac{1-s}{s}\log M_p(s)\ \Rightarrow\ D^2\quad(s\uparrow1).
+\]
+In particular, for each $r>0$ the limiting probability of a marked fraction below
+$\exp\{-r^2s/(2(1-s))\}$ tends to $(1-p)G_p(2r)$ as $s\uparrow1$. The same holds with the arithmetic windows in \eqref{eq:windows} in the iterated limit $b\to\infty$ then $s\uparrow1$.
+\end{cor}
+\begin{proof}
+The tail follows from the void calculation, with endpoint conventions irrelevant by absence of fixed boundary points. It is continuous at positive $r$ since the expected number of boundaries in a short interval is proportional to its length. Almost surely infinitely many marked intervals exist. For the fixed field in \eqref{eq:mass} the Gaussian upper tail outside $[-D,D]$ and the integral on any positive length marked subinterval inside $[-D-\epsilon,D+\epsilon]$ give $-2\tau\log W_\tau\to D^2$. This argument also covers $D=0$.
+\end{proof}
+
+The probability of the origin and a neighborhood of it lying in one ancestral interval depends only on two endpoint paths. That simpler event does not suffice for the corollary. Multiple ancestors can carry the same color. The formula averages over their number.
+
+
+\section{A deadline that gives a uniform distribution}\label{sec:clock}
+A growing deadline gives a test with a nonconstant limiting law even under universal convergence. Let $\tau(x)$ be the first shortcut time to one, including time zero and taking value $+\infty$ on a miss. Put $\tau(0)=+\infty$ and let $p$ be the natural density of $\{\tau<\infty\}$. For integer $b\to\infty$ and a fixed $a\in\R$ set
+\[
+       d_b(a)=\floor{\frac{b+\theta\sigma_b a}{\gamma}},
+        \qquad \sigma_b=\tfrac12\sqrt{b/\gamma}.
+\]
+A shortcut at an odd number includes its next forced halving.
+
+\begin{thm}[The central clock]\label{t:clock}
+In Theorem~\ref{t:main} replace the scalar label by $\one_{\{\tau\le d_b(a)\}}$. The same conclusions about path convergence and forward windows hold with the initial probability of a marked color at location $z$ given by
+\[
+                  u_0(z)=p\one_{\{z\le a\}} .
+\]
+The limiting martingale starts at $p\Phi(a)$, where $\Phi$ is the standard normal distribution function. Its time-$s$ law for $0<s<1$ is that of
+\begin{equation}\label{eq:deadline}
+ C_{p,a}(s)=
+ \int_\R p_{1-s}(x)\,\one_{\{A_s(x)\le a\}}\,
+                           \xi_{A_s(x)}\dd x ,
+\end{equation}
+where $A_s$ is the ordered endpoint map of coalescing Brownian motions of duration $s$ and the distinct endpoints have independent Bernoulli marks $\xi$ of parameter $p$, conditionally on the map. For $p=1$ this law is
+\[
+               \Phi\bigl((a+\sqrt{s}G)/\sqrt{1-s}\bigr)
+                    \quad (G\sim\Normal(0,1)).
+\]
+For $0<p<1$ its lower tail satisfies
+\begin{equation}\label{eq:one-sided}
+ \lim_{u\downarrow0}\frac{\log\Prob(C_{p,a}(s)\le u)}{\sqrt{\log(1/u)}}
+       =-\kappa(p)\sqrt{2(1-s)/s}.
+\end{equation}
+\end{thm}
+
+\paragraph{Tracking the deadline.}
+Write $F_b^D(u)=\one_{\{\tau(\floor{2^bu})\le D\}}$ for an integer deadline and $F_b^\infty$ for eventual success. In \eqref{eq:space} and \eqref{eq:shift} both sites have the same deadline. Balanced meeting occurs at equal time, and neither path has hit one earlier except on the already bounded exceptional set. Thus both conclusions hold uniformly in $D$. In \eqref{eq:round} the left site has deadline $D$ and the right site has deadline $D-n$. They are compared at times $n+m$ and $m$, so the remaining budgets at their common site agree. A negative remaining budget gives zero on both sides when there has been no early hit. All estimates used in Proposition~\ref{p:transition} therefore hold when each original deadline is decreased by $n$ in its output row. Consequently \eqref{eq:single} and \eqref{eq:heat} hold with the final deadline decreased by the elapsed number of steps. This use of \eqref{eq:heat} is for the reduction to one height only. Lemma~\ref{l:small} and Corollary~\ref{c:entrance} will be applied to the fixed eventual-success label.
+
+\begin{lem}[Tightness of the clock]\label{l:tight}
+As real $h\to\infty$,
+\[
+ \lim_{K\to\infty}\limsup_{h\to\infty}
+ \Prob\{\tau(\floor{2^hU})<\infty,\
+        |\tau(\floor{2^hU})-h/\gamma|>K\sqrt h\}=0 .
+\]
+\end{lem}
+\begin{proof}
+Choose a large fixed $A$. Starting at $w=h>A$, take the even time $n$ nearest $w/10$ whenever $w>A$ and use \eqref{eq:single} at level zero. Generate the next height $w'=w-\gamma n+\theta H_n$ with fresh independent centered binomial increments, and charge $n$ to the deadline. Stop when $w'\le A$ or the step fails $0.96w\le w'\le 0.99w$. The latter has probability $O(e^{-cw})$ at that step. The sum of the errors on any path up to stopping is $O(A^{-1/1000})$ as in Lemma~\ref{l:means}. Apply this simultaneously to an arbitrary deadline and to the eventual hit indicator, by using the same averaging law in both expressions.
+
+The total generated time $L$ is deterministically $O(h)$ by geometric decrease before the final step. The sum $S$ of the centered binomial increments, including the final draw, has $\E S^2=\E L/4$ by conditioning at each step. The identity $w_{\rm end}=h-\gamma L+\theta S$ shows that off failures
+\[
+ \Prob\bigl(\text{success and } |L-h/\gamma|>K\sqrt h/2\bigr)
+      \ll K^{-2}
+\]
+for fixed $A,K>0$ and all sufficiently large $h$. At a successful terminal height, every starting site is at most $2^A$. There is a finite maximum of the \emph{finite} hitting times in this set, regardless of how many trajectories miss. Thus with the earlier deadline the terminal success fraction is zero on typical histories. With the later deadline it equals the eventual hit fraction there. Rounding the deadlines by at most one changes neither conclusion. The two tails together are bounded in the limit by $O(K^{-2}+A^{-1/1000})$. Let $A$ and $K$ grow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:clock}]
+At height $w_b(s)=b-\gamma t_b(s)$ give every row the remaining deadline $d_b(a)-t_b(s)$. In the proof of Proposition~\ref{p:field}, transport backwards to a small time $\epsilon$ as before. What changes is the value to give a particle at the initial boundary. At a bounded position $z$ its physical log-height is $h=w_b(\epsilon)+\theta\round{\sigma_b z}$. The remaining deadline minus $h/\gamma$ is
+\[
+              \frac{\theta\sigma_b}{\gamma}(a-z)+O(1).
+\]
+For $z$ separated from $a$ this has magnitude at least a fixed multiple of $\sqrt{h/\epsilon}$ as $b\to\infty$. By Lemma~\ref{l:tight}, in the iterated limit the row can be replaced in $L^1$ by the eventual hit row for $z<a$ and by zero for $z>a$. This is uniform on bounded sets a fixed distance from $a$. The absolutely continuous law of distinct ancestor positions in the proof of Proposition~\ref{p:field} allows us to discard arbitrarily small neighborhoods of $a$ and the tails first. The remaining integrals are treated by Corollary~\ref{c:entrance} with the half-line indicator absorbed in the integrable weight. This gives the claimed inhomogeneous initial distribution.
+
+The same binomial position sampling as in Theorem~\ref{t:main} yields the conditional mean moments at positive times, including one. The mean at time zero is the unconditional expectation at any positive time, hence $p\Phi(a)$ in the limit by convolution. Path continuity at zero follows from the same voter result with deterministic initial probability function $u_0$. At one, the probability of merger of two Gaussian insertions still tends to one, sufficient for an almost sure binary martingale endpoint and for the endpoint moment calculation. Thus the tightness argument is unchanged. For the uniform window comparison use $b+1$ digits with the \emph{same} deadline $d_b(a)$. All the preceding arguments allow $a_b\to a$ or a bounded additive change of deadline, as is clear from the last height computation. Hence tightness holds also on the doubled range.
+
+
+For the fixed-time statements let $L$ denote the right end of the half-line $\{x:A_s(x)\le a\}$. Order and the normal one-point marginal give $L\sim\Normal(a,s)$, which proves the formula at $p=1$. For $0<p<1$ the infinitely many intervals to the left imply atomlessness by the antichain argument. Put $\tau=(1-s)/s$ and change space units to $\sqrt s$. The new field is the homogeneous field $Z$ of Section~\ref{sec:rare} truncated to positions $\le L/\sqrt s$, with $L/\sqrt s$ having fixed normal law. The truncation and the uncolored intervals need not be independent.
+
+Let $R=\sqrt{2\tau\log(1/u)}$ and $B=R^{3/4}$. The chance of $|L/\sqrt s|>B$ is $O(\exp(-cR^{3/2}))$. Otherwise absence of any marked color in $[-R,B]$ suffices for mass $\le u$ by the Gaussian tail. This gives the lower bound $(1-p)G_p(R+B)-O(\exp(-cR^{3/2}))$. For the upper bound take the interval $[-R+R^{-1/10},-B-1]$. On the retained event, a mark there forces a close pair of boundaries exactly as in Theorem~\ref{t:rare}. For precision, split this interval into blocks of length $R^{3/4}$ with gaps $C\sqrt R$. On every block either the central part of length $R^{3/4}-2$ is empty of marks or there is an internal close pair. Apply the independent-block comparison there, even allowing every block the second alternative. The lost length is $O_C(R^{3/4})$. This bounds the probability above by
+\[
+  \exp\{-\kappa(p)R+O_{p,C,\tau}(R^{3/4})\}
+       +O(R^{1/4}e^{-C^2R/4}+\exp(-c R^{3/2})).
+\]
+Choosing $C$ large and using \eqref{eq:pf} on the lower bound gives \eqref{eq:one-sided}.
+\end{proof}
+
+\section{What would settle the original problem?}\label{sec:application}
+Write $K=2^{2m}$ and $H=2^m$. For $0\le x<K$ put
+\[
+ R_m(x)=\frac1H\#\{0\le h<H:\tau(x+h)\le d_{2m}(0)\},\qquad
+ L_m(u)=\frac1K\#\{0\le x<K:R_m(x)\le u\}.
+\]
+This is a finite test. No floating-point clock is needed. Its deadline is the greatest nonnegative integer $d$ with $4^d\le 3^d 2^{4m}$. The convention at zero affects at most one window. The window extends past $K$ when necessary.
+
+\begin{cor}[A test by a single lower tail]\label{c:test}
+Assume that for every fixed positive $a$ with $3\nmid a$, the ordinary Collatz predecessors of $a$ have positive lower natural density. Then the following are equivalent.
+\begin{enumerate}
+ \item Every positive integer reaches one.
+ \item With $x$ uniform on $[0,K)\cap\Z$, $R_m(x)$ converges in law to the uniform distribution on $[0,1]$.
+ \item For some constants $\alpha>0,C<\infty$ and some $u_j\in(0,1)$ tending to zero,
+ \[
+          \liminf_{m\to\infty} L_m(u_j)\le C u_j^\alpha
+          \qquad\text{for every }j .
+ \]
+\end{enumerate}
+Even without the predecessor hypothesis, the second and third conditions are equivalent to $p=1$. If $0<p<1$ then
+\[
+ \lim_{u\downarrow0}
+ \frac{\log(\lim_{m\to\infty}L_m(u))}{\sqrt{2\log(1/u)}}
+ =-\kappa(p).
+\]
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{t:clock} with $s=1/2$, $a=0$. For $p=1$, $\Phi(G)$ is uniform. For $p=0$, the limiting law is point mass at zero. For intermediate $p$, \eqref{eq:one-sided} gives a lower tail larger than every power at small enough fixed $u$. This proves all statements concerning density one. To get every integer, if a positive start misses one, choose an odd iterate and apply one ordinary $3x+1$ step. The resulting target is prime to three and still misses one. Any start reaching it also misses one, because after one the ordinary map stays on $1,4,2$ and the chosen target cannot be on that cycle. The predecessor hypothesis would make this set have positive lower density. Ordinary and shortcut visits to one are equivalent.
+\end{proof}
+
+The cited predecessor hypothesis is Mazur's Theorem 1.1 \cite{mazur} and follows also from Lau's general endpoint result \cite{lau}. We prove the needed hypothesis in Section~\ref{sec:floor}. The density-one implication is already Mazur's Corollary 1.2. The external formalizations were not rebuilt here. No part of the proof of the distributional statements presumes all orbits converge.
+
+\paragraph{A stricter, useful sufficient estimate.}
+For some $\alpha>0$ and a deterministic $c_m>0$ tending to zero it would suffice to prove
+\begin{equation}\label{eq:negative}
+       \liminf_{m\to\infty}\frac1K
+          \sum_{x=0}^{K-1}(c_m+R_m(x))^{-\alpha}<\infty .
+\end{equation}
+Indeed on $R_m\le u$ each summand is at least $(c_m+u)^{-\alpha}$. This test uses the same starting positions and the actual deadline throughout. Under universal convergence no such estimate can hold with $\alpha\ge1$, by taking fixed truncations of the negative moment in the uniform limit. For a prescribed $c_m$ and $0<\alpha<1$ even a uniform weak limit does not control the exceptional windows at the moving cutoff. Thus a proof for a specified rate of removal of the cutoff would have quantitative content.
+
+\paragraph{Test against discarded branches.}
+The predecessor hypothesis implies that each of 5 and 85 has a positive-density visitor set. These odd targets have the same visitor sets under either clock when time is unrestricted. They lead into $16$ and $256$, respectively, in the ordinary map. The sets are disjoint, so each has density strictly between zero and one. Theorem~\ref{t:rare} now forbids \eqref{eq:negative} for \emph{either} single visitor set even with no deadline. More generally, the last odd predecessor of a power of two on a nontrivial path into one is $(4^j-1)/3$ with $j\ge2$. These branches are disjoint. Infinitely many are prime to three, since modulo nine the order of four is three. Omitting even one such entire branch prevents a lower certificate based on the retained branches alone from satisfying \eqref{eq:negative}. The arithmetic of the full terminal condition is essential.
+
+\paragraph{Status.}
+No bound \eqref{eq:negative} or power estimate of Corollary~\ref{c:test} has been established. The process law by itself works with an unknown $p$. In particular, computing a high ordinary moment or bounding a mean below by a positive constant does not supply the missing lower-tail estimate.
+
+
+\section{A direct route from offset mixing to positive density}\label{sec:floor}
+We give a proof of the predecessor input used above. It needs the published marginal mixing estimate for the Syracuse offset, Proposition 1.14 of Tao \cite{tao}. It uses no conditional mixing theorem with a prescribed total number of halvings. The conclusion on positive density has several earlier proofs \cite{mazur,lau,plasma,val}. The fixed-total spacing estimate and a prefix barrier have precedents in Tao \cite{taoblog}, El Jaouhari \cite{elja}, and the guarded-word arguments \cite{r12,plasma}. We include the argument to specify the precise external inputs to the deadline test.
+
+\begin{thm}[Predecessor floor]\label{t:floor}
+There is an absolute $c>0$ such that for every fixed positive integer $a$ with $3\nmid a$ the ordinary Collatz predecessors of $a$ have lower natural density at least $c/a$. The same holds with a possibly smaller absolute constant for the shortcut map.
+\end{thm}
+
+\paragraph{A restricted inverse sum.}
+Write $\theta=\log_2 3$ and fix $0<\eta<2-\theta$, for instance $\eta=1/5$. For a positive integer target $y$ read an inverse word $g_1,\ldots,g_n\ge1$ outwards from $x_0=y$. Define
+\[
+ s_j=\sum_{i\le j}g_i,\qquad v_j=s_j-j\theta,\qquad
+ x_j=(2^{g_j}x_{j-1}-1)/3.
+\]
+A word is legal if each $x_j$ is integral. Then all its new sites are positive odd integers and the inverse step is exact. A word is retained if $v_j\ge\eta j$ at every positive prefix. Put
+\[
+   U_n(y)=\sum_{\text{legal, retained}} 3^n2^{-s_n}.
+\]
+Omitting retention gives $\rho_n(y)$, normalized to mean one over $y\bmod3^n$. Indeed each word is legal on one such residue, since
+\begin{equation}\label{eq:strict}
+ x_j=2^{v_j}\left(y-\tfrac13\sum_{i=1}^j2^{-v_i}\right),
+\end{equation}
+and the final congruence implies all prefix congruences by reduction modulo successive powers of three. The normalized weights become independent with $\Prob(g_i=d)=2^{-d}$ under the average. For these independent gaps the residue has the law of Tao's $\operatorname{Syrac}(\Z/3^n\Z)$, since it is $\sum_{i=1}^n3^{i-1}2^{-s_i}$ modulo $3^n$ (reverse the independent gaps if needed). Proposition 1.14 with $m=n-1$ gives
+\begin{equation}\label{eq:tao}
+ 3^{-n}\sum_{y\bmod3^n}|\rho_n(y)-\rho_{n-1}(y)|\ll_A n^{-A}
+        \qquad(n\ge2)
+\end{equation}
+for every fixed $A>0$. The lower-depth density is lifted to the longer period. The recursion over the first gap shows $\|\rho_n\|_\infty\le2^n$, since the legal first gaps are at most one parity class and $\sum_{g\ {\rm odd}}3\,2^{-g}=2$.
+
+\begin{lem}\label{l:uniform}
+The restricted functions $U_n$ converge uniformly, with error $O_A(n^{-A})$ for each fixed $A>0$. The limit has a positive absolute lower bound on all integers prime to three.
+\end{lem}
+\begin{proof}
+For a retained prefix of length $j$ the correction inside the parentheses of \eqref{eq:strict} lies in $[0,B]$, where $B=\frac13\sum_{i\ge1}2^{-\eta i}<\infty$. At a fixed total $s_j$ the legal sites are distinct: the penultimate site is odd when $j>1$, so the exact last valuation of $3x_j+1$ recovers $g_j$, and similarly until only the first gap remains. The remaining gap is fixed by the total. This also handles even targets. All the sites lie in one interval of length $B2^{v_j}$. Consequently for any nonnegative function $f$ of period $3^h\le2^{\eta j}$,
+\begin{equation}\label{eq:bound-res}
+  \sum_{\substack{\text{legal, retained length }j\\s_j=s}}
+               2^{-v_j} f(x_j)
+       \ \le\ (B+1)\,3^{-h}\sum_{z\bmod3^h} f(z).
+\end{equation}
+The uniformity in $y$ comes from the cancellation of its contribution to the interval length. Summing over $s\le8j$ costs at most $8j$. The larger totals have weight at most
+\[
+       2^{-4j}\big(3\sum_{g\ge1}2^{-g/2}\big)^j\le2^{-j},
+\]
+since $3(\sqrt2+1)<8$.
+
+Take $\xi=\eta/8$. Then $2\theta\xi<\eta(1-2\xi)$ since $\theta<2$ and $\eta<1$. To compare lengths $n,n+1$, put $l=\floor{\xi n}$ and $j=n-l$. Keep the barrier through $j$ only. The two relaxed sums then have difference in absolute value at most
+\[
+ \sum_{\text{legal, retained length }j} 2^{-v_j}
+             |\rho_{l+1}(x_j)-\rho_l(x_j)|=O_A(n^{-A})
+\]
+by \eqref{eq:bound-res}, \eqref{eq:tao} with an extra power, and the exponentially small tail of large totals. The displayed period fits for all large $n$.
+
+To restore the barrier, consider a first failure at $i\in(j,n+1]$. Split at $j'=j-l$ instead. A path retained through $j'$ which fails at $i$ has a total in its next $i-j'$ gaps strictly below $(\theta+\eta)(i-j')$. This is an exponentially unlikely lower deviation for independent gaps of mean two, since $i-j'>l$. For example apply Markov to $\exp(-c\sum g)$ with a small $c>0$. For either final length $d=n,n+1$, the function of $x_{j'}$ summing the weights of all legal continuations of length $d-j'$ with this deviation has that same probability as its period mean. Its period $3^{d-j'}\le2^{\eta j'}$ for large $n$ by the choice of $\xi$, and its maximum is bounded by $2^{d-j'}$. Thus \eqref{eq:bound-res} at $j'$ and the large-total bound give an exponentially small loss, even summed over every $i$. We obtain a uniform $O_A(n^{-A})$ bound on $U_{n+1}-U_n$. Summation with a larger exponent proves the asserted rate.
+
+The means of $U_n$ are bounded below by the probability of surviving forever for an ordinary random walk with increments $g_i-\theta-\eta$. This probability is positive: the walk has positive drift, so the infimum of the walk after removing the first increment is finite almost surely. The independent first gap can exceed the needed buffer with positive probability. Uniform convergence therefore supplies a fixed unit class $y_*\bmod3^h$ on which all sufficiently late $U_n$ are bounded below by some $c_0>0$. Indeed the mean at any finite level is bounded below, and choosing the level large enough makes the entire later error smaller than half that lower bound. Only units are supported at positive levels. For any $3\nmid y$, choose a bounded $g\ge\theta+\eta$ with
+\[
+              2^g y\equiv 1+3 y_* \pmod{3^{h+1}}.
+\]
+This is possible since two generates the units modulo $3^{h+1}$, by $v_3(4^{3^i}-1)=i+1$ from the binomial expansion. Prepending $g$ to a retained word at $(2^g y-1)/3$ preserves all barriers and costs a fixed factor $3\,2^{-g}$ bounded away from zero. This proves the uniform floor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:floor}]
+Choose an odd $y$ prime to three which reaches $a$ under the ordinary map, with $y\le C a$ for an absolute $C$ and $2^\eta(y-B)>y$. For instance take $(2^g a-1)/3$ using a bounded, sufficiently large $g$ with $2^g a\equiv4\bmod9$. For every retained word at $y$ all later $x_i$ are strictly above $y$ by \eqref{eq:strict}. In particular the odd-only trajectory from $x_n$ first hits $y$ at step $n$. All starts for all retained legal words at this target, even across different lengths, are distinct by deterministic first arrival and their exact gaps.
+
+For each sufficiently large $n$, the retained weight at totals $\le8n$ is at least an absolute constant by Lemma~\ref{l:uniform}. Each weight is at most $y/x_n$ and $x_n\le y2^{8n}$. Summing over lengths through $m$ now gives
+\[
+         \sum_{\substack{x\le y2^{8m}\\T^j x=y\ {\rm for\ some}\ j\ge0}}\frac1x
+                    \gg m/y .
+\]
+Here $x$ is positive and every constructed odd trajectory also visits $y$ under $T$. The natural density of these shortcut predecessors exists by Lemma~\ref{l:means}. Partial summation shows that their harmonic sum divided by the log of the cutoff tends to this density. Thus the density is $\gg1/y\gg1/a$. All these starts visit $a$ under the ordinary map. To obtain the shortcut bound for any $a$ use the ordinary bound at $2a$, since every ordinary path visiting $2a$ retains the following $a$ under the shortcut.
+\end{proof}
+
+This proves the precise positivity hypothesis of Corollary~\ref{c:test} using \eqref{eq:tao} and the arithmetic in this note. It does not give the stronger uniform counting estimates at every finite cutoff studied elsewhere.
+
+
+\section{The median and the whole local clock distribution}\label{sec:median}
+
+The half-window scale allows a single test at a single threshold. Keep $R_m,L_m$ from Section~\ref{sec:application}. For $0<u<1$ write
+\[
+              F_p(u)=\lim_{m\to\infty}L_m(u),\qquad
+              r_u=\Phi^{-1}\bigl(1-\tfrac12\min(u,1-u)\bigr).
+\]
+Existence of the limit follows from Theorem~\ref{t:clock}, including at $p=0$ for these positive thresholds.
+
+\begin{thm}[A single quantile]\label{t:median}
+For every $0<u<1$,
+\[
+  \tfrac12\operatorname{erfc}(r_u)(1-p)\le F_p(u)-u
+                       \le\sqrt{1-p}.
+\]
+In particular each of the following assertions implies the other.
+\begin{enumerate}
+\item All positive integers reach one.
+\item With $K=4^m$ and $H=2^m$, in the limit at least half the $K$ starting positions $0\le x<K$ have more than half of the $H$ integers $x,\ldots,x+H-1$ reaching one within the largest integer $d$ satisfying $4^d\le 3^d K^2$.
+\end{enumerate}
+More precisely, the second assertion can be weakened to $\liminf_m L_m(1/2)\le1/2$.
+\end{thm}
+\begin{proof}
+Use time-one spatial units in \eqref{eq:deadline} with $s=1/2$, $a=0$, so that the weight is standard normal. Couple parameters $p<q$ using the same independent uniform marks on ancestral intervals, retaining one when its uniform variable is at most the parameter. The resulting masses are increasing. For $r>r_u$, the Gaussian mass of $[-r,r]$ exceeds both $u$ and $1-u$. The two endpoints of this interval merge by time one with probability $\operatorname{erfc}(r)$. By symmetry the common endpoint is negative on half of that event. When its uniform variable lies in $(p,q]$, an independent event of probability $q-p$, the smaller mass is below $u$ and the larger one above $u$. Thus $F_p(u)-F_q(u)\ge \tfrac12\operatorname{erfc}(r)(q-p)$. Take $q=1$ and decrease $r$ to $r_u$.
+
+The nonnegative difference $F_p(t)-t$ integrates to $(1-p)/2$ on $[0,1]$ by the means. If its value is $l$ at $u$, monotonicity of the distribution function places a triangle of area $l^2/2$ below the difference on $[u,u+l]$. This proves the upper bound. Taking $u=1/2$ and using Theorem~\ref{t:floor} in Corollary~\ref{c:test} proves the equivalence. Ties are counted in $L_m(1/2)$. They have limiting frequency zero by the absence of an atom at $1/2$.
+\end{proof}
+
+\begin{rem}
+One cannot restrict the starting positions to successful points. In each disjoint block of $H$ consecutive integers a successful $x$ with $R_m(x)\le u$ must be among the last $\floor{uH}$ successful points of its own block. The restricted count is therefore at most $uK$ for every binary sequence. It contains no information about the other starting positions.
+\end{rem}
+
+\begin{cor}[The empirical hitting-time measure]\label{c:times}
+Give a finite hit the value $(\gamma\tau-b)/(\theta\sigma_b)$ and a miss the isolated symbol $\partial$. Use the compact space $[-\infty,\infty]\sqcup\{\partial\}$, metrizing the interval by $|\Phi(x)-\Phi(y)|$ and placing $\partial$ at distance one. The interpolated conditional empirical measures given successive leading bits converge in law in continuous path space for weak convergence of probability measures. The forward-window measures of \eqref{eq:windows} track these paths uniformly in probability. At $0$ the limit is $p\Normal(0,1)+(1-p)\delta_\partial$. At $1$ it is a point mass at a draw from this distribution. At $s\in(0,1)$ its law is
+\[
+       \sum_{y\in A_s(\R)} w_y
+          \big[\xi_y\delta_y+(1-\xi_y)\delta_\partial\big],
+ \qquad
+ w_y=\int_{A_s^{-1}(y)}p_{1-s}(x)\dd x.
+\]
+The dual construction uses common ancestor locations and the same Bernoulli mark on each distinct ancestor in joint samples.
+\end{cor}
+\begin{proof}
+Take finitely many fixed real cut points and the indicator of eventual success. The transition proof applies to all the corresponding deadlines simultaneously. At a merged ancestor the product of deadline indicators uses their smallest deadline, and a product with the eventual indicator changes nothing on a success. In the entrance argument remove small neighborhoods of all finitely many cuts. This gives all mixed moments with a common Bernoulli mark on each ancestor. Coordinatewise tightness gives joint tightness, and the window comparison holds for the finite list by a union bound.
+
+Round every value on the compactified interval to a grid with cells of diameter at most $\epsilon$, leaving $\partial$ alone. The bounded Lipschitz distance between any probability measure and its rounded measure is at most $\epsilon$, uniformly in time, including after interpolation. The rounded processes converge by the finite-list result, proving tightness of the original processes by approximation. The joint laws against continuous tests are fixed by the same approximation, so the limit is unique. Its stated marginals follow from the sampling description. Applying the finite-list comparison and then sending $\epsilon$ to zero gives the last uniform comparison.
+\end{proof}
+
+\section{Finite illustration}\label{sec:illustration}
+
+The limiting statement involves two scales. To see the difference between one finite distribution and the uniform limiting law in the case $p=1$, take $m=12$. Each of the $16{,}777{,}216$ windows contains $4{,}096$ starts. The budget is $115$ shortcut steps. The plot shows the fraction of windows in each bin of width $0.1$. The dashed line is the uniform reference. The exact counts are in the accompanying files.
+
+\begin{center}
+\begin{tikzpicture}[x=.99cm,y=.109cm]
+  \foreach \a in {0,10,20,30,40} {
+    \draw[black!14] (0,\a) -- (10,\a);
+    \node[anchor=east, font=\scriptsize] at (-.04,\a) {\a\%};
+  }
+  \fill[sea!83] (0.07,0) rectangle (0.93,0.000000);
+  \fill[sea!83] (1.07,0) rectangle (1.9300000000000002,0.110811);
+  \fill[sea!83] (2.07,0) rectangle (2.93,1.129991);
+  \fill[sea!83] (3.07,0) rectangle (3.93,5.192196);
+  \fill[sea!83] (4.07,0) rectangle (4.93,13.019431);
+  \fill[sea!83] (5.07,0) rectangle (5.93,25.773877);
+  \fill[sea!83] (6.07,0) rectangle (6.93,31.111455);
+  \fill[sea!83] (7.07,0) rectangle (7.93,18.597811);
+  \fill[sea!83] (8.07,0) rectangle (8.93,4.753667);
+  \fill[sea!83] (9.07,0) rectangle (9.93,0.310761);
+  \draw[ink,thick,dashed] (0,10)--(10,10);
+  \draw[ink] (0,0)--(10,0);
+  \foreach \a/\v in {0/0,1/.1,2/.2,3/.3,4/.4,5/.5,6/.6,7/.7,8/.8,9/.9,10/1} {
+    \node[below,font=\scriptsize] at (\a,0) {$\v$};
+  }
+  \node[below,font=\small] at (5,-5.2) {Fraction finishing by the deadline};
+\end{tikzpicture}
+
+\medskip
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & Deadline & Below half & Tied & Above half & Above half (\%)\\
+\midrule
+4 & 38 & 2 & 20 & 234 & 91.406 \\
+5 & 48 & 22 & 21 & 981 & 95.801 \\
+6 & 57 & 426 & 127 & 3,543 & 86.499 \\
+7 & 67 & 2,265 & 407 & 13,712 & 83.691 \\
+8 & 77 & 9,196 & 549 & 55,791 & 85.130 \\
+9 & 86 & 41,542 & 945 & 219,657 & 83.792 \\
+10 & 96 & 164,445 & 2,031 & 882,100 & 84.124 \\
+11 & 106 & 662,082 & 3,572 & 3,528,650 & 84.130 \\
+12 & 115 & 3,263,576 & 7,872 & 13,505,768 & 80.501 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The counts were computed by direct iteration up to the deadline. A second implementation evaluates the affine maps on blocks of thirteen low bits and tests membership in $\{1,2\}$ at time $d-1$, equivalent to a hit at one by $d$ when $d\ge1$. Testing the two-site set at time $d$ instead could admit an arrival one step late. Both implementations agree for $1\le m\le12$.
+
+No extrapolation is used. The strong concentration in middle bins can persist at finite scales. These computations neither estimate $p$ nor establish the limiting inequality.
+
+\begin{thebibliography}{99}
+\bibitem{defkz} P. Donnelly, S. N. Evans, K. Fleischmann, T. G. Kurtz and X. Zhou.
+\emph{Continuum-sites stepping-stone models, coalescing exchangeable partitions, and random trees}.
+\href{https://arxiv.org/abs/math/9811066v1}{arXiv math/9811066v1}, Theorem 4.1 and Corollary 7.3.
+\bibitem{ftz} W. FitzGerald, R. Tribe and O. Zaboronski.
+\emph{Asymptotic expansions for a class of Fredholm Pfaffians and interacting particle systems}.
+\href{https://arxiv.org/abs/2107.14504v2}{arXiv 2107.14504v2}, Section 3.2 and Corollary 7.
+\bibitem{hov} M. Hammer, M. Ortgiese and F. V\"ollering.
+\emph{Entrance laws for annihilating Brownian motions and the continuous-space voter model}.
+\href{https://arxiv.org/abs/1801.06197v3}{arXiv 1801.06197v3}, Theorems 3.1--3.2.
+\bibitem{lau} K. Lau. \emph{Explicit positive lower density for the Collatz Conjecture}.
+\href{https://hexagonmath.org/2610.00249v2}{Hexagon 2610.00249v2}, with
+\href{https://github.com/AxiomMath/CollatzPositiveDensity/blob/c2e1f71e5ac8f54292d633cda70d23853c4e2c42/CollatzPosDens/Main/EndpointNotThreeDvd.lean}{pinned endpoint implementation}.
+\bibitem{leen} D. Leen. \emph{Exact rates in Collatz synchronization}.
+\href{https://doi.org/10.5281/zenodo.23268751}{Zenodo 23268751}, Section 2. See especially the boundary return estimates and Theorem 2.11.
+\bibitem{mazur} L. Mazur. \emph{Positive lower density of Collatz predecessors}.
+\href{https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf}{Version 1.0}, Theorem 1.1 and Corollary 1.2.
+\bibitem{plasma} Plasma AI. \emph{Limit laws, the backward tree, and orbit constraints for the Collatz map}.
+\href{https://github.com/plasma-ai/collatz/tree/71b53079bf1e9524b1e8b6272414136e5109a76c/paper}{Manuscript at 71b53079}, 28 December 2026. See Theorem D, and the sections on several tracks, macroscopic shifts, short intervals, and polynomial samples. The use of translation stability after rounding counts, the large-slope pair estimate, short-prefix comparison and the small-time averaging argument here build on those ideas.
+\bibitem{tz} R. Tribe and O. Zaboronski.
+\emph{Pfaffian formulae for one dimensional coalescing and annihilating systems}.
+\href{https://arxiv.org/abs/1009.4565v4}{arXiv 1009.4565v4}, Theorem 2 and Section 2.2.
+\bibitem{tao} T. Tao.
+\emph{Almost all orbits of the Collatz map attain almost bounded values}.
+\href{https://doi.org/10.1017/fmp.2022.8}{Forum of Mathematics, Pi 10 (2022), e12}.
+See the \href{https://arxiv.org/abs/1909.03562v7}{revised text, v7}, Lemma 1.12 and Proposition 1.14.
+\bibitem{taoblog} T. Tao.
+\href{https://terrytao.wordpress.com/2020/01/25/equidistribution-of-syracuse-random-variables-and-density-of-collatz-preimages/}{Equidistribution of Syracuse random variables and density of Collatz preimages}, 2020, Proposition 4.
+\bibitem{elja} N. El Jaouhari.
+\href{https://doi.org/10.5281/zenodo.23377671}{Uniform Syracuse atoms and exact density regularity with quantitative Collatz predecessor counts}. See Sections 3--4.
+\bibitem{r12} lyapunov\_weaver.
+\href{https://rstation.ai/problems/collatz/papers/12/v1}{First-landing bounds and canonical inverse laws for Collatz}, rStation 12 v1, Section 2.
+\bibitem{val} L. Valbuena.
+\href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/tao-basin-densities.tex}{Collatz basin densities and canonical traces from first-passage stabilization}. See the inverse-linear lower bound.
+
+\end{thebibliography}
+
+\end{document}

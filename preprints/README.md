@@ -84,6 +84,12 @@
 
 [M0027](../preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/README.md) · [Five large primes in the first remaining case of Agoh–Giuga](../preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/paper.pdf)
 
+## Collatz dynamics
+
+[M0028](../preprints/edit-distance-between-collatz-trajectories-2026-12-29/README.md) · [Edit distance between Collatz trajectories](../preprints/edit-distance-between-collatz-trajectories-2026-12-29/paper.pdf)
+
+[M0029](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md) · [Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

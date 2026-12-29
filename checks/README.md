@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Collatz windows
+
+Run `python3 -B collatz_windows.py` to reproduce the 12 finite samples in [collatz_windows.csv](collatz_windows.csv) for [Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/paper.pdf). The script checks the integer deadline and the exact counts, including ties. It uses affine blocks of 13 steps and prefix sums. The table came from a separate direct iteration using a rolling window. The ten bins have left endpoints 0 through 0.9 and width 0.1. Exactly full windows have a separate column. The last sample has 16,777,216 origins and width 4,096. These data illustrate finite behavior and do not prove a limiting inequality.
+
 ## Cyclotomic jets
 
 Run `python3 -B jets.py` for [Smith forms and Frobenius lifts for cyclotomic jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf). The script compares the formula for the local Smith exponents with direct elimination on 72 cyclotomic reduction matrices counted by prime and thickness. It tests 837 power substitutions by direct polynomial division, including the correction at two. Section 8 is illustrated by 2,052 exact index calculations and 58 comparisons of permutation cycles with cyclotomic residue degrees. These finite checks concern the pairing, Euler factors and canonical substitution. The proof excluding arbitrary lifts below the threshold is in Section 6.
@@ -41,3 +45,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0014 · Multiplicative rank of subset sums from the Giuga congruences](../preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/README.md) — giuga.py
 - [M0017 · Reflection and cyclotomic contact for Giuga numbers](../preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/README.md) — giuga.py
 - [M0021 · Prime factor bounds for the Agoh–Giuga conjecture](../preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/README.md) — factor_certificate.py, tight/check.py, tight/combined.py, support/high.cpp
+- [M0029 · Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md) — collatz_windows.py, collatz_windows.csv

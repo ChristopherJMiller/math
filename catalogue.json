@@ -9,7 +9,8 @@
     "Cyclotomic contact and trace": "These tests express prime-divisor conditions through interpolation, reflection, traces and denominators.",
     "Prime factors and divisibility": "Bounds on individual primes and pairs complement restrictions on fixed patterns of offsets.",
     "Conditional constructions": "Relaxing a fraction of the congruences allows a conditional approach to constructing near misses.",
-    "Computational reports": "The stronger numerical bounds depend on missing interpolation and coverage witnesses."
+    "Computational reports": "The stronger numerical bounds depend on missing interpolation and coverage witnesses.",
+    "Collatz dynamics": "Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence."
   },
   "papers": {
     "M0001": {
@@ -655,6 +656,45 @@
         "91e4f608c79ba0cce2e7277a0201f3060827974e",
         "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
       ]
+    },
+    "M0028": {
+      "family": "Collatz dynamics",
+      "directory": "edit-distance-between-collatz-trajectories-2026-12-29",
+      "title": "Edit distance between Collatz trajectories",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "For the shortcut $3x+q$ map with $q$ prime to six, an alignment whose free columns compare distinct integers costs at least $c\\log L\\log\\log L$ for large $L$, the column count divided by one plus the initial binary log-height.",
+      "result": "On a sufficiently long positive cycle for fixed $q$, every nonidentity rotation of the parity word has at least this order of separation in the period. At small cyclic distance $r$ the minimum edit cost is exactly $2r$.",
+      "note": "The proof uses the quantitative Subspace Theorem. The Lean file checks two dimension inequalities. No particular cycle is excluded by the asymptotic bound.",
+      "related": [
+        "M0029"
+      ],
+      "lean": [
+        "OrbitCuts"
+      ],
+      "checks": [],
+      "report": false,
+      "versions": []
+    },
+    "M0029": {
+      "family": "Collatz dynamics",
+      "directory": "predicting-collatz-labels-from-leading-digits-2026-12-29",
+      "title": "Predicting Collatz labels from leading digits",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "The successive leading-digit predictions of a finite orbit label converge in law to a Gaussian average of the continuous-space voter model. The label may have finitely many defects.",
+      "result": "For windows of length $2^m$ with origins below $4^m$, the fraction reaching one by a specified shortcut deadline has a uniform limiting law exactly when the Collatz conjecture holds. A single median inequality suffices.",
+      "note": "The median inequality remains open. The proof uses Tao’s Syracuse offset estimate and results on coalescing Brownian motions. The numerical illustration is finite.",
+      "related": [
+        "M0028"
+      ],
+      "lean": [],
+      "checks": [
+        "collatz_windows.py",
+        "collatz_windows.csv"
+      ],
+      "report": false,
+      "versions": []
     }
   }
 }

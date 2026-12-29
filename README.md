@@ -2,12 +2,13 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 25 preprints and two computational reports on arithmetic, cyclotomic rings, lattices and $p$-adic differential equations. The Agoh–Giuga conjecture remains open.
+This archive collects 27 preprints and two computational reports on arithmetic, Collatz dynamics, cyclotomic rings, lattices and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
 | Subject | Starting points |
 |---|---|
+| Collatz dynamics | [Edit distance](CONTENTS.md#m0028) · [Leading digits and the median test](CONTENTS.md#m0029) |
 | Local arithmetic | [Curvature and convergence](CONTENTS.md#m0001) · [Smith forms and Frobenius lifting](CONTENTS.md#m0002) · [Unequal multiplicities](CONTENTS.md#m0003) |
 | Lattices and symmetry | [Cyclic Gram matrices](CONTENTS.md#m0004) · [Reflections in unitary groups](CONTENTS.md#m0005) · [Rigidity of unit vectors](CONTENTS.md#m0006) |
 | Multiplicative structure | [Short product collisions](CONTENTS.md#m0008) · [Uniqueness of pair products](CONTENTS.md#m0010) · [Square classes and rank](CONTENTS.md#square-classes-and-multiplicative-rank) |
@@ -18,9 +19,9 @@ This archive collects 25 preprints and two computational reports on arithmetic, 
 
 The [catalogue](CONTENTS.md) gives hypotheses, results and source links by research family. Each manuscript has a permanent identifier and a record of its editions.
 
-- [Formal statements](lean/STATEMENTS.md) pair 75 propositions with proofs in 36 Lean files. The [verification record](lean/README.md) distinguishes compilation from comparisons with previously compiled sources. Coverage is limited to the listed statements.
+- [Formal statements](lean/STATEMENTS.md) pair 77 propositions with proofs in 37 Lean files. The [verification record](lean/README.md) distinguishes compilation from comparisons with previously compiled sources. Coverage is limited to the listed statements.
 - [Finite calculations](checks/README.md) include exact examples and numerical certificates. The two [computational reports](CONTENTS.md#computational-reports) lack the full witnesses needed for independent reproduction.
 
-Claude and ChatGPT generated most of the mathematical arguments, manuscripts and code. Individual manuscripts give specific credits. The repository owner maintains the archive under a pseudonym. The manuscripts have not undergone independent human peer review. No claim of priority is made.
+ChatGPT generated the Collatz papers and accompanying code. Claude and ChatGPT generated most of the mathematical arguments, manuscripts and code. Individual manuscripts give specific credits. The repository owner maintains the archive under a pseudonym. The manuscripts have not undergone independent human peer review. No claim of priority is made.
 
 [Publication and citation](PUBLICATION.md) · [Earlier filenames](MIGRATION.md) · [SHA-256 checksums](SHA256SUMS)

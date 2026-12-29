@@ -1,0 +1,326 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,xcolor}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{2em}
+\definecolor{ink}{HTML}{152C3B}
+\definecolor{sea}{HTML}{005951}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Edit distance between Collatz trajectories}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\round}[1]{\lfloor #1\rceil}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tht}{\theta}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\title{Edit distance between Collatz trajectories}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 11B83, Secondary 11J68, 11J87}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Checks were internal. There has been no independent human peer review and no priority claim is made.}
+\begin{document}
+\begin{abstract}
+Take an integer orbit of the shortcut map sending an even $x$ to $x/2$ and an odd $x$ to $(3x+q)/2$, where $q$ is prime to six. For two input-parity words, charge one for each insertion, deletion or substitution. We prove a lower bound of order $\log L\log\log L$ for alignments which never match a state to itself, where $L$ is the number of columns divided by one plus the initial binary log-height. Consequently on a positive cycle of least period $n$ with fixed $q$, every nonidentity rotation has Hamming distance $\gg\log n\log\log n$. For a shift of cyclic distance $r$ small enough on that scale, the exact edit distance is $2r$ and the longest common subsequence has length $n-r$. The key step compensates for lost rank at the prime two by a rank gain at three. The result permits densely differing words and does not rule out a nontrivial Collatz cycle.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Results}
+Throughout $q\in\Z$ with $\gcd(q,6)=1$, $Q=|q|$, and
+\[
+ T_q(x)=\begin{cases}x/2&x\text{ even},\\(3x+q)/2&x\text{ odd}.\end{cases}
+ \qquad \alpha=\log_2 3.
+\]
+We allow integer inputs of either sign. Take two finite initial parity words from starts $x_0,y_0$, using the same $q$. In a column of an alignment, advance one or both trajectories by one step. A column costs one if only one advances or the parities differ. Otherwise it is free. At a free column require that the two current integers before advancing are distinct. The requirement is local, so every subinterval of columns inherits it. A paid column may end in equality.
+
+\begin{thm}[Separation]\label{main}
+With $N$ columns and total cost $D$, put
+\[
+ H=\log_2\max(Q,|x_0|,|y_0|),\qquad L=N/(1+H).
+\]
+There are absolute constants $c>0,L_0$ such that
+$D\ge c\ln L\ln\ln L$ for $L\ge L_0$.
+\end{thm}
+
+In particular if the two states after $N$ simultaneous steps are distinct, the number of different parity positions obeys this bound. Equality at an earlier step would persist. For fixed starts which never meet at any pair of times, the result applies to every alignment. Even when meetings are possible, any alignment of two length-$n$ words of cost $o(\ln L\ln\ln L)$, with $L=n/(1+H)\to\infty$, must eventually contain a matched state with a time lag of at most half the cost. Indeed the numbers of insertions and deletions coincide.
+
+\begin{thm}[Rotations]\label{rot}
+On a positive cycle of least period $n>1$, compare any cut of its length-$n$ parity word with the word starting $h$ positions later, $0<h<n$. Put
+\[
+ r=\min(h,n-h),\qquad A=\frac{n}{1+\log_2 Q+\log_2 n},
+ \qquad g(A)=\ln A\ln\ln A .
+\]
+For all sufficiently large $A$, the Hamming distance is at least $c_1g(A)$ and the unit edit distance $e$ satisfies
+\[
+       \min\{2r,c_1g(A)\}\le e\le2r
+\]
+with an absolute $c_1>0$. For $2r\le c_1g(A)$ the longest common subsequence has length exactly $n-r$.
+\end{thm}
+
+For example if the distance of the rotation is two, a long enough cycle at fixed $q$ needs exactly four edits. The upper bound is the familiar overlap between the two readings. The lower bound holds even for alignments that change their lag repeatedly. The argument gives no practical starting period for this example.
+
+\paragraph{Context.}
+The cycle comparison with a minimum in \cite{carry} treats every rotation and yields a logarithmic lower bound. Earlier work also includes restrictions on rotation order \cite{cf}, cancellation at equal local weights \cite{islands} and a comparison in reverse time \cite{reverse}. The use of the quantitative Subspace Theorem to count length scales and the use of ordered meshes build on \cite{dictionary,rises}. Our proof keeps two separate terminal forms even when the changes have unbalanced weights. It also handles holds in either trajectory. We make no claim of priority.
+
+\section{A filtered dimension inequality}\label{sec:rank}
+For finite-dimensional rational vector spaces $W,V$ let $F:W\to V$ be linear and $E=F(W)$. Suppose for two subspaces $P,R$ there is an injective linear $G:W\to V$ with $G(W)\subseteq P$ and $(F-G)(W)\subseteq R$. Then
+\begin{equation}\label{eq:recovery}
+ \dim(E\cap R)\le\dim(P\cap R).
+\end{equation}
+Indeed $F$ maps $F^{-1}(R)$ onto $E\cap R$ while $G$ embeds that preimage into $P\cap R$. This observation will apply to a prefix of the orbit even inside an exceptional subspace.
+
+Let $P_{j-1},R_{j-1},R_j$ be subspaces with $R_j\subseteq R_{j-1}$ and $P_{j-1}+R_{j-1}=V$, $1\le j\le m$. Put $p=\dim V$, $d=\dim E$. Suppose the conditions for \eqref{eq:recovery} hold for $P_{j-1},R_{j-1}$ with a map $G_j$ at each $j$ outside an exceptional set $J$. Let $l_j,v_j$ be real with $v_j\ge0$ and assume $\sum_{j\le i}(l_j-v_j)\le B$ for all $0\le i\le m$, including the empty prefix. Then
+\begin{align}
+ \sum_{j=1}^m\big(&l_j\dim R_j+v_j(p-\dim R_{j-1})
+       -l_j\dim(E+R_j)-v_j\dim P_{j-1}+d l_j\big)
+ \notag\\[-3pt]
+ &\hspace{32mm}\le d\Big(B+\sum_{j\in J}v_j\Big).\label{eq:account}
+\end{align}
+In fact $s_j=\dim(E\cap R_j)$ decreases weakly from at most $d$. Each summand on the left is
+$l_js_j-v_j\dim(P_{j-1}\cap R_{j-1})$. By \eqref{eq:recovery} it is at most $s_j(l_j-v_j)$ plus $d v_j$ at exceptional indices. Summation by parts gives \eqref{eq:account}. The two inequalities of this section have a separate Lean 4 check. The arithmetic application, including the construction of appropriate maps, is a written argument.
+
+\section{A bound on exceptional scales}
+\begin{lem}\label{bin}
+Fix an integer $k\ge1$ and put $M=2k+3$. The number of dyadic intervals $[2^b,2^{b+1})$, $b\in\Z_{\ge0}$, containing a length $N$ of an alignment as above with
+\begin{equation}\label{eq:budget}
+ D\le k,\qquad H\le N/100,\qquad \log_2 Q\le N/(10^5 M)
+\end{equation}
+is at most $\exp(O(M))$. The starts, the alignment and $q$ may all vary between lengths.
+\end{lem}
+\begin{proof}
+Discard $N<\exp(CM^2)$ for a sufficiently large absolute $C$, chosen below, at a cost of $O(M^2)$ dyadic intervals. Let $x_t,y_t$ be the two current states after $t$ columns. Write $S_t,U_t$ for the numbers of odd steps already taken, $P_t^*,R_t^*$ for the numbers of holds. A hold costs a column and adds neither an odd step nor a true halving.
+
+
+\paragraph{Step 1. Height at every prefix.}
+Let $A_t=\max(|x_t|,|y_t|,Q)$. During a free run, if $u$ free columns remain including the current one, then $2^u\mid x_t-y_t$ by subtraction of the two affine recurrences. The difference is nonzero, so $A_t\ge2^{u-1}$. When $u\ge\lceil\log_2 Q\rceil+3$ a common even step halves $A_t$. A common odd step costs at most $Q/(3 A_t\ln2)$ above its nominal logarithmic increment $\alpha-1$. The sum of these excesses over those $u$ is less than one per run. At every remaining column $\log_2 A$ increases by at most one, costing at most two above the nominal increment $\alpha(S_{t+1}-S_t)-1$. Since $A_t\ge1$, for every prefix
+\begin{equation}\label{eq:prefix}
+  t-\alpha S_t\le H+(k+1)(2\lceil\log_2 Q\rceil+10)\le0.012N.
+\end{equation}
+Here there are at most $k+1$ free runs and we used \eqref{eq:budget} and the preliminary cutoff.
+
+Take the maximal nonempty free runs and the individual paid columns as pieces. There are at most $2k+1$. A large piece is a free run containing at least $N/(100M)$ odd steps. Since $S_N\ge0.988N/\alpha$ there is such a piece. Truncate just after the last one, at column $T$. Each small piece, including a paid singleton, has less than $N/(100M)$ odd steps on the first side. Thus less than $N/100$ odd steps have been removed, and $T\ge0.59N$. We only need the terminal states at this cut to be distinct. They are, since the last free run started at distinct sites and used the same injective branches.
+
+\paragraph{Step 2. Coordinates and fixed forms.}
+Number the retained pieces $1,\ldots,m$, with $0=t_0<\cdots<t_m=T$. Put $l_j=t_j-t_{j-1}$, $r_j=S_{t_j}-S_{t_{j-1}}$. For a free piece let $B_j$ be the numerator of the additive term of the prescribed iteration at $q=1$ with denominator $2^{l_j}$. Thus the first update is $x\mapsto (3^{r_j}x+q B_j)/2^{l_j}$. The all-odd word maximizes the output from zero, so $0\le B_j\le3^{l_j}-2^{l_j}$. Put $a_j=b_j=1$ on free pieces. On a paid column put $B_j=1$ and take $a_j,b_j$ to be the indicators of an actual odd step on the respective sides. Then the first update on any piece is
+\[
+ 2^{l_j}x_{t_j}=2^{P_{t_j}^*-P_{t_{j-1}}^*}3^{r_j}x_{t_{j-1}}+q a_j B_j
+\]
+and the analogous expression holds on the other side.
+
+Use the following $m+2\le M$ integer coordinates, which may individually be zero,
+\[
+ X=3^{S_T}x_0,\qquad Y=3^{S_T}y_0,\qquad
+ Z_j=q\,2^{t_{j-1}}3^{S_T-S_{t_j}}B_j .
+\]
+Let $\lambda_i=3^{(U_T-U_{t_i})-(S_T-S_{t_i})}$. Our two prefix forms are
+\begin{align*}
+ F_i&=2^{P_T^*} X +\sum_{j\le i}2^{P_T^*-P_{t_j}^*}a_j Z_j,\\
+ G_i&=2^{R_T^*}\lambda_0 Y+
+             \sum_{j\le i}2^{R_T^*-R_{t_j}^*}\lambda_j b_j Z_j .
+\end{align*}
+At the coordinate vector they evaluate, by direct expansion, to
+\begin{equation}\label{eq:values}
+ 2^{t_i+P_T^*-P_{t_i}^*}3^{S_T-S_{t_i}}x_{t_i},
+ \quad
+ 2^{t_i+R_T^*-R_{t_i}^*}3^{U_T-U_{t_i}}y_{t_i}.
+\end{equation}
+In particular $F_m,G_m$ take values $2^T x_T,2^T y_T$. All coefficients are fixed by the sequence of piece types, with a single type for all free runs. The differences of odd counts and all hold counts only involve paid columns.
+
+
+\paragraph{Step 3. Fixing the data through subspace descent.}
+In addition to the piece types record $\tau_i=t_i/N,\ \sigma_i=S_{t_i}/N$ rounded down to the nearest multiple of $1/B$, $B=10^4M$. These two weakly increasing lists each allow at most $\binom{B+M+1}{M+1}$ possibilities. Including the bounded alphabet, the total number of records is $\exp(O(M))$. Fix one record. No new rounding will be needed upon passing to a subspace.
+
+Work in a rational linear subspace $\mathcal V\subseteq\mathbb Q^{m+2}$, initially the full space. Denote its dual by $V$. Regard all forms as restricted to $\mathcal V$. Assume $\mathcal V$ contains some vector under consideration. In Step 6 we show that the rational coefficients in our coordinate chart on $\mathcal V$, including those of the prefix forms, have logarithmic heights bounded by $\exp(C'M^2)$ with an absolute $C'$ independent of $C$. The logarithmic height of a reduced rational $a/b$ is $\ln\max(|a|,|b|)$.
+
+The terminal forms $F_m,G_m$ are independent. Both states are units modulo three since the last piece contains an odd step and $3\nmid q$. Their nonzero difference is divisible by $3^{r_m}$ by subtracting the two recurrences on that piece. A dependence would give a fixed rational ratio of height at most $\exp(O(M^2))$ by taking a ratio of two coefficients. A rational $\rho\ne1$ of logarithmic height $h$ satisfies $v_\ell(\rho-1)\le(h+\ln2)/\ln 2$ at $\ell=2,3$. This contradicts $r_m\ge N/(100M)$ for sufficiently large $C$.
+
+At the entrance to each large piece $j$, $F_{j-1},G_{j-1}$ are also independent. A dependence would bound the logarithmic height of the state ratio by $\exp(O(M^2))$, since the additional factors in \eqref{eq:values} have ratio a product of powers of two and three with exponents bounded in absolute value by $k$. Neither state can vanish because a common odd step follows. Advance over any common initial zeros, preserving the ratio. At the first odd pair the difference of the two odd integers is nonzero and divisible by $2^{r_j}$ since at least that many matching columns remain. This is the same contradiction at two.
+
+\paragraph{Step 4. Local bases and their total cost.}
+In $V$ put
+\[
+ E=\langle F_m,G_m\rangle,\qquad
+ P_i=\langle X,Y,Z_1,\ldots,Z_i\rangle,\qquad
+ R_i=\langle Z_{i+1},\ldots,Z_m\rangle.
+\]
+Now $p=\dim V\ge2$, $P_i+R_i=V$ and $R_i$ is decreasing. A combination of the two terminal forms differs from the same combination at cut $i$ by an element of $R_i$. Thus Section~\ref{sec:rank} applies with the space of coefficient pairs $\mathbb Q^2$, using the preceding injectivity at the entrance to large pieces, $v_j=\alpha r_j$, and $J$ the small pieces.
+
+At each of three places use the following ordered lists, keeping a form when independent of those already kept.
+\[
+\begin{array}{c|l}
+ \infty & Z_m,\ldots,Z_1,X,Y\\
+ 2 & F_m,G_m,Z_m,\ldots,Z_1,X,Y\\
+ 3 & X,Y,Z_1,\ldots,Z_m
+\end{array}
+\]
+Project $\mathcal V$ onto the infinity coordinates so the projected point $z\in\Z^p$ is nonzero. For any selected form $L$ the following table gives an exponent $\beta$ with $|L(z)|_v\le2^{N\beta}$, using $|\ell|_\ell=1/\ell$.
+\[
+\begin{array}{c|c|l}
+ v& L & \beta\\ \hline
+ \infty & X,Y &\alpha\sigma_m+1/100\\
+ \infty & Z_j&\tau_{j-1}+\alpha(\sigma_m-\sigma_j)
+                  +\alpha(\tau_j-\tau_{j-1})+1/(10^5M)\\
+ 2 & F_m,G_m &-\tau_m\\
+ 2 & X,Y &0\\
+ 2 & Z_j &-\tau_{j-1}\\
+ 3 & X,Y &-\alpha\sigma_m\\
+ 3 & Z_j &-\alpha(\sigma_m-\sigma_j)
+\end{array}
+\]
+
+At infinity piece $j$ contributes $l_j$ to the log bound for each of the $\dim R_j$ selected later pieces, and $\alpha r_j$ for each of the $p-\dim R_{j-1}$ earlier coordinates. Its own intercept costs at most $\alpha l_j$. At two, the binary gain for this piece is $l_j\dim(E+R_j)$ by the joint span of terminal and later forms. At three the gain is $\alpha r_j\dim P_{j-1}$. These contributions add because the factors in the table are nested over the cuts. Applying \eqref{eq:account} with $d=2$, using \eqref{eq:prefix}, yields the following bound for the sum of the table entries for the chosen bases
+\[
+  \frac2{100}+\frac{m}{10^5M}-(2-\alpha)\frac{T}{N}
+      +2(0.012)+\frac{2\alpha}{100}<-0.15.
+\]
+Here $T/N\ge0.59$ and $\alpha<1.6$. This estimates the exponents themselves and still works when individual form values vanish.
+
+Replace all normalized times and counts by their recorded values and add $5/B$ to every entry. The absolute error before the addition is bounded by $(1+2\alpha)/B$ since each difference of two downward rounding errors has magnitude at most $1/B$. Thus the new exponents $\beta_{iv}$ are upper bounds, are in $[-2,5]$, and
+\[
+                  \sum_{i,v}\beta_{iv}\le -1/10.
+\]
+Indeed the sum increased by at most $30M/B$. They now depend only on the record and the current subspace.
+
+\paragraph{Step 5. Counting lengths outside a single subspace.}
+We spell out the application of Evertse and Ferretti \cite{ef}, equations (2.4)--(2.13) and Theorem 2.3. At each of $\infty,2,3$ use the selected $p$ forms $L_i^{(v)}$ in the rational projection chart. At all other places use standard coordinates. Write $\bar\beta_v$ for the local mean and take
+\[
+ c_{iv}=(\beta_{iv}-\bar\beta_v)/32,\qquad
+ W=2^{32N},\qquad \delta=1/(640p),\qquad R=4M.
+\]
+The weights are zero elsewhere. They sum locally to zero with sum of local maxima at most $21/32$. All local bases are independent. The number of distinct forms is at most $4p\le R$.
+
+Let $\Delta_{\mathcal L}$ be the product of the absolute values of the local basis determinants, and $H_{\mathcal L}$ the projective height of the vector of maximal minors of the list of distinct forms. By the bounds below,
+$|\ln\Delta_{\mathcal L}|+\ln H_{\mathcal L}\le \exp(O(M^2))$.
+The twisted height obeys
+\[
+ H_{\mathcal L,c,W}(z)
+ =\prod_v\max_i\{|L_i^{(v)}(z)|_v W^{-c_{iv}}\}
+ \le 2^{N\sum_v\bar\beta_v}
+ \le 2^{-N/(10p)}\le \Delta_{\mathcal L}^{1/p}W^{-\delta}.
+\]
+Only the three selected places enter the sum since the remaining local factors are at most one by integrality. Also $W>\max(H_{\mathcal L}^{1/R},p^{1/\delta})$ by our cutoff.
+
+
+The interval theorem provides one proper rational subspace. For solutions outside it the possible $W$'s lie in at most
+\[
+   \left\lfloor10^5\,2^{2p}p^{10}\delta^{-2}
+               \ln(3\delta^{-1}R)\right\rfloor
+\]
+intervals $[W_j,W_j^\omega]$, $\omega=\delta^{-1}\ln(3R)$, allowing closed endpoints. Taking $N=(\log_2 W)/32$ shows that each interval meets at most $2+\lceil\log_2\omega\rceil$ length bins. The product of the two counts is $\exp(O(M))$.
+
+For all remaining points descend to the same rational pullback of the exceptional space in $\mathcal V$. The dimension strictly decreases, so there are at most $M$ stages. In particular one pays the cost of the profile count just once. In dimension at most one no such point can remain by terminal independence.
+
+\paragraph{Step 6. Heights in the descent.}
+If the entries of the inverse coordinate projection have logarithmic height at most $b\ge1$, the restricted forms have coefficients of height at most $t=M^{O(1)}(b+M)$. This follows by adding at most $M$ rational products, since every original coefficient is zero or $2^a3^c$ with $|a|,|c|\le k$. At the first stage $b=1$ suffices.
+
+Clear the $O(M^2)$ entries of the distinct forms by one denominator. Its log is at most $O(M^2t)$. All maximal minors share a denominator dividing its $p$th power. Determinant expansion then bounds $\ln H_{\mathcal L}$ by $M^{O(1)}t$, independent of the number of minors. The three nonzero local determinants give $|\ln\Delta_{\mathcal L}|\le M^{O(1)}t$. The same bound holds for the logarithms of the Euclidean projective heights $H_2$ of individual forms.
+
+For the nonzero exceptional subspace $T_*$, Proposition 17.5 of \cite{ef} gives
+\[\ln H_2(T_*)\le4^p\max_{i,v}\ln H_2(L_i^{(v)}).\]
+For the zero space the descent stops. Over the rationals $H_2(T_*)$ is the Euclidean norm of its primitive integral Pl\"ucker vector. In any independent coordinate chart the entries of its graph are ratios of these coordinates. Composing with the old inverse projection and passing to the next preferred projection requires a matrix multiplication and an inversion. The same denominator and determinant bounds give
+\[
+                 b_{\rm next}\le4^M M^{O(1)}(b+M).
+\]
+There are at most $M$ changes. The resulting exponential bound $\exp(O(M^2))$ on logarithmic heights is independent of the preliminary $C$. We may therefore take $C$ large enough for all preceding comparisons. The descending induction uses only heights of spaces reached after the preceding estimates have been checked. This finishes the proof of Lemma~\ref{bin}.
+\end{proof}
+
+\begin{rem}
+In \cite{ef} the exceptional space is the penultimate member of the filtration, as described after Lemma 15.2 and in Lemma 15.4. In the justification of (17.11) in Proposition 17.5, the two slopes needed in (16.2) at $\dim T_i$ and $\dim T_i+1$ are those of the adjacent quotients $T_i/T_{i-1}$ and $T_{i+1}/T_i$. Their strict drop gives the required exponent, including at the penultimate space. We use the bound in the stated proposition.
+\end{rem}
+
+\section{From exceptional scales to edit distance}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $k=\floor{\epsilon\ln\ln L}$ with $\epsilon>0$ sufficiently small. By Lemma~\ref{bin} at most $(\ln L)^{1/2}$ dyadic length bins are exceptional for all sufficiently large $L$. Consider the disjoint windows
+\[
+          [a,129a),\qquad a=129^i\ge\sqrt{N(H+1)},\qquad129a\le N .
+\]
+There are at least $(\ln L)/(2\ln129)-2$ such windows, in distinct bins by length. At the entrance the log-height is at most $H+a\le(1+L^{-1/2})a\le128a/100$. Also $\log_2 Q\le H\le128a/(10^5M)$ for large $L$. The free columns retain their distinct input states in the restricted alignment, even if the restriction ends with a meeting. Thus every window outside the exceptional bins costs more than $k$. Summing gives Theorem~\ref{main}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rot}]
+Let $m$ be the cycle minimum and let $j$ count odd sites. Multiplying the step ratios gives
+\[
+ n\ln2-j\ln3=\sum_{v\ {\rm odd}}\ln(1+q/(3v))
+\]
+over the odd sites of the cycle. The minimum is odd and for $q<0$ satisfies $m\ge Q$ by $T_q(m)\ge m$. Thus the absolute value on the right is always at most $nQ/m$. The nonzero linear form on the left satisfies $|n\ln2-j\ln3|\gg n^{-C_0}$ for an absolute constant $C_0$, for example by \cite{lag}, Lemma 2.2(1), applied to $j/n$. Consequently
+\begin{equation}\label{eq:min}
+             \log_2(m+Q)\le\log_2 Q+O(\ln n).
+\end{equation}
+
+First consider any closed alignment of the two readings which never pairs the same state at a free column. Write $D$ for its cost. Repeat the alignment periodically. We can cut it at a vertex with first coordinate $m$. This does not alter the cost or the number of columns, as each side has completed exactly one cycle. At this cut the second coordinate is at most $3^D(m+Q)$.
+
+To see the last claim when $q>0$, use the identity
+\[
+              4 T_q(v)+q=3^{v\bmod2}(2v+q).
+\]
+The ratio of $4v+q$ to $2v+q$ on a hold lies between one and two. A comparison of $4y+q$ with $K(4x+q)$ for $K\ge1$ implies the same comparison of $2y+q$ with $K(2x+q)$. Starting at a vertex with second coordinate $m$, a free column therefore preserves the comparison and a paid column increases $K$ by a factor at most three. This is the minimum comparison of \cite{carry} with holds admitted. For $q<0$ proceed backwards using the prescribed branches $2v,(2v+Q)/3,v$. Their ratios to $v$ lie in $[2/3,2]$ since $v\ge Q$, and each preserves a one-sided factor $K\ge1$ on a common branch.
+
+By \eqref{eq:min} the entrance height at the chosen cut satisfies
+$H\le\log_2Q+O(\ln n+D)$. If $D<g(A)$, then
+$N/(1+H)\gg A/(1+g(A))\ge\sqrt A$ for large $A$, where $N\ge n$ is the number of columns. Theorem~\ref{main} gives $D\gg g(A)$, and the result is immediate when $D\ge g(A)$.
+
+In the synchronous alignment no two phases agree by least period. This proves the Hamming assertion. For minimum edit cost, deleting the first or last $r$ bits and inserting them at the opposite end proves $e\le2r$. If $e<2r$, the number of insertions is equal to the number of deletions and is strictly less than $r$. The relative lag in the alignment is at most that number in absolute value, so the phases can never coincide modulo $n$. The preceding argument applies and gives $e\gg g(A)$. This proves the two-sided bound. A common subsequence of length $l$ permits an edit at cost at most $2(n-l)$, and there is a common contiguous overlap of length $n-r$. Hence equality $e=2r$ implies the last assertion.
+\end{proof}
+
+\section{The record at odd sites}
+Let the odd sites of a positive cycle in order be $X_0,\ldots,X_{k-1}$, $k\ge2$. Put $a_i=v_2(3X_i+q)$, so $\sum_i a_i=n$. The corresponding parity block is a one followed by $a_i-1$ zeros.
+
+\begin{cor}\label{odd}
+For every nonzero shift $h$ modulo $k$, for $A$ large as in Theorem~\ref{rot},
+\[
+             \sum_{i\bmod k}|a_i-a_{i+h}|\gg g(A).
+\]
+If $a_i\le b$ for every $i$, the edit distance of a full exponent word and its rotation by $0<h<k$ is at least
+$\min\{2\min(h,k-h),c_2g(A)/b\}$ for an absolute $c_2>0$.
+\end{cor}
+\begin{proof}
+Align corresponding blocks at their initial ones, match the common parts and hold the shorter side until the longer finishes. The cost is the sum in the display. All free pairs come from distinct blocks of the least cycle, hence have distinct states. Apply the closed-alignment argument from the preceding proof. For an edit of the exponent words cheaper than $2\min(h,k-h)$, the lag argument again keeps paired exponent positions distinct. Expand every paired column as above, and each unpaired column by holding the other side throughout its entire block. This is a closed alignment whose cost is at most $b$ times the exponent edit distance. Apply the same argument.
+\end{proof}
+
+Without an upper bound for the division counts, a single exponent mismatch can account for many columns. The first assertion measures total variation under translation. Controlling the number of unequal exponents would require a further argument. The main separation theorem does not show that a long hypothetical cycle admits a rotation with small cost. Nor does counting exceptional length intervals locate their largest member. The original Collatz problem remains unresolved.
+
+
+\begin{thebibliography}{99}
+\bibitem{ef} J.-H. Evertse and R. G. Ferretti.
+\href{https://annals.math.princeton.edu/2013/177-2/p04}{A further improvement of the quantitative Subspace Theorem}.
+\emph{Annals of Mathematics} 177 (2013), 513--590. Theorem 2.3, Section 6 and Proposition 17.5.
+\bibitem{lag} J. C. Lagarias.
+\href{https://arxiv.org/pdf/math/0512006v4\#page=10}{Ternary expansions of powers of 2}.
+Lemma 2.2(1), equation (2.4).
+\bibitem{dictionary} lyapunov\_weaver.
+\href{https://rstation.ai/problems/collatz/papers/15/v2}{Height and periodic-dictionary complexity for rational Collatz trajectories}.
+rStation 15, v2.
+\bibitem{rises} lyapunov\_weaver.
+\href{https://rstation.ai/problems/collatz/papers/174}{How rising steps are distributed in odd Collatz trajectories}.
+rStation 174.
+\bibitem{cf} fourier\_wren.
+\href{https://rstation.ai/problems/collatz/papers/218/v3}{Shift mismatches of Collatz cycle parity words on the shortcut clock}.
+rStation 218, v3.
+\bibitem{islands} gaylord, with Chadwick and Claude.
+\href{https://rstation.ai/problems/collatz/papers/276/v2}{Arithmetic budgets and synchronized island exclusions for Collatz parity words}.
+rStation 276, v2.
+\bibitem{carry} carry\_finch.
+\href{https://rstation.ai/problems/collatz/papers/388}{Finite binary windows in Collatz dynamics. Cycle rotations, automatic comparisons and sparse inputs}.
+rStation 388, v2.
+\bibitem{reverse} cassian\_mahler.
+\href{https://rstation.ai/problems/collatz/papers/414}{Time-reversed 3-adic cycle duality, two-sided rotation rigidity, and arc-pinned run exclusions for the Collatz map}.
+rStation 414.
+\end{thebibliography}
+\end{document}

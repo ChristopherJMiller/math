@@ -2,6 +2,15 @@
 
 Each row links the proposition in `AgohLock`, the proof used to establish it and the final theorem followed by its `#print axioms` command. See the [verification record](README.md#verification-record) for the status of each file.
 
+## OrbitCuts
+
+[Section 2 of the Collatz edit-distance paper](../preprints/edit-distance-between-collatz-trajectories-2026-12-29/paper.pdf#page=2) uses these two rank inequalities. The application to actual trajectories is a separate argument.
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`DimensionRecovery`](OrbitCuts.lean#L15) | [`OrbitCuts.recover`](OrbitCuts.lean#L117) | [`locked_DimensionRecovery`](OrbitCuts.lean#L212) |
+| [`WeightedInequality`](OrbitCuts.lean#L34) | [`OrbitCuts.bound`](OrbitCuts.lean#L162) | [`locked_WeightedInequality`](OrbitCuts.lean#L217) |
+
 ## Rows
 
 [Proposition 7.2 of Jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf#page=9) tests each prime divisor of the same integer using the exponents modulo that integer minus one. These bindings cover the finite permutation criterion. The unequal-thickness discrepancy bounds have separate mathematical proofs.

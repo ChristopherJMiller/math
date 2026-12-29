@@ -16,6 +16,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Prime factors and divisibility](#prime-factors-and-divisibility) (4)
 - [Conditional constructions](#conditional-constructions) (1)
 - [Computational reports](#computational-reports) (2)
+- [Collatz dynamics](#collatz-dynamics) (2)
 
 ## Logarithmic connections
 
@@ -409,3 +410,37 @@ The stronger size input comes from the companion computational report.
 - **Lean** · Earlier inputs only · [Reproduction](lean/README.md)
 - Prior compilation, hash matched · [Count8146](lean/STATEMENTS.md#count8146), [Largest](lean/STATEMENTS.md#largest), [Second](lean/STATEMENTS.md#second), [Third](lean/STATEMENTS.md#third), [Fourth](lean/STATEMENTS.md#fourth), [Height](lean/STATEMENTS.md#height)
 - Full certificate unavailable.
+
+## Collatz dynamics
+
+Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence.
+
+### M0028
+
+**[Edit distance between Collatz trajectories](preprints/edit-distance-between-collatz-trajectories-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+For the shortcut $3x+q$ map with $q$ prime to six, an alignment whose free columns compare distinct integers costs at least $c\log L\log\log L$ for large $L$, the column count divided by one plus the initial binary log-height. On a sufficiently long positive cycle for fixed $q$, every nonidentity rotation of the parity word has at least this order of separation in the period. At small cyclic distance $r$ the minimum edit cost is exactly $2r$.
+
+The proof uses the quantitative Subspace Theorem. The Lean file checks two dimension inequalities. No particular cycle is excluded by the asymptotic bound.
+
+[M0028 record and build](preprints/edit-distance-between-collatz-trajectories-2026-12-29/README.md) · [LaTeX](preprints/edit-distance-between-collatz-trajectories-2026-12-29/build/main.tex) · Related [M0029](#m0029)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled and replayed · [OrbitCuts](lean/STATEMENTS.md#orbitcuts)
+
+### M0029
+
+**[Predicting Collatz labels from leading digits](preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+The successive leading-digit predictions of a finite orbit label converge in law to a Gaussian average of the continuous-space voter model. The label may have finitely many defects. For windows of length $2^m$ with origins below $4^m$, the fraction reaching one by a specified shortcut deadline has a uniform limiting law exactly when the Collatz conjecture holds. A single median inequality suffices.
+
+The median inequality remains open. The proof uses Tao’s Syracuse offset estimate and results on coalescing Brownian motions. The numerical illustration is finite.
+
+[M0029 record and build](preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md) · [LaTeX](preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/build/main.tex) · Related [M0028](#m0028)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [collatz_windows.py](checks/collatz_windows.py), [collatz_windows.csv](checks/collatz_windows.csv)

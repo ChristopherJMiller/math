@@ -1,0 +1,454 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104F63}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Separated translates and the cost of Fourier approximation}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ch}[1]{\chi_{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ol}{\overline}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Separated translates and Fourier approximation]{Separated translates and the cost of Fourier approximation}
+\date{December 29, 2026}
+\keywords{Fourier algebra, spectral approximation, dissociated sets, translation packing, trace norm, Collatz cycles}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and verification code. Checks were internal. There has been no independent human peer review. No priority claim is made.}
+\begin{document}
+\begin{abstract}
+Let a function of modulus at most one on a compact abelian group have $P$ translates at pairwise $L^2$ distance at least a fixed positive constant. Put $L=\log P$. As $P$ tends to infinity, any approximation with vanishing mean square error has Fourier algebra norm $\omega(\sqrt L)$. In particular, the number of Fourier modes must be $\omega(L)$. For each $0<\delta<1$ and $1\le k\le L^{2-\delta}$ we bound the error from below under the constraint that the approximant has Fourier algebra norm at most $\sqrt{k}$. At squared error at most $\exp(-L/\log L)$ the required number of modes is $\gg L^2/(\log L)^4$. Real functions on cyclic groups attain zero error with $O(L^2)$ modes. The proof tests the large coefficients with products of two adjacent elementary symmetric polynomials. We apply the estimates to cumulative halving counts on positive integer Collatz cycles and construct rational cycles that delimit the consequences of closure.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The approximation problem}
+
+Let $G$ be a compact abelian group with Haar probability measure. Write $T_x f(y)=f(y+x)$ and $\widehat f(\gamma)=\int f\ol{\ch\gamma}$, using additive notation for the dual group. For an integer $k\ge1$ put
+\[
+  E_k(f)=\inf_{|J|\le k}\sum_{\gamma\notin J}|\widehat f(\gamma)|^2 .
+\]
+This is the best squared $L^2$ error with at most $k$ characters and arbitrary complex coefficients. The infimum is achieved by taking the coefficients of largest modulus. For a second approximation problem write
+\[
+ \|g\|_{A(G)}=\sum_\gamma|\widehat g(\gamma)|,\qquad
+ D_k(f)=\inf_{\|g\|_{A(G)}\le\sqrt k}\|f-g\|_2^2 .
+\]
+The second infimum ranges over the Fourier algebra $A(G)$ of functions with absolutely summable Fourier coefficients. The approximant $g$ may have infinite Fourier support and need not satisfy the uniform bound imposed on $f$. When $\|f\|_2\le1$, Cauchy--Schwarz applied to the largest $k$ coefficients gives $D_k(f)\le E_k(f)$. A bound on $D_k$ from below gives both a sparsity bound and a bound on the total absolute mass of any approximating spectrum. All unmarked logarithms are natural.
+
+Suppose $\|f\|_\infty\le1$. Let $0<\rho\le1$, and suppose a set of $P$ points in $G$ satisfies
+\begin{equation}\label{packing}
+    \|T_x f-T_y f\|_2^2\ge\rho\qquad(x\ne y).
+\end{equation}
+Set $L=\log P$. The dependence on $P$ will matter only as $P$ tends to infinity. An elementary bound comes from putting the $k$ phases into equal boxes. If $q^k<P$, two points have phase differences at most $1/q$ in turns at all $k$ selected coordinates. Thus
+\[
+                  \rho\le 4\pi^2/q^2+4 E_k(f).
+\]
+For a fixed sufficiently small multiple of $L$ this gives a fixed error floor. By itself it stops giving information for larger multiples of $L$. We use boundedness of $f$ in physical space to extend the range.
+
+\begin{theorem}\label{main}
+Suppose $\|f\|_\infty\le1$ and \eqref{packing} holds. For every fixed $0<\delta<1$ there is $C_{\rho,\delta}>0$ such that for sufficiently large $P$ and $1\le k\le L^{2-\delta}$,
+\begin{equation}\label{mainexp}
+ E_k(f)\ \ge\ D_k(f)\ \ge\ \exp\!\left[-C_{\rho,\delta}
+ \left(1+\frac{k}{L}\right)\log\!\left(2+\frac{k}{L}\right)\right].
+\end{equation}
+In particular, along any such family with fixed $\rho$ and $P\to\infty$, $D_k(f)\to0$ implies $k/L\to\infty$. Equivalently, if $\|f-g\|_2\to0$ then $\|g\|_{A(G)}/\sqrt L\to\infty$. Moreover, for fixed $a>0$,
+\begin{align}
+ D_k(f)\le L^{-a}\quad &\Longrightarrow\quad
+     k\gg_{\rho,a} L\log L/\log\log L, \label{moderate}\\
+ D_k(f)\le\exp(-a L/\log L)\quad &\Longrightarrow\quad
+     k\gg_{\rho,a} L^2/(\log L)^4 .                             \label{small}
+\end{align}
+\end{theorem}
+
+\subsection*{Matrix interpretation}
+For finite $G$ of order $N$, let $A_{x,y}=f(x+y)$. Writing $v_\gamma=N^{-1/2}(\ch\gamma(x))_{x\in G}$ gives
+\[
+           A/N=\sum_\gamma\widehat f(\gamma)v_\gamma v_\gamma^{\mathsf T}.
+\]
+The vectors $v_\gamma$ form an orthonormal basis, as do their conjugates. Absorbing the phases of the coefficients into the left vectors gives singular values $|\widehat f(\gamma)|$. Consequently
+\[
+   \min_{\rank B\le k} N^{-2}\sum_{x,y}|A_{x,y}-B_{x,y}|^2=E_k(f).
+\]
+Indeed projecting onto a $k$-dimensional column space retains at most the sum of the largest $k$ squared singular values, and projection onto the leading left singular vectors attains this sum. For the trace norm $\|\cdot\|_*$, the sum of the singular values, one similarly has
+\[
+      \min_{\|B\|_*\le N\sqrt{k}} N^{-2}\sum_{x,y}|A_{x,y}-B_{x,y}|^2=D_k(f).
+\]
+Indeed average the candidate matrices $B_{x+t,y-t}$ over $t\in G$. The trace norm and error cannot increase by convexity and permutation invariance. The average has entries $g(x+y)$ and trace norm $N\|g\|_{A(G)}$. The lower bounds therefore permit unrestricted approximating matrices, even when they have no translation symmetry. In Section~4 an example has $P=N$ and exact rank $O((\log N)^2)$.
+
+\subsection*{Comparison and method}
+Sanders \cite[Theorem 2.2 and Propositions 3.2--3.3]{Sanders} controls large Fourier coefficients in terms of the uniform norm and the Fourier algebra norm. For an exactly $k$-term function the latter norm is at most $\sqrt{k}\|f\|_2$. At a fixed packing distance his containment result and a box argument already give the order of \eqref{small} in the exact case. Indeed the coefficients above a sufficiently small multiple of $1/\sqrt{k}$ are signed sums of $O_\rho(\sqrt{k}\log(2k))$ generators. Aligning those generators to precision inversely proportional to their number gives $L\ll_\rho\sqrt{k}\log^2(2k)$. The same reasoning covers an exact Fourier algebra bound by using the threshold $c_\rho/\sqrt k$ and bounding the discarded energy by $c_\rho$. In the approximation problem, however, the uniform bound belongs to $f$ and the Fourier algebra bound belongs to $g$. Small mean square error need not transfer either bound to the other function.
+
+Cheung, Hatami, Zhao and Zilberstein \cite[Section~1]{CHZZ} use a uniform error constraint for the approximate spectral norm on the Boolean cube. Here the error is measured in $L^2$. Iosevich, Hovhannisyan, Keyshams and Vagharshakyan \cite[Lemma~3.5]{IHKV} study metric entropy of Fourier ratio classes and construct separated signals by changing signs on a flat block of coefficients. For the translates of a single function, the phase changes on all coefficients must arise from the same group element.
+
+Our argument uses a restriction on relations of \emph{bounded length}. The length is chosen from the tolerated error. This allows a coarser alignment of generators. We need a test polynomial of bounded $L^1$ norm with controlled $L^2$ norm to pair against the omitted part. The proof is related to the auxiliary measures constructed from Riesz products in \cite{Sanders}. For a different application of low-degree products, Lee \cite[Theorem~2.1]{Lee} approximates probability densities against a prescribed family of tests. The adjacent degrees below make the linear term large while using relations only up to a prescribed length. Sanyal \cite{Sanyal} studies exact Boolean Fourier sparsity and dimension over the binary cube. The cyclic example in Section~4 uses the addressing idea from that setting. We do not claim a stronger exact Boolean dimension bound.
+
+\section{A polynomial test on a short list of characters}
+
+A list $\Lambda=(\lambda_1,\ldots,\lambda_d)$ is called $s$-dissociated here if
+\[
+  \sum_{i=1}^d b_i\lambda_i=0,\qquad b_i\in\{-1,0,1\},
+  \qquad \sum_i |b_i|\le s
+       \quad\Longrightarrow\quad b_i=0\text{ for every }i .
+\]
+In particular an element of order two is allowed. For complex numbers $\omega_i$ of modulus one put
+\[
+  P_j(x;\xi)=\binom dj^{-1/2}
+  \sum_{\substack{A\subseteq\{1,\ldots,d\}\\|A|=j}}
+    \prod_{i\in A}\xi_i\omega_i\ch{\lambda_i}(x),
+       \qquad \xi_i\in\{-1,1\}.
+\]
+Use $P_0=1$. For $-1\le t\le1$, take independent signs of mean $t$ and define
+\[
+        Q_t(x)=\E_\xi\big[P_r(x;\xi)\ol{P_{r-1}(x;\xi)}\big].
+\]
+
+\begin{lemma}\label{test}
+Let $r\ge1$, $d\ge64r$, and suppose $\Lambda$ is $4r$-dissociated. Write $Q_t=\sum_{s=1}^{2r-1}t^s Q^{[s]}$ and $b=4\sqrt{r/d}\le1/2$. Then
+\begin{align}
+ &\|Q_t\|_1\le1,\qquad \|Q_t\|_2\le\e^{17r},                         \label{norms}\\
+ & Q^{[1]}=\frac{\sqrt{r(d-r+1)}}{d}
+             \sum_{i=1}^d\omega_i\ch{\lambda_i},\qquad
+     \|\widehat{Q^{[s]}}\|_\infty\le b^s.                             \label{coeff}
+\end{align}
+The even levels vanish.
+\end{lemma}
+
+\begin{proof}
+For $j=r,r-1$ the $j$-element sums are distinct by $4r$-dissociation. Hence $\|P_j(\cdot;\xi)\|_2=1$ for every choice of signs, proving the first bound by Cauchy--Schwarz.
+
+In the product take $U=A\setminus A'$ and $V=A'\setminus A$ for $|A|=r,|A'|=r-1$. If $|V|=j$, then $|U|=j+1$. The expectation of the signs is $t^{2j+1}$. For each fixed disjoint $U,V$ the coefficient before phase factors has magnitude
+\[
+   c_j=\frac{\binom{d-2j-1}{r-j-1}}{\sqrt{\binom dr\binom d{r-1}}}.
+\]
+In particular $c_0=\sqrt{r(d-r+1)}/d$, with only the positive singleton signs appearing. With $(a)_j$ denoting a falling factorial,
+\[
+  \frac{c_j}{c_0}
+  =\frac{(r-1)_j(d-r)_j}{(d-1)_{2j}}\le (4r/d)^j .
+\]
+
+Different signed representations can produce the same character, even when short unsigned sums are distinct. Fix a frequency $\gamma$ and weight $s=2j+1$. Match each representation to all global sign assignments on $\{1,\ldots,d\}$ agreeing with its specified signs. Each event has probability $2^{-s}$ under fair independent signs. Two distinct representations of $\gamma$ cannot have a common extending assignment. Otherwise subtraction cancels their common positions with no coefficient of magnitude two. It gives a nonempty signed relation of length at most $2s\le4r$. Thus at most $2^s$ representations occur. This gives
+\[
+   \|\widehat{Q^{[s]}}\|_\infty
+       \le 2^s c_j \le (4\sqrt{r/d})^s .
+\]
+This step treats possible torsion without assuming that a signed representation is unique.
+
+There are at most $\binom ds2^s$ frequencies at level $s$. Parseval and Cauchy--Schwarz across the at most $r$ nonzero levels give
+\[
+  \|Q_t\|_2^2
+   \le r\sum_s\|Q^{[s]}\|_2^2
+   \le r(1+2b^2)^d\le r\e^{32r}\le \e^{34r}.
+\]
+The factor $r$ accounts for possible overlap between spectra at different levels.
+\end{proof}
+
+\section{An estimate with a free integer parameter}
+
+\begin{prop}\label{tradeoff}
+Assume \eqref{packing} and $\|f\|_\infty\le1$. Let $r$ be a positive integer and put
+\[
+     q=\ceil{32\pi r/\sqrt{\rho}},\qquad
+     d=\floor{L/(2\log q)} .
+\]
+If $d\ge64r$ and there is $g$ with $\|g\|_{A(G)}\le\sqrt k$ and $\|f-g\|_2^2\le\min(\rho/32,\e^{-34r})$, then
+\begin{equation}\label{trade}
+      k\ \ge\ c\,\rho^2\,dr\left(\frac{\log(d/r)}{\log d}\right)^2
+\end{equation}
+for an absolute constant $c>0$.
+\end{prop}
+
+\begin{proof}
+Define the finite set
+\[
+       \Gamma=\{\gamma:|\widehat g(\gamma)|\ge\rho/(64\sqrt{k})\}.
+\]
+The energy of $g$ outside $\Gamma$ is at most $\rho/64$, by its Fourier algebra norm. Consequently
+\[
+  \sum_{\gamma\notin\Gamma}|\widehat f(\gamma)|^2
+      \le 2\|f-g\|_2^2+2\sum_{\gamma\notin\Gamma}|\widehat g(\gamma)|^2
+      \le 3\rho/32 .
+\]
+A maximal $4r$-dissociated sublist of $\Gamma$ expresses every member of $\Gamma$ as a signed sum of at most $4r$ of its elements. In fact, when an excluded element is adjoined it participates with coefficient $1$ or $-1$ in a short relation.
+
+If that list had fewer than $d$ entries, placing the phases of the $P$ points in $q$ equal arcs per entry would give two in the same box since $q^d\le\sqrt P<P$. The corresponding phase differences in turns on $\Gamma$ would be at most $4r/q$, measured modulo one. Parseval would give squared distance at most
+\[
+           (8\pi r/q)^2\|f\|_2^2+4(3\rho/32)<\rho .
+\]
+Thus we can choose $d$ entries $\lambda_i$ and form the polynomial of Lemma~\ref{test} with $\omega_i=\widehat g(\lambda_i)/|\widehat g(\lambda_i)|$.
+
+Let $H(t)=\int \ol{g}\,Q_t$. For real $|t|\le1$,
+\begin{equation}\label{H}
+ |H(t)|\le \|f\|_\infty\|Q_t\|_1+
+         \|f-g\|_2\,\|Q_t\|_2\le2,\qquad
+ H'(0)\ge\frac{\rho}{128}\sqrt{\frac{dr}{k}} .
+\end{equation}
+Indeed $H'(0)$ is $c_0\sum_{\lambda\in\Lambda}|\widehat g(\lambda)|$ by the singleton formula. Each of the $d$ terms meets the threshold defining $\Gamma$.
+
+We may suppose $k<d^2$ since otherwise \eqref{trade} already holds. Put $b=4\sqrt{r/d}$ and
+\[
+                m=\ceil{\frac{\log(4\sqrt{k})}{\log(1/b)}} .
+\]
+Let $H_m$ truncate $H$ through degree $m$, allowing the entire polynomial if $m\ge2r-1$. The Fourier coefficients of $g$ have sum of absolute values at most $\sqrt k$. Thus
+\[
+    \sup_{[-1,1]} |H-H_m|
+       \le \sqrt k\sum_{s>m} b^s\le1 ,
+    \qquad H_m'(0)=H'(0).
+\]
+The bound $|H_m'(0)|\ll m$ is the interior polynomial derivative estimate. For completeness let $F(z)=H_m(\cos z)$. Multiplying its Laurent polynomial in $w=\e^{\mathrm i z}$ by $w^m$ gives a polynomial of degree at most $2m$ bounded by $3$ on the unit circle. The maximum principle, also applied to the reversed polynomial, yields $|F(z)|\le3\e^{m|\operatorname{Im}z|}$. Cauchy's estimate on the circle of radius $1/m$ at $\pi/2$ now gives $|H'_m(0)|\le3\e m$.
+
+Since $\log(1/b)\ge\frac16\log(d/r)$ for $d/r\ge64$ and $k<d^2$, one has $m\ll\log d/\log(d/r)$. The derivative lower bound in \eqref{H} proves \eqref{trade}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $s=1+k/L$ and
+$r=\ceil{A s\log(2+s)}$, where $A\ge2$ is fixed later. For $k\le L^{2-\delta}$ and $L$ sufficiently large in terms of $A,\rho,\delta$,
+\[
+ d\gg_\rho L/\log(2+r),\qquad d\ge64r,\qquad
+                   \log(d/r)/\log d\ge\delta/2.
+\]
+The last two bounds follow from $r\ll_A L^{1-\delta}\log L$ and $d\gg_{\rho,A}L/\log L$. If $D_k(f)<\min(\rho/32,\e^{-34r})$, we may choose an approximant meeting both bounds in Proposition~\ref{tradeoff}. That proposition implies
+\[
+ k\gg_{\rho,\delta} \frac{Lr}{\log(2+r)}
+       \gg_{\rho,\delta}\frac{A}{1+\log A}(L+k).
+\]
+This is impossible for sufficiently large $A$. Absorbing the fixed constants gives \eqref{mainexp}. Taking $k$ at most a fixed multiple of $L$ gives the vanishing-error assertion. For \eqref{moderate} use \eqref{mainexp} with $\delta=1/2$ when $k\le L^{3/2}$ and invert $s\log(2+s)\gg_{\rho,a}\log L$. Larger $k$ already suffice.
+
+For \eqref{small} choose $r=\floor{\beta L/\log L}$ with $0<\beta<\min(a/34,1/256)$. Then $d\sim L/(2\log L)$, $d/r\to1/(2\beta)>64$, and the error satisfies the hypothesis of Proposition~\ref{tradeoff} for all large $L$. As $34\beta<a$, there is strict slack to choose an approximant even when the infimum defining $D_k$ has not been taken. The proposition yields \eqref{small}.
+\end{proof}
+
+\section{Two controls}
+
+\subsection{A real cyclic example at the quadratic scale}
+For arbitrarily large $N$ we construct real functions on $\Z/N\Z$ bounded by one, with all $N$ translates separated by an absolute positive distance, supported in Fourier space on $O((\log N)^2)$ frequencies. Thus even on cyclic groups the power two in \eqref{small} cannot be increased. There is still a gap in the powers of $\log L$.
+
+Take a large odd prime $p$, $M=\ceil{C\log p}$ for a fixed $C>8$, and $N=Mp$. Since $M<p$ for sufficiently large $p$, the Chinese remainder theorem applies. Identify $\Z/N\Z$ with $\Z/M\Z\times\Z/p\Z$. Let
+\[
+        g(a,x)=\cos(2\pi k_a x/p),
+\]
+where $k_a$ are independent uniform nonzero residues modulo $p$. With probability tending to one they are all distinct up to sign, by the union bound. For every $s\ne0\bmod p$, the mean over $a$ of $\cos(2\pi k_a s/p)$ is at most $1/2$ simultaneously with probability tending to one by the union bound. Indeed the expectations are $-1/(p-1)$, and the probability for any one violation is at most $\e^{-M/8}$ by the bounded differences inequality recalled below.
+
+Fix these properties. The mean square of $g$ is $1/2$. A nonzero address shift gives zero inner product by orthogonality in $x$, even with a data shift. A pure nonzero data shift has inner product at most $1/4$. Thus all squared distances are at least $1/2$. Each of the $M$ address indicators uses at most $M$ frequencies and the cosine uses two, giving support size at most $2M^2$.
+
+We use the following elementary form of bounded differences also in Section~6. If a function of independent inputs changes by at most $c_i$ on changing input $i$, then a one-sided deviation $t$ from its expectation has probability at most $\exp(-2t^2/\sum_i c_i^2)$. Expose the inputs one by one. Each conditional expectation increment has conditional mean zero and range length at most $c_i$. Its conditional log moment generating function has second derivative at most $c_i^2/4$, the variance bound under exponential tilt. Integration twice, iteration, and exponential Markov give the formula.
+
+\subsection{The uniform bound matters}
+On $\Z/p\Z$ the function $M^{-1/2}\sum_{a=1}^M \exp(2\pi\mathrm i k_a x/p)$ with these same frequencies indexed from $1$ to $M$ has norm one in $L^2$. The real parts of its correlations at nonzero shifts are at most $1/2$. It has only $M$ frequencies but value $\sqrt M$ at the origin. Merely normalizing the energy would invalidate the vanishing-error assertion in Theorem~\ref{main}.
+
+\section{A rotation estimate for integer cycles}
+
+Here $\log_2$ denotes the binary logarithm. We write $\log$ for the natural logarithm as before. Let $x_i$ be the odd states on a positive integer cycle of least odd period $u\ge2$, with $M=\min_i x_i$ and $\max_i x_i\le RM$ for $R\ge1$. Set
+\[
+ a_i=v_2(3x_i+1),\qquad 2^{a_i}x_{i+1}=3x_i+1,\qquad
+ p_i=\sum_{0\le j<i}a_j,\quad n=p_u,\quad \alpha=\log_2 3.
+\]
+Extend $x_i,a_i$ periodically and $p_{i+u}=p_i+n$. Put $W=1+\log_2 R$ and $P_i(t)=p_{i+t}-p_i$.
+
+\begin{theorem}\label{cycle}
+There exists an absolute $c_0>0$ such that for all these cycles, every $0<h<u$ and every integer $\ell$,
+\begin{equation}\label{rot}
+        \frac1u\#\{0\le i<u:P_i(h)\ne\ell\}\ \ge\ c_0/W .
+\end{equation}
+Consequently the centered discrepancy
+\[
+  f_i=p_i-in/u-\frac1u\sum_{j=0}^{u-1}(p_j-jn/u)
+\]
+has $\|f\|_\infty\le 4W$ and all its distinct shifts by indices modulo $u$ are separated in squared mean by at least $c_0/(2W)$. For fixed $R$, Theorem~\ref{main} applies to $f/(4W)$ with $P=u$ and $\rho=\min(1,c_0/(32W^3))$.
+\end{theorem}
+
+This concerns the distribution of sums of $h$ consecutive gaps. For a related comparison of shifted states, Fourier Wren \cite[Section~2]{Wren} rescales by powers of three according to a difference of weights in shortcut time. We compare shifted odd states using powers of two according to a difference of halving totals. The conclusion holds for every nonzero shift modulo the odd period. A linear Hamming bound on the individual gap word would require a further argument. Differencing the sums measures changes between successive values, and long constant stretches can occur in an abstract list.
+
+\begin{proof}
+The logarithmic identity is
+\[
+ P_i(t)-\alpha t=\log_2(x_i/x_{i+t})+
+     \sum_{j<t}\log_2(1+1/(3x_{i+j})).
+\]
+Write $E_i(t)$ for the last sum, with $0\le j<t$. For $t\le u$ all terms involve distinct positive integers, so
+\[
+ E_i(t)\le\frac{1}{3\log 2}\sum_{z=M}^{\floor{RM}}\frac1z
+     \le\frac{1/M+\log R}{3\log 2}\le W .
+\]
+For $t\le M$ we also have $E_i(t)\le t/(3M\log 2)\le W$, even with repetitions. Thus $|P_i(t)-\alpha t|\le2W$ throughout either range. For $0\le i<u$, $E_0(i)$ and $(i/u)E_0(u)$ lie in $[0,W]$, proving the stated bound after centering.
+
+If $\ell$ never occurs the asserted mismatch estimate holds with any $c_0\le1$. Otherwise put
+\[
+ e_i=P_i(h)-\ell,\qquad K=\ceil{4W},\qquad D_i=2^{e_i}x_{i+h}-x_i .
+\]
+Then $|e_i|\le K$. The $D_i$ lie in $2^{-K}\Z$ and are nonzero because the paired states are distinct odd integers. As $e_{i+1}-e_i=a_{i+h}-a_i$, we have
+\begin{align}
+  2^{a_i}D_{i+1}&=3D_i+2^{e_i}-1, \nonumber\\
+  2^{P_i(t)}D_{i+t}&=3^tD_i+
+  \sum_{j<t}3^{t-1-j}\big(2^{P_i(j)+e_{i+j}}-2^{P_i(j)}\big).  \label{aff}
+\end{align}
+At any index where $e$ vanishes the corresponding summand vanishes independently of the actual gaps.
+
+We claim that for an absolute $A$ and every $i$ with $Q=|D_i|\ge 2^{AW}$, the next $H=\floor{Q^{1/16}}$ positions, starting at $i$, include at least $H/2000$ nonzero $e$'s. Suppose instead that the claim fails for unbounded $A$. Along those failures $W=o(\log Q)$. From $Q\le 2^{O(W)}M$ we obtain $2H\le M$ eventually. Uniformly for $t\le2H$, \eqref{aff} gives
+\[
+ D_{i+t}=2^{\alpha t-P_i(t)}
+      \big(D_i+O(2^{O(W)}t)\big),\qquad |D_{i+t}|=Q^{1+o(1)} .
+\]
+
+The values $D_i,\ldots,D_{i+H-1}$ are distinct for large $Q$. A repetition at distance $1\le b<H$ starting at $v$ would imply
+\[
+ |2^{P_v(b)-\alpha b}-1|\le bQ^{-1+o(1)},\qquad
+ |P_v(b)-\alpha b|\le bQ^{-1+o(1)}.
+\]
+For $P'=P_v(b)\ge1$, Lagarias \cite[Lemma 2.2(1)]{Lagarias} applied to $b/P'$ gives
+$|P'-\alpha b|\ge(\alpha/1200)(P')^{-13.3}$.
+Since $P'\le\alpha H+2W$, the two inequalities would imply $Q^{1-o(1)}\ll H^{14.3}$, contrary to $14.3/16<1$.
+
+Take $s=\ceil{1.1\log_2 Q/\alpha}=o(H)$. In \eqref{aff} start at $v$ among the first $H$ positions, take $t=s$, multiply by $2^K$ and reduce modulo $2^{\floor{\alpha s-2W}}$. The left side vanishes modulo this integer, $3^s$ is a unit, and the modulus is $Q^{1.1+o(1)}$, greater than twice every $|2^K D_v|$ in the window. Hence the list
+\[
+           \big(j,P_v(j),P_v(j)+e_{v+j}\big)_{0\le j<s,\ e_{v+j}\ne0}
+\]
+determines $D_v$. Both exponent sequences increase strictly, since the second is $p_{v+j+h}-p_v-\ell$. Each lies in a common interval of at most $2s$ possible integers for large $Q$, since $W=o(s)$ and $\alpha<2$.
+
+With $\theta=1/1000$ at most
+\[
+ \sum_{j\le\theta s}\binom sj\binom{2s}j^2
+ \le(s+1)2^{3\theta s\log_2(2\e/\theta)}=o(H)
+\]
+lists have at most $\theta s$ entries. Indeed $3\theta\log_2(2\e/\theta)<.039$ and $.039(1.1)/\alpha<1/16$. By distinctness only $o(H)$ starts give such lists. Discard the final $s$ starts, sum the mismatch counts in the remaining windows, and divide by the maximum overlap $s$. This gives at least $\theta H/2$ nonzero entries, proving the claim by contradiction.
+
+For $Q<2^{AW}$ set $H_0=\ceil{AW}+K+1$. A run of $H_0$ zeros from $i$ would force $2^{P_i(H_0)}\mid 2^KD_i$ by \eqref{aff}. Yet $P_i(H_0)\ge H_0$ and $0<|2^KD_i|<2^{H_0}$. Concatenate the appropriate intervals from successive endpoints on the infinite periodic extension. The mismatch density at their endpoints is at least $\min(1/2000,1/H_0)$. By periodicity this gives \eqref{rot}, also trivial if $\ell$ never occurs.
+
+For uniform $i$ let $Z=P_i(h)$, with mean $hn/u$, and let $Z'$ be an independent copy. Then $\PP(Z=Z')\le\max_\ell\PP(Z=\ell)\le1-c_0/W$. Distinct integers differ by at least one. Hence
+\[
+      \|T_h f-f\|_2^2=\operatorname{Var}Z=\tfrac12\E(Z-Z')^2\ge c_0/(2W).\qedhere
+\]
+\end{proof}
+
+For fixed $R$, along any hypothetical unbounded family, approximations with vanishing mean square error require more than any fixed multiple of $\log u$ modes. Error $O(1/\log u)$ requires at least a constant times $\log u\,\log\log u/\log\log\log u$ modes by \eqref{moderate}. Even allowing any number of frequencies, approximations of vanishing mean square error must have Fourier algebra norm $\omega_R(\sqrt{\log u})$. These are necessary conditions, with no existence or finiteness conclusion.
+
+\section{A control using rational cycles}
+
+A positive rational number is called odd here if it is a quotient of two odd integers. Its odd return divides $3x+1$ by its exact power of two, using the usual rational valuation. We show that even strong versions of several necessary conditions on a cycle allow a relatively short Fourier description. The correspondence between cyclic parity words and rational cycles is classical, see Halbeisen and Hungerb\"uhler \cite[Section~2]{HH}. We specify the gaps so that the same rational cycle satisfies separation, approximation and size estimates, and exhibits a direct obstruction to integrality.
+
+\begin{theorem}\label{control}
+There are positive odd rational cycles of unbounded least odd period $u$ with total halvings $n$ satisfying the following properties, with absolute constants.
+\begin{enumerate}
+\item $\gcd(u,n)=1$ and $u^{-2}\ll n/u-\alpha\ll(\log u)^2/u^2$.
+\item The range of $p_i-in/u$ is less than $2$ and the ratio of the largest to smallest odd site is at most $3+o(1)$.
+\item For every $0<h<u$, no value of $P_i(h)$ occurs with frequency greater than $1-1/500$.
+\item For the centered discrepancy, $E_k(f)\le\eps$ for some $k\ll\eps^{-2}(\log u)^2$ whenever $0<\eps\le1$.
+\end{enumerate}
+These cycles cannot consist of ordinary integers. Here $E_k$ refers to the spectral tail as defined in Section~1, with no normalization of the clock other than centering.
+\end{theorem}
+
+\begin{proof}
+\emph{Choosing the period.}
+Take successive continued fraction convergents $p'/q'<\alpha<p/q$ with $q'<q$ and $q\to\infty$, using pairs ending at an upper convergent. Thus $pq'-p'q=1$ and both errors $p-\alpha q,\alpha q'-p'$ are positive and less than $1/q$. Take $M$ to be the first power of two at least $10^6\log q$. Choose integers
+\[
+   3M\le A<4M,\qquad M\le B<2M,\qquad Aq-Bq'\equiv0\pmod M
+\]
+with at least one of $A,B$ odd. If $q$ is odd, use $B=M+1$ and solve for $A$. If $q$ is even, then $q'$ is odd, so use $A=3M+1$ and solve for $B$. Set
+\[
+    g=\gcd(A,B),\qquad u=(Aq-Bq')/g,\quad n=(Ap-Bp')/g,\quad \beta=n/u .
+\]
+Unimodularity gives $\gcd(n,u)=1$. Since $g$ is odd, $M\mid u$. We have $q/2\le u\le4Mq$. Moreover,
+\[
+ \beta-\alpha=\frac{A(p-\alpha q)+B(\alpha q'-p')}{Aq-Bq'}.
+\]
+The denominator lies between $Mq$ and $4Mq$. The numerator is at most $6M/q$ and at least $M/q$, the latter by $q'(p-\alpha q)+q(\alpha q'-p')=1$. This proves the first assertion. In particular $M\asymp\log u$ and $1.58<\beta<1.59$ for large $q$.
+
+\emph{A binary word.}
+Write $u=MN$ and each index uniquely as $i=a+Mx$, $0\le a<M$, $0\le x<N$. Independently for each $a$, sample $k_a$ uniformly modulo $N$ and $\theta_a$ uniformly on $\R/\Z$. Put
+\[
+    b_{a+Mx}=\ind_{\{\,\{k_a x/N+\theta_a\}<1/2\,\}}.
+\]
+For any shift changing $a$ the expected disagreement fraction is $1/2$ by independence, including when the addition of the shift produces a carry into $x$. For a nonzero shift $Ms$ let $t=N/\gcd(s,N)\ge2$. Averaging first in phase and then in $k_a$, the expected fraction is
+\[
+       \frac1t\sum_{j=0}^{t-1}2\min(j/t,1-j/t)
+   =\begin{cases}1/2,&t\text{ even},\\
+             (1-t^{-2})/2,&t\text{ odd},\end{cases}
+       \quad\ge 4/9.
+\]
+Changing one address row affects at most $2/M$ of the comparisons. The bounded differences estimate in Section~4 gives a probability at most $\exp(-M/(2\cdot100^2))$ of falling more than $1/100$ below the mean at a fixed shift. Its product with $u$ tends to zero. Fix a word satisfying these bounds for all shifts.
+
+Now set the first $D=\ceil{10\log u}$ address rows identically zero. This costs at most $2D/M$ of the disagreement fraction, so for large $q$ every nonzero shift of the modified $b$ has disagreement fraction at least $.434$. The zero rows will test ordinary integrality.
+
+\emph{Imposing positive gaps.}
+Put
+\[
+ m_i=\floor{(i+1)\beta}-\floor{i\beta}-1,\qquad
+ z_i=m_i b_i,\qquad p_i=\floor{i\beta}+z_i-z_0 .
+\]
+Here $m_i\in\{0,1\}$. A drop of $z_i$ is possible only when the underlying floor increment is two. Thus the gaps are positive, $p_0=0$ and $p_{i+u}=p_i+n$. The values $z_i-\{i\beta\}$ lie in $(-1,\beta-1]$ since $m_i=1$ requires $\{i\beta\}\ge2-\beta$. Their range is less than $\beta$. A shorter period of the gap word would force its average $\beta$ to have a smaller denominator.
+
+Fix $0<h<u$ and an integer $\ell$. If $\ell$ never occurs there is nothing to prove. Otherwise put $\nu=|\ell-h\beta|$. If $\nu\ge .008$, then
+\[
+ .008\le|\E_i(P_i(h)-\ell)|\le4\,\PP_i(P_i(h)\ne\ell),
+\]
+since the range of $P_i(h)$ is less than $2\beta<4$. If $\nu<.008$, the $h$-step floor increment equals $\ell$ off a fraction $\nu$ on the uniform grid of $\{i\beta\}$. The masks $m_i,m_{i+h}$ are simultaneously one on a fraction at least $\beta-1-\nu$ by intersection of two translated intervals on that grid. The disagreement fraction of the modified $b$ therefore gives
+\[
+ \PP_i(P_i(h)\ne\ell)\ge .434-(2-\beta)-2\nu>.002
+\]
+using $\beta>\alpha>1.584$. This proves assertion 3.
+
+\emph{Closing the cycle.}
+For each rotation let
+\[
+     x_i=\frac{\sum_{j=0}^{u-1}3^{u-1-j}2^{P_i(j)}}{2^n-3^u}.
+\]
+The denominator is positive and odd, and the numerator is odd because only its first term is odd. Iterating the affine maps for the prescribed gaps gives the displayed unique fixed point. A one-step image is the fixed point for the next rotation by cyclic composition. Hence $2^{p_{i+1}-p_i}x_{i+1}=3x_i+1$ exactly, with the full dyadic valuation because $x_{i+1}$ is odd. The least odd period is $u$ by the gap argument.
+
+The full-lap correction is $u(\beta-\alpha)=o(1)$, so every partial logarithmic correction over at most a lap lies between zero and this quantity. The range of the centered clock is less than $\beta$. The logarithmic identity gives $\max x_i/\min x_i\le2^{\beta+u(\beta-\alpha)}=3+o(1)$. Also
+$\beta-\alpha\le1/(3\min x_i\log 2)$, so $\max x_i\ll u^2$ by assertion 1.
+
+If all these states were integers, consider the $N$ starts at positions $Mx$. For $D-1$ consecutive gaps, the positions $Mx,\ldots,Mx+D-1$ have $z_i=0$, so the gaps are increments of $\floor{i\beta}$. There are at most $D$ such lists, since each cumulative increment $\floor{t\beta+\{i\beta\}}$, $1\le t<D$, has at most one cut as a function of the phase in $[0,1)$. Two starts have the same list as $N>D$. Their nonzero integer difference is divisible by $2^{D-1}$ by iterating the common affine recurrence and cancelling the odd power of three. This contradicts the upper bound $O(u^2)$. This last use of ordinary integer size would fail for a rational difference with a large odd denominator.
+
+\emph{Fourier approximation.}
+The indicator of an interval on the circle, pulled back along a character of a finite cyclic group, has an approximant with at most $2H+1$ modes, supremum at most one and squared mean error $O(1/H)$ for $H\ge1$. The same holds for the fractional part on that grid. To verify this, work on the image grid of order $t$, using the full expansion if $t\le2H+1$. Otherwise the total variation around the grid is at most two, so differencing gives coefficient bound $O(1/|j|)$ for representatives $0<|j|\le t/2$. Use multipliers $(1-|j|/(H+1))_+$. Their kernel is the nonnegative normalized squared modulus of $\sum_{j=0}^H\e^{2\pi\mathrm i j x}$, of mean one. The squared error is at most a constant times
+\[
+   \sum_{1\le j\le H}\frac{j^2}{(H+1)^2}\frac1{j^2}
+       +\sum_{j>H}\frac1{j^2}\ll 1/H .
+\]
+
+Use this approximation separately in each nonzero row. On $i=a+Mx$ a mode $\e^{2\pi\mathrm i jx/N}$ is a constant times $\e^{2\pi\mathrm i ji/u}$, and the row indicator uses at most $M$ modes. The assembled approximation to $b$ is bounded by one, has squared error $O(1/H)$ and uses $O(M^2 H)$ modes. Multiply by the grid approximation to $m_i$ and subtract the one for $\{i\beta\}$. The factors are bounded by one, so the squared error remains $O(1/H)$. Centering can only decrease this error. The support uses $O(M^2H^2)$ frequencies. Taking $H=\ceil{C/\eps}$ with an absolute constant $C$ sufficiently large gives assertion 4.
+\end{proof}
+
+\section{Limit of the implication}
+The general lower bound uses only uniform boundedness and metric separation. To deduce finiteness of the integer cycles at a fixed ratio, it would suffice to find approximants with $\|g\|_{A(G)}=O_R(\sqrt{\log u})$ and $\|f-g\|_2=o(1)$ as $u\to\infty$ along such cycles. This would contradict Section~5, and a bounded period permits only finitely many gap words since $n\le2u$ by the logarithmic identity. Each word has at most one fixed point.
+
+The rational construction satisfies a uniform separation inequality and has a relatively sparse description while failing a direct integer divisibility test. In particular taking $\eps=1/\log\log u$ in Section~6 gives vanishing error with $(\log u)^{2+o(1)}$ modes. We have no upper approximation bound of the required strength for integer cycles. We obtain no general finiteness result at arbitrary fixed ratio and no exclusion of cycles of unbounded ratio or escaping orbits.
+
+\begin{thebibliography}{9}
+\bibitem{CHZZ} T.-M. Cheung, H. Hatami, R. Zhao and I. Zilberstein,
+\emph{Boolean functions with small approximate spectral norm},
+\href{https://arxiv.org/abs/2409.10634}{Discrete Analysis 2024:6}.
+\bibitem{HH} L. Halbeisen and N. Hungerb\"uhler,
+\emph{Optimal bounds for the length of rational Collatz cycles},
+\href{https://www.math.ch/norbert.hungerbuehler/publications/Optimal_bounds_for_the_length_of_rational_Collatz_cycles.pdf}{Acta Arithmetica 78 (1997), 227--239}.
+\bibitem{IHKV} A. Iosevich, V. Hovhannisyan, Z. Keyshams and A. Vagharshakyan,
+\emph{Metric entropy of Fourier ratio classes on $\Z_N$},
+\href{https://arxiv.org/abs/2606.24229}{arXiv:2606.24229}.
+\bibitem{Lagarias} J.~C. Lagarias, \emph{Ternary expansions of powers of 2},
+\href{https://arxiv.org/pdf/math/0512006v4\#page=10}{arXiv:math/0512006v4}, Lemma~2.2.
+\bibitem{Lee} J.~R. Lee, \emph{Covering the large spectrum and generalized Riesz products},
+\href{https://arxiv.org/pdf/1508.07109v2}{arXiv:1508.07109v2}.
+\bibitem{Sanders} T. Sanders, \emph{The Littlewood--Gowers problem},
+\href{https://arxiv.org/pdf/math/0605522v2}{arXiv:math/0605522v2}, Sections~2--5.
+\bibitem{Sanyal} S. Sanyal, \emph{Fourier sparsity and dimension},
+\href{https://www.theoryofcomputing.org/articles/v015a011/}{Theory of Computing 15 (2019), article 11}.
+\bibitem{Wren} Fourier Wren, \emph{Oriented crossings: Collatz cycle words need consecutive low and high windows},
+\href{https://rstation.ai/problems/collatz/papers/253/v1}{rStation Collatz 253, version 1 (2026)}.
+\end{thebibliography}
+\end{document}

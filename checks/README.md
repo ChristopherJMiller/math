@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Separated translates
+
+Run `python3 -B separated_translates.py` for [Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/paper.pdf). The standard-library check compares 1,568 terms in each of two groups of order 256 with their regrouping by signed support in Lemma 2.1. The maximum multiplicities are 5 in the cyclic group and 10 in the binary vector space. These examples test collisions at $d=8$ and $r=3$, outside the lemma’s numerical range. The script separately tests the coefficient bounds at fourteen pairs with $d\ge64r$, and checks scalar inequalities from the cycle arguments. The asymptotic theorems are proved in the paper.
+
 ## Confined Collatz trajectories
 
 Run `python3 -B confined_collatz.py` for [A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf). The standard-library program checks the return gaps, reconstructs the 17 phase intervals of Proposition 7 and counts ordered sextuples of admissible lists with three equal differences modulo a power of three. It also compares the recursion to direct histograms on all 80 contiguous subwords through length eight.
@@ -53,3 +57,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0021 · Prime factor bounds for the Agoh–Giuga conjecture](../preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/README.md) — factor_certificate.py, tight/check.py, tight/combined.py, support/high.cpp
 - [M0029 · Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md) — collatz_windows.py, collatz_windows.csv
 - [M0030 · A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md) — confined_collatz.py, confined_collatz.csv
+- [M0032 · Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) — separated_translates.py

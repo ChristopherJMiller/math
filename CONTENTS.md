@@ -17,6 +17,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Conditional constructions](#conditional-constructions) (1)
 - [Computational reports](#computational-reports) (2)
 - [Collatz dynamics](#collatz-dynamics) (4)
+- [Harmonic analysis](#harmonic-analysis) (1)
 
 ## Logarithmic connections
 
@@ -473,3 +474,22 @@ The onset is ineffective. The unrestricted sub-square-root count at arbitrary fi
 [M0031 record and build](preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) · [LaTeX](preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/build/main.tex) · Related [M0030](#m0030) · [M0029](#m0029)
 
 - No associated Lean proof.
+
+## Harmonic analysis
+
+Separation between translates imposes a cost on Fourier approximation.
+
+### M0032
+
+**[Separated translates and the cost of Fourier approximation](preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+Suppose a function of modulus at most one on a compact abelian group has $P$ translates separated by a fixed positive distance in $L^2$ for Haar probability measure. With $L=\log P$, approximating it to vanishing mean square error as $P$ grows requires Fourier algebra norm $\omega(\sqrt L)$ and hence more than any fixed multiple of $L$ Fourier modes. At squared error at most $\exp(-L/\log L)$, at least a constant times $L^2/(\log L)^4$ modes are required. Real cyclic examples use $O(L^2)$ modes at zero error. Applications include rank and trace norm approximation and a separation estimate for moving halving totals on positive integer Collatz cycles.
+
+The spectral estimate gives necessary conditions for cycles. It does not establish finiteness. ChatGPT generated the proof, text and code. The finite checks cover coefficient identities and scalar inequalities.
+
+[M0032 record and build](preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) · [LaTeX](preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/build/main.tex) · Related [M0028](#m0028) · [M0031](#m0031)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [separated_translates.py](checks/separated_translates.py)

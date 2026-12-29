@@ -94,6 +94,10 @@
 
 [M0031](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) · [Erasing a block of a bounded Collatz trajectory](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/paper.pdf)
 
+## Harmonic analysis
+
+[M0032](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) · [Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

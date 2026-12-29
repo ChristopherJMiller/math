@@ -1,0 +1,422 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator*{\lcm}{lcm}
+\DeclareMathOperator{\den}{den}
+
+\hypersetup{pdftitle={Denominators of logarithmic derivatives at a product of primes},pdfauthor={}}
+
+\title[Logarithmic derivatives at a product of primes]{Denominators of logarithmic derivatives at a product of primes}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11A07; Secondary 11A05, 11A41}
+\keywords{Agoh--Giuga conjecture, logarithmic derivative, reduced denominator, products of primes, greatest common divisor}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+
+\begin{document}
+
+\begin{abstract}
+Let $N$ be a product of $k$ distinct odd primes with least prime factor $P$, and let $f$ be the monic polynomial whose roots are these primes.
+Assume the two arithmetic conditions of the Agoh--Giuga problem: the least common multiple of the numbers $p-1$, over the prime factors $p$ of $N$, divides $N-1$, and the reciprocals of the prime factors sum to $m+1/N$ for a positive integer $m$.
+We show that for $k\ge 8146$ the reduced denominator of $N^2(N-1)f'(N)/f(N)$ exceeds $\exp(5Pkm/9)$.
+As $k$ tends to infinity, the logarithm of this denominator is at least $(1-o(1))k\log\log k$.
+The bounds extend to signed integer weights, with explicit dependence on their sizes.
+The proof isolates pairwise coprime factors of the denominator that survive the addition, and uses the common divisors of the numbers $p-1$ to bound the cancellation.
+The existence of such integers $N$ is left open.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Logarithmic derivatives at a product of primes}}{\MakeUppercase{Logarithmic derivatives at a product of primes}}
+
+\section{Introduction}\label{sec:intro}
+
+Let $N$ be an odd squarefree composite with set of prime factors $S$, and let $f$ be the monic polynomial whose roots are the members of $S$.
+We give lower bounds for the reduced denominator of the rational number $N^2(N-1)f'(N)/f(N)$, and of its analogues with integer weights, when $N$ satisfies the two arithmetic conditions of the Agoh--Giuga problem.
+
+Write
+\begin{equation*}
+  k=|S|,\qquad P=\min S,\qquad M=N-1,\qquad L=\lcm_{p\in S}(p-1).
+\end{equation*}
+We assume throughout that $k\ge 8146$ and that
+\begin{equation}\label{eq:hyp}
+  \sum_{p\in S}\frac1p=m+\frac1N,\qquad L\mid M,\qquad m\in\mathbb Z_{\ge1}.
+\end{equation}
+The bound on $k$ is an explicit hypothesis.
+It is used for the numerical constants below.
+All logarithms are natural unless a base is indicated.
+
+The Agoh--Giuga conjecture asserts that no composite integer $N$ satisfies
+\begin{equation}\label{eq:giuga}
+  \sum_{x=0}^{N-1}x^{N-1}\equiv-1\pmod N;
+\end{equation}
+see \cite{BBBG}.
+For context, we record how the two arithmetic conditions in \eqref{eq:hyp} are related to this congruence.
+
+\begin{proposition}\label{prop:context}
+For an odd squarefree composite $N$, the two arithmetic conditions in \eqref{eq:hyp} are equivalent to the congruence \eqref{eq:giuga}.
+\end{proposition}
+
+\begin{proof}
+Each residue modulo a prime $p\mid N$ occurs $N/p$ times among $0,1,\dots,N-1$.
+The sum of the powers $x^{N-1}$ over the nonzero residues $x$ modulo $p$ is $-1$ if $p-1\mid N-1$ and zero otherwise, by a geometric sum in the cyclic multiplicative group.
+Thus one needs $L\mid M$ and $N/p\equiv1\pmod p$ at every prime $p\in S$.
+The latter congruences are equivalent to $N\mid\sum_{p\in S}N/p-1$, by squarefreeness.
+The quotient is positive.
+\end{proof}
+
+For integer weights $b=(b_p)_{p\in S}$ put
+\begin{equation*}
+  Z_b=N^2M\sum_{p\in S}\frac{b_p}{N-p},\qquad D_b=\den(Z_b),
+\end{equation*}
+where the denominator is positive and in lowest terms, with $\den(0)=1$.
+If all weights are one, then
+\begin{equation*}
+  Z_{\mathbf1}=N^2M\frac{f'(N)}{f(N)},\qquad f(X)=\prod_{p\in S}(X-p).
+\end{equation*}
+More generally, the weighted sum is the logarithmic derivative of the rational function $\prod_p(X-p)^{b_p}$ at $N$, multiplied by $N^2M$.
+
+Let $T=\{p\in S:b_p\ne0\}$ and set
+\begin{equation*}
+  \mu=\sum_{p\in T}\frac1p,\qquad
+  H_b=\frac{\log D_b}{P}+\sum_{p\in T}\frac{\log|b_p|}{p}.
+\end{equation*}
+Here and below, the prime indices in sums and products range over $S$.
+
+\begin{theorem}\label{thm:explicit}
+Let $N$ be an odd squarefree composite with $k\ge 8146$ prime factors that satisfies \eqref{eq:hyp}.
+For arbitrary integer weights, $\gcd(D_b,M/L)=1$ and
+\begin{equation}\label{eq:general}
+  H_b\ge(k-1)(\log 2)\mu-0.285k.
+\end{equation}
+If every weight is nonzero, then
+\begin{equation}\label{eq:strict}
+  H_b>\frac59km+\sum_{p<q}\Bigl(\frac1p+\frac1q\Bigr)\log\frac{\gcd(p-1,q-1)}2.
+\end{equation}
+In particular, $D_{\mathbf1}>\exp(5Pkm/9)$.
+If $Z_b$ is integral and $|b_p|\le2^{k/10}$ for every $p$, then $\mu<0.46$.
+\end{theorem}
+
+\begin{theorem}\label{thm:asymptotic}
+Along any sequence of odd squarefree composites $N$ satisfying \eqref{eq:hyp} with $k\to\infty$, if every weight is nonzero and $\max_p\log|b_p|=o(k)$, then
+\begin{equation}\label{eq:asymptotic}
+  \log D_b\ge(1-o(1))k\log\log k,\qquad
+  \omega(D_b)\ge(1-o(1))\log_2\log k,
+\end{equation}
+where $\omega$ counts distinct prime divisors.
+In particular, this applies to $D_{\mathbf1}$.
+\end{theorem}
+
+When $P$ and $m$ stay bounded, \cref{thm:asymptotic} improves the explicit exponential lower bound in \cref{thm:explicit} for the all-one weights.
+The existence of a sequence satisfying \eqref{eq:hyp} is left open.
+
+The paper is organised as follows.
+In \cref{sec:factors} we replace $Z_b$, up to an integer, by a sum of fractions with integer denominators $c_p$, extract from these denominators pairwise coprime factors $\lambda_p$ that divide $D_bb_p$, and bound the $\lambda_p$ from below in terms of the common divisors of the numbers $p-1$.
+\Cref{sec:explicit} proves \cref{thm:explicit}, and \cref{sec:asymptotic} proves \cref{thm:asymptotic}.
+\Cref{sec:example} contains a numerical example of the cancellation and a remark on what the method does not give.
+All statements in \cref{sec:factors,sec:explicit,sec:asymptotic} are made under the standing assumptions $k\ge 8146$ and \eqref{eq:hyp}.
+
+\section{Factors of the denominator that survive cancellation}\label{sec:factors}
+
+\subsection{Pairwise coprime factors}\label{subsec:coprime}
+
+Put $s_p=p-1$ and $e_p=N/p$ for $p\in S$, and
+\begin{equation*}
+  c_p=\frac{e_p-1}{ps_p}.
+\end{equation*}
+
+\begin{lemma}\label{lem:cp}
+The numbers $c_p$ are positive integers, and
+\begin{equation}\label{eq:cp}
+  N-p=p^2s_pc_p,\qquad M/s_p=1+p^2c_p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $p\equiv1\pmod{s_p}$, the second condition in \eqref{eq:hyp} gives $s_p\mid e_p-1$.
+The first gives $p\mid e_p-1$.
+Consequently the numbers $c_p$ are positive integers, and \eqref{eq:cp} follows.
+\end{proof}
+
+\begin{lemma}\label{lem:reduction}
+For arbitrary integer weights,
+\begin{equation}\label{eq:integral}
+  Z_b-\sum_p\frac{b_p}{c_p}\in\mathbb Z.
+\end{equation}
+Consequently $D_b$ is the reduced denominator of $\sum_pb_p/c_p$, it divides the least common multiple of the $c_p$, and $\gcd(D_b,M/L)=1$.
+\end{lemma}
+
+\begin{proof}
+The integer $N^2(N-1)-p^2(p-1)$ is divisible by $N-p$.
+By the first identity in \eqref{eq:cp}, this gives \eqref{eq:integral}.
+Each $c_p$ is prime to $M/s_p$ by \eqref{eq:cp}, hence to $M/L$.
+By \eqref{eq:integral}, $D_b$ is the reduced denominator of $\sum_pb_p/c_p$.
+It divides the least common multiple of the $c_p$, which proves the coprimality assertion.
+\end{proof}
+
+Write $C_p=\lcm_{q\ne p}c_q$ and define
+\begin{equation}\label{eq:lambda}
+  \lambda_p=\frac{c_p}{\gcd(c_p,C_p)}.
+\end{equation}
+
+\begin{lemma}\label{lem:coprime}
+Let $\ell$ be a prime and let $p\in S$.
+A positive $\ell$-adic valuation of $\lambda_p$ occurs only if $c_p$ is the unique maximizer of the $\ell$-adic valuation among the integers $c_q$ with $q\in S$.
+The exponent is then the gap to the next largest valuation.
+In particular, the integers $\lambda_p$ are pairwise coprime.
+\end{lemma}
+
+\begin{proof}
+This follows from the definition \eqref{eq:lambda} by comparison of valuations.
+\end{proof}
+
+\begin{lemma}\label{lem:survive}
+For arbitrary integer weights and every $p\in S$, we have $\lambda_p\mid D_bb_p$.
+Consequently
+\begin{equation}\label{eq:product}
+  \prod_{p\in T}\frac{\lambda_p}{\gcd(\lambda_p,|b_p|)}\ \Bigm|\ D_b
+\end{equation}
+and
+\begin{equation}\label{eq:logsum}
+  \sum_{p\in T}\frac{\log\lambda_p}{p}\le H_b.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying \eqref{eq:integral} by $D_bC_p$ shows that $c_p\mid D_bC_pb_p$, since all the other fractions have become integral.
+Thus $\lambda_p\mid D_bb_p$.
+The divisibility \eqref{eq:product} follows, since the $\lambda_p$ are pairwise coprime by \cref{lem:coprime}.
+Taking logarithms, and using $1/p\le1/P$ on the surviving factors, gives \eqref{eq:logsum}.
+Indeed, the logarithms of the factors in \eqref{eq:product} sum to at most $\log D_b$, and the discarded gcd at $p$ contributes at most $\log|b_p|$.
+\end{proof}
+
+This argument counts the reduced denominator only once, even when the summands in \eqref{eq:integral} have opposite signs.
+
+\subsection{Common divisors of the numbers \texorpdfstring{$p-1$}{p-1}}\label{subsec:gcd}
+
+For distinct $p,q\in S$ put $g_{pq}=\gcd(s_p,s_q)$.
+
+\begin{lemma}\label{lem:gcd}
+For distinct $p,q\in S$,
+\begin{equation}\label{eq:gcd}
+  \gcd(c_p,c_q)\Bigm|\frac{|p-q|}{g_{pq}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The common divisor $\gcd(c_p,c_q)$ divides the difference
+\begin{equation*}
+  \frac M{s_p}-\frac M{s_q}
+  =\frac M{\lcm(s_p,s_q)}\,\frac{q-p}{g_{pq}}.
+\end{equation*}
+The first factor divides $M/s_p$, which is coprime to $c_p$.
+The assertion follows.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+For every $p\in S$,
+\begin{equation}\label{eq:lower}
+  \lambda_p\ge\frac{1-p/N}{ps_p}\prod_{q\ne p}\frac{g_{pq}}{|1-p/q|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The integer $\gcd(c_p,C_p)$ divides $\prod_{q\ne p}\gcd(c_p,c_q)$ by comparison of valuations.
+Substitution of this and \eqref{eq:gcd} into the definition \eqref{eq:lambda} of $\lambda_p$, using $e_p=\prod_{q\ne p}q$, gives \eqref{eq:lower}.
+\end{proof}
+
+In particular, all $k-1$ factors in the numerator of the product in \eqref{eq:lower} are at least two, regardless of the weights.
+
+\section{Proof of the explicit bounds}\label{sec:explicit}
+
+Write $p_1<p_2<\dots<p_k$ for the members of $S$ in increasing order.
+
+\begin{lemma}\label{lem:leading}
+The leading factor of \eqref{eq:lower} satisfies
+\begin{equation}\label{eq:leading}
+  \sum_p\frac{\log(ps_p)-\log(1-p/N)}p
+  \le2\sum_p\frac{\log p}p+\frac{2k}N<0.0065k.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use that $p/N\le1/2$.
+The ordered primes satisfy $p_j\ge2j+1$.
+Integrating the decreasing majorant for $\log x/x$ from $x=3$ gives
+\begin{equation*}
+  2\sum_p\frac{\log p}p\le\frac{2\log3}3+\tfrac12\log^2(2k+1).
+\end{equation*}
+Divided by $k$, this upper bound decreases for $k\ge 8146$, as differentiation shows.
+At the endpoint $\log(2k+1)<10$, and $N\ge3^k$ suffices for the remaining term.
+\end{proof}
+
+\begin{lemma}\label{lem:density}
+We have $p_j\ge5j/2$ for $1\le j\le k$.
+Consequently, for every $p\in S$ and every nonnegative decreasing integrable function $\phi$ on $(0,\infty)$,
+\begin{equation}\label{eq:riemann}
+  \sum_{q\in S}\phi(q/p)\le\frac{2p}5\int_0^\infty\phi(v)\,dv.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the primes $3$ and $5$ the bound $p_j\ge5j/2$ is immediate.
+If $7$ occurs then $3$ is absent, since by \eqref{eq:hyp} no member of $S$ can divide $q-1$ for another member $q$ of $S$.
+For $x\ge11$, counting the odd primes up to $x$ among $3$ and the integers $6i\pm1$ with $i\ge1$ gives at most $(x+2)/3\le2x/5$.
+The inequality \eqref{eq:riemann} follows by bounding each term by $\phi(5j/(2p))$ and using right-endpoint rectangles.
+\end{proof}
+
+For $a\ge0$ let $\phi_a$ be the positive part of $\log((1-v)/v)-a$ on $0<v<1$, extended by zero for $v\ge1$.
+
+\begin{lemma}\label{lem:integral}
+For every $a\ge0$,
+\begin{equation}\label{eq:integral-phi}
+  \int_0^\infty\phi_a(v)\,dv=\log(1+e^{-a}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This follows by integration up to $v=1/(1+e^a)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:explicit}]
+The coprimality assertion is contained in \cref{lem:reduction}.
+
+In \eqref{eq:lower} the loss $\log|1-p/q|$ is positive only at $q<p/2$, where it equals $\phi_0(q/p)$.
+By \eqref{eq:leading}, and by \eqref{eq:riemann} and \eqref{eq:integral-phi} for $\phi_0$, all positive losses, after weighting by $1/p$, are bounded by
+\begin{equation*}
+  k\bigl(0.0065+\tfrac25\log2\bigr)<0.285k.
+\end{equation*}
+Since $g_{pq}\ge2$, summing \eqref{eq:lower} logarithmically over $p\in T$ and using \eqref{eq:logsum} gives \eqref{eq:general}.
+
+If $D_b=1$ and all $|b_p|\le2^{k/10}$, rearrangement gives
+\begin{equation*}
+  \mu\le\frac{0.285}{(0.9-1/k)\log2}<0.46.
+\end{equation*}
+
+When $T=S$, we combine the two losses from each pair before discarding negative terms.
+For $q<p$ and $v=q/p$ their sum is
+\begin{equation*}
+  \frac1p\Bigl(\log\frac{1-v}{v}+\frac{\log(1-v)}v\Bigr)
+  \le\frac1p\Bigl(\log\frac{1-v}{v}-1\Bigr).
+\end{equation*}
+Applying \eqref{eq:riemann} to $\phi_1$ bounds the total loss, including \eqref{eq:leading}, by less than
+\begin{equation*}
+  k\bigl(0.0065+\tfrac25\log(1+e^{-1})\bigr)<0.1345k.
+\end{equation*}
+Finally, the contribution from $\log g_{pq}$ equals the pair sum in \eqref{eq:strict} plus $(k-1)(\log2)(m+1/N)$, by \eqref{eq:hyp}.
+Since $m\ge1$ and
+\begin{equation*}
+  (1-1/8146)\log2-0.1345>5/9,
+\end{equation*}
+the strict bound \eqref{eq:strict} follows.
+For the all-one weights we have $H_b=(\log D_{\mathbf1})/P$, and the pair sum in \eqref{eq:strict} is nonnegative because $g_{pq}\ge2$, so that $D_{\mathbf1}>\exp(5Pkm/9)$.
+
+The numerical comparisons follow, for instance, from
+\begin{equation*}
+  0.693<\log2<0.694,\qquad\log(1+e^{-1})<0.32,
+\end{equation*}
+using the exponential series.
+\end{proof}
+
+\section{Small prime factors and the asymptotic bound}\label{sec:asymptotic}
+
+The proof of \cref{thm:asymptotic} needs two finite inequalities.
+
+\begin{lemma}\label{lem:first}
+Let $h$ be the number of members of $S$ that are at most $k^2$.
+Then
+\begin{equation}\label{eq:finite}
+  (2h)^{2^h-1}\ge k/2,\qquad
+  \lambda_{p_j}\ge2^{k-2}k^{-2(j+1)}\quad(1\le j\le h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The members of $S$ larger than $k^2$ have reciprocal sum strictly below $1/k$, so $h>0$.
+Let $A_j=\prod_{i\le j}p_i$, with $A_0=1$.
+For $j<k$ the deficit $m-\sum_{i\le j}1/p_i$ is positive, since the omitted terms sum to more than $1/N$.
+Its denominator divides $A_j$, so it is at least $1/A_j$.
+
+The product $A_h$ is at least $k/2$.
+This is immediate if $h=k$, and otherwise follows from the deficit bound and the tail estimate.
+While $A_j<k/2$ and $j<h$, the terms from $j+1$ to $h$ have reciprocal sum greater than $1/(2A_j)$.
+Thus $p_{j+1}<2hA_j$, giving $A_{j+1}\le2hA_j^2$.
+Iteration up to the first crossing of $k/2$ gives $A_j\le(2h)^{2^j-1}$ at that crossing.
+This proves the first part of \eqref{eq:finite}.
+
+In \eqref{eq:lower} for $p=p_j$, each larger prime contributes a denominator factor less than one.
+Each smaller prime contributes a denominator factor less than $p_j$.
+Using $1-p_j/N>1/2$ and $g_{pq}\ge2$ gives
+\begin{equation*}
+  \lambda_{p_j}\ge2^{k-2}p_j^{-(j+1)}.
+\end{equation*}
+For $j\le h$ this implies the second part of \eqref{eq:finite}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:asymptotic}]
+Let $l=\min(h,\lfloor\log_2\log k\rfloor)$.
+Then $l\sim\log_2\log k$, since for any fixed $0<\epsilon<1$ the bound $h\le(1-\epsilon)\log_2\log k$ would give $2^h\log(2h)=o(\log k)$, contradicting \eqref{eq:finite}.
+Uniformly for $j\le l$,
+\begin{equation*}
+  \log\frac{\lambda_{p_j}}{\gcd(\lambda_{p_j},|b_{p_j}|)}
+  \ge(k-2)\log2-2(l+1)\log k-\max_p\log|b_p|.
+\end{equation*}
+The right side is $k\log2-o(k)$ under the hypotheses of \cref{thm:asymptotic}.
+Hence every displayed factor exceeds one eventually.
+Their product divides $D_b$ by \eqref{eq:product}, and the factors are pairwise coprime.
+Summing their logarithms and counting at least one prime per factor gives \eqref{eq:asymptotic}.
+\end{proof}
+
+\section{An example of cancellation and the remaining question}\label{sec:example}
+
+\begin{example}\label{ex:cancellation}
+The local estimate in \cref{sec:factors} can be checked on the integer
+\begin{equation*}
+  N=1419339691=7\cdot11\cdot19\cdot103\cdot9419,
+\end{equation*}
+at its two prime factors $p$ for which $N/p\equiv1\pmod p$.
+For every prime factor $p$ the number $p-1$ divides $N-1$, but the residues of $N/p$ modulo $p$, for the prime factors in increasing order, are $1,1,17,39,9404$.
+At $7$ and $11$ the integers $c_p$ are $4827686$ and $1173008$.
+Their gcd equals $2=(11-7)/\gcd(6,10)$.
+On these two terms the reduced denominator of
+\begin{equation*}
+  N^2(N-1)\Bigl(\frac1{N-7}+\frac u{N-11}\Bigr)
+\end{equation*}
+is $2831457149744$ for $u=1$ and $176966071859$ for $u=8$.
+Scaling the second term absorbs three factors of two, and addition cancels one more.
+This example fails three of the required congruences $N/p\equiv1\pmod p$ and illustrates only the local computation.
+\end{example}
+
+The estimates of this paper apply after all cancellations in a single rational number.
+To obtain a contradiction by this method, one would need an incompatible upper bound for that same denominator.
+No such upper bound is proved here, and the Agoh--Giuga conjecture remains open.
+
+\begin{thebibliography}{1}
+
+\bibitem{BBBG}
+D.~Borwein, J.~M. Borwein, P.~B. Borwein, and R.~Girgensohn,
+\emph{Giuga's conjecture on primality},
+Amer. Math. Monthly \textbf{103} (1996), no.~1, 40--50.
+
+\end{thebibliography}
+
+\end{document}

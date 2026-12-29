@@ -18,7 +18,7 @@ The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX
 |---|---|---|
 | [Rigidity of unit vectors](Rigidity.pdf) | Rank constraints under transitivity or specified column conditions. | [Markdown](Rigidity.md) · [Transitivity](../lean/STATEMENTS.md#transitive) · [Integer comparison](../lean/STATEMENTS.md#moments) |
 | [Mixed-radix shuffles](Shuffles.pdf) | Integral projection and overlap of digit spaces. | [Markdown](Shuffles.md) |
-| [Rational translations on products of prime digit sets](Translations.pdf) | Minimum squared error for specified symmetries and exact chains without the period constraint. | [Markdown](Translations.md) |
+| [Rational translations on products of prime digit sets](Translations.pdf) | Minimum squared error for specified symmetries and exact chains without the period constraint. | [LaTeX](Translations.tex) |
 | [Positive trace twists and a single reflection](Unitary.pdf) | Effect of a reflection on the norm criterion for a unitary action. | [Markdown](Unitary.md) |
 | [Denominators of cyclic Gram matrices](Windows.pdf) | Denominator constraints for orthonormal windows and a sufficient condition for full rank. | [LaTeX](Windows.tex) |
 
@@ -29,7 +29,7 @@ The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX
 | [Prime factor bounds](Count8146.pdf) | A composite solution has at least 8,146 distinct prime factors. Additional bounds concern large factors and pairs. | [Typst](Count8146.typ) · [Count](../lean/STATEMENTS.md#count8146) · [Pairs](../lean/STATEMENTS.md#pairs) · [Programs](../checks/README.md) |
 | [Near-integral sums of prime reciprocals](Counting.pdf) | Counting estimates with and without the shift conditions. | [Typst](Counting.typ) |
 | [Four-prime transition](FourPrime.pdf) | An alternative counting bound. | [Typst](FourPrime.typ) |
-| [Two divisibilities and a trace at zero and one](Pair-trace.pdf) | An estimate for the two-prime parameters. | [Typst](Pair-trace.typ) |
+| [Two divisibilities and a trace at zero and one](Pair-trace.pdf) | An estimate for the two-prime parameters. | [LaTeX](Pair-trace.tex) |
 | [A common-divisor bound](Common-divisor.pdf) | A refinement of the two-prime estimate. | [Typst](Common-divisor.typ) |
 | [Prime divisors at fixed gaps](Fixed-patterns.pdf) | Restrictions on triples, arithmetic progressions and fixed offsets. | [Typst](Fixed-patterns.typ) |
 | [Carmichael numbers satisfying almost all Giuga congruences](FewFailures.pdf) | **Conditional** construction assuming both analytic inputs (S) and (G). | [Typst](FewFailures.typ) |

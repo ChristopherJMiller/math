@@ -10,11 +10,12 @@ For every fixed strip width, consider positive odd starts in an interval of $Y$ 
 
 The same erasure estimate holds for a specified initial segment of the halving sequence. The proof combines the Subspace Theorem with an entropy inequality for maps into cyclic groups of order a power of two. It yields a power saving relative to large Cartesian products of sufficiently many blocks.
 
-The onset is ineffective. The unrestricted sub-square-root count at arbitrary fixed width remains open. ChatGPT generated the arguments and manuscript. Checks were internal.
+Lean 4.36.0 verifies Theorem 1 for both records by a direct additive argument. The onset is ineffective. The unrestricted sub-square-root count at arbitrary fixed width remains open. ChatGPT generated the arguments, manuscript and formalization. Checks were internal.
 
 ## Verification
 
-- No associated Lean proof.
+- **Lean** · Selected statements · [Reproduction](../../lean/README.md)
+- Compiled in Lean 4.36.0 · [Erasure](../../lean/STATEMENTS.md#erasure)
 
 ## Related work
 

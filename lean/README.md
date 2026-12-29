@@ -1,8 +1,10 @@
 # Lean proofs
 
-The 37 standalone files contain 77 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
+[M0031, Theorem 1](Erasure/README.md) has a separate Lean 4.36.0 project covering both Collatz records. The 37 standalone Lean 4.28.0 files contain 77 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
 
 ## Reproduction
+
+For M0031 use the [separate build instructions](Erasure/README.md#reproduction). The commands below apply to the standalone files.
 
 Use [elan](https://lean-lang.org/install/) with Lean 4.28.0 and [Mathlib at bb467361](https://github.com/leanprover-community/mathlib4/tree/bb4673611f3fc40318e250422015a5cf122c9ca4). From this directory, run
 
@@ -22,10 +24,11 @@ The files on Frobenius rows, reflection and heights compiled separately with the
 
 The two dimension inequalities for Collatz edit distance compiled against independently written statements. A second internal check replayed the bindings. The combined file here compiled again after changes to line wrapping. Both declarations reported only the three axioms above. The arithmetic estimates and the cited Subspace Theorem remain outside these bindings.
 
-The scope of each check is the proposition in `AgohLock`. A definition alone proves nothing. For example, the orbit criterion requires an orbit with the stated properties. Its existence for every candidate composite remains unresolved.
+The scope of each standalone check is the proposition in `AgohLock`. A definition alone proves nothing. For example, the orbit criterion requires an orbit with the stated properties. Its existence for every candidate composite remains unresolved.
 
 | File and subject | Checked bindings | Release check |
 |---|---|---|
+| [Erasure.lean](Erasure/Erasure.lean) · Both records in Theorem 1 of M0031 | [CollatzStatement.AllWidths](Erasure/ErasureProof.lean#L83) | Compiled in Lean 4.36.0 |
 | [OrbitCuts.lean](OrbitCuts.lean) · Dimension inequalities in Section 2 of the Collatz edit-distance paper | [`DimensionRecovery`](OrbitCuts.lean#L15), [`WeightedInequality`](OrbitCuts.lean#L34) | Compiled and replayed |
 | [Rows.lean](Rows.lean) · Divisibility of the number of exponents moved by multiplication by a prime, as in [Jets, Proposition 7.2](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf#page=9) | [`RowContact`](Rows.lean#L12), [`RowWeak`](Rows.lean#L16) | Compiled and replayed |
 | [Reflection.lean](Reflection.lean) · Sampled detection of failed cofactor congruences and existence of inverses | [`GridDetect`](Reflection.lean#L29), [`GridInverse`](Reflection.lean#L38) | Compiled |
@@ -75,3 +78,4 @@ The scope of each check is the proposition in `AgohLock`. A definition alone pro
 - [M0026 · Size and prime divisors of an Agoh–Giuga counterexample](../preprints/size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28/README.md) — Count8146, Largest, Second, Third, Fourth, Height, Pairs
 - [M0027 · Five large primes in the first remaining case of Agoh–Giuga](../preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/README.md) — Count8146, Largest, Second, Third, Fourth, Height
 - [M0028 · Edit distance between Collatz trajectories](../preprints/edit-distance-between-collatz-trajectories-2026-12-29/README.md) — OrbitCuts
+- [M0031 · Erasing a block of a bounded Collatz trajectory](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) — Erasure

@@ -1,6 +1,10 @@
 # Formal statement index
 
-Each row links the proposition in `AgohLock`, the proof used to establish it and the final theorem followed by its `#print axioms` command. See the [verification record](README.md#verification-record) for the status of each file.
+For the standalone files, each row links the proposition in `AgohLock`, the proof used to establish it and the final theorem followed by its `#print axioms` command. See the [verification record](README.md#verification-record) for the status of each file.
+
+## Erasure
+
+[M0031, Theorem 1](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/paper.pdf#page=1) has a separate [Lean 4.36.0 project](Erasure/README.md). The [statement CollatzStatement.AllWidths](Erasure/ErasureProof.lean#L51-L93) covers every fixed width, arbitrary laws and both records. The [final theorem collatz_erasure](Erasure/Erasure.lean#L11-L17) uses the [integer specialization](Erasure/ErasureProof.lean#L3757) of a compiled number-field Subspace Theorem. The [axiom reports and build record](Erasure/README.md#verification-record) cover this theorem. The paper's additional counting and recovery results are outside the formalization.
 
 ## OrbitCuts
 

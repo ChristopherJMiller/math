@@ -2,6 +2,8 @@
 
 ## 29 December 2026
 
+- Added the [Lean 4.36.0 proof](lean/Erasure/README.md) of [M0031](CONTENTS.md#m0031), Theorem 1, for both the digit and halving-count records. The original manuscript is unchanged.
+
 - Added [M0033](CONTENTS.md#m0033) on Gaussian selection, trace norm bounds and a sharper Fourier approximation estimate, with [finite checks](checks/README.md#gaussian-selection).
 
 - Added [M0032](CONTENTS.md#m0032) on Fourier approximation of functions with separated translates, with a Collatz application and [finite checks](checks/README.md#separated-translates).

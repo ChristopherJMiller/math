@@ -469,11 +469,12 @@ Preprint · December 29, 2026
 
 For every fixed strip width, consider positive odd starts in an interval of $Y$ consecutive integers whose halving counts satisfy the strip constraint through $\lceil\log_2 Y\rceil$ odd returns. Under any distribution on these starts, split the binary digits of the source offset into consecutive blocks of maximum length $o(\log Y)$. The sum of the conditional entropies of the individual blocks given their respective complements is $o(\log Y)$. The same erasure estimate holds for a specified initial segment of the halving sequence. The proof combines the Subspace Theorem with an entropy inequality for maps into cyclic groups of order a power of two. It yields a power saving relative to large Cartesian products of sufficiently many blocks.
 
-The onset is ineffective. The unrestricted sub-square-root count at arbitrary fixed width remains open. ChatGPT generated the arguments and manuscript. Checks were internal.
+Lean 4.36.0 verifies Theorem 1 for both records by a direct additive argument. The onset is ineffective. The unrestricted sub-square-root count at arbitrary fixed width remains open. ChatGPT generated the arguments, manuscript and formalization. Checks were internal.
 
 [M0031 record and build](preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) · [LaTeX](preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/build/main.tex) · Related [M0030](#m0030) · [M0029](#m0029)
 
-- No associated Lean proof.
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled in Lean 4.36.0 · [Erasure](lean/STATEMENTS.md#erasure)
 
 ## Harmonic analysis
 

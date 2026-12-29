@@ -24,6 +24,8 @@
 \hypersetup{pdftitle={Multiplicative rank of subset sums from the Giuga congruences},pdfauthor={}}
 \title[Multiplicative rank of subset sums]{Multiplicative rank of subset sums from the Giuga congruences}
 \date{December 28, 2026}
+\subjclass[2020]{Primary 11A41; Secondary 11A07, 11C20}
+\keywords{Giuga numbers, multiplicative independence, Cauchy determinants}
 \thanks{Generated primarily by Claude and ChatGPT.
 This manuscript has not undergone independent human peer review.}
 \begin{document}
@@ -31,6 +33,7 @@ This manuscript has not undergone independent human peer review.}
 Suppose an odd Giuga number has $k\ge128$ prime factors, no one dividing another minus one. For each nonempty subset of these primes, sum their cofactors and subtract one. Even after removing all prime powers supported on the original number and a common auxiliary integer of bounded size, the resulting integers have multiplicative rank greater than $(6/25)2^{\lfloor k/2\rfloor}$. The proof combines the valuations of a Cauchy determinant with a bound on partial products of the smallest primes.
 \end{abstract}
 \maketitle
+\markboth{\MakeUppercase{Multiplicative rank of subset sums}}{\MakeUppercase{Multiplicative rank of subset sums}}
 
 \section{A common set of removed primes}
 Write $N=\prod_{p\in S}p$ for a product of $k\ge128$ distinct odd primes. Assume
@@ -71,7 +74,7 @@ For $65\le h\le k$,
 \]
 \end{lemma}
 \begin{proof}
-First $\delta_{64}>1/16$. To see this, let $B$ consist of the members of $\{3,5,7\}$ among the first 64 primes. We may exclude $3,7$ occurring together. Complete $B$ to 64 primes by taking the smallest primes above $7$ avoiding $1$ modulo each member of $B$. This can only increase the reciprocal sum. Here are the final prime and the ceiling of one million times that sum, computed with rational arithmetic by \texttt{checks/giuga.py}.
+First $\delta_{64}>1/16$. To see this, let $B$ consist of the members of $\{3,5,7\}$ among the first 64 primes. We may exclude $3,7$ occurring together. Complete $B$ to 64 primes by taking the smallest primes above $7$ avoiding $1$ modulo each member of $B$. This can only increase the reciprocal sum. Here are the final prime and the ceiling of one million times that sum, computed with rational arithmetic by \href{https://github.com/muaddiberrant/math/blob/main/checks/giuga.py}{\texttt{checks/giuga.py}}.
 \[
 \begin{array}{c|rrrrrr}
  B&\varnothing&\{3\}&\{5\}&\{7\}&\{3,5\}&\{5,7\}\\ \hline

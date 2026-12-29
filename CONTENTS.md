@@ -1,0 +1,411 @@
+# Research catalogue
+
+[Archive](README.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md) · [Path index](MIGRATION.md)
+
+Titles open the published PDF. Each permanent identifier links to a record with build instructions and edition history. Dates refer to first publication here and revisions stated in the source.
+
+Lean labels describe the [recorded checks](lean/README.md) for individual statements. Finite calculations cover only the indicated cases. The Agoh–Giuga conjecture remains open.
+
+- [Logarithmic connections](#logarithmic-connections) (1)
+- [Cyclotomic rings and Frobenius](#cyclotomic-rings-and-frobenius) (2)
+- [Lattices and cyclic symmetry](#lattices-and-cyclic-symmetry) (4)
+- [Prime products and digit permutations](#prime-products-and-digit-permutations) (3)
+- [Counting by reciprocal sums](#counting-by-reciprocal-sums) (2)
+- [Square classes and multiplicative rank](#square-classes-and-multiplicative-rank) (3)
+- [Cyclotomic contact and trace](#cyclotomic-contact-and-trace) (5)
+- [Prime factors and divisibility](#prime-factors-and-divisibility) (4)
+- [Conditional constructions](#conditional-constructions) (1)
+- [Computational reports](#computational-reports) (2)
+
+## Logarithmic connections
+
+Curvature controls convergence and the growth of denominators.
+
+### M0001
+
+**[A curvature criterion for extremal denominators of logarithmic jets](preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+For an integral logarithmic connection with nilpotent residue of index $m\ge2$, a coefficient of the $m$th power of logarithmic $p$-curvature detects both the minimum radius $p^{-m/(p-1)}$ and maximal projector denominator growth. If the induced map is nilpotent of index $h$, the sharp radius gain is a factor $p^{1/(p(h+1))}$ in general and $p^{1/(ph)}$ for integral Jordan blocks all of size $m$.
+
+ChatGPT generated the arguments and manuscript. Review was internal.
+
+[M0001 record and build](preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/README.md) · [LaTeX](preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/build/main.tex) · Related [M0002](#m0002)
+
+- No associated Lean proof.
+
+## Cyclotomic rings and Frobenius
+
+Compare Smith exponents with the thickness required to lift Frobenius for common and independent multiplicities.
+
+### M0002
+
+**[Smith forms and Frobenius lifts for cyclotomic jets](preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026. Revised December 29, 2026 (second revision)
+
+For squarefree $N$, binomial minors determine the Smith forms of Chinese remainder maps for independently chosen powers of the cyclotomic factors of $X^N-1$. For common power $n$ and $p\mid N$, positive Smith exponents divided by $n$ converge in distribution to the uniform law on $[1-1/(p-1),1+1/(p-1)]$. The limiting Frobenius lift thickness ratio is its upper endpoint.
+
+Only Proposition 7.2 has Lean bindings. The Agoh–Giuga application assumes Frobenius order at most five. The zero-location discussion invokes the extended Riemann hypothesis.
+
+[M0002 record and build](preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/README.md) · [LaTeX](preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/build/main.tex) · Related [M0003](#m0003)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled and replayed · [Rows](lean/STATEMENTS.md#rows)
+- [Finite checks and commands](checks/README.md) · [jets.py](checks/jets.py)
+
+### M0003
+
+**[Frobenius lifting between unequal cyclotomic thickenings](preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+For two cyclotomic components of independent multiplicities at an odd prime, the lift threshold minus the base-$p$ logarithm of the additive exponent takes every integer value. Positive extremes grow logarithmically and negative extremes doubly logarithmically in magnitude. At most $p^{6p-3}$ substitutions suffice for odd $p$, independent of the multiplicities. Three quadratic tests suffice at two.
+
+[M0003 record and build](preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/README.md) · [LaTeX](preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/build/main.tex) · Related [M0002](#m0002)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [unequal_jets.py](checks/unequal_jets.py)
+
+## Lattices and cyclic symmetry
+
+Denominators, norm conditions and integral realizations constrain symmetries of rational configurations.
+
+### M0004
+
+**[Denominators of rational cyclic Gram matrices with long orthonormal windows](preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For a rational cyclic Gram matrix of rank below odd squarefree $N$, suppose every $h$ consecutive vectors are orthonormal. The length of the window imposes a parity constraint on clearing denominators. If $w=N-2h$ satisfies $0<w<N/2$ and $bw\tan(\pi w/N)<1$, the positive clearing denominator $b$ must be even.
+
+[M0004 record and build](preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/README.md) · [LaTeX](preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/build/main.tex) · Related [M0006](#m0006)
+
+- No associated Lean proof.
+
+### M0005
+
+**[Positive trace twists and a single reflection in cyclotomic unitary groups](preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For odd squarefree $d$ with at least two prime factors and odd prime $q\nmid d$, a totally positive trace twist gives a unitary action of order $q$ in dimension $q-1$ over $K=\mathbb Q(\zeta_d)$. Requiring the reflection $i\mapsto-i$ to conjugate the matrix to its inverse makes existence equivalent to $q$ being a norm from $K$ to its real subfield.
+
+[M0005 record and build](preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/README.md) · [LaTeX](preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/build/main.tex) · Related [M0007](#m0007)
+
+- No associated Lean proof.
+
+### M0006
+
+**[Rigidity of unit vectors in integral lattices of residue classes](preprints/rigidity-of-unit-vectors-in-integral-lattices-of-residue-classes-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For odd squarefree composite $N$ with signed cofactor congruences, the residue-class configuration has an integral realization of rank $1+\sum_{p\mid N}(p-1)$. In a positive integral lattice containing the configuration, transitive isometries and a unit pairing nontrivially with the vector sum force a standard orthogonal summand of rank $N$.
+
+[M0006 record and build](preprints/rigidity-of-unit-vectors-in-integral-lattices-of-residue-classes-2026-12-28/README.md) · [LaTeX](preprints/rigidity-of-unit-vectors-in-integral-lattices-of-residue-classes-2026-12-28/build/main.tex) · Related [M0007](#m0007)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled · [Transitive](lean/STATEMENTS.md#transitive), [Moments](lean/STATEMENTS.md#moments)
+
+### M0007
+
+**[Rational translations on products of prime digit sets](preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+Let $N$ be a product of at least three distinct odd primes satisfying the Giuga cofactor congruences, and fix a prime divisor $q$. The paper minimizes squared error between retained slices under rational period-$q$ isometries commuting with the complementary translations and their simultaneous negation, in rank below $N$. At minimum rank, dropping periodicity allows exact consecutive transitions with order $q(q-1)$ or $2q(q-1)$.
+
+[M0007 record and build](preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/README.md) · [LaTeX](preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/build/main.tex) · Related [M0005](#m0005)
+
+- No associated Lean proof.
+
+## Prime products and digit permutations
+
+Short products enter collision tests modulo shifted primes and questions of uniqueness over the integers.
+
+### M0008
+
+**[Short product collisions in normal sets of primes](preprints/short-product-collisions-in-normal-sets-of-primes-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+In a finite set of at least three odd primes with no member dividing another minus one, consider products of at most two distinct members other than $p$, including the empty product. The primes $p$ for which the residue modulo $p-1$ always determines the residue modulo $p$ have reciprocal sum below $1/2$.
+
+[M0008 record and build](preprints/short-product-collisions-in-normal-sets-of-primes-2026-12-28/README.md) · [LaTeX](preprints/short-product-collisions-in-normal-sets-of-primes-2026-12-28/build/main.tex) · Related [M0009](#m0009)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled · [Normal](lean/STATEMENTS.md#normal)
+
+### M0009
+
+**[Mixed-radix shuffles, integral projections and fixed-site tests](preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For squarefree composite $N$, a positive power of the matrix comparing residue and interval readings of mixed-radix digits is integral exactly when that power is idempotent. The matrix itself is integral exactly when $N/p\equiv1\pmod p$ for every prime divisor. The fixed-site comparison uses the companion bound on exceptional primes in normal sets.
+
+[M0009 record and build](preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/README.md) · [LaTeX](preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/build/main.tex) · Related [M0008](#m0008)
+
+- No associated Lean proof.
+
+### M0010
+
+**[Unique pair products of primes and Giuga numbers](preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+A product of two elements of the union of primes and Giuga numbers determines the unordered pair with multiplicity, even for factors sharing primes. Uniqueness fails for triples. For $t=ab$, the arithmetic derivative of $t$ reduced modulo $t$ to the interval $[1,t]$ equals $a+b$.
+
+[M0010 record and build](preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/README.md) · [LaTeX](preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/build/main.tex) · Related [M0008](#m0008)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [giuga.py](checks/giuga.py)
+
+## Counting by reciprocal sums
+
+Two estimates for near-integral reciprocal sums lead to a shared theorem under additional congruences.
+
+### M0011
+
+**[Counting integers with near-integral sums of prime reciprocals](preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026. Revised December 29, 2026
+
+Let $H(x,B)$ count integers $2\le n\le x$ whose sum of distinct prime-divisor reciprocals lies within $B/n$ of a positive integer. The estimate is uniform for $B\ge1$ and applies to both signs of the cofactor congruences. For some absolute $c>0$, $H(x,B)\ll B\sqrt{x}\exp(-c(\log x)^{1/3}(\log\log x)^{2/3})$.
+
+[M0011 record and build](preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/README.md) · [LaTeX](preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/build/main.tex) · Related [M0012](#m0012)
+
+- No associated Lean proof.
+
+### M0012
+
+**[An alternative bound using a four-prime transition](preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026. Revised December 29, 2026
+
+A cubic surface controls a transition between two runs of skipped primes when counting $2\le n\le x$ whose distinct prime-divisor reciprocals sum to within $B/n$ of a positive integer. With $r=\log\log x$, the count is at most $B\sqrt{x}\exp(-3r^2/(2\log 7)+O(r\log r))$ uniformly for $B\ge1$. The full-congruence theorem and proof are shared with the companion counting paper.
+
+[M0012 record and build](preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/README.md) · [LaTeX](preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/build/main.tex) · Related [M0011](#m0011)
+
+- No associated Lean proof.
+
+## Square classes and multiplicative rank
+
+Valuations and quadratic characters detect independence among sums of prime cofactors.
+
+### M0013
+
+**[Independent square classes in shifted sums of prime cofactors](preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026. Revised December 29, 2026
+
+For $N$ with $k$ distinct prime factors, the valuations of nonempty shifted sums $\sum_{p\in T}N/p-1$ outside $N(N-1)$ have exponential rank modulo two for large $k$ assuming a uniform linear height bound for rational points on quintic hyperelliptic curves. When $\log N=o(k^{3/2})$, an unconditional identity submatrix gives rank at least $\exp(c k\log k/(\log N)^{2/3})$ over every field for some $c>0$.
+
+Theorem 1.1 is conditional. Section 2 discusses the moving binary forms estimate as an alternative input.
+
+[M0013 record and build](preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/README.md) · [LaTeX](preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/build/main.tex) · Related [M0015](#m0015)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [parity.py](checks/parity.py)
+
+### M0014
+
+**[Multiplicative rank of subset sums from the Giuga congruences](preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For an odd Giuga number $N$ with $k\ge128$ prime factors, no one dividing another minus one, the shifted nonempty cofactor sums have multiplicative rank greater than $(6/25)2^{\lfloor k/2\rfloor}$. The bound survives deletion of all prime powers supported on $NM$ for any fixed integer $1\le M\le N^{2^{40}}$.
+
+[M0014 record and build](preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/README.md) · [LaTeX](preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/build/main.tex) · Related [M0013](#m0013)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [giuga.py](checks/giuga.py)
+
+### M0015
+
+**[Square classes from one and two prime divisors of a Giuga number](preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For a Giuga number with $t>0$ prime divisors congruent to three modulo four, singletons and pairs sharing a fixed prime give at least $\lfloor t/2\rfloor-1$ independent square classes outside the prime support. The construction uses at most $t$ integers and combines quadratic reciprocity with linear algebra over $\mathbb F_2$.
+
+[M0015 record and build](preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/README.md) · [LaTeX](preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/build/main.tex) · Related [M0013](#m0013)
+
+- No associated Lean proof.
+
+## Cyclotomic contact and trace
+
+These tests express prime-divisor conditions through interpolation, reflection, traces and denominators.
+
+### M0016
+
+**[Cyclotomic contact and a quadratic form for the Agoh–Giuga congruences](preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For $N\ge2$, cyclotomic contact of order $r$ is equivalent to $p^r(p-1)\mid N-p$ at every prime divisor. Order two gives the Agoh–Giuga congruences and order three gives primality. The implication from two to three remains open. The associated positive definite integral form represents one exactly at contact of order at least two, then by a single pair of opposite vectors.
+
+[M0016 record and build](preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/README.md) · [LaTeX](preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/build/main.tex) · Related [M0020](#m0020)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled · [Contact](lean/STATEMENTS.md#contact), [Rounded](lean/STATEMENTS.md#rounded)
+
+### M0017
+
+**[Reflection and cyclotomic contact for Giuga numbers](preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For squarefree $N$, the mean reflection defect of the Chinese remainder height has reduced denominator equal to the product of primes where the Giuga congruence fails. If the largest prime factor $q$ satisfies $q-1\mid N-1$, one equally spaced sample detects every failure.
+
+[M0017 record and build](preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/README.md) · [LaTeX](preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/build/main.tex) · Related [M0016](#m0016)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled · [Reflection](lean/STATEMENTS.md#reflection), [PairHeights](lean/STATEMENTS.md#pairheights)
+- [Finite checks and commands](checks/README.md) · [giuga.py](checks/giuga.py)
+
+### M0018
+
+**[Sharp trace inequalities for cyclotomic periods with prescribed local coefficients](preprints/sharp-trace-inequalities-for-cyclotomic-periods-with-prescribed-local-coefficients-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For odd squarefree composite $N$, prescribed local coefficients constrain traces in the compositum of the degree-$p$ subfields of $\mathbb Q(\zeta_{p^2})$ for $p\mid N$. At each attainable trace the mean-square minimizers form one Galois orbit. With additional scalar conditions, trace $N$ is attainable exactly when Giuga’s power-sum congruence holds.
+
+[M0018 record and build](preprints/sharp-trace-inequalities-for-cyclotomic-periods-with-prescribed-local-coefficients-2026-12-28/README.md) · [LaTeX](preprints/sharp-trace-inequalities-for-cyclotomic-periods-with-prescribed-local-coefficients-2026-12-28/build/main.tex) · Related [M0016](#m0016)
+
+- No associated Lean proof.
+
+### M0019
+
+**[Denominators of logarithmic derivatives at a product of primes](preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For a product $N$ of $k$ distinct odd primes satisfying the Agoh–Giuga conditions, let $f$ be monic with those simple roots. The reduced denominator of $N^2(N-1)f'(N)/f(N)$ has logarithm at least $(1-o(1))k\log\log k$. For $k\ge8146$ the denominator exceeds $\exp(5Pkm/9)$, where $P$ is the least prime factor and $m=\sum_{p\mid N}1/p-1/N$.
+
+[M0019 record and build](preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/README.md) · [LaTeX](preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/build/main.tex) · Related [M0020](#m0020)
+
+- No associated Lean proof.
+
+### M0020
+
+**[A nonintegral weighted residue under the Agoh–Giuga conditions](preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For a squarefree composite $N$ satisfying both Agoh–Giuga prime-divisor conditions, the specified weighted residue sum is integral at powers one and three but nonintegral at power $4k+1$, where $k$ counts prime factors. A stationary Laurent interpolant gives integral sums at every odd power but changes the third-power sum.
+
+[M0020 record and build](preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/README.md) · [LaTeX](preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/build/main.tex) · Related [M0016](#m0016)
+
+- No associated Lean proof.
+
+## Prime factors and divisibility
+
+Bounds on individual primes and pairs complement restrictions on fixed patterns of offsets.
+
+### M0021
+
+**[Prime factor bounds for the Agoh–Giuga conjecture](preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026. Revised December 29, 2026
+
+A composite solution $N$ of Giuga’s power-sum congruence requires at least 8,146 distinct prime factors, and its Carmichael exponent requires at least 375. For prime divisors $p<q$ the paper gives $(pq)^{27}<10^{13}N^{16}$ and the paper-only refinement $(pq)^{76}<10^{51}N^{45}$.
+
+The 8,146 bound also appears in [Lin, Theorem 1](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/7609002dd0505fc751a9494bf814c2c54ba03d9c/paper/README.md). The 375 bound has a separate C++ check.
+
+[M0021 record and build](preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/README.md) · [LaTeX](preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/build/main.tex) · Related [M0026](#m0026)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Prior compilation, hash matched · [Count8146](lean/STATEMENTS.md#count8146), [Largest](lean/STATEMENTS.md#largest), [Second](lean/STATEMENTS.md#second), [Third](lean/STATEMENTS.md#third), [Fourth](lean/STATEMENTS.md#fourth), [Height](lean/STATEMENTS.md#height)
+- Compiled · [Pairs](lean/STATEMENTS.md#pairs)
+- [Finite checks and commands](checks/README.md) · [factor_certificate.py](checks/factor_certificate.py), [tight/check.py](checks/tight/check.py), [tight/combined.py](checks/tight/combined.py), [support/high.cpp](checks/support/high.cpp)
+
+### M0022
+
+**[Two divisibilities and a trace at zero and one](preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026. Revised December 29, 2026
+
+For integers $2\le p<q$ and $t\ge1$ satisfying $p^2\mid1+t(q-1)(p+q)$ and $p-1\mid(q-1)(1+tq^2)$, traces over zero and one give $p\le(2t)^{C_\varepsilon}q^{3/4+\varepsilon}$ for every $\varepsilon>0$. For prime factors of an Agoh–Giuga counterexample $N$ with fixed $t=(N/q-1)/(q(q-1))$, this yields $pq=O_{t,\varepsilon}(N^{7/12+\varepsilon})$.
+
+[M0022 record and build](preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/README.md) · [LaTeX](preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/build/main.tex) · Related [M0023](#m0023)
+
+- No associated Lean proof.
+
+### M0023
+
+**[A common-divisor bound for two Agoh–Giuga congruences](preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+For prime divisors $p<q$ of a composite solution $N$ of Giuga’s power-sum congruence, fixing $t=(N/q-1)/(q(q-1))$ gives $p\le q^{3/4+o(1)}$. The exponent improves as $\log\gcd(p-1,q-1)/\log p$ moves away from $1/3$.
+
+[M0023 record and build](preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/README.md) · [LaTeX](preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/build/main.tex) · Related [M0022](#m0022)
+
+- No associated Lean proof.
+
+### M0024
+
+**[Prime divisors at fixed gaps in Giuga's congruence](preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026
+
+If $k$ prime divisors of a composite solution $N$ of Giuga’s power-sum congruence have fixed offsets from the smallest of them, $p$, then $N\gg p^{3k}$ for every triple, every arithmetic progression and almost all patterns of fixed length. Among even offset patterns starting at zero and ending at most at $H$, at most $H^{k-2+o(1)}$ can fail the bound.
+
+[M0024 record and build](preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/README.md) · [LaTeX](preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/build/main.tex) · Related [M0021](#m0021)
+
+- No associated Lean proof.
+
+## Conditional constructions
+
+Relaxing a fraction of the congruences allows a conditional approach to constructing near misses.
+
+### M0025
+
+**[Carmichael numbers satisfying almost all Giuga congruences](preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/paper.pdf)**
+
+Preprint · December 28, 2026. Revised December 29, 2026
+
+Assuming (S) on primes with smooth predecessor and (G) on uniform square-root cancellation after the main term in prime character sums, the construction sketch allows between one and $\varepsilon k$ failed Giuga congruences for Carmichael numbers with $k$ prime factors tending to infinity. For fixed integer $m\ge1$, real $A\ge1$ and $0<\varepsilon<1$, the target reciprocal sum $\mu$ satisfies $1/N<\mu-m<k^{-A}$. Neither analytic input is proved.
+
+[M0025 record and build](preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/README.md) · [LaTeX](preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/build/main.tex) · Related [M0017](#m0017)
+
+- No associated Lean proof.
+
+## Computational reports
+
+The stronger numerical bounds depend on missing interpolation and coverage witnesses.
+
+### M0026
+
+**[Size and prime divisors of an Agoh–Giuga counterexample](preprints/size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28/paper.pdf)**
+
+Computational report · December 28, 2026. Revised December 29, 2026
+
+Combining companion factor bounds with finite computations, the report gives $N>2\cdot10^{67550}$ for a composite Agoh–Giuga solution and $N>10^{93000}$ below 8,154 prime factors. Full interpolation and coverage witnesses are missing. The Lean height result gives only $N>10^{90200}$ under the hypothesis of fewer than 8,154 prime factors. Independent replication of the full report remains pending.
+
+[M0026 record and build](preprints/size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28/README.md) · [LaTeX](preprints/size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28/build/main.tex) · Related [M0021](#m0021)
+
+- **Lean** · Earlier inputs only · [Reproduction](lean/README.md)
+- Prior compilation, hash matched · [Count8146](lean/STATEMENTS.md#count8146), [Largest](lean/STATEMENTS.md#largest), [Second](lean/STATEMENTS.md#second), [Third](lean/STATEMENTS.md#third), [Fourth](lean/STATEMENTS.md#fourth), [Height](lean/STATEMENTS.md#height)
+- Compiled · [Pairs](lean/STATEMENTS.md#pairs)
+- Full certificate unavailable.
+
+### M0027
+
+**[Five large primes in the first remaining case of Agoh–Giuga](preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/paper.pdf)**
+
+Computational report · December 28, 2026
+
+For a composite Agoh–Giuga solution with exactly 8,146 prime factors, this computational report gives a minimum of 93,108 decimal digits and a fifth largest prime exceeding $10^{71.05}$. Full interpolation and coverage witnesses are missing. The reported separation between distinct such solutions exceeds $10^{91751}$. Independent replication remains pending.
+
+The stronger size input comes from the companion computational report.
+
+[M0027 record and build](preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/README.md) · [LaTeX](preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/build/main.tex) · Related [M0026](#m0026)
+
+- **Lean** · Earlier inputs only · [Reproduction](lean/README.md)
+- Prior compilation, hash matched · [Count8146](lean/STATEMENTS.md#count8146), [Largest](lean/STATEMENTS.md#largest), [Second](lean/STATEMENTS.md#second), [Third](lean/STATEMENTS.md#third), [Fourth](lean/STATEMENTS.md#fourth), [Height](lean/STATEMENTS.md#height)
+- Full certificate unavailable.

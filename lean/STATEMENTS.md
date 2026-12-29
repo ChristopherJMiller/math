@@ -4,7 +4,7 @@ Each row links the proposition in `AgohLock`, the proof used to establish it and
 
 ## Rows
 
-[Proposition 7.2 of Jets](../preprints/Jets.pdf#page=9) tests each prime divisor of the same integer using the exponents modulo that integer minus one. These bindings cover the finite permutation criterion. The unequal-thickness discrepancy bounds have separate mathematical proofs.
+[Proposition 7.2 of Jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf#page=9) tests each prime divisor of the same integer using the exponents modulo that integer minus one. These bindings cover the finite permutation criterion. The unequal-thickness discrepancy bounds have separate mathematical proofs.
 
 | Statement | Proof | Binding |
 |---|---|---|

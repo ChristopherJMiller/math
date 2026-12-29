@@ -23,7 +23,7 @@ The scope of each check is the proposition in `AgohLock`. A definition alone pro
 
 | File and subject | Checked bindings | Release check |
 |---|---|---|
-| [Rows.lean](Rows.lean) · Divisibility of the number of exponents moved by multiplication by a prime, as in [Jets, Proposition 7.2](../preprints/Jets.pdf#page=9) | [`RowContact`](Rows.lean#L12), [`RowWeak`](Rows.lean#L16) | Compiled and replayed |
+| [Rows.lean](Rows.lean) · Divisibility of the number of exponents moved by multiplication by a prime, as in [Jets, Proposition 7.2](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf#page=9) | [`RowContact`](Rows.lean#L12), [`RowWeak`](Rows.lean#L16) | Compiled and replayed |
 | [Reflection.lean](Reflection.lean) · Sampled detection of failed cofactor congruences and existence of inverses | [`GridDetect`](Reflection.lean#L29), [`GridInverse`](Reflection.lean#L38) | Compiled |
 | [PairHeights.lean](PairHeights.lean) · Heights at two specified arguments and their predecessors | [`PairHeights`](PairHeights.lean#L20) | Compiled |
 | [Normal.lean](Normal.lean) · Short products and the exceptional reciprocal sum | [`NormalCount`](Normal.lean#L25), [`NormalTail`](Normal.lean#L59), [`NormalMass`](Normal.lean#L69) | Compiled |
@@ -59,3 +59,14 @@ The scope of each check is the proposition in `AgohLock`. A definition alone pro
 | [Winding.lean](Winding.lean) · Odd winding obstruction | [`OddWindingGap`](Winding.lean#L7) | Compiled |
 | [Dual.lean](Dual.lean) · Binary dual detection | [`DualDetection`](Dual.lean#L6) | Compiled |
 | [GapSum.lean](GapSum.lean) · Correlation sum identity | [`GapSum`](GapSum.lean#L6) | Compiled |
+
+## Manuscript records
+
+- [M0002 · Smith forms and Frobenius lifts for cyclotomic jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/README.md) — Rows
+- [M0006 · Rigidity of unit vectors in integral lattices of residue classes](../preprints/rigidity-of-unit-vectors-in-integral-lattices-of-residue-classes-2026-12-28/README.md) — Transitive, Moments
+- [M0008 · Short product collisions in normal sets of primes](../preprints/short-product-collisions-in-normal-sets-of-primes-2026-12-28/README.md) — Normal
+- [M0016 · Cyclotomic contact and a quadratic form for the Agoh–Giuga congruences](../preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/README.md) — Contact, Rounded
+- [M0017 · Reflection and cyclotomic contact for Giuga numbers](../preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/README.md) — Reflection, PairHeights
+- [M0021 · Prime factor bounds for the Agoh–Giuga conjecture](../preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/README.md) — Count8146, Largest, Second, Third, Fourth, Height, Pairs
+- [M0026 · Size and prime divisors of an Agoh–Giuga counterexample](../preprints/size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28/README.md) — Count8146, Largest, Second, Third, Fourth, Height, Pairs
+- [M0027 · Five large primes in the first remaining case of Agoh–Giuga](../preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/README.md) — Count8146, Largest, Second, Third, Fourth, Height

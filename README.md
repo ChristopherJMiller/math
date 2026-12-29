@@ -1,16 +1,26 @@
 # Number theory
 
-Manuscripts, Lean 4 proofs and numerical checks on prime products, congruences, the Agoh–Giuga conjecture and $p$-adic differential equations. The conjecture remains open.
+[Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-Claude and ChatGPT generated most of the mathematical arguments, manuscripts and code. The repository owner maintains the archive. The manuscripts have not undergone independent human peer review. No claim of priority is made.
+This archive collects 25 preprints and two computational reports on arithmetic, cyclotomic rings, lattices and $p$-adic differential equations. The Agoh–Giuga conjecture remains open.
 
-| Collection | Contents |
+## Reading paths
+
+| Subject | Starting points |
 |---|---|
-| [Manuscripts](preprints/README.md) | 25 preprints and 2 computational reports, each with a PDF and a standalone LaTeX source |
-| [Formal statements](lean/STATEMENTS.md) | 75 statement–proof pairs in 36 Lean files |
-| [Lean verification](lean/README.md) | Pinned toolchain, reproduction commands and compilation records |
-| [Numerical checks](checks/README.md) | Python and C++ checks for cyclotomic jets, factor bounds, products, carries and rank estimates |
+| Local arithmetic | [Curvature and convergence](CONTENTS.md#m0001) · [Smith forms and Frobenius lifting](CONTENTS.md#m0002) · [Unequal multiplicities](CONTENTS.md#m0003) |
+| Lattices and symmetry | [Cyclic Gram matrices](CONTENTS.md#m0004) · [Reflections in unitary groups](CONTENTS.md#m0005) · [Rigidity of unit vectors](CONTENTS.md#m0006) |
+| Multiplicative structure | [Short product collisions](CONTENTS.md#m0008) · [Uniqueness of pair products](CONTENTS.md#m0010) · [Square classes and rank](CONTENTS.md#square-classes-and-multiplicative-rank) |
+| Counting | [Near-integral reciprocal sums](CONTENTS.md#m0011) · [A four-prime argument](CONTENTS.md#m0012) |
+| Agoh–Giuga | [Contact of orders two and three](CONTENTS.md#m0016) · [The 8,146-factor bound](CONTENTS.md#m0021) · [Conditional constructions](CONTENTS.md#m0025) |
 
-Lean verification covers the listed propositions. The [manuscript catalogue](preprints/README.md) identifies conditional results and missing computational witnesses.
+## Evidence and scope
 
-[Revision history](HISTORY.md) · [SHA-256 checksums](SHA256SUMS)
+The [catalogue](CONTENTS.md) gives hypotheses, results and source links by research family. Each manuscript has a permanent identifier and a record of its editions.
+
+- [Formal statements](lean/STATEMENTS.md) pair 75 propositions with proofs in 36 Lean files. The [verification record](lean/README.md) distinguishes compilation from comparisons with previously compiled sources. Coverage is limited to the listed statements.
+- [Finite calculations](checks/README.md) include exact examples and numerical certificates. The two [computational reports](CONTENTS.md#computational-reports) lack the full witnesses needed for independent reproduction.
+
+Claude and ChatGPT generated most of the mathematical arguments, manuscripts and code. Individual manuscripts give specific credits. The repository owner maintains the archive under a pseudonym. The manuscripts have not undergone independent human peer review. No claim of priority is made.
+
+[Publication and citation](PUBLICATION.md) · [Earlier filenames](MIGRATION.md) · [SHA-256 checksums](SHA256SUMS)

@@ -1,70 +1,89 @@
 # Manuscripts
 
-The titles link to PDFs. Each LaTeX link opens the complete source for that PDF. The [formal index](../lean/STATEMENTS.md) gives the exact hypotheses and proofs of selected statements. The [numerical checks](../checks/README.md) cover selected factor bounds and finite calculations for the manuscripts.
+[Full catalogue with abstracts](../CONTENTS.md) · [Earlier filenames](../MIGRATION.md)
 
-## Congruences and prime products
+<a name="p-adic-differential-equations"></a>
 
-| Manuscript | Result | Source and checks |
-|---|---|---|
-| [Smith forms and Frobenius lifts for cyclotomic jets](Jets.pdf) | For squarefree $N$, the limiting distribution of the positive Smith exponents determines the asymptotic thickness needed to lift Frobenius. Section 8 gives a tangent bundle interpretation, a perfect pairing and a cyclotomic zeta factorization on the free lattice. | [LaTeX](Jets.tex) · [Checks](../checks/jets.py) · [Lean, Proposition 7.2](../lean/STATEMENTS.md#rows) |
-| [Frobenius lifting between unequal cyclotomic thickenings](UnequalJets.pdf) | At each odd prime the signed difference between the lift threshold and the logarithm of the additive exponent takes every integer value. Its positive extremes grow logarithmically and its negative extremes doubly logarithmically. | [LaTeX](UnequalJets.tex) · [Checks](../checks/unequal_jets.py) |
-| [Unique pair products of primes and Giuga numbers](Products.pdf) | The arithmetic derivative of a pair product recovers the sum of the factors. Uniqueness fails for triples. | [LaTeX](Products.tex) · [Examples](../checks/giuga.py) |
-| [Reflection and cyclotomic contact for Giuga numbers](Carries.pdf) | A reflection test detects failed congruences under the largest shift. For Giuga numbers the first nonzero coefficient of each branch at a root of odd order generates an explicit field. | [LaTeX](Carries.tex) · [Reflection](../lean/STATEMENTS.md#reflection) · [Heights](../lean/STATEMENTS.md#pairheights) · [Examples](../checks/giuga.py) |
-| [Independent square classes in shifted sums of prime cofactors](Parity.pdf) | For $k$ distinct prime divisors, exponential rank modulo two **assuming a uniform quintic height bound**. Section 2 also derives the height input conditionally from the moving binary forms estimate. An unconditional identity submatrix when $\log N=o(k^{3/2})$ gives a rank bound over every field. | [LaTeX](Parity.tex) · [Checks](../checks/parity.py) |
-| [Multiplicative rank of subset sums from the Giuga congruences](Rank.pdf) | For an odd Giuga number with $k\ge128$ prime factors forming a normal set, the rank exceeds $(6/25)2^{\lfloor k/2\rfloor}$ even after removing the specified primes. | [LaTeX](Rank.tex) · [Prefix calculation](../checks/giuga.py) |
-| [Square classes from one and two prime divisors of a Giuga number](SquareClasses.pdf) | For $t>0$ prime factors congruent to three modulo four, singletons and pairs with one fixed prime give at least $\lfloor t/2\rfloor-1$ independent square classes outside the support. | [LaTeX](SquareClasses.tex) |
-| [Short product collisions](Normal.pdf) | In a normal set of at least three odd primes, the exceptional primes have reciprocal sum below $1/2$. | [LaTeX](Normal.tex) · [Lean](../lean/STATEMENTS.md#normal) |
-| [Cyclotomic contact and a quadratic form](Contact.pdf) | Order two characterizes the Agoh–Giuga congruences. Order three characterizes primality. The implication from two to three remains open. | [LaTeX](Contact.tex) · [Contact](../lean/STATEMENTS.md#contact) · [Form](../lean/STATEMENTS.md#rounded) |
-| [Logarithmic derivatives at a product of primes](Derivative.pdf) | Lower bounds for reduced denominators of weighted sums. | [LaTeX](Derivative.tex) |
-| [Trace inequalities for cyclotomic periods](Periods.pdf) | Minimum mean square for simultaneous local coefficients in one field. | [LaTeX](Periods.tex) |
-| [A nonintegral weighted residue](Residues.pdf) | Nonintegrality of a specified weighted sum and comparison with Laurent interpolation. | [LaTeX](Residues.tex) |
+## Logarithmic connections
 
-## $p$-adic differential equations
+[M0001](../preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/README.md) · [A curvature criterion for extremal denominators of logarithmic jets](../preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/paper.pdf)
 
-| Manuscript | Result | Source |
-|---|---|---|
-| [A curvature criterion for extremal denominators of logarithmic jets](Curvature.pdf) | For integral logarithmic connections with nilpotent residue of index at least two, a coefficient of a power of $p$-curvature detects the smallest possible convergence radius and the fastest growth of projector denominators. Two sharp bounds describe the improvement when the induced map is nilpotent. | [LaTeX](Curvature.tex) |
+<a name="congruences-and-prime-products"></a>
 
-## Lattices and symmetries
+## Cyclotomic rings and Frobenius
 
-| Manuscript | Result | Source and checks |
-|---|---|---|
-| [Rigidity of unit vectors](Rigidity.pdf) | Rank constraints under transitivity or specified column conditions. | [LaTeX](Rigidity.tex) · [Transitivity](../lean/STATEMENTS.md#transitive) · [Integer comparison](../lean/STATEMENTS.md#moments) |
-| [Mixed-radix shuffles](Shuffles.pdf) | Integral projection and overlap of digit spaces. | [LaTeX](Shuffles.tex) |
-| [Rational translations on products of prime digit sets](Translations.pdf) | Minimum squared error for specified symmetries and exact chains without the period constraint. | [LaTeX](Translations.tex) |
-| [Positive trace twists and a single reflection](Unitary.pdf) | Effect of a reflection on the norm criterion for a unitary action. | [LaTeX](Unitary.tex) |
-| [Denominators of cyclic Gram matrices](Windows.pdf) | Denominator constraints for orthonormal windows and a sufficient condition for full rank. | [LaTeX](Windows.tex) |
+[M0002](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/README.md) · [Smith forms and Frobenius lifts for cyclotomic jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf)
 
-## Prime factors and counting
+[M0003](../preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/README.md) · [Frobenius lifting between unequal cyclotomic thickenings](../preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/paper.pdf)
 
-| Manuscript | Result | Source and checks |
-|---|---|---|
-| [Prime factor bounds](Count8146.pdf) | The 8,146-factor bound also appears in [Lin, Theorem 1](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/7609002dd0505fc751a9494bf814c2c54ba03d9c/paper/README.md). Further results concern the Carmichael exponent, four large primes and pair products. | [LaTeX](Count8146.tex) · [Count](../lean/STATEMENTS.md#count8146) · [Pairs](../lean/STATEMENTS.md#pairs) · [Programs](../checks/README.md) |
-| [Near-integral sums of prime reciprocals](Counting.pdf) | Counting estimates with and without the shift conditions. | [LaTeX](Counting.tex) |
-| [Four-prime transition](FourPrime.pdf) | An alternative method for the reciprocal-sum estimate. The full-congruence theorem and proof are shared with [Counting](Counting.pdf). | [LaTeX](FourPrime.tex) |
-| [Two divisibilities and a trace at zero and one](Pair-trace.pdf) | The two-fiber argument for the pair estimate, refined in [A common-divisor bound](Common-divisor.pdf). | [LaTeX](Pair-trace.tex) |
-| [A common-divisor bound](Common-divisor.pdf) | A refinement of the two-prime estimate. | [LaTeX](Common-divisor.tex) |
-| [Prime divisors at fixed gaps](Fixed-patterns.pdf) | Restrictions on triples, arithmetic progressions and fixed offsets. | [LaTeX](Fixed-patterns.tex) |
-| [Carmichael numbers satisfying almost all Giuga congruences](FewFailures.pdf) | **Conditional** construction sketch assuming both analytic inputs (S) and (G). | [LaTeX](FewFailures.tex) |
+<a name="lattices-and-symmetries"></a>
+
+## Lattices and cyclic symmetry
+
+[M0004](../preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/README.md) · [Denominators of rational cyclic Gram matrices with long orthonormal windows](../preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/paper.pdf)
+
+[M0005](../preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/README.md) · [Positive trace twists and a single reflection in cyclotomic unitary groups](../preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/paper.pdf)
+
+[M0006](../preprints/rigidity-of-unit-vectors-in-integral-lattices-of-residue-classes-2026-12-28/README.md) · [Rigidity of unit vectors in integral lattices of residue classes](../preprints/rigidity-of-unit-vectors-in-integral-lattices-of-residue-classes-2026-12-28/paper.pdf)
+
+[M0007](../preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/README.md) · [Rational translations on products of prime digit sets](../preprints/rational-translations-on-products-of-prime-digit-sets-2026-12-28/paper.pdf)
+
+## Prime products and digit permutations
+
+[M0008](../preprints/short-product-collisions-in-normal-sets-of-primes-2026-12-28/README.md) · [Short product collisions in normal sets of primes](../preprints/short-product-collisions-in-normal-sets-of-primes-2026-12-28/paper.pdf)
+
+[M0009](../preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/README.md) · [Mixed-radix shuffles, integral projections and fixed-site tests](../preprints/mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28/paper.pdf)
+
+[M0010](../preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/README.md) · [Unique pair products of primes and Giuga numbers](../preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/paper.pdf)
+
+## Counting by reciprocal sums
+
+[M0011](../preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/README.md) · [Counting integers with near-integral sums of prime reciprocals](../preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/paper.pdf)
+
+[M0012](../preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/README.md) · [An alternative bound using a four-prime transition](../preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/paper.pdf)
+
+## Square classes and multiplicative rank
+
+[M0013](../preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/README.md) · [Independent square classes in shifted sums of prime cofactors](../preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/paper.pdf)
+
+[M0014](../preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/README.md) · [Multiplicative rank of subset sums from the Giuga congruences](../preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/paper.pdf)
+
+[M0015](../preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/README.md) · [Square classes from one and two prime divisors of a Giuga number](../preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/paper.pdf)
+
+## Cyclotomic contact and trace
+
+[M0016](../preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/README.md) · [Cyclotomic contact and a quadratic form for the Agoh–Giuga congruences](../preprints/cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28/paper.pdf)
+
+[M0017](../preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/README.md) · [Reflection and cyclotomic contact for Giuga numbers](../preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/paper.pdf)
+
+[M0018](../preprints/sharp-trace-inequalities-for-cyclotomic-periods-with-prescribed-local-coefficients-2026-12-28/README.md) · [Sharp trace inequalities for cyclotomic periods with prescribed local coefficients](../preprints/sharp-trace-inequalities-for-cyclotomic-periods-with-prescribed-local-coefficients-2026-12-28/paper.pdf)
+
+[M0019](../preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/README.md) · [Denominators of logarithmic derivatives at a product of primes](../preprints/denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28/paper.pdf)
+
+[M0020](../preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/README.md) · [A nonintegral weighted residue under the Agoh–Giuga conditions](../preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/paper.pdf)
+
+<a name="prime-factors-and-counting"></a>
+
+## Prime factors and divisibility
+
+[M0021](../preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/README.md) · [Prime factor bounds for the Agoh–Giuga conjecture](../preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/paper.pdf)
+
+[M0022](../preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/README.md) · [Two divisibilities and a trace at zero and one](../preprints/two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28/paper.pdf)
+
+[M0023](../preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/README.md) · [A common-divisor bound for two Agoh–Giuga congruences](../preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/paper.pdf)
+
+[M0024](../preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/README.md) · [Prime divisors at fixed gaps in Giuga's congruence](../preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/paper.pdf)
+
+## Conditional constructions
+
+[M0025](../preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/README.md) · [Carmichael numbers satisfying almost all Giuga congruences](../preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/paper.pdf)
 
 ## Computational reports
 
-The full interpolation and coverage witnesses are absent from the archive. The [Lean height bound](../lean/STATEMENTS.md#height) has a prime-count hypothesis. Independent replication of the full reports remains pending.
+[M0026](../preprints/size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28/README.md) · [Size and prime divisors of an Agoh–Giuga counterexample](../preprints/size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28/paper.pdf)
 
-| Report | Source |
-|---|---|
-| [Size and prime divisors of an Agoh–Giuga counterexample](Size.pdf) | [LaTeX](Size.tex) |
-| [Five large primes in the first remaining case of Agoh–Giuga](Fifth.pdf) | [LaTeX](Fifth.tex) |
+[M0027](../preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/README.md) · [Five large primes in the first remaining case of Agoh–Giuga](../preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/paper.pdf)
 
 ## Building the preprints
 
-Each source is a standalone AMS `amsart` document with Latin Modern fonts. The diagrams in [Fifth.tex](Fifth.tex) and [UnequalJets.tex](UnequalJets.tex) use TikZ. All references and figures are included in the corresponding source file.
-
-With TeX Live and `latexmk` installed, run the following from this directory for one manuscript or for the full collection.
-
-```sh
-latexmk -pdf -halt-on-error Normal.tex
-latexmk -pdf -halt-on-error *.tex
-```
-
-The Markdown and Typst manuscripts and the earlier SVG figure are retained for comparison. The LaTeX builds have no dependencies on those files.
+From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

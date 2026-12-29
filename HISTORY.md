@@ -2,6 +2,8 @@
 
 ## 29 December 2026
 
+- Introduced permanent identifiers M0001–M0027, [subject catalogue](CONTENTS.md), [manuscript records](preprints/README.md) and [publication conventions](PUBLICATION.md). The [path map](MIGRATION.md) lists the original and canonical copies. Manuscript texts, PDFs, Lean proofs and numerical methods are unchanged.
+
 - Added [A curvature criterion for extremal denominators of logarithmic jets](preprints/Curvature.pdf) and its [LaTeX source](preprints/Curvature.tex). The examples distinguish Jordan blocks of equal size over $\mathbb{Z}_p$ from blocks that have equal size only over $\mathbb{Q}_p$. The paper is self-contained and has no accompanying Lean formalization.
 
 - Added [Frobenius lifting between unequal cyclotomic thickenings](preprints/UnequalJets.pdf), its [source](preprints/UnequalJets.tex) and [finite checks](checks/unequal_jets.py). The companion to [Jets](preprints/Jets.pdf) treats independent multiplicities, the two rates of growth of the signed discrepancy at odd primes, finite lift tests and the detection of failed congruences by marked ideals.

@@ -1,0 +1,271 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Short product collisions in normal sets of primes},pdfauthor={}}
+
+\title[Short product collisions]{Short product collisions in normal sets of primes}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11A07; Secondary 11A41, 11B75}
+\keywords{normal sets of primes, congruences, products of primes, Golomb primes, Agoh--Giuga conjecture}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+
+\begin{document}
+
+\begin{abstract}
+A set of odd primes is normal if no member divides another member minus one.
+For a finite normal set of at least three primes, we compare the residues of short products of the other members modulo $p-1$ and modulo $p$.
+We show that the primes $p$ at which the first residue always determines the second have reciprocal sum less than one half.
+The proof counts products below $p(p-1)$, which gives a quadratic restriction on the positions of these primes.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Short product collisions}}{\MakeUppercase{Short product collisions}}
+
+\section{Introduction}\label{sec:intro}
+
+A set $S$ of odd primes is called \emph{normal} if no member of $S$ divides another member minus one.
+Fix $p\in S$ and consider products of at most two distinct members of $S\setminus\{p\}$.
+We ask when the residue of such a product modulo $p-1$ determines its residue modulo~$p$.
+
+\begin{definition}\label{def:exceptional}
+Let $S$ be a finite normal set of odd primes.
+A prime $p\in S$ is \emph{exceptional} if any two products $A$ and $B$ of at most two distinct members of $S\setminus\{p\}$, including the empty product, satisfy
+\begin{equation}\label{eq:implication}
+  A\equiv B\pmod{p-1}\quad\Longrightarrow\quad A\equiv B\pmod p.
+\end{equation}
+If $p$ is not exceptional, a pair $(A,B)$ for which \eqref{eq:implication} fails is called a \emph{collision} at~$p$.
+\end{definition}
+
+Every member of $S\setminus\{p\}$ is a unit modulo both $p-1$ and~$p$.
+Common factors of $A$ and $B$ may therefore be cancelled, so whenever there is a collision at $p$ there is one in which $A$ and $B$ are coprime.
+
+\begin{example}\label{ex:collision}
+In the normal set $\{3,5,17,23\}$ take $p=5$.
+The products $17$ and $3\cdot 23=69$ agree modulo $4$ and disagree modulo $5$, so they form a collision at~$5$.
+By contrast, in $\{5,19,59\}$ both other primes are congruent to $-1$ modulo $20$, and $5$ admits no collision.
+\end{example}
+
+Our main result bounds the reciprocal sum of the exceptional primes.
+
+\begin{theorem}\label{thm:main}
+Let $S$ be a finite normal set of at least three odd primes.
+Then
+\begin{equation}\label{eq:main}
+  \sum_{\substack{p\in S\\ p\textup{ exceptional}}}\frac1p<\frac12.
+\end{equation}
+\end{theorem}
+
+\Cref{sec:count} bounds the number of members of $S$ below an exceptional prime.
+\Cref{sec:proof} treats the smallest exceptional primes and completes the proof of \cref{thm:main}.
+\Cref{sec:applications} gives consequences for Golomb primes and for hypothetical counterexamples to the Agoh--Giuga conjecture.
+\Cref{sec:formal} describes the scope of the accompanying Lean formalization.
+
+\section{A quadratic bound}\label{sec:count}
+
+Throughout this section and the next, $S$ is a finite normal set of at least three odd primes.
+
+\begin{proposition}\label{prop:count}
+Let $p\in S$ be exceptional and let $h$ be the number of members of $S$ smaller than~$p$.
+Then
+\begin{equation}\label{eq:count}
+  1+h+\binom h2\le\varphi(p-1)\le\frac{p-1}2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The products of zero, one or two distinct members of $S$ smaller than $p$ are distinct integers by unique factorization, and each lies in $[1,p(p-1))$.
+If two of them agreed modulo $p-1$, then they would agree modulo $p$ by \eqref{eq:implication}, and hence would be equal as integers.
+The products therefore occupy distinct unit classes modulo $p-1$, which gives the first inequality.
+The second holds because $p-1$ is even.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+Let $p_1<p_2<\cdots$ be the exceptional primes of $S$ in increasing order.
+Then
+\begin{equation}\label{eq:position}
+  p_i\ge i(i-1)+3
+\end{equation}
+for each $i$, and for every integer $j\ge1$,
+\begin{equation}\label{eq:tail}
+  \sum_{i>j}\frac1{p_i}<\frac1j.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At least $i-1$ members of $S$ are smaller than $p_i$, so \eqref{eq:position} follows from \eqref{eq:count}.
+The bound \eqref{eq:tail} follows by summing $1/(i(i-1))=1/(i-1)-1/i$ over the finite tail.
+\end{proof}
+
+In the terminology of weak Sidon sets \cite{Kayll}, the members of $S$ smaller than an exceptional prime $p$, together with $1$, have distinct products of distinct pairs in the unit group modulo $p-1$.
+The count in \eqref{eq:count} also includes the empty product.
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+\begin{lemma}\label{lem:three}
+The prime $3$ is not exceptional.
+\end{lemma}
+
+\begin{proof}
+Every other member $q$ of $S$ is odd, so $q$ is congruent to the empty product modulo~$2$.
+If $3$ were exceptional, this would give $q\equiv1\pmod 3$, contrary to normality.
+\end{proof}
+
+For the rest of this section we suppose that $S$ has an exceptional prime, and we write $p$ for the least one.
+By \cref{lem:three}, $p\ge5$.
+
+\begin{lemma}\label{lem:notone}
+No member of $S$ other than $p$ is congruent to $1$ modulo $p-1$.
+\end{lemma}
+
+\begin{proof}
+If $q\in S\setminus\{p\}$ and $q\equiv1\pmod{p-1}$, then comparison with the empty product gives $q\equiv1\pmod p$, contrary to normality.
+\end{proof}
+
+\begin{lemma}\label{lem:fiveseven}
+If $p\in\{5,7\}$, then every other member of $S$ is congruent to $-1$ modulo $p(p-1)$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:notone}, the only unit class modulo $p-1$ available to the other members is that of $-1$.
+All other members of $S$ therefore agree modulo~$p$.
+A product of two of them is congruent to $1$ modulo $p-1$ and hence modulo~$p$.
+Their common residue modulo $p$ is not $1$, by normality, so it must be $-1$.
+The other members are consequently congruent to $-1$ modulo $p(p-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:eleven}
+If $p=11$, then the fourth member of $S$ larger than $11$, if there is one, is at least $123$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:notone}, the members of $S$ larger than $11$ lie in at most three unit classes modulo $10$, the class of $1$ being excluded.
+By \eqref{eq:implication}, each of these classes determines a single residue modulo $11$, and hence a single progression of step $110$.
+The fourth member larger than $11$ is therefore at least $13+110=123$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+If there are no exceptional primes, there is nothing to prove.
+Otherwise let $p\ge5$ be the least exceptional prime, as above.
+\Cref{tab:bounds} lists lower bounds for the first exceptional primes in increasing order, according to the value of~$p$.
+The bounds for $p=5$ and $p=7$ follow from \cref{lem:fiveseven}, and the last bound for $p=11$ follows from \cref{lem:eleven}.
+The remaining entries in the last two rows are successive primes.
+
+\begin{table}[ht]
+\caption{Lower bounds for the first exceptional primes.}
+\label{tab:bounds}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Least $p$ & Initial lower bounds & Upper bound for the sum \\
+\midrule
+$5$ & $5,\ 19,\ 39,\ 59,\ 79,\ 99$ & $0.485$ \\
+$7$ & $7,\ 41,\ 83,\ 125$ & $0.438$ \\
+$11$ & $11,\ 13,\ 17,\ 19,\ 123$ & $0.488$ \\
+$\ge13$ & $13,\ 17,\ 19,\ 23,\ 29$ & $0.467$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $j$ be the length of the list in the relevant row.
+Adding the reciprocals of the listed bounds to the tail bound $1/j$ from \eqref{eq:tail} gives the strict upper bound in the last column.
+If there are fewer than $j$ exceptional primes, the same upper bound holds.
+Every entry in the last column is less than $1/2$.
+\end{proof}
+
+\section{Applications}\label{sec:applications}
+
+\subsection{Golomb primes}
+
+The Golomb primes are defined greedily: the first is $3$, and each subsequent one is the least larger prime that is not congruent to $1$ modulo any earlier one.
+Let $G(x)$ be the set of Golomb primes up to~$x$.
+Erd\H{o}s's counting theorem, as stated in \cite[Theorem~1.2]{Agrawal}, gives
+\begin{equation}\label{eq:golomb}
+  |G(x)|\sim\frac{x}{\log x\,\log\log x}.
+\end{equation}
+
+\begin{corollary}\label{cor:golomb}
+For every sufficiently large Golomb prime $p$, there is a collision at $p$ between products of at most two distinct smaller Golomb primes.
+\end{corollary}
+
+\begin{proof}
+The count in \eqref{eq:golomb} exceeds the square-root threshold imposed by \eqref{eq:count}, applied to the set of Golomb primes up to~$p$.
+\end{proof}
+
+The same argument applies to any normal sequence whose counting function grows faster than that threshold.
+\Cref{thm:main} itself uses no information about the distribution of primes.
+
+\subsection{The Agoh--Giuga conjecture}
+
+A composite Agoh--Giuga solution is a composite integer $N$ with $\sum_{k=1}^{N-1}k^{N-1}\equiv-1\pmod N$.
+The Agoh--Giuga conjecture asserts that none exists.
+
+\begin{corollary}\label{cor:giuga}
+Let $N$ be a hypothetical composite Agoh--Giuga solution, and let $S$ be its set of prime divisors.
+Then $S$ is normal, its reciprocal sum is $m+1/N$ for a positive integer $m$, and the primes in $S$ that admit a collision have reciprocal sum greater than $m-1/2+1/N$.
+\end{corollary}
+
+\begin{proof}
+The first two assertions follow from the classical prime-divisor criterion \cite{BBBG}.
+The last follows by subtracting \eqref{eq:main}.
+\end{proof}
+
+The companion paper \cite{Shuffles} describes the associated interval maps.
+The arithmetic discrepancy in \cref{cor:giuga} does not by itself give a contradiction.
+
+\section{Formal verification}\label{sec:formal}
+
+The accompanying Lean file \href{https://github.com/muaddiberrant/math/blob/main/lean/Normal.lean}{\texttt{lean/Normal.lean}} proves three statements:
+\begin{enumerate}
+  \item \texttt{NormalCount}: the quadratic bound $p\ge3+h(h+1)$ for an exceptional prime $p$ with $h$ smaller members of $S$, which is equivalent to the inequality between the outer terms of \eqref{eq:count};
+  \item \texttt{NormalTail}: the strict reciprocal tail bound \eqref{eq:tail};
+  \item \texttt{NormalMass}: \cref{thm:main}.
+\end{enumerate}
+The formal proof of \cref{thm:main} uses slightly different bounds on the small primes in some cases.
+The applications in \cref{sec:applications} are not part of the formalization.
+
+\begin{thebibliography}{9}
+
+\bibitem{Agrawal}
+R.~Agrawal,
+\emph{Unit fraction representations using shifted Golomb primes},
+preprint, 2026,
+\href{https://arxiv.org/abs/2611.06798}{arXiv:2611.06798}.
+
+\bibitem{BBBG}
+D.~Borwein, J.~M. Borwein, P.~B. Borwein, and R.~Girgensohn,
+\emph{Giuga's conjecture on primality},
+Amer. Math. Monthly \textbf{103} (1996), no.~1, 40--50.
+
+\bibitem{Kayll}
+P.~M. Kayll,
+\emph{A note on weak Sidon sequences},
+Discrete Math. \textbf{299} (2005), no.~1--3, 141--144.
+
+\bibitem{Shuffles}
+\emph{Mixed-radix shuffles, integral projections and fixed-site tests},
+companion manuscript, 2026,
+\url{https://github.com/muaddiberrant/math/blob/main/preprints/Shuffles.pdf}.
+
+\end{thebibliography}
+
+\end{document}

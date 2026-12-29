@@ -253,7 +253,7 @@ def check_two():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
-    paper = Path(__file__).resolve().parents[1]/"preprints"/"UnequalJets.tex"
+    paper = Path(__file__).resolve().parents[1]/"preprints"/"frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29"/"build"/"main.tex"
     tex = paper.read_text()
     table = tex.split(r"\begin{tabular}{rrrrrr}",1)[1].split(r"\end{tabular}",1)[0]
     rows = [tuple(map(int, row.split("&"))) for row in

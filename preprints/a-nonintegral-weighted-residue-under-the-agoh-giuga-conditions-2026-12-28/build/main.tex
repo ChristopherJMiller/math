@@ -1,0 +1,426 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\den}{den}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cE}{\mathcal{E}}
+
+\hypersetup{pdftitle={A nonintegral weighted residue under the Agoh\textendash Giuga conditions},pdfauthor={}}
+
+\title[A nonintegral weighted residue]{A nonintegral weighted residue under the Agoh--Giuga conditions}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11A07; Secondary 11A41, 11B68}
+\keywords{Agoh--Giuga conjecture, Giuga's criterion, residues of rational differentials, roots of unity, Laurent polynomials}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+
+\begin{document}
+
+\begin{abstract}
+Let $N$ be a squarefree composite integer satisfying the two prime-divisor conditions in Giuga's criterion, and let $k$ be the number of its prime divisors.
+We consider a rational function $G$ with simple poles at $1$ and at the nontrivial $p$th roots of unity for every prime $p$ dividing $N$, and the residues at these poles of the differentials $G(z)^{2j+1}\,dz/z$.
+The residues at the nontrivial $p$th roots of unity are weighted by $(N-1)/(p-1)$ and the residue at $1$ by one.
+We show that the weighted residue sums for the first and third powers of $G$ are integers, whereas the sum for the power $4k+1$ is not an integer.
+The proof combines an exact formula for the denominator of the weighted sum with an estimate for the size of a single coefficient.
+We also show that an explicit Laurent polynomial with integer coefficients takes the weights as its values and is stationary at every one of these poles.
+Inserting it into the differentials gives residue sums that are integers for all odd powers, but it already changes the sum for the third power.
+The implication that is missing for the Agoh--Giuga conjecture is a reason for integrality with the original constant weights, and the conjecture remains open.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{A nonintegral weighted residue}}{\MakeUppercase{A nonintegral weighted residue}}
+
+\section{Introduction}\label{sec:intro}
+
+The Agoh--Giuga conjecture asserts that no composite integer $N$ satisfies
+\begin{equation}\label{eq:giuga}
+  \sum_{x=1}^{N-1}x^{N-1}\equiv-1\pmod N.
+\end{equation}
+This is Giuga's power-sum congruence \cite{Giuga}.
+The equivalent Bernoulli formulation is discussed in \cite{Agoh,Kellner}.
+The conjecture is open, so the results of this paper concern a hypothetical integer~$N$.
+
+Let $N$ be squarefree and composite, let $S$ be its set of prime factors, and put $k=|S|$, $e_p=N/p$ and $M=N-1$.
+Throughout the paper we assume
+\begin{equation}\label{eq:hyp}
+  p\mid e_p-1,\qquad p-1\mid M\qquad(p\in S).
+\end{equation}
+These are the prime-divisor conditions for the congruence \eqref{eq:giuga}; see \cref{lem:criterion}.
+We show in \cref{lem:arith} that $N$ is odd, that
+\begin{equation}\label{eq:m}
+  \sum_{p\in S}\frac1p=m+\frac1N\qquad\text{for some }m\in\Z_{\ge1},
+\end{equation}
+and that the numbers
+\begin{equation}\label{eq:ch}
+  c_p=\frac{e_p-1}{p(p-1)},\qquad
+  h_p=\frac{M}{p-1}=1+p^2c_p
+\end{equation}
+are positive integers for every $p\in S$.
+
+Consider the rational function
+\begin{equation*}
+  G(z)=\sum_{p\in S}\frac{z^p+1}{z^p-1}-m\frac{z+1}{z-1}.
+\end{equation*}
+Let $\cE$ be the union of the sets of $p$th roots of unity for $p\in S$.
+Each point of $\cE$ is a simple pole of $G$.
+At $\eta\in\cE$ we use the parameter $v$ given by $z=\eta\exp(v)$, in which $dz/z=dv$.
+The coefficient of $v^{-1}$ in $G$ is $2/p$ at a nontrivial $p$th root of unity $\eta$, and is $2/N$ at~$1$ by \eqref{eq:m}.
+
+For integers $j\ge0$ define
+\begin{gather*}
+  \omega_j=G(z)^{2j+1}\frac{dz}{z},\qquad
+  L_j=\Res_{z=1}\omega_j,\qquad
+  R_{p,j}=\sum_{\substack{\eta^p=1\\ \eta\ne1}}\Res_{z=\eta}\omega_j ,\\
+  W_j=L_j+\sum_{p\in S}h_pR_{p,j}.
+\end{gather*}
+The sum of interest is $W_j$.
+Each weight multiplies a residue after the residue has been taken.
+
+Let $\den(x)$ denote the positive reduced denominator of a rational number $x$, with $\den(0)=1$, and let $v_p$ denote the $p$-adic valuation.
+Set
+\begin{equation*}
+  a=k-m,\qquad D=\prod_{p\in S}p^{v_p(h_p-1)} .
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+For every $j\ge0$ the sums are rational, and
+\begin{align}
+  L_j+\sum_{p\in S}R_{p,j}&=2a^{2j+1},\label{eq:unweighted}\\
+  \den(W_j)&=\frac{\den(L_j)}{\gcd(\den(L_j),D)} .\label{eq:den}
+\end{align}
+Moreover, $W_0=2(1+mM)$ and $W_1\in\Z$.
+At the higher power $4k+1$ the result is
+\begin{equation}\label{eq:nonint}
+  0<DL_{2k}<1,\qquad W_{2k}\notin\Z .
+\end{equation}
+\end{theorem}
+
+A natural way to seek integrality is to insert one integral Laurent polynomial into the differential before taking residues.
+The next result gives the discrepancy for stationary interpolation.
+Put
+\begin{equation*}
+  T_p(z)=\sum_{j=0}^{p-1}z^{je_p},\qquad
+  B_*(z)=1+\sum_{p\in S}c_p\bigl(p^2-T_p(z)T_p(z^{-1})\bigr).
+\end{equation*}
+
+\begin{theorem}\label{thm:laurent}
+Among Laurent polynomials with exponents in
+\begin{equation}\label{eq:exponents}
+  \{0\}\cup\{\pm je_p:p\in S,\ 1\le j<p\},
+\end{equation}
+$B_*$ is the unique one with value $1$ at $1$, value $h_p$ at each nontrivial $p$th root of unity for every $p\in S$, and derivative zero throughout $\cE$.
+Its coefficients are integers.
+Let
+\begin{equation*}
+  V_j=\sum_{\eta\in\cE}\Res_{z=\eta}B_*(z)\omega_j .
+\end{equation*}
+Then $V_j\in\Z$ for every $j$, and $V_0=W_0$.
+At the cubic power, the two integer sums differ by
+\begin{equation}\label{eq:cubic}
+  V_1-W_1=-8\biggl(\frac{A}{N^3}+\sum_{p\in S}\frac{(p-1)A-pA_p}{p^3}\biggr)<0,
+\end{equation}
+where $A_p=N^2c_p(p^2-1)/12$ and $A=\sum_{p\in S}A_p$.
+\end{theorem}
+
+\Cref{sec:prelim} recalls Giuga's criterion and derives the arithmetic consequences of \eqref{eq:hyp} used above.
+\Cref{sec:den} proves \eqref{eq:unweighted} and \eqref{eq:den} and treats the first two sums.
+\Cref{sec:estimate} bounds the residue $L_j$ and completes the proof of \cref{thm:main}.
+\Cref{sec:laurent} proves \cref{thm:laurent}, and \cref{sec:remarks} describes what remains open.
+
+\section{Arithmetic preliminaries}\label{sec:prelim}
+
+The first lemma concerns an arbitrary integer and does not use the standing hypotheses.
+
+\begin{lemma}\label{lem:criterion}
+Let $N\ge2$ be an integer, and put $e_p=N/p$ for each prime divisor $p$ of $N$.
+For every prime divisor $p$ of $N$,
+\begin{equation}\label{eq:modp}
+  \sum_{x=1}^{N-1}x^{N-1}\equiv
+  \begin{cases}
+    -e_p & \textup{if }p-1\mid N-1,\\
+    0 & \textup{if }p-1\nmid N-1
+  \end{cases}
+  \pmod p .
+\end{equation}
+If \eqref{eq:giuga} holds, then $p\mid e_p-1$ and $p-1\mid N-1$ for every prime divisor $p$ of $N$, and $N$ is squarefree.
+Conversely, if $N$ is squarefree and these two conditions hold for every prime divisor $p$ of $N$, then \eqref{eq:giuga} holds.
+\end{lemma}
+
+\begin{proof}
+Adding the term $x=0$ gives $e_p$ complete residue blocks modulo $p$, and the sum of $x^{N-1}$ over the nonzero residues is a geometric sum over a generator.
+This gives \eqref{eq:modp}.
+A value of $-1$ modulo $N$ forces the two conditions at every prime divisor of $N$, and the first of them excludes repeated prime factors.
+Conversely, the two conditions give \eqref{eq:giuga} by \eqref{eq:modp} and the Chinese remainder theorem.
+\end{proof}
+
+From now on, $N$ is again a squarefree composite integer satisfying \eqref{eq:hyp}.
+
+\begin{lemma}\label{lem:arith}
+The integer $N$ is odd, and there is an integer $m\ge1$ satisfying \eqref{eq:m}.
+For every $p\in S$ we have $e_p\equiv N\equiv1\pmod{p-1}$, and the numbers $c_p$ and $h_p$ in \eqref{eq:ch} are positive integers.
+\end{lemma}
+
+\begin{proof}
+A squarefree composite integer has an odd prime divisor.
+The second condition in \eqref{eq:hyp} at this prime forces $N$ to be odd.
+Reducing $\sum_{p\in S}e_p$ modulo each prime in $S$ gives \eqref{eq:m}.
+Moreover, $e_p\equiv N\equiv1\pmod{p-1}$.
+Together with \eqref{eq:hyp} and $e_p>1$, this gives the positive integers in \eqref{eq:ch}.
+\end{proof}
+
+\section{The denominator formula and the first two sums}\label{sec:den}
+
+\begin{proposition}\label{prop:unweighted}
+For every $j\ge0$ the identity \eqref{eq:unweighted} holds.
+\end{proposition}
+
+\begin{proof}
+At zero and at infinity the residues of $\omega_j$ are both $-a^{2j+1}$.
+For a rational differential on the sphere, the finite residues sum to the coefficient of $z^{-1}$ in the expansion of its rational function at infinity, by partial fractions.
+The residue at infinity is the negative of this coefficient.
+This proves \eqref{eq:unweighted}.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $p\in S$ and $j\ge0$.
+The residue of $\omega_j$ at each nontrivial $p$th root of unity $\eta$ belongs to $\Z[\eta,1/p]$.
+The sum $R_{p,j}$ is rational and lies in $\Z[1/p]$.
+\end{lemma}
+
+\begin{proof}
+At a nontrivial $p$th root of unity $\eta$, expand in $z=\eta(1+X)$.
+The singular summand of $G$ has denominator $(1+X)^p-1$, whose quotient by $X$ has constant term $p$.
+Every other denominator has constant term $\eta^q-1$ for some $q\in S\setminus\{p\}$, or $\eta-1$, of absolute field norm $p$.
+In fact, raising $\eta$ to the $q$th power permutes its conjugates, and $\Phi_p(1)=p$ for $\Phi_p(X)=1+\cdots+X^{p-1}$.
+These constants are invertible in $\Z[\eta,1/p]$.
+The differential factor $dX/(1+X)$ has integral coefficients.
+Thus the individual residues belong to $\Z[\eta,1/p]$.
+
+Conjugation over $\Q$ permutes these residues.
+Their sum $R_{p,j}$ is rational and lies in $\Z[1/p]$, since multiplication by a suitable power of $p$ makes it a rational algebraic integer.
+\end{proof}
+
+\begin{proposition}\label{prop:den}
+For every $j\ge0$ the formula \eqref{eq:den} holds.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:local}, the denominators of the sums $R_{p,j}$ for distinct primes $p\in S$ are coprime.
+In the unweighted sum \eqref{eq:unweighted}, each prime in the denominator of $L_j$ must cancel against its own group, to the same exact power.
+Subtracting the unweighted sum from $W_j$ leaves $\sum_{p\in S}(h_p-1)R_{p,j}$, which proves \eqref{eq:den}.
+\end{proof}
+
+Set $s=\sum_{p\in S}p-m$.
+
+\begin{proposition}\label{prop:first}
+We have $W_0=2(1+mM)$ and $L_1=2s/N^2$, and $W_1$ is an integer.
+\end{proposition}
+
+\begin{proof}
+The simple-pole coefficients give
+\begin{equation*}
+  W_0=\frac2N+2M\sum_{p\in S}\frac1p=2(1+mM).
+\end{equation*}
+At~$1$ the expansion is $G(\exp v)=2/(Nv)+sv/6+O(v^3)$, so $L_1=2s/N^2$.
+By \eqref{eq:ch}, $N^2\mid D$.
+Thus $W_1$ is integral by \eqref{eq:den}.
+\end{proof}
+
+\section{An estimate for the residue at 1}\label{sec:estimate}
+
+In this section we prove \eqref{eq:nonint}.
+All expansions may be taken formally over $\Q$.
+The substitution $z=\exp(v)$ preserves residues because $z-1$ has linear term $v$.
+Indeed, all monomial differentials $(z-1)^i\,dz$ except the one for $i=-1$ are exact, and the remaining one pulls back to a simple pole of residue one.
+
+\begin{lemma}\label{lem:bernoulli}
+The power series
+\begin{equation*}
+  B(v)=\frac v2\frac{\exp(v)+1}{\exp(v)-1}
+      =1+\sum_{i\ge1}b_iv^{2i}
+\end{equation*}
+is even, with $b_1=1/12$ and
+\begin{equation*}
+  (2i+1)b_i=-\sum_{j=1}^{i-1}b_jb_{i-j}\qquad(i>1).
+\end{equation*}
+Moreover, $|b_i|\le12^{-i}$ for every $i\ge1$.
+\end{lemma}
+
+\begin{proof}
+The series is even, and direct differentiation gives $vB'=B-B^2+v^2/4$.
+Comparing coefficients gives $b_1=1/12$ and the recursion for $i>1$.
+Induction gives $|b_i|\le12^{-i}$.
+\end{proof}
+
+Put $s_h=\sum_{p\in S}p^h-m$, so that $s_1=s$, and $C(v)=vG(\exp v)/2$.
+We write $[v^n]$ for coefficient extraction.
+
+\begin{lemma}\label{lem:series}
+For every $j\ge0$,
+\begin{equation}\label{eq:series}
+  C(v)=\frac1N+\sum_{i\ge1}b_is_{2i-1}v^{2i},\qquad
+  L_j=2^{2j+1}[v^{2j}]C(v)^{2j+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The expansion of $C$ follows from \cref{lem:bernoulli}, applied to each summand of $G(\exp v)$, and from \eqref{eq:m}.
+The formula for $L_j$ follows because the substitution $z=\exp(v)$ preserves residues.
+\end{proof}
+
+The small constant term $1/N$ of $C$ will control the size of the residue.
+
+\begin{lemma}\label{lem:size}
+Let $P=\max S$ and $\rho=2P/N$.
+Then $k\ge9$, $N>(2k)^6$ and $P^3<2N$, and
+\begin{equation}\label{eq:size}
+  P\le s\le kP<\tfrac34\sqrt N,\qquad
+  \rho<\frac{1}{6k^4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first eight odd primes have reciprocal sum $111429982/111546435<1$, so $k\ge9$.
+The product of the first nine odd primes is $3234846615>18^6$.
+Adding a further prime increases the product by a factor exceeding $(1+1/k)^6$, whence $N>(2k)^6$.
+At $P$ the positive integer $e_P-1$ is divisible by $P(P-1)$, so $P^3<2N$.
+Since $m<k/3$, these estimates give \eqref{eq:size}.
+For example, $P<(4/3)N^{1/3}$ and $k<N^{1/6}/2$ suffice for both upper bounds.
+\end{proof}
+
+\begin{proposition}\label{prop:residue}
+For $1\le j\le2k$,
+\begin{equation}\label{eq:residue}
+  0<L_j<\frac8N\left(\frac{4s}{3N}\right)^j .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $x=Nsv^2/12$ and write $NC(v)=1+x+\sum_{i\ge2}d_ix^i$.
+Since $|b_i|\le12^{-i}$ and $s_{2i-1}\le2sP^{2i-2}$,
+\begin{equation*}
+  |d_i|\le\frac{s_{2i-1}}{N^{i-1}s^i}
+  \le2\left(\frac{P^2}{Ns}\right)^{i-1}
+  \le\rho^{i-1}\qquad(i\ge2).
+\end{equation*}
+Put $r=2j+1$.
+In $(NC(v))^r$ the terms using at least one $d_i$ change the coefficient of $x^j$ by at most
+\begin{equation*}
+  \left(2+\frac{\rho}{1-\rho}\right)^r-2^r
+  \le2^r\bigl(\exp(r\rho)-1\bigr)
+  \le2^r\cdot2r\rho
+  <\frac{2^r}{r+1}.
+\end{equation*}
+Indeed, $\rho<1/2$, $r\le5k$, $r\rho<1$ and $2r(r+1)\rho<10/k^2<1$.
+The central coefficient $\binom rj$ of $(1+x)^r$ is at least $2^r/(r+1)$.
+Therefore the coefficient of $x^j$ in $(NC(v))^r$ is positive and less than $2^{r+1}$.
+Substituting into \eqref{eq:series} gives \eqref{eq:residue}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The rationality of the sums $R_{p,j}$ is part of \cref{lem:local}, and the formulas \eqref{eq:unweighted} and \eqref{eq:den} are \cref{prop:unweighted,prop:den}.
+The assertions on $W_0$ and $W_1$ are contained in \cref{prop:first}.
+Since $D\le\prod_{p\in S}(h_p-1)<N^k$, taking $j=2k$ in \eqref{eq:residue} and using \eqref{eq:size} yields $0<DL_{2k}<8/N<1$.
+If $W_{2k}$ were integral, \eqref{eq:den} would force $DL_{2k}$ to be an integer.
+This proves \eqref{eq:nonint}.
+\end{proof}
+
+\section{An integral Laurent polynomial with the prescribed values}\label{sec:laurent}
+
+We keep the notation $T_p$, $B_*$, $V_j$, $A_p$ and $A$ of \cref{thm:laurent}.
+
+\begin{proof}[Proof of \cref{thm:laurent}]
+Squarefreeness gives $p\nmid e_p$, so $T_p$ vanishes at every nontrivial $p$th root of unity.
+Both factors in the product $T_p(z)T_p(z^{-1})$ vanish there.
+For $q\ne p$, every such root raised to the power $e_q$ is one.
+Hence both factors for $q$ equal $q$, and their derivatives in the parameter $v$ at $z=\eta\exp(v)$ cancel in the product.
+This also happens for every factor at~$1$.
+Equation \eqref{eq:ch} now gives the stated interpolation, and the expression defining $B_*$ is integral.
+
+If two interpolants differ by $F$, then both $F$ and $zF'$ vanish at all $p$th roots of unity, for every $p\in S$.
+Grouping coefficients by exponent modulo $p$ gives two polynomials of degree less than $p$ vanishing at $p$ distinct points.
+Consequently both the sum of the coefficients and their first exponent-weighted sum vanish in every residue class.
+Each nonzero class contains exactly two permitted exponents, $je_p$ and $(j-p)e_p$ for some $1\le j<p$.
+Since they differ by $N$, the two linear equations force both coefficients to vanish.
+Applying this to every $p\in S$ leaves just the constant, which is also zero.
+
+At zero, $G$ has integral Taylor coefficients.
+At infinity we use $G(1/z)=-G(z)$.
+Multiplying by the integral Laurent polynomial $B_*$ and taking the residues at these two places therefore gives integers.
+The residue theorem gives the integrality of $V_j$.
+The equality $V_0=W_0$ follows from the prescribed values, since the poles of $G$ are simple.
+
+For the cubic power, stationarity leaves just the quadratic coefficient of the weight difference in the parameter $v$.
+The quadratic coefficient of the $p$th summand of $B_*$ at~$1$ is
+\begin{equation*}
+  -\frac{c_pe_p^2}{2}\sum_{i,j=0}^{p-1}(i-j)^2
+  =-\frac{c_pe_p^2p^2(p^2-1)}{12}=-A_p .
+\end{equation*}
+At the $p$th roots of unity, the sum of the quadratic coefficients of this summand over the full set of $p$ points is zero.
+Indeed, the terms with $i=j$ have zero coefficient, and the remaining characters sum to zero.
+Thus the nontrivial $p$th roots of unity contribute $A_p$ in total from their own summand.
+At each of them, every other summand contributes $-A_q$.
+The total quadratic coefficient on this group is therefore $pA_p-(p-1)A$.
+Multiplication by the cubes of the respective leading coefficients $2/p$ and $2/N$ gives the identity in \eqref{eq:cubic}.
+
+Finally,
+\begin{equation*}
+  \frac{12A_p}{N^2}=(e_p-1)\frac{p+1}{p}<\frac{4N}{9},\qquad
+  \frac{12A}{N^2}>\sum_{p\in S}(e_p-1)=mN+1-k>\frac{2N}{3}.
+\end{equation*}
+The last inequality follows from $N\ge3^k$ and $k\ge9$.
+Hence $A_p/A<2/3\le(p-1)/p$, which proves the strict negativity in \eqref{eq:cubic}.
+\end{proof}
+
+\section{Concluding remarks}\label{sec:remarks}
+
+The first weighted sum $W_0$ uses only the values of the weight at the points of $\cE$.
+The cubic sum also detects the second derivatives of an interpolating weight, even when all first derivatives vanish.
+This explains why the integral sums $V_j$ fail to recover the constant-weight sums $W_j$.
+\Cref{thm:main} singles out the power $4k+1$ in advance.
+An independent proof that the original sum $W_{2k}$ must be integral under \eqref{eq:hyp} would exclude every composite solution of \eqref{eq:giuga}.
+The interpolation in \cref{thm:laurent} supplies no such implication.
+
+\begin{thebibliography}{9}
+
+\bibitem{Agoh}
+T.~Agoh,
+\emph{On Giuga's conjecture},
+Manuscripta Math. \textbf{87} (1995), 501--510.
+
+\bibitem{Giuga}
+G.~Giuga,
+\emph{Su una presumibile propriet\`a caratteristica dei numeri primi},
+Ist. Lombardo Sci. Lett. Rend. Cl. Sci. Mat. Nat. (3) \textbf{14(83)} (1950), 511--528.
+
+\bibitem{Kellner}
+B.~C. Kellner,
+\emph{The equivalence of Giuga's and Agoh's conjectures},
+preprint, 2004,
+\href{https://arxiv.org/abs/math/0409259}{arXiv:math/0409259}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1113 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\repo}[1]{\href{https://github.com/muaddiberrant/math/blob/main/#1}{\nolinkurl{#1}}}
+
+\hypersetup{pdftitle={Prime factor bounds for the Agoh--Giuga conjecture},pdfauthor={}}
+
+\title[Prime factor bounds for the Agoh--Giuga conjecture]{Prime factor bounds for the Agoh--Giuga conjecture}
+\date{December 28, 2026. Revised December 29, 2026}
+\subjclass[2020]{Primary 11A41; Secondary 11A07, 11Y11}
+\keywords{Agoh--Giuga conjecture, Giuga's congruence, prime factors, normal sets of primes, Carmichael function, continued fractions, computer-assisted proof}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+
+\begin{document}
+
+\begin{abstract}
+The Agoh--Giuga conjecture asserts that no composite integer $N$ satisfies Giuga's congruence $\sum_{a=1}^{N-1}a^{N-1}\equiv -1 \pmod N$.
+We prove that a composite solution $N$ has at least 8,146 distinct prime factors, and that its Carmichael exponent $\lambda(N)$, and hence $N-1$, has at least 375 distinct prime factors.
+If $N$ has exactly 8,146 prime factors, then it has at least 89,001 decimal digits, and its four largest prime factors exceed $10^{4800}$, $10^{2200}$, $10^{750}$ and $10^{220}$, respectively.
+For any two prime factors $p<q$ of $N$ we prove that $(pq)^{27}<10^{13}N^{16}$, and the refinement $(pq)^{76}<10^{51}N^{45}$.
+The proofs compare the prime factors of $N$ with explicit reference sets of primes, using weighted searches, continued fractions and finite computations.
+The bound on the number of prime factors, the four prime thresholds and the first pair bound have formal proofs in Lean; the other computations are checked by accompanying programs, and the refinement is proved on paper only.
+The conjecture remains open.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Prime factor bounds for the Agoh--Giuga conjecture}}{\MakeUppercase{Prime factor bounds for the Agoh--Giuga conjecture}}
+
+\section{Introduction}\label{sec:intro}
+
+Giuga~\cite{Giuga} conjectured that no composite integer $N$ satisfies the congruence
+\begin{equation}\label{eq:giuga}
+  \sum_{a=1}^{N-1} a^{N-1}\equiv -1 \pmod N .
+\end{equation}
+The formulation in terms of Bernoulli numbers, with the congruence $NB_{N-1}\equiv -1 \pmod N$ in place of \eqref{eq:giuga}, is due to Agoh~\cite{Agoh}, and the statement is known as the Agoh--Giuga conjecture; see~\cite{BBBG} for background.
+The conjecture is open.
+Throughout this paper, a \emph{counterexample} is a composite integer $N$ satisfying \eqref{eq:giuga}.
+We prove restrictions on the number and the size of the prime factors of a counterexample.
+
+\begin{definition}\label{def:normal}
+A set of primes is \emph{normal} if no member divides another member minus one.
+\end{definition}
+
+For a finite set $T$ of primes we write $\sigma(T)=\sum_{p\in T}1/p$.
+We write $\omega(n)$ for the number of distinct prime factors of an integer $n$, and $\lambda(N)=\lcm_{p\mid N}(p-1)$ for the Carmichael exponent of a squarefree integer $N$.
+If $N$ is a counterexample, then every prime $p\mid N$ satisfies
+\begin{equation}\label{eq:rows}
+  p-1\mid N-1
+  \qquad\text{and}\qquad
+  \frac Np\equiv 1 \pmod p ,
+\end{equation}
+so that $N$ is odd and squarefree and its prime divisors form a normal set; see \cref{lem:reduction}.
+Our first result requires only part of this information.
+
+\begin{theorem}\label{thm:count}
+Let $N$ be an odd squarefree composite integer.
+Assume that its prime divisors form a normal set.
+If $N/p\equiv 1 \pmod p$ for every prime $p\mid N$, then $N$ has at least 8,146 distinct prime factors.
+\end{theorem}
+
+In particular, every counterexample has at least 8,146 distinct prime factors.
+The proof rules out the case of exactly 8,138 factors after a preliminary count and a congruence argument.
+Its main ingredient is a quantitative comparison with a set of 8,133 reference primes.
+Two finite optimizations limit how many reference primes may be absent.
+A continued fraction then controls every remaining large prime.
+At the final step, the reciprocal identity \eqref{eq:index} for $N$ gives a contradiction because $N$ equals the product of the selected primes.
+No bound on the largest prime is assumed.
+The conjecture remains unresolved for larger admissible counts.
+
+The second result concerns the prime divisors of the numbers $p-1$.
+
+\begin{theorem}\label{thm:support}
+Suppose that $R$ consists of at most $374$ primes and contains $2$.
+Let $P$ be any finite set of odd primes outside $R$ such that all prime divisors of $q-1$ belong to $R$ for each $q\in P$.
+Then $\sigma(P)\le 1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:carmichael}
+Every counterexample $N$ satisfies
+\begin{equation}\label{eq:carmichael}
+  \omega(N-1)\ge\omega(\lambda(N))\ge 375 .
+\end{equation}
+\end{corollary}
+
+The proof of \cref{thm:support} covers unbounded prime sizes by a convergent series.
+
+The third result treats the first case that \cref{thm:count} leaves open.
+
+\begin{theorem}\label{thm:first}
+If a counterexample has exactly 8,146 prime divisors, then it has at least 89,001 decimal digits.
+Its four largest prime divisors $q_1>q_2>q_3>q_4$ satisfy
+\begin{equation}\label{eq:thresholds}
+  q_1>10^{4800},\qquad q_2>10^{2200},\qquad q_3>10^{750},\qquad q_4>10^{220}.
+\end{equation}
+\end{theorem}
+
+The proof combines both congruences in \eqref{eq:rows} in a single approximation.
+The bounds of \cref{thm:first} do not apply to all larger counts.
+They imply that a counterexample violating any one of them has at least 8,154 factors, by the congruence \eqref{eq:mod8} for the index and the separate count for $m\ge 2$ in \cref{lem:count}.
+
+\begin{remark}[Stronger size bounds]\label{rem:size}
+Let $k$ denote the number of prime factors of a counterexample.
+A separate Lean proof gives at least 90,201 digits when $k<8154$; see \cref{sec:verification}.
+In the companion manuscript~\cite{Size}, a computational report, six degree-$16$ polynomials raise this to 93,001 digits.
+The upper bound there gives at most 4,000,000 digits when $k=8146$.
+\end{remark}
+
+The last two results bound the product of two prime factors.
+They use only the conditions \eqref{eq:rows} at the two primes in question.
+
+\begin{theorem}\label{thm:pair}
+Let $3\le p<q$ be odd primes, $B$ a positive integer and $N=Bpq$.
+Suppose that
+\begin{equation}\label{eq:endpoints}
+  p(p-1)\mid Bq-1,\qquad q(q-1)\mid Bp-1 .
+\end{equation}
+Then $(pq)^{27}<10^{13}N^{16}$.
+In particular, this holds for every pair of distinct prime divisors of a counterexample, regardless of the index or the count.
+\end{theorem}
+
+Here the index is the integer $m$ of \eqref{eq:index} and the count is the number of prime factors.
+The result limits how much of the product two large primes can carry.
+Even if the other factors are left unrestricted, their product $B$ exceeds $10^{-13/27}N^{11/27}$.
+
+\begin{theorem}\label{thm:refinement}
+Under \eqref{eq:endpoints}, $(pq)^{76}<10^{51}N^{45}$.
+\end{theorem}
+
+The exponent of $N$ in the bound on $pq$ decreases from $16/27$ to $45/76$.
+
+\subsection*{Related work}
+The proof of \cref{thm:count} draws on the weighted prime graph of Hughes~\cite{Hughes}, and on the comparison with a reference product in Grau and S\'anchez Gal\'an~\cite[Proposition~S6]{GrauSanchez}.
+The numerical bounds in those works are unnecessary for the proof here.
+Lin~\cite[Theorem~1]{Lin} reports the same lower bound of $8146$ distinct prime factors for a composite solution, together with a largest prime factor of at least $740189$.
+Both count arguments compare prime sets and use continued fractions.
+We make no priority claim for the count. We give our own certificates and also study the Carmichael exponent, the four largest factors when the count is $8146$, and products of pairs.
+For \cref{cor:carmichael}, Theorem~5 of~\cite{GrauSanchez} gives $151$ in place of $375$.
+
+\subsection*{Computer assistance}
+Several steps are finite computations in exact integer arithmetic.
+\Cref{sec:verification} states which results have formal proofs in Lean, which computations are checked by the accompanying programs only, and which result is proved on paper only.
+
+\subsection*{Organisation and notation}
+\Cref{sec:prelim} recalls the reduction of \eqref{eq:giuga} to \eqref{eq:rows} and two consequences.
+\Cref{sec:count} proves \cref{thm:count}, \cref{sec:carmichael} proves \cref{thm:support} and \cref{cor:carmichael}, and \cref{sec:first} proves \cref{thm:first}.
+\Cref{sec:pairs,sec:refinement} prove \cref{thm:pair,thm:refinement}.
+The four arguments are independent of each other apart from the facts quoted explicitly, and several letters are used with different meanings in different sections.
+Each section states its conventions at the start.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}\label{lem:reduction}
+Suppose that a composite integer $N$ satisfies \eqref{eq:giuga}.
+Then $p-1\mid N-1$ and $N/p\equiv 1 \pmod p$ for every prime $p\mid N$.
+Consequently $N$ is odd and squarefree, and its prime divisors form a normal set.
+\end{lemma}
+
+\begin{proof}
+For $p\mid N$, append the zero term at $a=N$ and group the summands into $N/p$ blocks modulo $p$.
+By cyclicity of the nonzero residues, each block sums to $-1$ if $p-1\mid N-1$, and to zero otherwise.
+Thus $p-1\mid N-1$ and $N/p\equiv 1 \pmod p$.
+The latter forces squarefreeness.
+The former forces normality and rules out even composites, since an odd prime divisor would require $N$ odd.
+\end{proof}
+
+\Cref{thm:count} therefore applies to every counterexample.
+
+For the rest of this section and in \cref{sec:count}, $N$ satisfies the hypotheses of \cref{thm:count}.
+Write $P$ for the support of $N$, that is, its set of prime divisors, and $k=|P|$.
+The positive integer $N\sigma(P)-1$ is divisible by every $p\in P$.
+Hence
+\begin{equation}\label{eq:index}
+  \sigma(P)=m+\frac1N,\qquad m\in\mathbb{Z}_{\ge 1}.
+\end{equation}
+We call $m$ the \emph{index} of $N$.
+
+\begin{lemma}\label{lem:mod8}
+With $N$, $k$ and $m$ as above, the index satisfies
+\begin{equation}\label{eq:mod8}
+  m\equiv k-2t-(-1)^t\equiv k-1 \pmod 8 ,
+\end{equation}
+where $t$ is the number of prime factors of $N$ congruent to $3$ modulo $4$.
+\end{lemma}
+
+\begin{proof}
+Multiplying the Legendre symbols $\bigl(\frac{N/p}{p}\bigr)=1$ and applying quadratic reciprocity gives $(-1)^{\binom t2}=1$.
+Thus $t\equiv 0,1 \pmod 4$.
+Every odd number is its own inverse modulo eight, and \eqref{eq:index} gives $m\equiv\sum_{p\in P}p-N \pmod 8$.
+Replacing one factor in this difference by its sign $\pm1$ modulo four changes the result by a multiple of eight, since the product of the other factors is odd.
+Therefore \eqref{eq:mod8} holds.
+\end{proof}
+
+\section{The number of prime factors}\label{sec:count}
+
+In this section we prove \cref{thm:count}.
+Throughout, $N$, $P$, $k$ and $m$ are as in \cref{sec:prelim}.
+The letters $X$, $S$, $Y$, $G$, $B$, $B'$, $L$, $g$, $\Delta$, $A$, $C$, $V$, $U$, $Z_i$, $T_i$, $s$, $h$ and $v$ are introduced below and keep their meaning until the end of the section.
+
+\subsection{Maximum-weight independent sets in the divisibility graph}\label{sec:search}
+
+We use the integer parameters
+\begin{equation}\label{eq:parameters}
+  X=321000,\qquad S=10^{15},\qquad Y=10^{8}.
+\end{equation}
+Join two odd primes $p<q<X$ by an edge when $p\mid q-1$.
+A normal set meets this graph in an independent set.
+Assign each vertex the nonnegative weight
+\begin{equation}\label{eq:weight}
+  w_p=\Bigl\lceil \frac{SX}{p}\Bigr\rceil-S .
+\end{equation}
+
+\begin{lemma}\label{lem:search}
+For nonnegative weights on the vertices of this graph, the following procedure computes the maximum weight of an independent set.
+At each step take the smallest remaining vertex.
+Omit a zero-weight vertex.
+If its weight is at least the total weight of its remaining neighbors, include it.
+Otherwise branch on both possibilities, visiting omission first.
+Inclusion deletes all later neighbors.
+Keep the first maximizer in a tie.
+\end{lemma}
+
+\begin{proof}
+If the weight of the smallest remaining vertex is at least the total weight of its remaining neighbors, some optimum includes it.
+Indeed, starting from an optimum that omits it, remove the selected neighbors and insert the vertex.
+This preserves independence and cannot decrease weight.
+Induction proves that the procedure computes the maximum.
+\end{proof}
+
+An exchange proves a fact about the maximum only.
+The unknown support $P$ need not follow the same decisions.
+
+Let $G$ be the particular maximum-weight independent set for the weights \eqref{eq:weight} found by the procedure of \cref{lem:search}.
+A second search subtracts $S/125$ from the weights of the members of $G$, clipping negative values to zero.
+
+\begin{proposition}\label{prop:maxima}
+The graph has 27,686 vertices and 66,876 edges.
+The two exact maxima $B$ and $B'$ are given in \cref{tab:maxima}.
+The first search gives $|G|=8133$ and $\max G=320953$.
+Each search makes $149$ calls including its root.
+\end{proposition}
+
+\begin{proof}
+This is a finite computation with the procedure of \cref{lem:search}; see \cref{sec:verification}.
+\end{proof}
+
+The algorithm does not require a unique optimum.
+
+\begin{table}[ht]
+\caption{Maximum weights of independent sets.}\label{tab:maxima}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Weight & Maximum over independent sets\\
+\midrule
+$w_p$ & $B=312865295150946759572$\\
+$\max\bigl(0,\,w_p-(S/125)\mathbf{1}_{p\in G}\bigr)$ & $B'=312800473570862887116$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with the reference set}\label{sec:changes}
+
+\begin{lemma}\label{lem:count}
+We have $k\ge 8135$, and $k\ge 329135$ if $m\ge 2$.
+If $k<8146$, then $m=1$ and $k=8138$.
+\end{lemma}
+
+\begin{proof}
+For $p\ge X$ the score $X/p-1$ is nonpositive.
+Thus
+\begin{equation}\label{eq:firstcount}
+  Xm-k<X\sigma(P)-k\le \frac BS .
+\end{equation}
+This gives $k\ge 8135$, and $k\ge 329135$ if $m\ge 2$.
+Suppose that $k<8146$.
+Then $m=1$, and the congruence \eqref{eq:mod8} forces $k=8138$.
+\end{proof}
+
+Suppose henceforth that $k<8146$, so that $m=1$ and $k=8138$.
+Let $s=|G\setminus P|$ and let $h$ count the primes in $P$ above $Y$.
+Put $L=1-X/Y$.
+
+\begin{lemma}\label{lem:missing}
+We have $h\le 3$ and
+\begin{equation}\label{eq:missing}
+  X-8138<\frac{B'}{S}+\frac{8133-s}{125}-hL .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each prime in $P$ above $Y$ contributes at most $-L=-(1-X/Y)$ to the score.
+Consequently $X-k<B/S-hL$, which gives $h\le 3$.
+The penalty that must be restored on $P$ in the second search is at most $(8133-s)/125$ after scaling.
+This gives \eqref{eq:missing}.
+\end{proof}
+
+The inequality \eqref{eq:missing} gives four bounds on $s$, one for each value of $h$, recorded in the second column of \cref{tab:exponents}.
+
+\subsection{A separation lemma}\label{sec:separation}
+
+Define the reference product and its signed deficit by
+\begin{equation}\label{eq:reference}
+  g=\prod_{p\in G}p,\qquad \Delta=g(\sigma(G)-1).
+\end{equation}
+
+\begin{proposition}\label{prop:euclid}
+We have $10^{40721}<g<10^{40722}$ and $-g<\Delta<0$.
+The Euclidean algorithm on $(g,-\Delta)$ takes 78,907 divisions.
+Its final gcd is one and its largest quotient is $A=548566$.
+\end{proposition}
+
+\begin{proof}
+This is a finite computation; see \cref{sec:verification}.
+\end{proof}
+
+\begin{lemma}[Separation lemma]\label{lem:separation}
+For all integers $0<Z<g$ and $b\in\mathbb{Z}$, with $C=10^7$,
+\begin{equation}\label{eq:sep}
+  |Z\Delta-bg|\ge\frac{g}{CZ}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\alpha=-\Delta/g$.
+If $2Z>g$, the integer on the left is nonzero by coprimality, so the assertion follows.
+Otherwise take the first simple continued-fraction convergent $a/d$ of $\alpha$ with $d\ge 2Z$.
+Such a denominator exists because the final one is $g$.
+The denominator recurrence yields $d<2(A+1)Z$.
+Consecutive convergents bracket $\alpha$ and have determinant of absolute value one.
+Thus $|d\alpha-a|\le 1/d$, including zero error at the last convergent.
+
+Since $a/d$ is reduced and $d>Z$, the integer $Za+bd$ is nonzero.
+Hence
+\begin{equation}\label{eq:sepproof}
+  1\le|Za+bd|\le\frac Zd+d\,|Z\alpha+b| .
+\end{equation}
+The first term on the right is at most $1/2$.
+This proves \eqref{eq:sep} since $4(A+1)<C$.
+\end{proof}
+
+\subsection{The prime factors above \texorpdfstring{$Y$}{Y}}\label{sec:large}
+
+Write $V$ for the product of the $s$ missing reference primes, that is, the primes in $G\setminus P$.
+Let $U$ be the product of the added primes in $P\setminus G$ at most $Y$, and denote the rest by $q_1<\dots<q_h$.
+Empty products equal one.
+For $0\le i\le h$ put
+\begin{equation}\label{eq:Zi}
+  Z_i=VU\prod_{j=1}^{i}q_j,\qquad T_i=P\setminus\{q_{i+1},\dots,q_h\}.
+\end{equation}
+
+\begin{lemma}\label{lem:recurrence}
+For $0\le i\le h$ there is an integer $a_i$ with
+\begin{equation}\label{eq:diff}
+  Z_i\bigl(\sigma(T_i)-1\bigr)=Z_i\frac{\Delta}{g}+a_i .
+\end{equation}
+If $i<h$ and $Z_i<g$, then
+\begin{equation}\label{eq:rec}
+  q_{i+1}<3CZ_i^2,\qquad Z_{i+1}<10^8Z_i^3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every denominator in the difference $\sigma(T_i)-\sigma(G)$ divides $Z_i$.
+This gives \eqref{eq:diff}.
+For $i<h$ the deficit $1-\sigma(T_i)=\sum_{j>i}1/q_j-1/N$ is positive and strictly less than $3/q_{i+1}$.
+If $Z_i<g$, then \eqref{eq:sep} and \eqref{eq:diff} give a lower bound of $1/(CZ_i^2)$ on this deficit.
+Therefore \eqref{eq:rec} holds.
+\end{proof}
+
+\subsection{The exact product}\label{sec:exact}
+
+\begin{proof}[Proof of \cref{thm:count}]
+Suppose that $k<8146$, and keep the notation introduced above.
+Let $s_*$ be the upper bound for $s$ from \eqref{eq:missing}.
+Put $v=6s_*$ and $z_0=v+8(s_*+5-h)$.
+Then $V\le 10^{v}$ and $Z_0\le 10^{z_0}$, since the number of factors of $U$ is $s+5-h$.
+With the recurrence $z_{i+1}=3z_i+8$, \eqref{eq:rec} gives $Z_i\le 10^{z_i}$.
+\Cref{tab:exponents} shows inductively that all exponents stay below 40,721, justifying each application of \eqref{eq:sep}.
+
+At the final step $T_h=P$.
+The identity $N=gZ_h/V^2$ is exact, since the missing primes occur in both $g$ and $Z_h$.
+By \eqref{eq:index} and \eqref{eq:diff},
+\begin{equation}\label{eq:exact}
+  Z_h\Delta+ga_h=g\frac{Z_h}{N}=V^2 .
+\end{equation}
+One last use of \eqref{eq:sep} now gives the contradiction
+\begin{equation}\label{eq:contradiction}
+  10^{40721}<g\le CZ_hV^2\le 10^{27063}.
+\end{equation}
+This proves the theorem.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The bound $s_*$ on the number of missing reference primes and the exponents in the proof of \cref{thm:count}.}\label{tab:exponents}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+$h$ & $s_*$ & $v$ & $z_0,\dots,z_h$ & $7+2v+z_h$\\
+\midrule
+0 & 442 & 2652 & 6228 & 11539\\
+1 & 317 & 1902 & 4470, 13418 & 17229\\
+2 & 192 & 1152 & 2712, 8144, 24440 & 26751\\
+3 & 68 & 408 & 968, 2912, 8744, 26240 & 27063\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prime divisors of the Carmichael exponent}\label{sec:carmichael}
+
+In this section we prove \cref{thm:support} and \cref{cor:carmichael}.
+Apart from the proof of the corollary, $R$ and $P$ are as in \cref{thm:support}, so $P$ is not assumed to be the support of an integer.
+The letters $G$, $S$, $U$, $M$, $H$, $T$, $A$, $Y$, $V$, $r$, $s$, $t$, $x$, $a$, $b$, $c$ and $\rho$ have the meanings introduced below, independently of their use in \cref{sec:prelim,sec:count}.
+
+\begin{proof}[Proof of \cref{cor:carmichael} assuming \cref{thm:support}]
+For a counterexample $N$ take $P$ to be the set of its prime divisors and $R$ the set of prime divisors of
+\[
+  \Lambda=\lcm_{p\mid N}(p-1)=\lambda(N).
+\]
+Normality gives $P\cap R=\emptyset$, while \eqref{eq:index} gives $\sigma(P)>1$.
+Since $\Lambda\mid N-1$, \cref{thm:support} yields \eqref{eq:carmichael}.
+\end{proof}
+
+\subsection{An order on the primes}\label{sec:parent}
+
+Put $U=60000$, $M=3\cdot5\cdot7\cdot13=1365$, $H=374$ and $S=10^{15}$.
+Build $G$ by scanning the primes from $5$ through $U$, taking each prime compatible with the ones already chosen, that is, not congruent to one modulo any of them.
+We use the following order on the primes up to $U$.
+Take them in increasing order with $G\cap(313,3500]$ removed, then append the removed primes in decreasing order.
+Add all primes above $U$ in increasing order.
+
+\begin{definition}\label{def:parent}
+For each odd prime $q$, its \emph{parent} $r(q)$ is the last prime divisor of $q-1$ in that order.
+\end{definition}
+
+The parent is always numerically smaller than $q$.
+Moving some primes to the end makes each a parent to many primes that must all be absent if the parent is present.
+This order only organizes the accounting.
+No candidate is required to contain $G$.
+
+\begin{example}\label{ex:parent}
+The prime $213659$ has $213658=2\cdot317\cdot337$.
+The prime $337$ is excluded from $G$ by $7$.
+The prime $317$ is moved to the end, so the parent is $317$ even though $337$ is larger.
+\end{example}
+
+\subsection{Parents above the cutoff}\label{sec:above}
+
+For each prime $r$ write $y_r=\mathbf{1}_{r\in R}$.
+Choose $\rho=j/10^6$ with $j=120,125,\dots,340$.
+Add the nonnegative expression $\rho\bigl(H-\sum_r y_r\bigr)$ to the reciprocal sum, so that
+\begin{equation}\label{eq:augmented}
+  \sigma(P)\le\sigma(P)+\rho\Bigl(H-\sum_r y_r\Bigr).
+\end{equation}
+We bound the right-hand side by assigning each $q\in P$ to its parent.
+
+\begin{lemma}\label{lem:above}
+Let $r>U$ be a prime.
+The sum of $1/q$ over the primes $q\in P$ with parent $r$ is at most
+\begin{equation}\label{eq:above}
+  \frac{y_r}{2r}\prod_{s\in R}\frac{s}{s-1}\le\rho y_r .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $r>U$ and $q\in P$ has parent $r$, write $q=2rt+1$, where all primes of $t$ belong to $R$.
+This gives the first bound.
+For the second, replacing $R$ by the first $374$ primes bounds the product by $14.007$, using upward rounding at scale $S$ after each factor.
+\end{proof}
+
+Accordingly we drop all these parents together with their deductions $\rho y_r$ in \eqref{eq:augmented}.
+
+\subsection{Parents up to the cutoff}\label{sec:residues}
+
+The proof proceeds by cases, organized as a tree in \cref{sec:tree}.
+At each node some small primes are tested for membership in $P$.
+Let $T$ be the set of the ones known to belong.
+Fix $r\le U$ outside $T$, and let $\mathcal{S}_r$ consist of $1$ and all products of primes at or before $r$ in the specified order, excluding primes in $T$.
+
+\begin{lemma}\label{lem:residues}
+The sum of $1/q$ over the primes $q\in P$ with $q>U$ and parent $r$ is at most $y_rA_r^{(0)}$, where
+\begin{equation}\label{eq:Azero}
+  A_r^{(0)}=\frac{1}{2r}\sum_{\substack{t\in\mathcal{S}_r\\ \gcd(2rt+1,M)=1}}\frac1t .
+\end{equation}
+This series converges.
+\end{lemma}
+
+\begin{proof}
+For $q>U$ assigned to $r$, we have $q=2rt+1$ with $t\in\mathcal{S}_r$.
+If $r=2$, then $q-1$ is a power of $2$ above $U$, so $4$ divides it.
+Also $\gcd(q,M)=1$.
+This gives the bound.
+The series converges, since removing the residue condition gives a finite Euler product times $1/(2r)$.
+\end{proof}
+
+To compute the bound, track the reciprocal mass of allowed $t$ in each of the 1,365 residue classes modulo $M$.
+Start with mass one at class $1$.
+On inserting a prime $p$ in order, a mass $V_i$ at class $i$ contributes $V_i/p^e$ to class $ip^e \bmod M$ for every $e\ge 0$.
+The rule works even for $p\mid M$.
+Skip primes of $T$, and insert $r$ itself before taking the indicated sum.
+
+Use integer upper bounds at scale $S$.
+Start with the exponent-zero vector and repeatedly divide each entry of the preceding exponent vector by $p$, rounding upward.
+Assign each entry to its class by the indicated multiplication.
+When the vector has total $A\le 2M$, all remaining powers have combined mass at most $A/(p-1)$ in these units.
+Add $\lceil A/(p-1)\rceil$ to each class.
+The subsequent transformations are monotone.
+
+\subsection{Removal of small and composite terms}\label{sec:removal}
+
+Let $Y_r$ be the bound given in \cref{tab:stops}.
+For $x=2rt$ counted in \eqref{eq:Azero} and $x+1\le Y_r$, subtract $\lfloor S/x\rfloor$ if $x+1\le U$ or $x+1$ is composite.
+Call the resulting scaled value $A_r$.
+Set $A_r=0$ on $T$.
+Starting with $2r$, append factors of $t$ in nonincreasing order of their assigned positions.
+This visits each permitted product once by unique factorization.
+An odd-only sieve checks compositeness.
+The terms through $U$ are treated separately in \cref{sec:tree}.
+
+\begin{table}[ht]
+\caption{The bounds $Y_r$ up to which terms are removed.}\label{tab:stops}
+\begin{tabular}{@{}lr@{\qquad\quad}lr@{}}
+\toprule
+Parent $r$ & $Y_r$ & Parent $r$ & $Y_r$\\
+\midrule
+$r\le 5000$ & 8,000,000,000 & $14000<r\le 20000$ & 1,500,000\\
+$5000<r\le 8000$ & 400,000,000 & $20000<r\le 60000$ & 60,000\\
+$8000<r\le 14000$ & 30,000,000 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The case analysis}\label{sec:tree}
+
+To divide into cases, take the first $64$ odd primes in increasing order from the union of $G$ and the odd primes through $47$.
+At each node the decisions on an initial segment are fixed.
+An inclusion is impossible if a prime in $T$ divides the proposed prime minus one.
+In all other cases examine both choices unless the current bound already suffices.
+A prime outside the list remains optional even if it is small.
+
+For an odd prime $q\le U$ set $b_q=\lceil S/q\rceil$ unless $q$ was explicitly excluded or some $p\in T$ divides $q-1$, in which cases set $b_q=0$.
+Membership in $P$ implies both $y_q=0$ and $y_{r(q)}=1$.
+Consequently $S$ times the right-hand side of \eqref{eq:augmented}, the scaled mass, is bounded above by
+\begin{equation}\label{eq:binary}
+  HS\rho+\sum_{r\le U}(A_r-S\rho)y_r+\sum_{2<q\le U}b_q(1-y_q)y_{r(q)} .
+\end{equation}
+Both sums are over primes.
+Set $y_r=0$ for $r\in T$ and relax all other variables to binary choices, even allowing $y_2=0$ here.
+
+\begin{lemma}\label{lem:elimination}
+The maximum of \eqref{eq:binary} over these binary choices is bounded by the following elimination.
+Eliminate primes in decreasing numerical order.
+If $a_q$ is the current coefficient before price deduction, initially $A_q$, put $c_q=0$ for $q\in T$, and $c_q=\max(0,a_q-S\rho)$ otherwise.
+Add $c_q$ to the bound and $\max(0,b_q-c_q)$ to the parent's coefficient.
+At $2$ only add $c_2$.
+\end{lemma}
+
+\begin{proof}
+\Cref{tab:elimination} gives the largest possible contribution from $q$ in \eqref{eq:binary}.
+Every parent is smaller than its child, so this removes every variable.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The largest contribution of a prime $q$ to \eqref{eq:binary}.}\label{tab:elimination}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Parent value & Maximum & Amount passed to parent\\
+\midrule
+$0$ & $c_q$ & $0$\\
+$1$ & $\max(c_q,b_q)$ & $\max(0,b_q-c_q)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:certificate}
+The calculation visits $658$ nodes and closes all $294$ terminal cases.
+Its largest scaled upper bound is
+\begin{equation}\label{eq:certificate}
+  999976552371005<10^{15}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+This is a finite computation; see \cref{sec:verification}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:support}]
+By \eqref{eq:augmented} and \cref{lem:above,lem:residues,lem:elimination}, \cref{prop:certificate} gives $\sigma(P)\le 1$.
+\end{proof}
+
+\section{Counterexamples with exactly 8,146 prime factors}\label{sec:first}
+
+In this section we prove \cref{thm:first}.
+We use base-ten logarithms throughout.
+The letters $G$, $g$, $\Delta$, $L$, $H$, $V$, $T$, $B$, $U$, $J$, $C$, $D$, $M$, $Z$, $a$, $b$, $c$, $d$, $e$, $r$, $t$, $v$, $x$, $z$ and $\rho$ are redefined below.
+In particular, $T$ now denotes a product of primes and not a set, and the primes $q_i$ are numbered in descending order.
+Throughout, $N$ is a counterexample and $P$ is the set of its prime divisors.
+For a finite set $A$ of primes we write $\prod A$ for the product of its members and
+\[
+  \lambda(A)=\lcm_{p\in A}(p-1).
+\]
+
+\subsection{A congruence modulo \texorpdfstring{$gL$}{gL}}\label{sec:fraction}
+
+For each of the five cutoffs in \cref{tab:euclid}, take the greedy reference $G$ starting at $5$.
+Each new prime is included if no earlier retained prime divides its predecessor.
+Use
+\begin{equation}\label{eq:refdata}
+  g=\prod G,\qquad L=\lambda(G),\qquad \Delta=g(\sigma(G)-1),\qquad J=gL .
+\end{equation}
+For each prime $p$ in the reference let $b_p$ be the ratio of the running lcm after inserting $p$ to its previous value.
+Then $\prod_{p\in G}b_p=L$.
+Since $g$ is coprime to $L$ and $\Delta$ is a unit modulo $g$, take $0<c<J$ with
+\begin{equation}\label{eq:crt}
+  c\Delta\equiv 1 \pmod g,\qquad cg\equiv 1 \pmod L .
+\end{equation}
+
+\begin{proposition}\label{prop:euclidfive}
+For the five references, $|G|$ and the largest quotients of the Euclidean algorithms on $(g,|\Delta|)$ and on $(gL,c)$ are given in \cref{tab:euclid}.
+All ten algorithms end with gcd one.
+\end{proposition}
+
+\begin{proof}
+This is a finite computation; see \cref{sec:verification}.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The five references. The two columns on the right are the largest Euclidean quotients.}\label{tab:euclid}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Cutoff & $|G|$ & $(g,|\Delta|)$ & $(gL,c)$\\
+\midrule
+315,000 & 7,991 & 347,327 & 162,267\\
+318,000 & 8,057 & 419,048 & 6,139,185\\
+321,000 & 8,133 & 548,566 & 723,077\\
+324,000 & 8,199 & 330,285 & 93,179\\
+327,000 & 8,273 & 140,306 & 204,753\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The quotients in \cref{tab:euclid} justify $C=10^9$ for both applications of the separation lemma, that is, of the argument proving \cref{lem:separation}, including when $\Delta>0$.
+Thus, for each reference,
+\begin{equation}\label{eq:sepJ}
+  |tc-jJ|\ge\frac{J}{10^9t}
+\end{equation}
+for integers $0<t<J$ and $j$.
+
+Write $H=P\cap G$, $V=\prod(G\setminus P)$, $T=\prod(P\setminus G)$, and $B=\prod_{p\in G\setminus P}b_p$.
+
+\begin{lemma}\label{lem:both}
+We have
+\begin{equation}\label{eq:both}
+  VBT\equiv cV^2B \pmod J .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $p\in H$ the second condition in \eqref{eq:rows} gives $T\Delta\equiv Tg/p=VN/p\equiv V \pmod p$.
+The first conditions in \eqref{eq:rows} give $gT\equiv V \pmod{\lambda(H)}$.
+Hence $T\equiv cV$ both modulo $g/V$ and modulo $\lambda(H)$.
+The increment at a retained prime $p$ equals
+\[
+  \frac{p-1}{\gcd(p-1,L_{\mathrm{previous}})} .
+\]
+Removing earlier primes can only increase it in divisibility order, so $L/B\mid\lambda(H)$.
+The congruence \eqref{eq:both} follows.
+\end{proof}
+
+\begin{proposition}\label{prop:floor}
+For each of the five references,
+\begin{equation}\label{eq:floor}
+  NV^4B^2\ge\frac{g^2L}{10^9}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Applying \eqref{eq:sepJ} to \eqref{eq:both} with $t=V^2B$ gives $J\le 10^9V^3B^2T$.
+The latter holds trivially when $t\ge J$.
+As $gT=NV$, this proves \eqref{eq:floor}.
+\end{proof}
+
+\subsection{Upper bounds for \texorpdfstring{$\log N$}{log N}}\label{sec:thresholds}
+
+Assume from now on that $N$ has exactly 8,146 prime divisors, and let $q_1>q_2>q_3>q_4$ be the four largest.
+Put $n=\log N$, $g_0=\log g$, $l_0=\log L$, $v=\log V$ and $b=\log B$.
+For the four prime tests, in turn, remove the $r=0,1,2,3$ largest primes from $P$ and call the remaining set $P_r$.
+By the preceding tests all removed primes exceed $10^8$.
+Write $U=\prod(P_r\setminus G)$ and $u=\log U$.
+In each case an upper bound takes the form
+\begin{equation}\label{eq:shape}
+  n\le zg_0+au+(d-4)v+e .
+\end{equation}
+For $r=0$ use equality.
+For $r\ge 1$, both congruences at $q_1$ give $q_1(q_1-1)\mid N/q_1-1$, so $q_1^3<2N$ and
+\[
+  n<1+1.5\log\frac{N}{q_1}.
+\]
+
+Restore the deleted primes one at a time from smallest to largest, stopping before $q_1$.
+Initially $Z=VU$.
+Before restoring $q_i$, the reciprocal deficit of the current set is positive and less than $i/q_i$.
+As in \eqref{eq:diff}, that deficit times $Z$ differs from $-\Delta/g$ times $Z$ by an integer.
+Thus the deficit is at least $1/(CZ^2)$.
+If $Z\ge g$ this follows from integrality after multiplying the deficit by $gZ$.
+It follows that $q_i<iCZ^2$.
+After restoring each prime replace $Z$ by $Zq_i$.
+
+For $r=2$ use only the 321,000 reference, with $C=10^7$ for $|\Delta|/g$.
+Then $\log q_2<8+2(v+u)$.
+For $r=3$ use all five, giving $\log q_3<10+2(v+u)$ and $\log q_2<30+6(v+u)$.
+These inequalities give the coefficients in \cref{tab:trials} for \eqref{eq:shape}.
+
+\subsection{The five trials}\label{sec:trials}
+
+For the size test assume $n\le 89000$, use $r=0$, and take the first row of \cref{tab:trials}.
+For the remaining rows assume $q_{r+1}\le 10^D$ in turn.
+Use the five references together for the size and fourth-prime tests, and the single 321,000 reference otherwise.
+In the three single-reference tests replace $9$ in the logarithm of \eqref{eq:floor} by $8$, by the third row of \cref{tab:euclid}.
+
+\begin{table}[ht]
+\caption{The five trials.}\label{tab:trials}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Trial & $r$ & $z$ & $a$ & $d$ & $e$ & $x$ & $\rho$\\
+\midrule
+Size & 0 & 0 & 0 & 4 & 89000 & 335873 & 300\\
+$D=4800$ & 0 & 1 & 1 & 3 & 0 & 321400 & 4801\\
+$D=2200$ & 1 & 1.5 & 1.5 & 2.5 & 1 & 321450 & 3301.5\\
+$D=750$ & 2 & 1.5 & 4.5 & 5.5 & 13 & 321650 & 3379.5\\
+$D=220$ & 3 & 1.5 & 13.5 & 14.5 & 61 & 321500 & 2983.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each reference define $f(p)=-d\log p-2\log b_p$ if $p\in G$, and $f(p)=a\log p$ otherwise.
+Write angle brackets for the average over the references in use.
+Combining \eqref{eq:floor} and \eqref{eq:shape} gives, with $c_0=9$ or $8$ as specified,
+\begin{equation}\label{eq:average}
+  \bigl\langle(2-z-d)g_0-l_0-c_0-e\bigr\rangle\le\sum_{p\in P_r}\langle f(p)\rangle .
+\end{equation}
+Assign to each prime $p$ the score $\rho(x/p-1)+\langle f(p)\rangle$.
+At $p\ge 350000$ the score is nonpositive for the size row.
+On $350000\le p\le 10^D$ in a prime row, the score divided by $a$ is
+\[
+  (D+1)\Bigl(\frac xp-1\Bigr)+\log p ,
+\]
+which is convex in $\log p$.
+Both endpoint values are nonpositive by
+\[
+  \log(350000)<6,\qquad (D+1)(350000-x)\ge 6\cdot350000,\qquad (D+1)x<10^D .
+\]
+
+Let $M$ bound the maximum sum of positive scores on a normal subset of the odd primes below 350,000.
+Use the exchange search of \cref{lem:search}.
+Since $\sigma(P_r)>1-r/10^8$, the right side of \eqref{eq:average} is strictly below
+\begin{equation}\label{eq:trialbound}
+  M+\rho\Bigl(8146-r-x+x\frac{r}{10^8}\Bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:margins}
+In the five trials of \cref{tab:trials}, the left side of \eqref{eq:average} exceeds the bound \eqref{eq:trialbound} by more than $128$, $402$, $143$, $1063$ and $184$, respectively.
+\end{proposition}
+
+\begin{proof}
+This is a finite computation with directed rounding; see \cref{sec:verification}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:first}]
+By \cref{prop:margins}, each trial is impossible.
+\end{proof}
+
+\section{The product of two prime factors}\label{sec:pairs}
+
+In this section we prove \cref{thm:pair}.
+Here $p$, $q$, $B$ and $N$ are as in that theorem, and the letters $t$, $T$, $D$, $h$, $u$, $v$, $f$, $F$, $E$, $e$, $n$, $w$, $R$ and $H$ denote the numbers defined below.
+They are unrelated to the quantities with the same names in \cref{sec:count,sec:carmichael,sec:first}.
+
+For a counterexample, the conditions \eqref{eq:rows} give \eqref{eq:endpoints} because $N/p-1$ is divisible by $p$ and by $p-1$, which are coprime.
+The same holds at $q$.
+Thus the last assertion of \cref{thm:pair} follows from the first, which we now prove.
+
+\subsection{An additional divisibility}\label{sec:divisibility}
+
+Define positive integers
+\begin{equation}\label{eq:tTD}
+  t=\frac{Bp-1}{q(q-1)},\qquad T=\frac{Bq-1}{p(p-1)},\qquad D=\frac{B(p+q)-1}{pq}.
+\end{equation}
+For $D$, reduce the numerator modulo $p$ and $q$ separately.
+Then
+\begin{equation}\label{eq:Dpair}
+  Dp=B+t(q-1),\qquad Dq=B+T(p-1),\qquad Dp^2=t(q-1)(p+q)+1 .
+\end{equation}
+Thus $2t<D<B$.
+Write $h=\gcd(p-1,q-1)$, $p=1+hu$ and $q=1+hv$.
+Since $u,v$ are coprime, $(D+t)v=(D+T)u$ gives $f=(D+t)/u\in\mathbb{Z}$.
+Put
+\begin{equation}\label{eq:FE}
+  F=Du-tv=\frac{B-D}{h},\qquad E=tv(u+v)-Du^2 .
+\end{equation}
+Expanding the last identity of \eqref{eq:Dpair} gives $h^2E=2hF+D-1$.
+Hence $F,E>0$ and $e=(D-1)/h$ is a positive integer.
+In this section and the next, $n=ef$.
+Set
+\begin{equation}\label{eq:w}
+  w=\frac{2tv-2u-e}{h}=2eu-E\in\mathbb{Z}.
+\end{equation}
+
+\begin{lemma}\label{lem:secondpair}
+We have
+\begin{equation}\label{eq:sqpair}
+  \bigl(hw+(t+2)u+e\bigr)^2=t(t+4D)u^2+8teu-4tw
+\end{equation}
+and
+\begin{equation}\label{eq:secondpair}
+  h\mid R,\qquad R=4(t+1)^2+(4-6t)n(t+1)+n^2+4tf^2w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Completion of the square in $E=2eu-w$ gives \eqref{eq:sqpair}.
+Reduce modulo $h$, use $D\equiv 1 \pmod h$ and multiply by $f^2$.
+Since $fu\equiv 1+t \pmod h$, this yields \eqref{eq:secondpair}.
+\end{proof}
+
+This step permits $h$ and $f$ to share primes.
+
+\subsection{A first bound for \texorpdfstring{$D$}{D}}\label{sec:cost}
+
+\begin{lemma}\label{lem:cost}
+We have
+\begin{equation}\label{eq:cost}
+  D\le 10^4t^3e^2n^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that the reverse strict inequality holds.
+Write $H=\sqrt{tD}$, so $H>100t^2en$ and $e/u=n/(D+t)<1$.
+The positivity of $E$ gives $2tv^2>Du^2$, while \eqref{eq:Dpair} implies $t(q-1)^2<Dp^2$.
+Consequently
+\begin{equation}\label{eq:ratios}
+  \sqrt2\,H<\frac{2tv}{u}<2H\frac{p}{p-1}\le 3H,
+  \qquad
+  \frac ef<\frac uh=\frac{e(D+t)}{f(D-1)}\le\frac{2e}{f}.
+\end{equation}
+The definition of $w$ gives
+\begin{equation}\label{eq:wbounds}
+  \frac{He}{2f}<w<\frac{6He}{f}.
+\end{equation}
+The lower bound uses $\sqrt2\,H-3>H/2$.
+Thus $4tf^2w>2tnH>6tn(t+1)$, which makes $R$ strictly positive in this case.
+The divisibility in \eqref{eq:secondpair} now implies
+\begin{equation}\label{eq:hbounds}
+  \frac{D}{2e}<h\le R<n^2+16t^2+24tnH .
+\end{equation}
+Multiplying by $2e$ gives $D<2en^2+32et^2+48etnH$.
+The three terms on the right are smaller than $D/5000$, $32D/10000$ and $0.48D$, respectively, by the assumed strict inequality and $H^2=tD$.
+This is impossible and proves \eqref{eq:cost}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:pair}]
+Since $e\le n$ and $p-1=(D-1)(D+t)/n$, the result is
+\begin{equation}\label{eq:pbound}
+  p<\frac{9D^2}{4n}\le\frac{45}{2}\,t^{3/4}D^{7/4}.
+\end{equation}
+Now $D<2tq^2/p^2$ by \eqref{eq:Dpair}.
+Substitution gives
+\[
+  p^{18}<8\cdot45^4t^{10}q^{14}<6000^2t^{10}q^{14}.
+\]
+Hence $p^9<6000t^5q^7$.
+Finally $N=q+tq^2(q-1)>\frac45tq^3$ since $q\ge 5$.
+It follows that
+\begin{equation}\label{eq:pairfirst}
+  (pq)^{27}<6000^3\Bigl(\frac54\Bigr)^{16}\frac{N^{16}}{t}<10^{13}\frac{N^{16}}{t}.
+\end{equation}
+As $t\ge 1$, this proves the theorem.
+\end{proof}
+
+\section{A refinement of the pair bound}\label{sec:refinement}
+
+In this section we prove \cref{thm:refinement}.
+We retain the notation of \cref{sec:pairs}.
+The letters $A$, $P$, $C$, $J$, $M$, $a$, $b$, $c$, $r$ and $z$ denote the quantities defined below, and not those of the earlier sections.
+
+\subsection{A further congruence}\label{sec:lifted}
+
+Define
+\begin{gather}
+  A=n^2+(4-6t)(t+1)n+4(t+1)^2,\qquad P=n+(t+2)(t+1),\label{eq:AP}\\
+  C=n^2-(10t^2+10t-4)n+4(t+1)^2,\label{eq:C}\\
+  \lambda_0=\frac Rh,\qquad r=f\lambda_0,\qquad z=\frac hf=\frac{D-1}{n}.\label{eq:lambda}
+\end{gather}
+Here $r$ is an integer by \eqref{eq:secondpair}.
+The quantity $z$ is positive and may be nonintegral.
+Multiply \eqref{eq:sqpair} by $f^2$ and substitute $D=1+eh$.
+The result is
+\begin{equation}\label{eq:lifted}
+\begin{split}
+  0&=h^2f^2w^2+2hfw\bigl[(t+2)(eh+t+1)+n\bigr]\\
+   &\quad+4(1-teh)(eh+t+1)^2+(4-6t)n(eh+t+1)+n^2+4tf^2w .
+\end{split}
+\end{equation}
+
+\begin{lemma}\label{lem:J}
+We have $h\mid J$, where
+\begin{equation}\label{eq:J}
+\begin{split}
+  J&=PA-2tn\bigl[8(t+1)-4t(t+1)^2+(4-6t)n\bigr]-2tr\\
+   &=n^3+an^2+bn+c-2tr,
+\end{split}
+\end{equation}
+\begin{equation}\label{eq:abc}
+  a=7t^2-7t+6,\qquad b=2t^4-4t^3-18t^2+12,\qquad c=4(t+1)^3(t+2).
+\end{equation}
+In particular $M=J/z=f(J/h)$ is integral.
+\end{lemma}
+
+\begin{proof}
+The terms constant in $h$ in \eqref{eq:lifted} sum to $R=h\lambda_0$.
+Divide by $h$ and reduce modulo $h$ to obtain
+\begin{equation}\label{eq:modh}
+  0\equiv\lambda_0+2fwP+e\bigl[8(t+1)-4t(t+1)^2+(4-6t)n\bigr] \pmod h .
+\end{equation}
+Multiply by $2tf$ and use $4tf^2w\equiv -A \pmod h$.
+Thus $h\mid J$.
+\end{proof}
+
+In \eqref{eq:lifted} substitute $h=fz$, $e=n/f$ and $4tf^2w=zr-A$.
+Multiplying by $16t^2/z$ gives
+\begin{equation}\label{eq:cubic}
+  0=r^2z^3-(64t^3n^3+2rC)z^2+\bigl(C^2-48t^3(3t+4)n^2+8trP\bigr)z-8tJ .
+\end{equation}
+Put $H_1=C^2-48t^3(3t+4)n^2+8trP-8tM$.
+Division by $z^2$ gives
+\begin{equation}\label{eq:smallinteger}
+  0=(r^2-64t^3M)z+64t^3(J-n^3)-2rC+\frac{H_1}{z}.
+\end{equation}
+
+\subsection{A second bound for \texorpdfstring{$D$}{D}}\label{sec:errors}
+
+\begin{lemma}\label{lem:cube}
+We have $D^3\le 10^{36}t^{13}n^{10}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $D>10^{12}t^{13/3}n^{10/3}$.
+By \eqref{eq:cost}, $D\le 10^4t^3n^4$, hence $n>10^{12}t^2$ and $z>5\cdot10^{11}t^{13/3}n^{7/3}$.
+The bounds \eqref{eq:wbounds} on $w$ still apply, since $e/u<1$ and $\sqrt{tD}>6t+10$.
+Thus
+\begin{equation}\label{eq:Rr}
+  0<R<26tn\sqrt{tD},\qquad 0<r<52t^{3/2}\frac{n^2}{\sqrt D}<10^{-4}n^{1/3}.
+\end{equation}
+From $3t^2\le a\le 7t^2$, $|b|\le 36t^4$, $c\le 96t^4$, $|C-n^2|\le 36t^2n$ and $P\le 2n$ it follows that
+\begin{gather}
+  2t^2n^2<J-n^3<8t^2n^2,\qquad 0.9n^2<C<1.1n^2,\label{eq:JC}\\
+  0<M<2n^2,\qquad 0<H_1<2n^4 .\label{eq:MH}
+\end{gather}
+For $M$ use $J<2n^3$ and $z>n$.
+For $H_1$ a lower bound is $0.81n^4-336t^4n^2-16tn^2$ and an upper bound is $1.21n^4+16trn$.
+
+Equation \eqref{eq:smallinteger} now yields
+\begin{equation}\label{eq:firsterror}
+  \bigl|r^2-64t^3M\bigr|\le(512t^5+3r)\frac{n^2}{z}+2\frac{n^4}{z^2}<1 .
+\end{equation}
+Indeed $t^5n^2/z<(t^2/n)^{1/3}/(5\cdot10^{11})$ and $r<n^{1/3}$.
+Therefore $r^2=64t^3M$.
+Now $2rC=64t^3(J-n^3)+H_1/z>128t^5n^2$, giving $r>50t^5$ and $n>10^{15}t^{15}$.
+Comparing terms of order $n^2$ in the same identity gives
+\begin{equation}\label{eq:seconderror}
+  \bigl|64t^3a-2r\bigr|\le\frac{64t^3(36t^4n+96t^4+2tr)+72rt^2n}{n^2}+2\frac{n^2}{z}<1 ,
+\end{equation}
+since $r<n^{1/3}$, $n>10^{15}t^{15}$ and $z>5\cdot10^{11}n^{7/3}$.
+Hence $r=32t^3a$.
+Substituting,
+\begin{equation}\label{eq:positive}
+  \frac{64t^3(J-n^3)-2rC}{64t^3}=\bigl[b+a(10t^2+10t-4)\bigr]n+c-2tr-4a(t+1)^2>0 .
+\end{equation}
+The coefficient is at least $8t^4$, and the remaining terms sum to at least $-560t^6$.
+This contradicts \eqref{eq:smallinteger} since $H_1>0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:refinement}]
+We use the bound of \cref{lem:cube}.
+As $p<9D^2/(4n)$ and $D<2t(q/p)^2$,
+\[
+  p^{44}<\Bigl(\frac94\Bigr)^{10}10^{36}\,2^{17}t^{30}q^{34},
+\]
+so $p^{22}<10^{23}t^{15}q^{17}$.
+Using $tq^3<5N/4$ gives $(pq)^{22}<10^{25}N^{13}t^2$.
+Multiplying by the square of the first bound in \eqref{eq:pairfirst} yields the claim.
+\end{proof}
+
+\section{Computer verification}\label{sec:verification}
+
+File names such as \repo{lean/Pairs.lean} refer to the archive that contains this manuscript, and each is linked to its file.
+We keep apart formal proofs in Lean, computations checked by programs that are separate from Lean, independent replays, and arguments proved on paper only.
+\Cref{tab:status} summarizes the status of the main results.
+
+\begin{table}[ht]
+\caption{Verification status of the main results.}\label{tab:status}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Formal proof in Lean & Program\\
+\midrule
+\Cref{thm:count} & \texttt{Count8146.lean} & \texttt{factor\_certificate.py}\\
+\Cref{thm:support}, \cref{cor:carmichael} & none & \texttt{support/high.cpp}\\
+\Cref{thm:first}, size bound & see \cref{sec:lean} & \texttt{tight/combined.py}\\
+\Cref{thm:first}, bounds \eqref{eq:thresholds} & \texttt{Largest.lean}, \texttt{Second.lean}, & \texttt{tight/check.py},\\
+ & \texttt{Third.lean}, \texttt{Fourth.lean} & \texttt{tight/combined.py}\\
+\Cref{thm:pair} & \texttt{Pairs.lean} & none\\
+\Cref{thm:refinement} & none & none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Formal proofs}\label{sec:lean}
+
+The formal statements are indexed in \repo{lean/STATEMENTS.md}.
+Apart from \texttt{EndpointBound}, each of those named below concerns a composite integer $n\ge 2$, and the statements come in pairs.
+The first of a pair assumes that $n$ satisfies Giuga's congruence \eqref{eq:giuga}.
+The second assumes Agoh's Bernoulli congruence, in the form that $nB_{n-1}+1$ equals $n$ times a rational number whose denominator is coprime to $n$.
+The hypotheses of \cref{thm:count} do not occur in these statements.
+
+In \repo{lean/Count8146.lean}, Lean 4.28.0 checked the complete bound of 8,146 prime factors for Giuga's power sum and for Agoh's Bernoulli congruence.
+The statements \texttt{Final8146} and \texttt{Agoh8146} assert that $n$ has at least 8,146 distinct prime divisors.
+The formal proof verifies the numerical inequalities in the kernel using eleven branches and the penalized weight alone.
+This also suffices for the initial count in \cref{lem:count} because $B'/S+8133/125<X-8134$.
+
+The four prime thresholds \eqref{eq:thresholds} have separate Lean proofs.
+The statements are \texttt{Final8154} and \texttt{Agoh8154} in \repo{lean/Largest.lean}, \texttt{FinalSecond} and \texttt{AgohSecond} in \repo{lean/Second.lean}, \texttt{FinalThird} and \texttt{AgohThird} in \repo{lean/Third.lean}, and \texttt{FinalFourth} and \texttt{AgohFourth} in \repo{lean/Fourth.lean}.
+They assert that $n$ has at least 8,154 distinct prime divisors if none of its prime divisors exceeds $10^{4800}$, if at most one exceeds $10^{2200}$, if at most two exceed $10^{750}$, or if at most three exceed $10^{220}$, respectively.
+
+The index contains no separate statement for the 89,001-digit bound of \cref{thm:first}.
+The separate Lean proof mentioned in \cref{rem:size} is in \repo{lean/Height.lean}.
+Its statements \texttt{FinalHeight} and \texttt{AgohHeight} assert that $n>10^{90200}$ if $n$ has fewer than 8,154 distinct prime divisors.
+
+The file \repo{lean/Pairs.lean} verifies \cref{thm:pair} from the two divisibilities \eqref{eq:endpoints}, and separately from each original congruence.
+The statement \texttt{EndpointBound} is the first assertion of \cref{thm:pair}.
+The statements \texttt{GiugaPair} and \texttt{AgohPair} assert that $(pq)^{27}<10^{13}n^{16}$ for all prime divisors $p<q$ of $n$.
+The bounds are phrased as inequalities between integer powers.
+
+The verification record in \repo{lean/README.md} lists \texttt{Pairs.lean} as compiled for the release of the archive.
+For the six other files named above it records that the released source matched a previously compiled input byte for byte.
+
+\subsection{Programs separate from Lean}\label{sec:programs}
+
+The program \repo{checks/factor_certificate.py} reconstructs both maxima of \cref{prop:maxima}, the reference product, the continued fraction of \cref{prop:euclid} and the exponents of \cref{tab:exponents} using integer arithmetic.
+A second implementation reproduced the inputs.
+
+The exact program for \cref{prop:certificate} is \repo{checks/support/high.cpp}.
+A separate calculation used a different factor enumeration and a precision of $10^{16}$.
+It recovered the same terminal cases and the same minimizing prices.
+Its upper bound was smaller at every leaf.
+The index of formal statements contains none for \cref{thm:support} or \cref{cor:carmichael}.
+
+The exact checks for \cref{prop:euclidfive,prop:margins} are \repo{checks/tight/check.py}, which treats the three single-reference trials, and \repo{checks/tight/combined.py}, which treats the five references and the two trials that use them together.
+They enclose each small logarithm using the bit length of $p^{1024}$ and direct the rounding outward.
+The 89,001-digit bound at 8,146 factors has an independent integer replay.
+
+\subsection{A result proved on paper only}\label{sec:paper}
+
+The argument of \cref{sec:refinement} uses a further congruence for a stronger result.
+\Cref{thm:refinement} is proved on paper: it has neither a formal proof nor a program.
+
+\begin{thebibliography}{9}
+
+\bibitem{Agoh}
+T.~Agoh, \emph{On Giuga's conjecture}, Manuscripta Math. \textbf{87} (1995), 501--510.
+
+\bibitem{BBBG}
+D.~Borwein, J.~M. Borwein, P.~B. Borwein, and R.~Girgensohn, \emph{Giuga's conjecture on primality}, Amer. Math. Monthly \textbf{103} (1996), no.~1, 40--50.
+
+\bibitem{Giuga}
+G.~Giuga, \emph{Su una presumibile propriet\`a caratteristica dei numeri primi}, Ist. Lombardo Sci. Lett. Rend. Cl. Sci. Mat. Nat. \textbf{83} (1950), 511--528.
+
+\bibitem{GrauSanchez}
+J.~M. Grau and R.~S\'anchez Gal\'an, \emph{Size and counting bounds for Giuga's primality conjecture}, preprint, 2026, \href{https://arxiv.org/abs/2612.08266v1}{arXiv:2612.08266v1}.
+
+\bibitem{Hughes}
+T.~B. Hughes, \emph{How many prime factors could a counterexample to Giuga's conjecture have?}, ed.~7, 2026, \url{https://mathdiscoveries.org/results/giuga}.
+
+\bibitem{Size}
+\emph{Size and prime divisors of an Agoh--Giuga counterexample}, companion manuscript, 2026, \url{https://github.com/muaddiberrant/math/blob/main/preprints/Size.pdf}.
+
+\bibitem{Lin}
+M.~Lin, \href{https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/7609002dd0505fc751a9494bf814c2c54ba03d9c/paper/README.md}{\emph{Prime factors of a possible counterexample to Giuga's conjecture}},
+preprint, December 18, 2026.
+
+\end{thebibliography}
+
+\end{document}

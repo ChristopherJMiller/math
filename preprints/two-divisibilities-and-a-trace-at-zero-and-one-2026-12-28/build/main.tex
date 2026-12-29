@@ -1,0 +1,402 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Two divisibilities and a trace at zero and one},pdfauthor={}}
+
+\title[Two divisibilities and a trace]{Two divisibilities and a trace at zero and one}
+\date{December 28, 2026. Revised December 29, 2026}
+\subjclass[2020]{Primary 11A07; Secondary 11A41, 11D79}
+\keywords{divisibility conditions, auxiliary polynomials, prime divisors, Agoh--Giuga conjecture}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+
+\begin{document}
+
+\begin{abstract}
+Let $t$ be a positive integer, and let $2\le p<q$ be integers such that $p^2$ divides $1+t(q-1)(p+q)$ and $p-1$ divides $(q-1)(1+tq^2)$.
+We prove that $p\le(2t)^{C_\varepsilon}q^{3/4+\varepsilon}$ for every $\varepsilon>0$, where the constant $C_\varepsilon$ does not depend on~$t$.
+Both divisibilities hold when $p<q$ are prime divisors of a composite counterexample $N$ to the Agoh--Giuga conjecture, for a positive integer $t$ determined by $N$ and~$q$.
+For fixed $t$ it follows that $pq=O_{t,\varepsilon}(N^{7/12+\varepsilon})$.
+The proof uses auxiliary polynomials and an analysis of the sum of the roots of an algebraic curve over $X=0$ and $X=1$.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Two divisibilities and a trace}}{\MakeUppercase{Two divisibilities and a trace}}
+
+\section{Introduction}\label{sec:intro}
+
+Let $t$ be a positive integer, and put
+\begin{equation}\label{eq:RH}
+  R(X,Y)=1+t(Y-1)(X+Y),\qquad H(Y)=(Y-1)(1+tY^2).
+\end{equation}
+We consider integers $2\le p<q$ such that $p^2$ divides $R(p,q)$ and $p-1$ divides $H(q)$.
+The main result bounds $p$ in terms of $q$ and~$t$.
+
+\begin{theorem}\label{thm:main}
+Let $t$ be a positive integer.
+For every $\varepsilon>0$ there exists a constant $C_\varepsilon$, independent of $t$, such that the following holds.
+Let $2\le p<q$ be integers satisfying
+\begin{equation}\label{eq:div}
+  p^2\mid 1+t(q-1)(p+q),\qquad p-1\mid(q-1)(1+tq^2).
+\end{equation}
+Then
+\begin{equation}\label{eq:main}
+  p\le(2t)^{C_\varepsilon}q^{3/4+\varepsilon}.
+\end{equation}
+\end{theorem}
+
+The theorem applies to the Agoh--Giuga conjecture.
+A \emph{composite counterexample} to this conjecture is a composite integer $N$ whose power sum $\sum_{k=1}^{N-1}k^{N-1}$ is congruent to $-1$ modulo~$N$; the conjecture asserts that none exists \cite{BBBG}.
+If $p<q$ are prime divisors of a composite counterexample $N$, then the two divisibilities \eqref{eq:div} hold for a positive integer $t$ determined by $N$ and~$q$; see \cref{prop:application}.
+\Cref{cor:product} records the resulting bounds for the product~$pq$.
+
+The companion paper~\cite{Gcd} strengthens \cref{thm:main} by tracking $\gcd(p-1,q-1)$ and making the dependence of $C_\varepsilon$ on $\varepsilon$ explicit. This paper gives the underlying two-fiber argument.
+
+\Cref{sec:application} contains this application.
+The remaining sections prove \cref{thm:main}.
+\Cref{sec:reduction} reduces the theorem to a bound for $p$ in terms of $t$ alone in a restricted range of~$q$, and fixes the conventions on coefficient sizes.
+\Cref{sec:aux} constructs an auxiliary polynomial $F$ that vanishes at $(p,q)$ unless that bound holds.
+\Cref{sec:factor} passes to an irreducible factor $f$ of $F$ and shows that it suffices to find a second polynomial with coefficients of the same size that vanishes at $(p,q)$ and is not divisible by~$f$.
+\Cref{sec:infinity,sec:poles} give the bound, directly or through such a second polynomial, unless the highest monomial of $f$ for a suitable weight is a power of $Y$ and two elements of the field $\mathbb{Q}(X)[Y]/(f)$ are integral over $\mathbb{Q}[X]$.
+\Cref{sec:fibers} excludes the remaining case by examining the sum of the roots of $f$ in $Y$ over $X=0$ and over~$X=1$.
+
+\section{Application to the Agoh--Giuga conjecture}\label{sec:application}
+
+Throughout this section, $N$ is a composite counterexample to the Agoh--Giuga conjecture, as defined in \cref{sec:intro}.
+
+\begin{lemma}\label{lem:classical}
+The integer $N$ is squarefree, and every prime divisor $v$ of $N$ satisfies
+\begin{equation}\label{eq:classical}
+  v^2(v-1)\mid N-v.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $v$ be a prime divisor of~$N$.
+Reducing the power sum modulo $v$ gives zero unless $v-1\mid N-1$, in which case it gives $-N/v$, which must equal $-1$ modulo~$v$.
+These two conditions give \eqref{eq:classical}.
+They also rule out a repeated factor.
+\end{proof}
+
+\begin{proposition}\label{prop:application}
+Let $p<q$ be two prime divisors of $N$, write $N=Bpq$, and define
+\begin{equation}\label{eq:t}
+  t=\frac{Bp-1}{q(q-1)}.
+\end{equation}
+Then both $t$ and $B$ are positive integers, and the two divisibilities \eqref{eq:div} hold.
+\end{proposition}
+
+\begin{proof}
+We use \cref{lem:classical} for the prime divisors $p$ and~$q$.
+Both $t$ and $B$ are positive integers.
+Thus, with $R$ and $H$ as in \eqref{eq:RH}, we have $R(p,q)=p(B+t(q-1))$.
+Multiplying the expression in parentheses by $q$ gives $Bq+Bp-1$, which is divisible by~$p$.
+Also $H(q)=pBq-1$.
+Thus the two divisibilities \eqref{eq:div} hold.
+\end{proof}
+
+\begin{corollary}\label{cor:product}
+Let $p$, $q$ and $t$ be as in \cref{prop:application}.
+For fixed $t$ and every $\varepsilon>0$, the product $pq$ is $O_{t,\varepsilon}(N^{7/12+\varepsilon})$.
+Along any sequence with $t=N^{o(1)}$, we have $pq\le N^{7/12+o(1)}$.
+\end{corollary}
+
+\begin{proof}
+Since $N=q+tq^2(q-1)\ge tq^3/2$, the first assertion follows from \cref{thm:main}.
+The second follows by first fixing $\varepsilon$ and then letting it tend to zero.
+\end{proof}
+
+The estimate imposes no bound on $t$ for a general solution.
+
+\section{Reduction and controlled polynomials}\label{sec:reduction}
+
+We turn to the proof of \cref{thm:main}.
+Fix $0<\varepsilon<1/4$ and choose a rational number $\beta$ strictly between $1/(3/4+\varepsilon)$ and $4/3$.
+It is enough to show that
+\begin{equation}\label{eq:goal}
+  p\le(2t)^C
+\end{equation}
+in the range $q\le p^\beta$.
+All constants in the proof may depend on~$\beta$.
+The letter $C$ may increase a bounded number of times.
+
+For the rest of the paper, $t$ is a positive integer, and $2\le p<q$ are integers that satisfy \eqref{eq:div} and $q\le p^\beta$.
+We write $R$ and $H$ for the polynomials in \eqref{eq:RH}.
+
+\begin{definition}\label{def:controlled}
+A polynomial is \emph{controlled} if its degree is bounded in terms of $\beta$ and its rational coefficients have numerators and denominators at most $(2t)^C$ in absolute value.
+\end{definition}
+
+These properties are preserved by a bounded number of arithmetic operations, including clearing denominators.
+
+\begin{lemma}\label{lem:linear}
+Consider an underdetermined homogeneous linear system of bounded size whose coefficients are rational numbers with numerators and denominators at most $(2t)^C$ in absolute value.
+It has a controlled nonzero solution, that is, a nonzero solution whose entries are rational numbers of the same kind.
+\end{lemma}
+
+\begin{proof}
+A maximal nonsingular minor gives such a solution.
+\end{proof}
+
+\section{An auxiliary polynomial}\label{sec:aux}
+
+Fix a sufficiently large integer $l$, depending only on~$\beta$.
+In $\mathbb{Q}[X,Y]$ take the linear span of the monomials
+\begin{equation}\label{eq:span}
+  X^iY^j,\qquad i,j\ge0,\qquad i+\beta j<8l.
+\end{equation}
+
+\begin{lemma}\label{lem:aux}
+The linear span of the monomials \eqref{eq:span} contains a controlled nonzero polynomial $F$ with the following properties.
+\begin{enumerate}
+  \item\label{it:zero} Over zero: in the expansion of $F$ in $X^iR^jY^k$ with $0\le k<2$, every coefficient with $i+2j<6l$ is zero.
+  \item\label{it:one} Over one: in the expansion of $F$ in $(X-1)^iH^jY^k$ with $0\le k<3$, every coefficient with $i+j<2l$ is zero.
+  \item\label{it:integral} Both expansions have integral coefficients.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By summing over $j$, the dimension of the span is $32l^2/\beta+O_\beta(l)$.
+We seek a nonzero polynomial $F$ in this span subject to the two lists of linear conditions \eqref{it:zero} and~\eqref{it:one}.
+
+The polynomials in \eqref{it:zero} form a basis by polynomial division in $Y$, since $R$ has degree two in $Y$ with constant leading coefficient~$t$.
+The number of conditions in \eqref{it:zero} is at most
+\begin{equation}\label{eq:countzero}
+  2\sum_{j=0}^{3l-1}(6l-2j)=2(3l)(3l+1).
+\end{equation}
+The expansion in \eqref{it:one} is made independently, and \eqref{it:one} costs at most $3(2l)(2l+1)/2$ conditions.
+
+The total is $24l^2+O(l)$, which is strictly less than the dimension for large $l$ because $\beta<4/3$.
+Both changes of basis cost a bounded number of rational operations.
+By \cref{lem:linear} there is a controlled nonzero solution $F$, and we scale it so that both expansions have integral coefficients.
+\end{proof}
+
+\begin{lemma}\label{lem:dichotomy}
+Let $F$ be as in \cref{lem:aux}.
+Then
+\begin{equation}\label{eq:Fdiv}
+  p^{6l}(p-1)^{2l}\mid F(p,q),
+\end{equation}
+and $\lvert F(p,q)\rvert\le(2t)^Cp^{8l-\delta}$ for a fixed $\delta>0$.
+Consequently \eqref{eq:goal} holds or $F(p,q)=0$.
+\end{lemma}
+
+\begin{proof}
+The two divisibilities \eqref{eq:div} and coprimality give \eqref{eq:Fdiv}.
+Since $q\le p^\beta$, the monomials \eqref{eq:span} give the stated bound for $\lvert F(p,q)\rvert$.
+The last assertion follows from these two facts.
+\end{proof}
+
+\section{An irreducible factor and a second polynomial}\label{sec:factor}
+
+In this section we suppose that $F(p,q)=0$.
+We choose a primitive irreducible factor $f$ of $F$ over $\mathbb{Q}$ that vanishes at the point $(p,q)$.
+
+\begin{lemma}\label{lem:factor}
+The coefficients of $f$ are controlled.
+\end{lemma}
+
+\begin{proof}
+Factor $F$ integrally by Gauss's lemma, then substitute $X=Z$, $Y=Z^L$ with $L>\deg_XF$.
+This preserves the individual coefficients of each factor.
+All roots of the resulting product have modulus bounded by a fixed power of $2t$, by the elementary root bound.
+The leading coefficients of its integral factors are bounded by that of the product.
+Expanding in the roots bounds every coefficient.
+\end{proof}
+
+\begin{lemma}\label{lem:second}
+The bound \eqref{eq:goal} holds in each of the following two cases.
+\begin{enumerate}
+  \item\label{it:Xalone} The polynomial $f$ depends on $X$ alone.
+  \item\label{it:second} The polynomial $f$ does not depend on $X$ alone, and a second controlled polynomial $g$ vanishes at $(p,q)$ and is not divisible by~$f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In case \eqref{it:Xalone}, the root bound used in the proof of \cref{lem:factor} gives \eqref{eq:goal}.
+In case \eqref{it:second}, the resultant of $f$ and $g$ in $Y$ is a nonzero controlled polynomial in $X$ vanishing at~$p$.
+The root bound again gives \eqref{eq:goal}.
+\end{proof}
+
+If $f$ does not depend on $X$ alone, we write $m=\deg_Yf\ge1$.
+The rest of the argument constructs such a second polynomial whenever the curve $f=0$ has an unwanted branch.
+For the rest of the paper we assume that $F(p,q)=0$ and that $f$ does not depend on $X$ alone.
+
+\section{Branches at infinity}\label{sec:infinity}
+
+Choose a rational number $\gamma$ strictly between $\beta$ and $3/2$ whose reduced denominator is larger than the degree bound of~$f$.
+Give $X^iY^j$ the weight $i+\gamma j$.
+Then $f$ has a unique highest monomial $X^aY^b$, up to a constant.
+
+\begin{lemma}\label{lem:infinity}
+Suppose that $a>0$.
+Then either \eqref{eq:goal} holds, or there is a controlled polynomial that vanishes at $(p,q)$ and is not divisible by~$f$.
+\end{lemma}
+
+\begin{proof}
+For large fixed $L_0$, take as unknowns the coefficients of all ordinary monomials of weight below $L_0$ with $j<b$ or $i<a$.
+No nonzero combination is divisible by $f$, since each highest monomial of a multiple of $f$ is divisible by $X^aY^b$.
+
+On the curve, allow negative powers of~$X$.
+Replace each monomial with nonnegative weight and $j\ge b$ by subtracting a scalar multiple of $X^{i-a}Y^{j-b}f$ to cancel it.
+All new terms have strictly smaller weight and nonnegative $Y$-exponents.
+The weight drops by at least the reciprocal of the denominator of~$\gamma$.
+Thus this procedure terminates with controlled coefficients.
+
+The remaining terms of nonnegative weight have $0\le j<b$ and $0\le i+\gamma j<L_0$, now with $i$ possibly negative.
+These comprise at most $bL_0+O(1)$ conditions.
+The system started with $(b+a/\gamma)L_0+O(1)$ unknowns.
+For sufficiently large fixed $L_0$, a nonzero controlled combination eliminates every term of nonnegative weight.
+Scale the original combination to be integral.
+On the curve, its value at $(p,q)$ has absolute value at most $(2t)^Cp^{-\delta'}$ for some $\delta'>0$, since $q\le p^\beta$.
+Either \eqref{eq:goal} already holds, or the second polynomial required in \cref{lem:second} exists.
+\end{proof}
+
+By \cref{lem:infinity,lem:second}, the bound \eqref{eq:goal} holds if $a>0$.
+Thus the remaining case has $a=0$ and $b=m$.
+In this case we scale $f$ to be monic in~$Y$.
+
+\begin{lemma}\label{lem:monic}
+Suppose that $a=0$ and $b=m$, and that $f$ is scaled to be monic in~$Y$.
+The coefficient of $Y^j$ in $f$ has $X$-degree at most $\gamma(m-j)$.
+In particular, the sum of the roots of $f$ in $Y$ is affine in~$X$.
+All these roots have size $O_f(\lvert X\rvert^\gamma)$ for $\lvert X\rvert\ge1$.
+\end{lemma}
+
+\begin{proof}
+The degree bound holds because $Y^m$ is the highest monomial of~$f$.
+The last assertion follows from a root bound after rescaling~$Y$.
+\end{proof}
+
+\section{Poles over finite coordinates}\label{sec:poles}
+
+In this section and the next we are in the remaining case $a=0$, and $f$ is monic in $Y$ of degree~$m$.
+Let $y$ denote the class of $Y$ in $K=\mathbb{Q}(X)[Y]/(f)$, and put $A=\mathbb{Q}[X]$.
+In $K$ we consider the two elements
+\begin{equation}\label{eq:vw}
+  v=\frac{R(X,y)}{X^2},\qquad w=\frac{H(y)}{X-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:integral}
+Unless \eqref{eq:goal} already holds, the two elements $v$ and $w$ in \eqref{eq:vw} are integral over~$A$.
+\end{lemma}
+
+\begin{proof}
+Suppose one of them, $V$, is not.
+Then its positive powers are linearly independent over $\mathbb{Q}$ modulo the vector space $A[y]$.
+Otherwise a dependence with leading coefficient one makes $V$ integral over $A[y]$, hence integral over $A$ because $f$ is monic.
+
+Write the first $2m^2+1$ positive powers of $V$ in the basis $1,y,\dots,y^{m-1}$ over $\mathbb{Q}(X)$.
+Subtract the polynomial part at infinity from each coefficient.
+In a linear combination of the remaining expressions, require the coefficients of $X^{-1},\dots,X^{-2m}$ in each of the $m$ coordinates to vanish.
+There are at most $2m^2$ equations.
+A nonzero combination gives a nonzero element of $K$ by independence.
+
+All calculations have controlled sizes, because the only denominators in $X$ needed for these expressions are bounded powers of $X$ or $X-1$.
+Scale the linear combination and all subtracted polynomials to integral coefficients.
+Its value at the point $(p,q)$ is an integer by the original two divisibilities \eqref{eq:div}.
+The absolute value is at most
+\begin{equation}\label{eq:polebound}
+  (2t)^Cp^{-2m-1+\beta(m-1)},
+\end{equation}
+by putting the fractions over a common denominator and using $p-1\ge p/2$.
+This gives \eqref{eq:goal} or a vanishing value.
+In the latter case, clearing denominators supplies a second polynomial that is nonzero modulo $f$, and \cref{lem:second} applies.
+\end{proof}
+
+\section{Comparison of the fibers over zero and one}\label{sec:fibers}
+
+We keep the assumptions of \cref{sec:poles} and suppose in addition that $v$ and $w$ are integral over~$A$.
+
+\begin{lemma}\label{lem:bounded}
+All $m$ complex roots $y_j(x)$ of $f(x,Y)$, counted with multiplicity, give bounded values of $v$ and $w$ near $0$ and $1$, away from the poles of the denominators in \eqref{eq:vw}.
+\end{lemma}
+
+\begin{proof}
+This follows from the monic equations of integrality, which hold on every branch by division by the monic~$f$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+Put $Z_j=2y_j+x-1$.
+The sum of the $Z_j$ is affine in $x$, and it is identically zero.
+\end{lemma}
+
+\begin{proof}
+The sum is affine in $x$ by \cref{lem:monic}.
+At zero,
+\begin{equation}\label{eq:Zsquare}
+  Z_j^2=(1+x)^2-\frac4t+O_f(x^2).
+\end{equation}
+
+If $t\ne4$, the number $1-4/t$ is not a rational square.
+Indeed, an integral square $t(t-4)$ would yield a difference of squares equal to four with center $t-2$, forcing $t=4$ for positive~$t$.
+Thus both conjugate roots at zero occur equally often.
+For positive $x$ tending to zero their groups retain their multiplicities.
+Writing $s^2=1-4/t$, the two expansions are $\pm(s+x/s)+O_f(x^2)$.
+Their sum across all roots is $O_f(x^2)$.
+
+At $t=4$ one has $Z_j=\pm\sqrt{2x}+O_f(x^{3/2})$.
+Since the affine sum vanishes at zero, its ratio to $\sqrt{2x}$ tends to zero.
+The integer imbalance of signs therefore vanishes for all sufficiently small~$x$.
+The sum is $O_f(x^{3/2})$.
+
+In either case the affine sum is identically zero.
+\end{proof}
+
+\begin{proposition}\label{prop:trace}
+Under the assumptions of this section, $v=-t$.
+\end{proposition}
+
+\begin{proof}
+At one, $H(y_j)=0$, so every root is $1$ or $\pm\mathrm{i}/\sqrt{t}$.
+Their sum is zero by \cref{lem:sum}.
+Real parts rule out~$1$.
+Hence $1+ty_j^2=O_f(x-1)$ near one and $v+t=O_f(x-1)$.
+The values of $(v+t)/(X-1)$ are bounded on all finite fibers and tend to zero at infinity since $2\gamma<3$.
+Their elementary symmetric functions are rational in $x$, have no finite pole and vanish at infinity.
+All are zero.
+Thus $v=-t$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{sec:reduction}, it is enough to prove \eqref{eq:goal} in the range $q\le p^\beta$.
+By \cref{lem:dichotomy} we may suppose that $F(p,q)=0$, and by \cref{lem:second} that $f$ does not depend on $X$ alone.
+If $a>0$, then \eqref{eq:goal} holds by \cref{lem:infinity,lem:second}.
+If $a=0$, then by \cref{lem:integral} we may suppose that $v$ and $w$ are integral over~$A$.
+In that case \cref{prop:trace} gives $v=-t$, contradicting $R(p,q)>0$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BBBG}
+D.~Borwein, J.~M. Borwein, P.~B. Borwein, and R.~Girgensohn,
+\emph{Giuga's conjecture on primality},
+Amer. Math. Monthly \textbf{103} (1996), no.~1, 40--50.
+
+\bibitem{Gcd}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/Common-divisor.pdf}{\emph{A common-divisor bound for two Agoh--Giuga congruences}},
+companion manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

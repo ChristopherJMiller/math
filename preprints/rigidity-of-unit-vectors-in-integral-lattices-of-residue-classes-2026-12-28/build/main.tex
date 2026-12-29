@@ -1,0 +1,725 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Rigidity of unit vectors in integral lattices of residue classes},pdfauthor={}}
+
+\title[Rigidity of unit vectors]{Rigidity of unit vectors in integral lattices of residue classes}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11H06; Secondary 11A07, 11E12}
+\keywords{integral lattices, unit vectors, residue classes, Chinese remainder theorem, Agoh--Giuga conjecture}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+
+\begin{document}
+
+\begin{abstract}
+Let $N$ be an odd squarefree composite integer.
+We consider configurations of $N$ vectors indexed by the residue classes modulo $N$, in which each prime divisor of $N$ contributes a fixed cost to the squared distance between two vectors whose residue classes differ modulo that prime.
+Under signed congruences on the prime cofactors, such a configuration has an integral realization of rank $1+\sum_{p\mid N}(p-1)$.
+In a positive integral lattice containing the configuration, a transitive isometric action and one unit vector pairing nontrivially with the sum of the configuration force a standard orthogonal summand of rank $N$ with explicitly determined coordinates.
+If translations are available on every digit except the one at the largest prime, and unit vectors with the standard pairings occur for all residue classes outside one slice, then one further unit vector with nonzero pairing recovers the entire missing slice.
+With positive cofactor signs, two tests on the first two column moments of a family of unit vectors force the family to consist of $N$ orthogonal units, without a group action.
+An alternative criterion, which is necessary and sufficient, uses a single aggregate comparison.
+We show that omitting any one tested prime can defeat both criteria.
+The positive-sign hypotheses hold for every composite integer satisfying the power-sum congruence of the Agoh--Giuga conjecture, but such an integer is neither constructed nor excluded.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Rigidity of unit vectors}}{\MakeUppercase{Rigidity of unit vectors}}
+
+\section{Introduction}\label{sec:intro}
+
+Let $N$ be an odd squarefree composite integer.
+We study configurations of $N$ vectors in a real inner product space, indexed by the residue classes modulo $N$, whose Gram matrix depends only on the set of primes at which two classes differ, and the vectors of squared norm one in integral lattices containing such a configuration.
+The configuration alone spans a lattice of rank less than $N$.
+We give conditions under which a lattice containing it must have an orthogonal summand $\mathbb Z^N$ in which the configuration has explicitly determined coordinates, and criteria for a family of such vectors to have $N$ members.
+
+The setting is motivated by the Agoh--Giuga conjecture \cite{BBBG}, which asserts that no composite integer satisfies the power-sum congruence
+\begin{equation}\label{eq:powersum}
+  \sum_{x=0}^{N-1}x^{N-1}\equiv-1\pmod N.
+\end{equation}
+By \cref{prop:powersum}, a composite integer $N$ satisfies \eqref{eq:powersum} if and only if it is odd and squarefree, satisfies the congruences \eqref{eq:signs} below with positive signs, and satisfies the \emph{shift divisibilities} $p-1\mid N-1$ for all primes $p\mid N$.
+None of the lattice arguments in this paper requires the shift divisibilities.
+\Cref{thm:transitive,thm:slice} and \cref{prop:slice-rank} allow either sign in \eqref{eq:signs}, while \cref{thm:moments,thm:sharp} require positive signs.
+A composite integer satisfying \eqref{eq:powersum} is neither constructed nor excluded.
+
+\subsection{The vertex configuration}\label{sec:setting}
+
+Throughout, $S$ denotes the set of prime divisors of $N$, and we write $k=|S|$ and $e_p=N/p$ for $p\in S$.
+The Chinese remainder theorem identifies the set of labels with a product of finite sets,
+\begin{equation*}
+  \Omega=\mathbb Z/N\mathbb Z=\prod_{p\in S}\mathbb F_p.
+\end{equation*}
+We write $x_p$ for the digit of $x\in\Omega$ at $p$, and $[E]$ for the indicator of a condition $E$.
+We assume that there are signs $\sigma_p\in\{1,-1\}$ such that
+\begin{equation}\label{eq:signs}
+  e_p\equiv\sigma_p\pmod p\qquad(p\in S).
+\end{equation}
+Define
+\begin{equation}\label{eq:X}
+  b=\sum_{p\in S}\frac{\sigma_p}{p}-\frac1N,
+  \qquad
+  X_{yx}=\sum_{p\in S}\sigma_p[y_p=x_p]-b
+  \qquad(x,y\in\Omega).
+\end{equation}
+The numerator $Nb$ vanishes modulo every $p\mid N$ since $\sigma_pe_p\equiv1\pmod p$.
+Thus $b$ is an integer.
+Every row and every column of the matrix $X=(X_{yx})$ sums to one.
+
+For $x,y\in\Omega$ put
+\begin{equation*}
+  W(x,y)=\sum_{p\in S}e_p[x_p\ne y_p],
+  \qquad
+  c_*=\frac1N+\sum_{p\in S}e_p(1-1/p).
+\end{equation*}
+We consider vectors $v_x$, indexed by $x\in\Omega$, in a finite-dimensional real inner product space satisfying
+\begin{equation}\label{eq:gram}
+  \langle v_x,v_y\rangle=c_*-W(x,y).
+\end{equation}
+We call the $v_x$ \emph{vertices}, and we write $Z=\sum_xv_x$ for their sum and $V$ for their real span.
+The half squared distances in \eqref{eq:gram} are $W(x,y)$.
+\Cref{prop:gram} shows that the matrix in \eqref{eq:gram} is $X^{\mathsf T}X$ and that $V$ has dimension
+\begin{equation}\label{eq:n}
+  n=1+\sum_{p\in S}(p-1).
+\end{equation}
+
+\begin{definition}\label{def:units}
+A \emph{unit} is a vector of squared norm one.
+A unit is \emph{coupled} if its pairing with $Z$ is nonzero and \emph{normalized} if that pairing is one.
+Its \emph{profile} is the list of its pairings with all $v_x$.
+A \emph{positive integral lattice} is a finite-rank lattice with positive definite inner product taking integer values on all pairs of lattice vectors.
+Its real span is the ambient space.
+A \emph{lattice isometry} is a linear isometry carrying the lattice onto itself.
+\end{definition}
+
+\subsection{Main results}\label{sec:results}
+
+The first result concerns a group acting transitively on the vertices.
+
+\begin{theorem}\label{thm:transitive}
+Let a group $G$ act by isometries of a positive integral lattice $\Lambda$ containing the vertices \eqref{eq:gram}, and transitively on $\Omega$, with $gv_x=v_{gx}$ for $g\in G$ and $x\in\Omega$.
+If $\Lambda$ contains one coupled unit, then after orienting that unit to have positive pairing with $Z$, its orbit is an orthonormal basis of a standard summand $\mathbb Z^N$ containing all the vertices.
+In suitable labels the vertex coordinates in this basis are exactly the entries $X_{yx}$ of \eqref{eq:X}.
+The minimum possible rank under these hypotheses is $N$.
+\end{theorem}
+
+In particular, \cref{thm:transitive} applies when one lattice isometry acts on the vertex labels by addition of one modulo $N$.
+
+For the second result assume $k\ge3$.
+Let $P=\max S$ and $E=N/P$, and let $H=\prod_{p\ne P}\mathbb F_p$ act additively on all digits except the $P$-digit.
+A \emph{slice} consists of the $E$ labels with one prescribed $P$-digit.
+Suppose that $H$ acts by isometries on a positive integral lattice $\Lambda$ containing the vertices, with the indicated action on their labels.
+
+\begin{theorem}\label{thm:slice}
+In this setting, suppose that for every $y\in\Omega$ with $y_P\ne0$ there is a unit whose profile is $(X_{yx})_{x\in\Omega}$.
+Choose one such unit for each of these $N-E$ labels.
+If there is any further coupled unit, distinct up to sign from the chosen ones, then $\Lambda$ contains a standard orthogonal summand $\mathbb Z^N$ with all the vertices and with every row of $X$ represented exactly once by its coordinate units.
+In particular a lattice isometry translating the vertex labels by one exists.
+\end{theorem}
+
+The next proposition describes the situation without a further coupled unit.
+
+\begin{proposition}\label{prop:slice-rank}
+In the same setting, the following hold.
+\begin{enumerate}
+  \item\label{it:realized} Without a further coupled unit, the $N-E$ profiles of \cref{thm:slice} can all be realized in rank
+  \begin{equation}\label{eq:slice-rank}
+    N-E+1+\sum_{p\ne P}(p-1)<N.
+  \end{equation}
+  \item\label{it:least} The rank in \eqref{eq:slice-rank} is the least rank for those profiles.
+  \item\label{it:count} At any rank below $N$, at most $N-E$ normalized units are possible under the stated action of $H$, even without specifying their profiles.
+\end{enumerate}
+\end{proposition}
+
+For the remaining results we assume that all signs are positive, that is, $\sigma_p=1$ for every $p\in S$.
+With positive signs the integer $b$ of \eqref{eq:X} equals
+\begin{equation*}
+  m=\frac{\sum_pe_p-1}{N}\ge1.
+\end{equation*}
+Put $q=\min S$, $B=N/q$ and $T=(B-1)/q$.
+The congruence \eqref{eq:signs} at $p=q$ makes $T$ integral.
+With only two primes the smaller one could not be congruent to one modulo the larger, so $k\ge3$.
+
+Let $u_1,\dots,u_d$ be a nonempty family of distinct normalized units in a positive definite space containing the vertices \eqref{eq:gram}.
+We require their mutual pairings and all their pairings with the vertices to be integral.
+The family has no prescribed profiles or group action.
+Write
+\begin{equation*}
+  C_j(x)=\sum_{i=1}^d\langle u_i,v_x\rangle^j,\qquad j=1,2.
+\end{equation*}
+Separate $x=(a,y)$ into the $q$-digit $a$ and the remaining digits $y$, which lie in a grid $\mathcal Y$ of size $B$.
+Let $0$ denote the all-zero tuple in $\mathcal Y$, and let $y_{p,j}$ be zero except for the digit $j$ at $p\ne q$.
+
+\begin{theorem}\label{thm:moments}
+Assume that all signs are positive, and let $u_1,\dots,u_d$ be a family as above.
+Choose $a,c\in\mathbb F_q$ maximizing and minimizing $C_1(b',0)$ over $b'\in\mathbb F_q$, respectively.
+Ties can be resolved arbitrarily.
+Define
+\begin{equation*}
+  L(y)=C_2(a,y)-C_2(c,y),\qquad
+  W_2=\sum_{y\in\mathcal Y}L(y).
+\end{equation*}
+Then $d=N$ if and only if
+\begin{equation}\label{eq:criterion}
+  B\mid d,\qquad B^2\mid W_2.
+\end{equation}
+The comparison can be evaluated using only the tuples $0$ and $y_{p,j}$, by the identity \eqref{eq:aggregate-points}.
+Alternatively, the following two pointwise tests together imply $d=N$.
+\begin{enumerate}
+  \item\label{it:first} $C_1$ is constant modulo $B$ over all labels.
+  \item\label{it:second} At $y=0$ and all $y_{p,j}$, the value of $C_2(b',y)$ modulo $B$ is independent of $b'$.
+\end{enumerate}
+\end{theorem}
+
+Neither criterion requires congruences modulo $q$.
+The next result shows that omitting any one prime divisor of $B$ from the modulus can defeat both criteria.
+
+\begin{theorem}\label{thm:sharp}
+Assume that all signs are positive, and fix any prime $p\mid B$.
+There is a positive integral lattice of rank $B+n-1<N$ containing the vertices and $d=B$ normalized units.
+For this family the first moment $C_1$ is constant modulo $B$.
+Its second-moment difference between the labels with $q$-digit zero and the labels with any other $q$-digit is independent of the remaining digits and equals
+\begin{equation}\label{eq:Delta}
+  \Delta=\left(p-2\left\lceil p/q\right\rceil\right)B/p.
+\end{equation}
+Thus the pointwise second-moment test \eqref{it:second} of \cref{thm:moments} can hold everywhere modulo $B/p$ and fail at $p$.
+In \eqref{eq:criterion}, $B^2/p$ can divide $W_2$ while $B^2$ does not.
+\end{theorem}
+
+A different choice of $p$ may require a different family.
+
+\subsection{Organization}
+
+\Cref{sec:vertex} realizes the vertices by the columns of $X$ and proves the equivalence with the power-sum congruence.
+\Cref{sec:units} treats single normalized units and families of $N$ of them.
+\Cref{sec:transitive} proves \cref{thm:transitive}, and \cref{sec:slice} proves \cref{thm:slice} and \cref{prop:slice-rank}.
+\Cref{sec:moments} proves \cref{thm:moments}, and \cref{sec:sharp} proves \cref{thm:sharp}.
+\Cref{sec:limits} shows that equality of the first two moments does not determine the profiles of a family, and states an implication that remains open.
+\Cref{sec:formal} describes the scope of the accompanying Lean formalization.
+
+\section{The vertex lattice}\label{sec:vertex}
+
+\subsection{Realization by the columns of \texorpdfstring{$X$}{X}}
+
+In $\mathbb R^\Omega$ with its ordinary dot product, let $w_{p,j}$ denote the indicator of $y_p=j$, for $p\in S$ and $j\in\mathbb F_p$, and let $\mathbf 1$ be the constant vector.
+
+\begin{proposition}\label{prop:gram}
+The Gram matrix in \eqref{eq:gram} is $X^{\mathsf T}X$.
+The vertices span a space of dimension $n$, where $n$ is defined in \eqref{eq:n} and satisfies $n<N$, and $\lVert Z\rVert^2=N$.
+Their integral span is a positive integral lattice of rank $n$.
+\end{proposition}
+
+\begin{proof}
+The column of $X$ indexed by $x$ is
+\begin{equation}\label{eq:column}
+  \frac{\mathbf 1}{N}
+  +\sum_p\sigma_p\left(w_{p,x_p}-\frac{\mathbf 1}{p}\right).
+\end{equation}
+The centered functions of different digits are orthogonal by independence under uniform counting.
+At digit $p$ the inner product of two centered indicators is $e_p([x_p=y_p]-1/p)$.
+Summation gives \eqref{eq:gram}, and the vertex sum is $\mathbf 1$ because every row of $X$ sums to one.
+
+Differences of columns differing only at $p$ give the differences of its indicators up to sign.
+Together with the vertex sum they span all the indicators.
+Thus the column span consists of the constants and the mutually orthogonal spaces of centered functions of individual digits.
+Its dimension is $n$, strictly less than $\prod_p(1+(p-1))=N$ by expansion.
+The column lattice lies in $\mathbb Z^\Omega$.
+In any other realization the map taking each vertex to its column is an isometry of the spans, since the squared norm of each linear combination is fixed by the Gram matrix.
+This also transports the integral span.
+\end{proof}
+
+We call the realization by the columns of $X$ in $\mathbb R^\Omega$ the \emph{column model}, and the standard basis vectors of $\mathbb R^\Omega$ its \emph{coordinate units}.
+The profile of the coordinate unit at $y$ is the row of $X$ labelled $y$.
+We use the same notation $w_{p,j}$ inside any vertex span $V$ via the identification in the proof of \cref{prop:gram}.
+In particular $Z$ corresponds to $\mathbf 1$ and
+\begin{equation}\label{eq:vertex}
+  v_x=\sum_p\sigma_pw_{p,x_p}-bZ.
+\end{equation}
+
+\subsection{The power-sum congruence}\label{sec:powersum}
+
+For context, suppose that all signs are positive and that $p-1\mid N-1$ at every prime $p\in S$.
+Then
+\begin{equation*}
+  W(x,y)\equiv(x-y)^{N-1}\pmod N.
+\end{equation*}
+Indeed both sides reduce at each $p$ to the indicator of unequal $p$-digits.
+
+In the next statement only, $N$ denotes an arbitrary composite integer, and $e_p=N/p$ for each prime $p\mid N$.
+
+\begin{proposition}\label{prop:powersum}
+For a composite integer $N$, the following conditions together are equivalent to the power-sum congruence \eqref{eq:powersum}: $N$ is odd; $N$ is squarefree; the signs in \eqref{eq:signs} are positive, that is, $e_p\equiv1\pmod p$ for every prime $p\mid N$; and the shift divisibility $p-1\mid N-1$ holds for every prime $p\mid N$.
+\end{proposition}
+
+\begin{proof}
+Start with any composite $N$ satisfying \eqref{eq:powersum}.
+At each prime $p\mid N$ every residue occurs $e_p$ times.
+The sum over the nonzero field elements is $-1$ if $p-1\mid N-1$ and zero otherwise, by the geometric sum in the cyclic multiplicative group.
+Hence the shift divisibility and $e_p\equiv1\pmod p$ both hold.
+This forces squarefreeness.
+An even composite would now have an odd prime divisor whose even predecessor divides the odd integer $N-1$.
+Conversely the local sums give \eqref{eq:powersum} by squarefreeness.
+\end{proof}
+
+\section{Normalized units and their profiles}\label{sec:units}
+
+\begin{lemma}\label{lem:unit}
+Let $u$ be a normalized unit with integral vertex pairings, possibly outside $V$, and define
+\begin{equation*}
+  f_p(j)=\langle u,w_{p,j}\rangle\qquad(p\in S,\ j\in\mathbb F_p).
+\end{equation*}
+Each $f_p$ is an integer list of sum one.
+If $P_V$ denotes orthogonal projection onto $V$, then
+\begin{equation}\label{eq:projection}
+  N\lVert P_Vu\rVert^2
+  =1+\sum_p\biggl(p\sum_jf_p(j)^2-1\biggr)\ge n.
+\end{equation}
+Equality holds exactly when the profile of $u$ is one row of $X$.
+\end{lemma}
+
+\begin{proof}
+The sum of each list is $\langle u,Z\rangle=1$.
+The differences of its entries are integral by single-digit differences of vertices.
+Thus each list has a common fractional part $h_p/p$ with $h_p$ integral.
+Equation \eqref{eq:vertex} and integrality of a vertex pairing imply that $\sum_p\sigma_ph_p/p$ is integral.
+Multiplying by $N$ and reducing at each prime gives $p\mid h_p$.
+
+The constant projection has squared norm $1/N$.
+The indicators at digit $p$ are orthogonal of squared norm $e_p$, and their sum is $Z$.
+Consequently the projection onto the centered part at that digit has squared norm
+\begin{equation*}
+  \frac1{e_p}\sum_jf_p(j)^2-\frac1N.
+\end{equation*}
+This proves the identity in \eqref{eq:projection}, and the inequality holds because an integer list of sum one has squared norm at least one.
+Equality holds if and only if each list has squared norm one.
+Its sum then forces it to be a single indicator with coefficient one.
+These choices give a label $y$, and \eqref{eq:vertex} gives the profile $(X_{yx})_{x\in\Omega}$.
+Conversely the coordinate unit at $y$ in the column model has precisely these lists, and its profile determines its projection onto $V$.
+\end{proof}
+
+\begin{lemma}\label{lem:orthogonal}
+Distinct normalized units with integral mutual pairings are orthogonal.
+The same holds for distinct units with integral mutual pairings and strictly positive pairings with $Z$.
+\end{lemma}
+
+\begin{proof}
+The only possible nonzero inner products are $1$ and $-1$, forcing equality or opposition, and opposition is incompatible with normalization.
+The same argument works for distinct units with strictly positive pairings with $Z$.
+\end{proof}
+
+\begin{lemma}\label{lem:full}
+Suppose $N$ distinct normalized units have integral mutual and vertex pairings.
+Then their sum is $Z$, their span contains $V$, and every profile is a row of $X$.
+For each digit $p$ and each $j\in\mathbb F_p$, exactly $e_p$ of those rows, counted with multiplicity, have label $y_p=j$.
+\end{lemma}
+
+\begin{proof}
+The units are orthonormal by \cref{lem:orthogonal}.
+Projection of $Z$ onto their span has squared norm $N=\lVert Z\rVert^2$, so $Z$ is their sum.
+Summing \eqref{eq:projection} over the units yields a lower bound $n$ on the sum of their squared projection lengths.
+Summing Bessel's inequality over an orthonormal basis of $V$ gives the upper bound $n$.
+Equality forces every basis member of $V$ into the unit span and equality for each unit in \eqref{eq:projection}, so that every profile is a row of $X$ by \cref{lem:unit}.
+
+The sum of the profiles is $\langle Z,v_x\rangle=1$ at every $x$.
+Varying only $x_p$ shows that the numbers of occurrences of each $p$-digit are equal, since $\sigma_p\ne0$.
+Their sum is $N$.
+\end{proof}
+
+\begin{corollary}\label{cor:summand}
+If the units in \cref{lem:full} lie in a positive integral lattice, they split off a standard orthogonal summand.
+\end{corollary}
+
+\begin{proof}
+Subtracting the projection onto their span from a lattice vector subtracts an integral combination of the units.
+\end{proof}
+
+Determining whether every row occurs exactly once requires a further argument.
+
+\section{Transitive group actions}\label{sec:transitive}
+
+Let $G$ and $\Lambda$ be as in \cref{thm:transitive}.
+
+\begin{proof}[Proof of \cref{thm:transitive}]
+The group fixes $Z$.
+The distinct translates of the oriented unit are orthonormal by \cref{lem:orthogonal}, so its orbit is finite.
+Let $d$ be its size, $t$ the common positive integral pairing with $Z$, and $Y$ the sum of the orbit.
+All values $\langle Y,v_x\rangle$ are the same integer $c$ by transitivity.
+Hence
+\begin{equation*}
+  Nc=dt,\qquad dt^2\le N,
+\end{equation*}
+the inequality coming from projection of $Z$ onto the span of the orbit.
+Since $c>0$,
+\begin{equation*}
+  N\le Nc=dt\le dt^2\le N.
+\end{equation*}
+Thus $d=N$, $t=1$ and \cref{lem:full} applies.
+
+Each permutation induced by the group preserves $W$.
+Since $W(x,y)$ modulo $p$ equals $e_p[x_p\ne y_p]$ and $p\nmid e_p$, equality of $p$-digits is preserved in both directions.
+Each such permutation therefore acts separately on the digit sets, and $X_{gy,gx}=X_{yx}$.
+The rows of $X$ are distinct, as can be seen by varying a digit on which two labels differ.
+Transitivity now carries the profile of any one orbit member through all $N$ rows.
+Together with \cref{cor:summand}, this gives the asserted basis and coordinates.
+The standard coordinate realization with the coordinate units and label translations attains rank $N$.
+\end{proof}
+
+\section{Recovery of a missing slice}\label{sec:slice}
+
+In this section $k\ge3$, and $P$, $E$, $H$ and the lattice $\Lambda$ with its action of $H$ are as in \cref{thm:slice}.
+
+\begin{proof}[Proof of \cref{thm:slice} and \cref{prop:slice-rank}]
+Orient all coupled units by positive pairing with $Z$.
+They form an orthonormal family by \cref{lem:orthogonal}.
+Consider one orbit of size $E/h$ with stabilizer of size $h$.
+Its common integral pairing $t$ with $Z$ is a multiple of $h$, since the profile is constant on stabilizer orbits of labels, each of size $h$.
+Its contribution to the sum of squared pairings with $Z$ is
+\begin{equation*}
+  (E/h)t^2\ge Et.
+\end{equation*}
+The sum over all orbits is at most $N=PE$.
+Every normalized orbit has size $E$.
+In rank below $N$ the count of normalized units is therefore at most $(P-1)E$, since $N$ orthonormal units do not fit in rank below $N$.
+This proves \cref{prop:slice-rank}\eqref{it:count}.
+
+We turn to \cref{thm:slice}.
+The prescribed units are normalized by the row sums.
+They give at least $P-1$ normalized orbits.
+Those orbits contribute at least $(P-1)E$ to the sum of squared pairings.
+An orbit with $t\ge2$ would contribute another $2E$ or more, exceeding $N$.
+Thus any further coupled unit, after orientation, must be normalized.
+The number of normalized units is then a multiple of $E$ strictly greater than $(P-1)E$ and at most $N$, so it equals $N$.
+\Cref{lem:full} now applies.
+Each nonzero $P$-digit already occurs exactly $E$ times among the prescribed profiles.
+The remaining $E$ units all have $P$-digit zero.
+Acting on any one of them by $H$ gives all $E$ profiles of that slice, since its labels form one free orbit.
+By \cref{cor:summand} the $N$ units span a standard orthogonal summand.
+Permuting the resulting coordinate units by addition of one, and fixing the orthogonal complement, gives an integral lattice isometry translating the vertices.
+
+For the minimum rank in \cref{prop:slice-rank}, use the column model and adjoin just the coordinate units with $y_P\ne0$.
+This lattice is $H$-stable.
+Restricting its real span to the omitted slice has kernel the whole coordinate space on the retained slices.
+Its image consists of the constants and all centered functions of individual remaining digits, so has dimension $1+\sum_{p\ne P}(p-1)$.
+This proves \eqref{eq:slice-rank}, with strictness because $E$ has at least two prime factors, and hence part~\eqref{it:realized}.
+In any other realization the joint Gram matrix of the chosen units and the vertices is the same, since the profiles are prescribed and the units orthonormal.
+Hence their span has that same dimension, which proves part~\eqref{it:least}.
+\end{proof}
+
+\begin{example}\label{ex:slice}
+The integer $N=105$ has signs $(-1,1,1)$ at $3,5,7$ and $b=0$.
+The vertex rank is $13$.
+Retaining the $90$ profiles with nonzero $7$-digit gives rank $90+1+2+4=97$.
+A further coupled unit in the same lattice with the stated action would force rank at least $105$.
+This example uses a negative sign at $3$ and does not satisfy \eqref{eq:powersum}.
+\end{example}
+
+\section{Moment criteria}\label{sec:moments}
+
+Throughout this section and the next, all signs are positive.
+We keep the notation $m$, $q$, $B$, $T$, $\mathcal Y$, $0$ and $y_{p,j}$ of \cref{sec:results}, the family $u_1,\dots,u_d$ and its moments $C_1$ and $C_2$.
+
+\subsection{Projection onto the family}
+
+Let $F_{p,j}$ be the column vector with entries $\langle u_i,w_{p,j}\rangle$.
+Its entries are integers by \cref{lem:unit}.
+For the least prime abbreviate $F_a=F_{q,a}$ and put
+\begin{equation*}
+  g_a=\sum_i(F_a)_i,\qquad\lambda_a=\lVert F_a\rVert^2.
+\end{equation*}
+The $u_i$ are orthonormal by \cref{lem:orthogonal}.
+Denote by $\Pi$ the orthogonal projection onto their span.
+
+\begin{lemma}\label{lem:family}
+We have
+\begin{equation}\label{eq:family}
+  \sum_ag_a=d,\qquad|g_a|\le\lambda_a\le B,
+  \qquad\lambda_a\equiv g_a\pmod2,
+\end{equation}
+where the last two relations hold for every $a\in\mathbb F_q$.
+If $\lambda_a=B$, then $\Pi w_{q,a}=w_{q,a}$ and $g_a=\langle w_{q,a},Z\rangle=B$.
+In particular $g_a=-B$ is impossible.
+Moreover $d\le N$.
+\end{lemma}
+
+\begin{proof}
+The first relation holds because the $u_i$ are normalized and the $w_{q,a}$ sum to $Z$.
+The middle inequalities use $|z|\le z^2$ for integers and $\lVert w_{q,a}\rVert^2=B$, and the congruence holds because $z^2-z$ is even for every integer $z$.
+If $\lambda_a=B$, then $\Pi w_{q,a}$ has the same norm as $w_{q,a}$ and therefore equals it.
+Since $g_a=\langle\Pi w_{q,a},Z\rangle$ by normalization, this gives $g_a=B$.
+The value $g_a=-B$ would force $\lambda_a=B$.
+Bessel's inequality also gives $d\le N$.
+\end{proof}
+
+\subsection{The aggregate comparison}
+
+The next lemma expresses $W_2$ through the lists $(g_a)$ and $(\lambda_a)$, and through the values of $L$ at the tuples $0$ and $y_{p,j}$.
+
+\begin{lemma}\label{lem:aggregate}
+Write $v_{(a,y)}=w_{q,a}+h_y$.
+Then
+\begin{equation*}
+  \sum_{y\in\mathcal Y}h_y
+  =\biggl(\sum_{p\ne q}B/p-mB\biggr)Z=-TZ.
+\end{equation*}
+The differences of $C_1$ in the $q$-digit are the corresponding differences of $g_a$.
+With $a$, $c$, $L$ and $W_2$ as in \cref{thm:moments},
+\begin{equation}\label{eq:aggregate}
+  W_2=B(\lambda_a-\lambda_c)-2T(g_a-g_c).
+\end{equation}
+Moreover $L(y)$ is a sum of single-digit functions and a constant, and
+\begin{equation}\label{eq:aggregate-points}
+  W_2=BL(0)+\sum_{p\ne q}\frac Bp
+  \sum_{j=1}^{p-1}\bigl(L(y_{p,j})-L(0)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:vertex}, in which $b=m$, the vector $h_y$ is $\sum_{p\ne q}w_{p,y_p}-mZ$.
+This gives the first equality, and the second follows from the definitions of $m$ and $T$.
+The vector $h_y$ depends only on $y$, which gives the statement on the differences of $C_1$.
+Each second moment is a squared projection norm, $C_2(x)=\lVert\Pi v_x\rVert^2$.
+Expanding the two squared projection norms in $L(y)$ and summing over $y$ gives \eqref{eq:aggregate}.
+The common squared term in $h_y$ cancels in $L(y)$, which is therefore a sum of single-digit functions and a constant.
+Summing these functions gives \eqref{eq:aggregate-points}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:moments}: the criterion \eqref{eq:criterion}]
+By \cref{lem:aggregate}, $g_a$ and $g_c$ are the maximum and the minimum of the $g_{b'}$.
+Suppose \eqref{eq:criterion} holds.
+Since $\gcd(2T,B)=1$, equation \eqref{eq:aggregate} gives $B\mid g_a-g_c$.
+The difference between the maximum and minimum belongs to $[0,2B)$, so it is zero or $B$.
+If it is zero then $q\mid d$ by \eqref{eq:family}.
+Together with $B\mid d$ and $0<d\le N$ this gives $d=N$.
+
+If $g_a-g_c=B$, \eqref{eq:aggregate} gives $\lambda_a-\lambda_c\equiv2T\pmod B$.
+This difference is odd by \eqref{eq:family} and belongs to $[-B,B]$.
+Since $0<2T<B$ and $B$ is odd, it must be $2T-B$.
+Therefore $g_a\le\lambda_a\le2T$.
+The minimum is $g_a-B$, so
+\begin{equation*}
+  d\le qg_a-B\le2qT-B=B-2,
+\end{equation*}
+contradicting $B\mid d$ and $d>0$.
+Conversely, if $d=N$, all $g_a$ equal $B$ by \eqref{eq:family}, and all $\lambda_a$ equal $B$.
+Equation \eqref{eq:aggregate} then gives $W_2=0$.
+\end{proof}
+
+\subsection{The pointwise tests}
+
+It remains to show that the two pointwise tests of \cref{thm:moments} together imply $d=N$.
+
+\begin{proof}[Proof of \cref{thm:moments}: the pointwise tests]
+Assume conditions \eqref{it:first} and \eqref{it:second}.
+Summing $C_1$ over all labels gives $d$, hence $B\mid d$.
+All $g_a$ are congruent modulo $B$ and their sum is $d$, so $B\mid g_a$ because $q$ is invertible modulo $B$.
+By \eqref{eq:family} each $g_a$ is either zero or $B$.
+At least one equals $B$.
+
+Suppose $d<N$.
+For this separate argument take new labels $a,c$ with $g_a=0$ and $g_c=B$.
+Fix $p\ne q$ and put $H_j=F_a^{\mathsf T}F_{p,j}$.
+This list has sum zero, and
+\begin{equation*}
+  F_c^{\mathsf T}F_{p,j}=B/p
+\end{equation*}
+because $\Pi w_{q,c}=w_{q,c}$.
+Comparing the difference of second moments between $a$ and $c$ at $y_{p,j}$ and at zero leaves $2(H_j-H_0)$.
+By condition~\eqref{it:second}, all $H_j$ are therefore congruent modulo $B$, since $B$ is odd.
+
+If the list is nonconstant, at least $p-1$ unordered pairs differ, as seen by separating the minimum entries from all others.
+Each nonzero difference has magnitude at least $B$.
+The $p$ indicators $w_{p,j}$ are orthogonal and have squared norms $N/p$.
+Applying Bessel's inequality to $\Pi w_{q,a}$ gives
+\begin{equation*}
+  (p-1)B^2
+  \le\sum_{j<l}(H_j-H_l)^2
+  =p\sum_jH_j^2
+  \le N\lambda_a\le qB^2.
+\end{equation*}
+This is impossible because $p-1>q$.
+Hence $H_j=0$ for all $j$ and all $p\ne q$.
+
+The second-moment difference at zero is now
+\begin{equation*}
+  \lambda_a-B-2\sum_{p\ne q}B/p+2mB.
+\end{equation*}
+It vanishes modulo $B$ by condition~\eqref{it:second}.
+Multiplying by $q$ and using $qT=B-1$, we obtain $q\lambda_a\equiv2\pmod B$.
+Write $q\lambda_a=2+sB$.
+Since $0\le\lambda_a\le B$ and $B>2$, we have $0\le s\le q-1$.
+Reduction modulo $q$ uses $B\equiv1\pmod q$ and forces $s=q-2$.
+But $s$ and $B$ are both odd, contradicting the evenness of $\lambda_a$ in \eqref{eq:family}.
+\end{proof}
+
+\section{Sharpness of the moment criteria}\label{sec:sharp}
+
+Fix a prime $p\mid B$ as in \cref{thm:sharp}.
+Put $D=B/p$, $l=\lceil p/q\rceil$ and
+\begin{equation*}
+  R=lD-T=\frac{1+(ql-p)D}{q}.
+\end{equation*}
+Since there is at least one prime other than $q,p$, we have $D>q$.
+From the inequalities $1\le ql-p\le q-1$ we obtain $2\le R<D$.
+Pair up the $q-1$ nonzero digits at $q$.
+Index the pairs by $t=0,\dots,(q-3)/2$.
+Regard $\mathcal Y$ as a $D$-by-$p$ grid, with columns indexed by the $p$-digit.
+
+\begin{lemma}\label{lem:arrays}
+There are integer arrays $z_t$ on this grid, one for each pair, with zero row and column sums, squared norm $2R$ and pairwise disjoint supports.
+Each array is orthogonal to every function of a single digit in $\mathcal Y$.
+\end{lemma}
+
+\begin{proof}
+For pair $t$ let $i=2t$ and $j=2t+1$ be private columns and let $p-1$ be a shared column.
+Use $R$ consecutive rows starting at $2t$ cyclically modulo $D$.
+On each row a symbol $(i,j)$ means a $+1$ in column $i$, a $-1$ in column $j$ and zeros elsewhere.
+If $R$ is even, alternate $(i,j)$ and $(j,i)$.
+If $R$ is odd, begin with
+\begin{equation*}
+  (p-1,i),\qquad(j,p-1),\qquad(i,j)
+\end{equation*}
+and alternate opposite rows on the remaining even number of rows.
+These arrays have the stated sums and norms.
+Only the first two rows of the odd construction use the shared column, and those row pairs are disjoint since $q-1<D$.
+Each array is orthogonal to every function of a single digit in $\mathcal Y$, by the zero column sums for $p$ and the zero row sums for every other digit.
+\end{proof}
+
+\begin{lemma}\label{lem:defect}
+Let $U\colon V\to\mathbb R^{\mathcal Y}$ send $w_{q,0}$ to the constant one and the two indicators in pair $t$ to $z_t,-z_t$.
+For each remaining digit, send every centered function of that digit to its single copy on $\mathcal Y$.
+This defines $U$, and the form
+\begin{equation*}
+  J(v,v')=\langle v,v'\rangle-\langle Uv,Uv'\rangle
+\end{equation*}
+is positive semidefinite with kernel exactly $\mathbb Rw_{q,0}$.
+\end{lemma}
+
+\begin{proof}
+The map $U$ is defined since the span of the $q$ indicators and the centered individual remaining digit spaces form an orthogonal direct sum.
+Their images are also orthogonal across these spaces.
+
+The $q$ indicators have Gram matrix $BI_q$.
+On each nonzero pair the image Gram matrix has eigenvalues $0,4R$, with $4R<4D<B$ because $p\ge5$.
+On the centered remaining digit spaces the squared norm shrinks by a factor $1/q$.
+The assertion on $J$ follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sharp}]
+Write $[v]$ for the class of $v$ in the positive quotient $V/\ker J$.
+Embed the vertices by $v\mapsto(Uv,[v])$ in
+\begin{equation*}
+  \mathbb R^{\mathcal Y}\oplus(V/\ker J).
+\end{equation*}
+Take the $B$ standard coordinate units of the first summand.
+Since $UZ=\mathbf 1$ they are normalized.
+Each remaining digit indicator maps to the corresponding indicator on $\mathcal Y$, by writing it as its centered part plus $Z/r$ for its digit prime $r$.
+All unit-vertex pairings are therefore integral by \eqref{eq:vertex}.
+Together with \eqref{eq:gram} this gives an integral Gram matrix on the chosen generators.
+Their integer span is discrete, since every nonzero lattice combination has squared norm at least one.
+They span the ambient space over the reals by the coordinate units and the vertex classes in the quotient.
+The resulting rank is $B+n-1\le2B+q-2<N$, using $\sum_{r\ne q}(r-1)\le B-1$ and $q\ge3$.
+
+For fixed $y$ the vector of pairings with these units is $Uw_{q,a}+H_y$, where
+\begin{equation*}
+  H_y(z)=\sum_{r\ne q}[y_r=z_r]-m\qquad(z\in\mathcal Y).
+\end{equation*}
+It has $\sum_zH_y(z)=-T$, and each $z_t$ is orthogonal to $H_y$.
+Thus $C_1(a,y)=B[a=0]-T$ and, for $a\ne0$,
+\begin{equation*}
+  C_2(0,y)-C_2(a,y)=B-2T-2R=(p-2l)D,
+\end{equation*}
+which is the number $\Delta$ of \eqref{eq:Delta}.
+Since $l\le(p+2)/3$ and $p\ge5$, the factor $p-2l$ lies strictly between zero and $p$.
+Because $p$ is coprime to $D$, the difference is nonzero modulo $p$.
+In the aggregate comparison $W_2=B\Delta$, so $B^2/p$ divides $W_2$ but $B^2$ does not.
+\end{proof}
+
+\section{Limits of the criteria}\label{sec:limits}
+
+The orbit and recovery theorems, \cref{thm:transitive,thm:slice}, use symmetry to determine which profiles occur.
+The moment criteria of \cref{thm:moments} count units.
+In particular, even equality of the first two moments over the entire grid need not identify the individual labels of a family.
+
+\begin{proposition}\label{prop:equal-moments}
+Assume that all signs are positive.
+Assign a multiplicity to each row of $X$ by
+\begin{equation*}
+  \nu(y)=1+\prod_{p\in S}\bigl([y_p=0]-[y_p=1]\bigr).
+\end{equation*}
+These multiplicities are nonnegative and sum to $N$.
+Repeat or delete the rows of $X$ accordingly and use all coordinate units in the resulting space.
+Then the column Gram matrix and each first moment are unchanged, and all coordinate units are still normalized.
+Some profiles occur twice and others disappear.
+\end{proposition}
+
+\begin{proof}
+Each term in a product of two column entries depends on at most two digits, so the perturbation sums to zero on an unused digit because $k\ge3$.
+The same argument applies to each first moment.
+\end{proof}
+
+The second moments are the diagonal entries of the column Gram matrix, so they are unchanged as well.
+
+The vertex lattice of rank $n$ always exists under \eqref{eq:signs}, while the transitive realization with a coupled unit exists in rank $N$.
+A contradiction from the arithmetic would require a reason that one of the stronger hypotheses holds already in a space of rank below $N$.
+That implication remains open.
+
+\section{Formal verification}\label{sec:formal}
+
+The accompanying Lean files \href{https://github.com/muaddiberrant/math/blob/main/lean/Transitive.lean}{\texttt{lean/Transitive.lean}} and \href{https://github.com/muaddiberrant/math/blob/main/lean/Moments.lean}{\texttt{lean/Moments.lean}} prove four statements.
+They concern one counting step in the proof of \cref{thm:transitive} and the integer argument in the proof of the criterion \eqref{eq:criterion} of \cref{thm:moments}.
+No other part of this paper is formalized.
+
+The first file considers a finite family of distinct vectors $u_i$ of squared norm one and vectors $v_x$, indexed by a set of $N\ge1$ elements, in a Euclidean space of finite dimension.
+Write $Z=\sum_xv_x$.
+The hypotheses are that the family is nonempty, that all pairings $\langle u_i,u_j\rangle$ and $\langle u_i,v_x\rangle$ are integers, that $\langle u_i,Z\rangle>0$ for every $i$, that $\langle Z,Z\rangle\le N$, and that for any two indices $x,y$ the list of pairings $\langle u_i,v_x\rangle$ is a permutation of the list of pairings $\langle u_i,v_y\rangle$.
+The permutation may depend on the pair $x,y$, and the pairings $\langle u_i,Z\rangle$ are not assumed to be equal.
+\begin{enumerate}
+  \item \texttt{TransitiveRigidity}: under these hypotheses the family has exactly $N$ members, $\langle u_i,Z\rangle=1$ for every $i$, $Z=\sum_iu_i$, and the $u_i$ are orthonormal.
+  \item \texttt{TransitiveRank}: under the same hypotheses the space has dimension at least $N$.
+\end{enumerate}
+In the proof of \cref{thm:transitive} these hypotheses hold for the orbit of the oriented unit, and the conclusions correspond to the equalities $d=N$ and $t=1$, the identity $Z=Y$ contained in \cref{lem:full}, the orthonormality of the orbit, and the lower bound $N$ for the rank.
+The formal statements do not refer to a lattice or a group, and they use the Gram matrix \eqref{eq:gram} only through the bound on $\langle Z,Z\rangle$.
+They do not cover \cref{prop:gram}, \cref{lem:unit}, the identification of the profiles with the rows of $X$, the coordinates \eqref{eq:X}, the standard summand, or the existence of a realization of rank $N$.
+
+The second file considers natural numbers $q,B,T,d$, two lists of integers $g_b$ and $l_b$ indexed by a set of $q$ elements, and two indices $a,c$.
+Its assumptions, collected under the name \texttt{MomentData}, are that $q\ge3$ and $B>1$ are odd, that $B=qT+1$, $0<d\le qB$, $B\mid d$ and $\sum_bg_b=d$, that for every $b$ we have $|g_b|\le l_b\le B$ and $g_b\equiv l_b\pmod2$, with $g_b=B$ whenever $l_b=B$, and that $g_c\le g_b\le g_a$ for every $b$.
+Put $W=B(l_a-l_c)-2T(g_a-g_c)$.
+\begin{enumerate}
+  \item \texttt{MomentBalance}: under \texttt{MomentData}, $B^2$ divides $W$ if and only if $d=qB$.
+  \item \texttt{MomentRigid}: under \texttt{MomentData}, if $B^2$ divides $W$, then $W=0$ and $g_b=l_b=B$ for every $b$.
+\end{enumerate}
+With $l_b=\lambda_b$, the assumptions on the two lists are the conclusions of \cref{lem:family} and the choice of $a$ and $c$ in \cref{thm:moments}, and $W$ is the right-hand side of \eqref{eq:aggregate}.
+The divisibility $B\mid d$ is one of the assumptions, so the formal equivalence is the one between $B^2\mid W$ and $d=qB$ when $B\mid d$.
+The formal statements are thus the passage from \eqref{eq:family} and \eqref{eq:aggregate} to the equivalence in \cref{thm:moments}.
+They do not cover the derivation of \eqref{eq:family}, \eqref{eq:aggregate} and \eqref{eq:aggregate-points} from the vectors $u_i$ and $v_x$, the pointwise tests of \cref{thm:moments}, or any of \cref{thm:slice}, \cref{prop:slice-rank}, \cref{thm:sharp} and \cref{prop:equal-moments}.
+
+\begin{thebibliography}{1}
+
+\bibitem{BBBG}
+D.~Borwein, J.~M. Borwein, P.~B. Borwein, and R.~Girgensohn,
+\emph{Giuga's conjecture on primality},
+Amer. Math. Monthly \textbf{103} (1996), no.~1, 40--50.
+
+\end{thebibliography}
+
+\end{document}

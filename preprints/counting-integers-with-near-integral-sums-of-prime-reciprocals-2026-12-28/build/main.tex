@@ -1,0 +1,908 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator*{\lcm}{lcm}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+
+\hypersetup{pdftitle={Counting integers with near-integral sums of prime reciprocals},pdfauthor={}}
+
+\title[Near-integral sums of prime reciprocals]{Counting integers with near-integral sums of prime reciprocals}
+\date{December 28, 2026. Revised December 29, 2026}
+\subjclass[2020]{Primary 11N25; Secondary 11A07, 11D45}
+\keywords{sums of prime reciprocals, Giuga's conjecture, squarefree integers, congruences, rational points on curves}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+
+\begin{document}
+
+\begin{abstract}
+Let $f(n)$ be the sum of the reciprocals of the distinct prime divisors of $n$, and let $H(x,B)$ be the number of integers $2\le n\le x$ such that $|f(n)-a|\le B/n$ for some positive integer $a$.
+We prove that $H(x,B)\ll B\sqrt{x}\exp\bigl(-c(\log x)^{1/3}(\log\log x)^{2/3}\bigr)$ for an absolute constant $c>0$, uniformly for real $B\ge1$.
+With $B=1$ this bounds the number of composite $n\le x$ such that $p^2\mid n-\varepsilon p$ for every prime $p\mid n$, for either fixed sign $\varepsilon=\pm1$; for the positive sign these include the composite solutions of Giuga's power-sum congruence.
+For the number $G(x)$ of composite solutions of that congruence up to $x$, which also satisfy $p-1\mid n-1$ for every prime $p\mid n$, we prove that $G(x)\le\sqrt{x}\exp\bigl(-(s-Cv^2/r)\log x/(2r)\bigr)$ for all sufficiently large $x$.
+Here $r=\log\log x$, $v=\log r$, $w=\log v$, $C$ is an absolute constant, and $s=v+w+(w-1)/v+O(w^2/v^2)$ is defined by $\int_1^s\eu^t\,t^{-1}\,\dd t=r$.
+Both bounds grow with $x$, and it remains open whether $G(x)$ is ever positive.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Near-integral sums of prime reciprocals}}{\MakeUppercase{Near-integral sums of prime reciprocals}}
+
+\section{Introduction}\label{sec:intro}
+
+For a positive integer $n$ let
+\[
+  f(n)=\sum_{p\mid n}\frac1p,
+\]
+where each prime divisor of $n$ is counted once.
+Let $H(x,B)$ denote the number of integers $2\le n\le x$ for which $|f(n)-a|\le B/n$ for some positive integer $a$.
+We use natural logarithms throughout and put $L=\log x$ and $r=\log L$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $c>0$ such that, uniformly for real $B\ge1$,
+\begin{equation}\label{eq:main}
+  H(x,B)\ll B\sqrt{x}\exp\bigl(-cL^{1/3}r^{2/3}\bigr).
+\end{equation}
+\end{theorem}
+
+This estimate is asymptotic.
+It allows repeated prime factors of $n$ and every positive integer $a$.
+For $B=\sqrt{x}$, the proportion of the integers up to $x$ that are counted by $H(x,B)$ decays faster than every fixed negative power of $\log x$.
+The requirement that $a$ be positive matters: if $a=0$ were allowed, then every prime would be counted at $B=1$.
+
+We give two applications to Giuga's question, which is whether a composite integer $n$ can satisfy the power-sum congruence
+\begin{equation}\label{eq:giuga}
+  \sum_{j=1}^{n-1}j^{n-1}\equiv-1\pmod n.
+\end{equation}
+By \cref{lem:giuga} below, a composite $n$ satisfies \eqref{eq:giuga} exactly when $p^2\mid n-p$ and $p-1\mid n-1$ for every prime $p\mid n$.
+The first application concerns the first of these two conditions, with either sign.
+
+\begin{corollary}\label{cor:signed}
+Fix a sign $\varepsilon=\pm1$.
+Every composite integer $n\le x$ such that $p^2\mid n-\varepsilon p$ for every prime $p\mid n$ is counted by $H(x,1)$.
+Consequently, the number of such integers is
+\[
+  \ll\sqrt{x}\exp\bigl(-cL^{1/3}r^{2/3}\bigr).
+\]
+\end{corollary}
+
+This saves more than every power of $\log x$ over the square-root estimate.
+For the positive sign, the integers in \cref{cor:signed} include every composite solution of \eqref{eq:giuga}.
+The proof of \cref{thm:main} combines two congruences for one omitted divisor of $n$ to place small rational points on a common curve.
+
+For the second application, let $G(x)$ denote the number of composite solutions $n\le x$ of \eqref{eq:giuga}.
+These must also satisfy $p-1\mid n-1$ at each prime $p\mid n$, and a stronger estimate holds for this smaller set.
+Write $v=\log r$ and $w=\log v$, and define $s>1$ by
+\[
+  \int_1^s\frac{\eu^t}{t}\,\dd t=r.
+\]
+
+\begin{theorem}\label{thm:full}
+There is an absolute constant $C$ such that, for all sufficiently large $x$,
+\begin{equation}\label{eq:full}
+  G(x)\le\sqrt{x}\exp\biggl(-\frac{L}{2r}\Bigl(s-C\frac{v^2}{r}\Bigr)\biggr),
+  \qquad
+  s=v+w+\frac{w-1}{v}+O\Bigl(\frac{w^2}{v^2}\Bigr).
+\end{equation}
+\end{theorem}
+
+Both bounds still grow with $x$.
+They leave open whether $G(x)$ is ever positive.
+
+\subsection*{Related work}
+Grau and S\'anchez Gal\'an \cite[Theorem~1]{GSG} give the square-root bound for the positive signed condition and, as part of a larger family, a bound for the full case with leading bracket $v+o(v)$ in place of the bracket $s-Cv^2/r$ of \eqref{eq:full}.
+Our argument uses their divisor construction.
+Theorems~1.2 and~1.3 of~\cite{Alder} give a bound for the full congruence with any fixed coefficient below $1/2$ in front of $\log x\,\log\log\log x/\log\log x$ in the negative exponent, and an $O(\sqrt{x})$ bound for each signed reciprocal condition.
+For the latter problem \cref{thm:main} gives a saving over the square-root bound and allows a variable error parameter $B$.
+The summation over unordered sets of products in \cref{sec:unordered} concerns the original congruence \eqref{eq:giuga}.
+The point count in \cref{sec:count} uses the bound of Castryck, Cluckers, Dittmann and Nguyen \cite[Theorem~2]{CCDN} for rational points of bounded height on curves.
+
+The companion paper~\cite{Four} gives a different, asymptotically weaker bound for $H(x,B)$ by a four-prime transition. Its theorem for $G(x)$ and the proof of that theorem are shared with this paper.
+
+\subsection*{Organization}
+\Cref{sec:local} treats the divisibility conditions and sets up the count at a fixed error, which is stated as \cref{prop:fixed}.
+Its proof occupies \cref{sec:split,sec:mid,sec:second,sec:lattice,sec:curve,sec:count}.
+\Cref{sec:split} splits $n$ near its square root and disposes of the integers with many prime factors, and \cref{sec:mid} treats those with a subproduct near the midpoint.
+The remaining integers are handled in \cref{sec:second,sec:lattice,sec:curve,sec:count} by a second splitting, a lattice argument and a point count on an auxiliary curve.
+\Cref{sec:general} deduces \cref{cor:signed,thm:main}.
+\Cref{sec:exponents,sec:unordered,sec:proof-full} prove \cref{thm:full}.
+
+\subsection*{Notation}
+Each argument has its own local notation, and several letters are used with different meanings in different parts of the paper; every such letter is defined where it is used.
+In particular, $v$, $w$ and $s$ have the meanings fixed before \cref{thm:full} only in the statement of that theorem and in \cref{sec:exponents,sec:unordered,sec:proof-full}, and the letters $a$ and $T$ are redefined in \cref{sec:exponents}.
+
+\section{Divisibility conditions and the fixed-error problem}\label{sec:local}
+
+\subsection{The two divisibility conditions}\label{sec:conditions}
+
+\begin{lemma}\label{lem:giuga}
+A composite integer $n$ satisfies \eqref{eq:giuga} if and only if
+\begin{equation}\label{eq:local}
+  p^2\mid n-p,\qquad p-1\mid n-1\qquad(p\mid n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a prime $p\mid n$, append the zero term at $j=n$ and split the sum into $n/p$ complete blocks modulo $p$.
+By cyclicity of the nonzero residues, each block contributes $-1$ if $p-1\mid n-1$ and zero otherwise.
+Hence \eqref{eq:giuga} holds modulo $p$ exactly when the two conditions in \eqref{eq:local} hold at $p$.
+The first condition in \eqref{eq:local} forces $n$ to be squarefree, so testing every prime suffices.
+\end{proof}
+
+\begin{lemma}\label{lem:signed}
+Let $\varepsilon=\pm1$, and let $n$ be a composite integer with $p^2\mid n-\varepsilon p$ for every prime $p\mid n$.
+Then $n$ is squarefree and $f(n)=a+\varepsilon/n$ for a positive integer $a$.
+\end{lemma}
+
+\begin{proof}
+For either sign, the conditions $p^2\mid n-\varepsilon p$ imply that $n$ is squarefree.
+As $n$ is composite, $nf(n)-\varepsilon$ is a positive integer, and it is a multiple of each prime divisor of $n$ by reduction modulo that prime.
+Thus $f(n)=a+\varepsilon/n$ for a positive integer $a$.
+\end{proof}
+
+In particular, the integers in \cref{lem:signed} that are at most $x$ are counted by $H(x,1)$.
+
+\subsection{Integers with a fixed error}\label{sec:fixed}
+
+Fix a nonzero integer $t$.
+All bounds will be uniform in $t$.
+In the range $x/2<n\le x$ we consider squarefree integers $n>1$ with
+\begin{equation}\label{eq:fixed}
+  f(n)=a+\frac tn,\qquad a\in\mathbb{Z}_{\ge1},\qquad |t|<\frac nq,\qquad q=\max_{p\mid n}p.
+\end{equation}
+Such an $n$ is composite.
+We write $k=\omega(n)$ for the number of its prime factors, and we refer to these integers $n$ as the integers \emph{under consideration}.
+
+\begin{lemma}\label{lem:facts}
+Let $n$ be an integer under consideration.
+\begin{enumerate}
+\item\label{it:subset} We have $a\le k$, and every proper subset of the prime divisors of $n$ has reciprocal sum strictly below $a$.
+\item\label{it:residue} For any divisor $b$ of $n$ and each prime $p\mid b$ we have $n\equiv tp\pmod{p^2}$.
+Hence the residue of $n$ modulo $b^2$ is fixed, and there are at most $1+x/b^2$ candidates for $n$ for any given $b$.
+\item\label{it:prefix} For a prime $p\mid n$, let $P$ be the product of all smaller prime divisors of $n$.
+Then
+\begin{equation}\label{eq:prefix}
+  \frac1P\le a-f(P)<\frac{k+1}{p},\qquad p<(k+1)P.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (\ref{it:subset}) holds because $|t|/n$ is below the reciprocal of every prime divisor of $n$.
+For (\ref{it:residue}), reduction at each $p\mid b$ gives $n\equiv tp\pmod{p^2}$, and the Chinese remainder theorem fixes one residue of $n$ modulo $b^2$.
+For (\ref{it:prefix}), the difference $a-f(P)$ is positive by (\ref{it:subset}), has denominator dividing $P$, and is bounded by the remaining terms of $f(n)$ and $|t|/n$.
+\end{proof}
+
+Put $W=\log(k+1)$.
+By an \emph{ascending prefix} of $n$ we mean the product of all prime divisors of $n$ below some bound, so that $1$ and $n$ are ascending prefixes.
+
+\begin{lemma}\label{lem:gaps}
+Let $n$ be an integer under consideration.
+In each ascending prefix $P$ of $n$, the logarithms of the divisors of $P$ leave gaps of at most $W$.
+\end{lemma}
+
+\begin{proof}
+Appending a new prime $p$ to $P$ retains the old divisors and adds their multiples by $p$.
+Any gap between the two ranges is covered by \eqref{eq:prefix}.
+The same argument starts at $P=1$.
+\end{proof}
+
+The following estimate is the main step in the proof of \cref{thm:main}.
+
+\begin{proposition}\label{prop:fixed}
+There is an absolute constant $c>0$ such that, for every nonzero integer $t$, the number of squarefree integers $n>1$ with $x/2<n\le x$ that satisfy \eqref{eq:fixed} is
+\[
+  \ll\sqrt{x}\exp\bigl(-cL^{1/3}r^{2/3}\bigr),
+\]
+where the implied constant is absolute.
+\end{proposition}
+
+\begin{remark}\label{rem:fixed}
+The error $t$ is held fixed only for the count in \cref{prop:fixed}.
+The reduction in \cref{sec:general} sums over the admissible errors and removes the assumptions in \eqref{eq:fixed}.
+\end{remark}
+
+The proof of \cref{prop:fixed} occupies \cref{sec:split,sec:mid,sec:second,sec:lattice,sec:curve,sec:count} and is completed at the end of \cref{sec:count}.
+As the estimates are asymptotic, we assume in those sections that $x$ is sufficiently large.
+
+\section{A split near the square root}\label{sec:split}
+
+\subsection{The greedy split}\label{sec:greedy}
+
+Let $n$ be an integer under consideration, and write $T=(\log n)/2$ and $T_0=L/2$.
+We process the prime divisors of $n$ in decreasing order, beginning with $d=e=1$.
+A prime is multiplied into $d$ if the logarithm of the running product will stay at most $T$, and it is put in $e$ otherwise.
+We call these two actions \emph{accepting} and \emph{skipping}, and we refer to a skipped prime as a \emph{skip}.
+
+\begin{lemma}\label{lem:greedy}
+At every stage, the residual $T-\log d$ is at most the sum of the logarithms of the primes still to be processed, plus $W$.
+At the end,
+\begin{equation}\label{eq:greedy}
+  de=n,\qquad 0\le T-\log d=\log e-T\le W.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The inequality holds at the start, and accepting preserves it.
+On skipping, the residual is below the logarithm of the skipped prime, so \eqref{eq:prefix} preserves the inequality too.
+When no primes remain, this gives \eqref{eq:greedy}.
+\end{proof}
+
+\subsection{Large numbers of prime factors}\label{sec:large}
+
+We use the following elementary estimates.
+
+\begin{lemma}\label{lem:mertens}
+For $y\ge2$,
+\begin{equation}\label{eq:mertens}
+  \sum_{p\le y}\frac{\log p}{p}=\log y+O(1),\qquad
+  \sum_{p\le y}\frac1p=\log\log y+O(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first estimate follows by taking logarithms in $\lfloor y\rfloor!$.
+The binomial coefficient $\binom{2m}{m}$ gives $\sum_{m<p\le2m}\log p\le2m\log2$, hence $\sum_{p\le y}\log p\ll y$ by summing over successive halves.
+Rounding the first-power contributions to $y/p$ thus costs $O(y)$ in the logarithm of the factorial.
+Higher powers cost at most $y\sum_p\log(p)/(p(p-1))=O(y)$.
+Comparing the logarithm of the factorial to the integral of the logarithm proves the first estimate.
+Partial summation gives the second.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+Let $K=\lfloor(L/r)^{1/3}\rfloor$.
+The number of integers $n$ under consideration with $k>K$ is $\sqrt{x}\exp(-\Omega(Kr))$.
+Here $Kr\sim L^{1/3}r^{2/3}$, so this part satisfies the estimate of \cref{prop:fixed}.
+\end{lemma}
+
+\begin{proof}
+For $k>K$, some $b\in\{d,e\}$ has at least $l=\lfloor K/2\rfloor$ distinct prime factors.
+By $k\le L/\log2$ and \eqref{eq:greedy}, both divisors are at most $D_0=3L\sqrt{x}$ and at least $\sqrt{x/2}/(3L)$.
+Counting multiples of products of $l$ distinct primes and using \eqref{eq:mertens} bounds the number of possible $b$ by
+\[
+  D_0\frac{\bigl(\sum_{p\le D_0}1/p\bigr)^l}{l!}\le D_0\Bigl(2\exp(1)\frac rl\Bigr)^l.
+\]
+By \cref{lem:facts}(\ref{it:residue}) there are $O(L^2)$ choices of $n$ per $b$.
+The count is therefore $\sqrt{x}\exp(-\Omega(Kr))$, since $\log(l/r)\sim r/3$.
+\end{proof}
+
+\section{Subproducts near the midpoint}\label{sec:mid}
+
+In this section and in \cref{sec:second,sec:lattice,sec:curve,sec:count} we restrict to the integers $n$ under consideration with $k\le K$, and we put $w_0=L/(10^{11}K^2)$ and $U=L/(100K)$.
+Thus $w_0$ has order $L^{1/3}r^{2/3}$ and $r=o(w_0)$.
+Suppose that some nonempty product $C$ of prime factors of $n$ satisfies
+\begin{equation}\label{eq:mid}
+  u\ge U,\qquad |\log C-T|\le\frac u2-w_0,\qquad u=\min_{p\mid C}\log p.
+\end{equation}
+The condition allows $C$ to lie on either side of $\sqrt{n}$.
+Put $h=\lfloor u\rfloor$ and $j=\lfloor\log C-T_0\rfloor$.
+Then $|j|\le h/2-w_0+3$.
+
+\begin{lemma}\label{lem:denominator}
+For squarefree $b\ge1$, the reduced denominator of $f(b)$ is exactly $b$.
+\end{lemma}
+
+\begin{proof}
+At each prime $p\mid b$, the integer $bf(b)$ reduces to $b/p\not\equiv0\pmod p$.
+The statement holds for $b=1$ as well.
+\end{proof}
+
+\begin{lemma}\label{lem:missing}
+Let $C$, $u$ and $h$ be as above.
+\begin{enumerate}
+\item\label{it:bone} The prime factors of $n$ below $\exp(u)$ form an ascending prefix disjoint from $C$, the logarithm of this prefix is at least $u-W$, and the prefix has a divisor $B_1$ with
+\begin{equation}\label{eq:bone}
+  \frac h2-\frac{w_0}4-W\le\log B_1\le\frac h2-\frac{w_0}4.
+\end{equation}
+\item\label{it:unique} Write $n=AB_1C$.
+Given $A$, $a$ and $h$, the divisor $B_1$ is uniquely determined whenever it exists.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The lower bound for the logarithm of the prefix follows from \eqref{eq:prefix}, and $B_1$ is chosen using the divisor gaps of \cref{lem:gaps}.
+For (\ref{it:unique}) we have
+\[
+  |f(B_1)-(a-f(A))|\le(K+1)\exp(-h).
+\]
+By \cref{lem:denominator}, distinct possible $B_1$ give fractions separated by at least $\exp(-h+w_0/2)$, which is more than twice the error.
+\end{proof}
+
+\begin{proposition}\label{prop:mid}
+For fixed $a$, $h$ and $j$, the number of integers $n$ under consideration with $k\le K$ for which some nonempty product $C$ of prime factors of $n$ satisfies \eqref{eq:mid} with these values of $h$ and $j$ is
+\[
+  \ll\sqrt{x}\exp\Bigl(-\frac{3w_0}{4}+W\Bigr).
+\]
+There are $O(KL^2)$ choices of the three integer parameters, and even after summing over them the contribution is negligible.
+\end{proposition}
+
+\begin{proof}
+For fixed $a$, $h$, $j$, the number of possibilities for $A$ is at most
+\[
+  \exp\Bigl(T_0-j-\frac h2+\frac{w_0}4+W\Bigr).
+\]
+Once $AB_1$ is known, the fixed residue modulo its square gives at most $1+x/(AB_1)^2\ll1+\exp(2j)$ possibilities for $n$, as $n>x/2$ and $C<\exp(T_0+j+1)$.
+Multiplication gives a count that is
+\[
+  \ll\sqrt{x}\exp\Bigl(|j|-\frac h2+\frac{w_0}4+W\Bigr)\ll\sqrt{x}\exp\Bigl(-\frac{3w_0}{4}+W\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:mid}
+What remains is a restriction on every subset of the same prime factors.
+No nonempty subproduct whose least prime has logarithm $u\ge U$ can come within $u/2-w_0$ of the midpoint $T$ on the logarithmic scale.
+\end{remark}
+
+\section{A second splitting of the prime factors}\label{sec:second}
+
+From now on we assume that no nonempty product of prime factors of $n$ satisfies \eqref{eq:mid}.
+
+\begin{lemma}\label{lem:residual}
+Under this assumption the following hold.
+\begin{enumerate}
+\item\label{it:largest} The largest prime factor of $n$ is accepted by the procedure of \cref{sec:greedy}.
+\item\label{it:residual} At a skip whose logarithm is $u\ge U$, let $C$ denote the product accepted so far and put $H=T-\log C$.
+Then every prime factor of $C$ has logarithm at least $u$, and
+\begin{equation}\label{eq:residual}
+  \frac u2-w_0<H<\frac u2+w_0.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If the largest prime factor were skipped, its logarithm would be in $(T,T+W/2]$ by \eqref{eq:prefix}, giving \eqref{eq:mid}.
+For (\ref{it:residual}), the prime factors of $C$ were processed before the skipped prime, so their logarithms are at least $u$.
+Apply the failure of \eqref{eq:mid} to $C$, and then to the product of $C$ with the skipped prime.
+As the logarithm of the second product exceeds $T$, this gives \eqref{eq:residual}.
+\end{proof}
+
+\begin{lemma}\label{lem:skip}
+Some skip has a logarithm $u$ with $L/(50K)\le u\le T/10$.
+\end{lemma}
+
+\begin{proof}
+If no skip has logarithm exceeding $T/10$, the first skip has logarithm at least $(\log e)/k\ge T/K$ by \eqref{eq:greedy}.
+Otherwise take the last skip with logarithm above $T/10$, and let $v$ be its logarithm.
+The remaining primes have logarithms summing to at least $v-W$ by \eqref{eq:prefix}.
+At most $v/2+w_0$ of this can be accepted by \eqref{eq:residual}, so the total still to be skipped exceeds $T/20-w_0-W>L/50$.
+The next skip has logarithm at least $L/(50K)$ and at most $T/10$, as claimed.
+\end{proof}
+
+\begin{lemma}\label{lem:construction}
+Choose a skip as in \cref{lem:skip}, with logarithm $u$, and the corresponding $C$ and $H$.
+Put $h=\lfloor u\rfloor$.
+Then
+\begin{equation}\label{eq:hrange}
+  \frac{L}{51K}\le h\le\frac{T_0}{10},\qquad w_0=o(h).
+\end{equation}
+The ascending prefix formed by the prime factors of $n$ strictly below this skip is disjoint from $C$ and has a divisor $D$ with
+\begin{equation}\label{eq:window}
+  \frac h2+20w_0-W\le\log D\le\frac h2+20w_0.
+\end{equation}
+Writing $n=ADC$, we have
+\begin{equation}\label{eq:save}
+  T_0-22w_0\le\log A\le T_0-18w_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bounds \eqref{eq:hrange} follow from \cref{lem:skip}.
+The divisor $D$ is chosen using \eqref{eq:prefix} and the divisor gaps of \cref{lem:gaps}.
+Since $\log A=T+H-\log D$, the bounds \eqref{eq:save} follow from \eqref{eq:residual} and \eqref{eq:window}.
+\end{proof}
+
+\begin{remark}\label{rem:price}
+The number of possible $A$ is now exponentially smaller than $\sqrt{x}$.
+The price is that the reciprocal sum alone might allow several divisors $D$.
+A point count on a curve bounds that ambiguity, with $A$, $a$, $h$ fixed.
+Every relevant prime of $C$ is at least $\exp(h)$.
+\end{remark}
+
+\section{Lattice points in a parallelogram}\label{sec:lattice}
+
+We keep the assumptions of \cref{sec:second} and fix $A$, $a$ and $h$.
+A divisor $D$ is called \emph{admissible} if it arises from some $n$ by the construction of \cref{lem:construction} with these values of $A$, $a$ and $h$.
+
+\begin{lemma}\label{lem:box}
+For fixed $A$, $a$, $h$, the residue of $n$ modulo $A^2$ gives
+\begin{equation}\label{eq:jval}
+  \frac nA=Z_0+Aj,\qquad 0\le Z_0<A,\qquad 0\le j\le\frac{x}{A^2}\le\exp(44w_0),
+\end{equation}
+where $Z_0$ is fixed and coprime to $A$.
+Let $\alpha=a-f(A)$.
+Then $|f(D)-\alpha|\le(K+1)\exp(-h)$, and $(D,Df(D))$ is a primitive integer point $(b,c)$ in the parallelogram
+\begin{equation}\label{eq:box}
+  |b|\le X=\exp\Bigl(\frac h2+20w_0\Bigr),\qquad
+  |c-\alpha b|\le Y=\exp\Bigl(-\frac h2+21w_0\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The integer $Z_0$ is coprime to $A$ by squarefreeness of $n$.
+The error in \eqref{eq:fixed} gives the bound for $|f(D)-\alpha|$ by summing over $C$.
+Thus $(D,Df(D))$ lies in \eqref{eq:box}, and it is primitive by \cref{lem:denominator}.
+\end{proof}
+
+\begin{lemma}\label{lem:collinear}
+If all integer points in \eqref{eq:box} are collinear, then at most one $n$ arises from the given $A$, $a$, $h$.
+\end{lemma}
+
+\begin{proof}
+Primitivity gives at most one such point with $b>0$.
+Then $\log(AD)=T+H>T_0$, and the fixed residue modulo $(AD)^2$ fixes $n$.
+\end{proof}
+
+\begin{lemma}\label{lem:basis}
+Suppose that the integer points in \eqref{eq:box} are not all collinear, and choose two independent integer points $(b_1,c_1)$, $(b_2,c_2)$ in \eqref{eq:box} with minimal positive absolute determinant.
+Then they form a basis of $\mathbb{Z}^2$.
+\end{lemma}
+
+\begin{proof}
+If the determinant exceeded one, take an integer point outside the lattice they generate.
+Subtract nearest integer multiples in both basis directions.
+The result is nonzero and still lies in \eqref{eq:box} by convexity and central symmetry.
+With at least one of the original vectors it gives a nonzero determinant at most half the minimum.
+\end{proof}
+
+\begin{lemma}\label{lem:coefficients}
+For any admissible $D$, write
+\begin{equation}\label{eq:repr}
+  (D,Df(D))=m(b_1,c_1)+l(b_2,c_2).
+\end{equation}
+The integers $m$, $l$ are coprime and satisfy $|m|,|l|\le2XY\le\exp(42w_0)$.
+If $l=0$, there is at most one positive $D$, giving at most one $n$.
+\end{lemma}
+
+\begin{proof}
+The integers $m$, $l$ are coprime because the point is primitive.
+Shear by $(b,c)\mapsto(b,c-\alpha b)$, which preserves determinants.
+Cramer's rule then gives the bound for $|m|$ and $|l|$.
+If $l=0$, primitivity leaves at most one positive $D$, and $n$ is then fixed as in \cref{lem:collinear}.
+\end{proof}
+
+For $l\ne0$ we count the pairs $(m/l,j)$.
+
+\begin{lemma}\label{lem:hzero}
+Neither basis vector has zero first coordinate.
+Set $R_0=-b_2/b_1$ and $J_0=-Z_0/A$.
+Then $\gcd(b_1,b_2)=1$ and $1\le(|b_1|+|b_2|)Y$, and the height $H_0=\max(|b_1|,|b_2|)$ satisfies
+\begin{equation}\label{eq:hzero}
+  \exp\Bigl(\frac h2-22w_0\Bigr)\le H_0\le\exp\Bigl(\frac h2+20w_0\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first assertion holds since $Y<1$.
+The two points form a basis, which gives $\gcd(b_1,b_2)=1$ and $1\le(|b_1|+|b_2|)Y$.
+Hence \eqref{eq:hzero} holds.
+\end{proof}
+
+\section{An auxiliary curve}\label{sec:curve}
+
+\begin{lemma}\label{lem:siegel}
+Let $d=\lceil32L/h\rceil\le1700K$.
+There is a nonzero integer polynomial $F(R,J)$ of degree at most $d$ in each variable with
+\[
+  F(R_0,J_0)=0,\qquad \|F\|_\infty\le\exp\Bigl(\frac h8\Bigr),
+\]
+where the norm is the largest absolute coefficient.
+\end{lemma}
+
+\begin{proof}
+Let each coefficient range from zero to $\lfloor\exp(h/8)\rfloor$.
+The evaluations multiplied by $b_1^dA^d$ are integers of absolute value at most
+\[
+  (d+1)^2\exp\Bigl(\frac h8\Bigr)H_0^dA^d.
+\]
+There are at least $\exp((d+1)^2h/8)$ coefficient vectors, more than the possible scaled values because $\log H_0+\log A<L$ and $dh\ge32L$.
+Subtract two with equal values.
+\end{proof}
+
+\begin{lemma}\label{lem:mignotte}
+An integer factor of an integer polynomial in one variable of degree $N$ and height $M$ has coefficients at most $2^N\sqrt{N+1}\,M$ in absolute value.
+\end{lemma}
+
+\begin{proof}
+Multiply the absolute leading coefficient by $\prod_\rho\max(1,|\rho|)$ over the roots with multiplicity.
+This quantity is multiplicative and at least one for integer polynomials.
+Its logarithm is the mean log modulus on the unit circle by Jensen's formula.
+Thus it is at most the Euclidean norm of the coefficients by the quadratic mean bound.
+Expanding the factor now gives the stated estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+Take a primitive irreducible factor $F_0$ of $F$ over $\mathbb{Z}$ vanishing at $(R_0,J_0)$.
+Then $\|F_0\|_\infty\le\exp(h/7)$ for sufficiently large $x$.
+\end{lemma}
+
+\begin{proof}
+Substitute $R=z$, $J=z^{d+1}$.
+No two monomials coincide in the polynomial or its factors.
+The resulting nonzero univariate polynomial has degree at most $N=d^2+2d=o(h)$, since $K^3/L\le1/r$.
+\Cref{lem:mignotte} now proves the height claim.
+\end{proof}
+
+\begin{lemma}\label{lem:degree}
+The total degree $s$ of $F_0$ is at least twelve.
+\end{lemma}
+
+\begin{proof}
+Regard $F_0$ as a polynomial in $J$ whose coefficients are polynomials in $R$, and suppose that $s$ is less than twelve.
+Then no nonzero coefficient polynomial in $R$ could vanish at $R_0$, by \eqref{eq:hzero} and the rational root test.
+Substitute $R_0$ and clear $b_1$ to the degree in $R$.
+The result is a nonzero integer polynomial in $J$ with each coefficient at most
+\[
+  12\exp\Bigl(\frac h7\Bigr)H_0^{11}<A
+\]
+in absolute value, by \eqref{eq:save}, \eqref{eq:hzero} and $h\le T_0/10$.
+This is impossible since $J_0$ has reduced denominator $A$.
+\end{proof}
+
+\section{The point count}\label{sec:count}
+
+Write $d_R$, $d_J$ for the degrees of $F_0$ in its two variables.
+
+\begin{lemma}\label{lem:vanishing}
+Let $D$ be admissible with $l\ne0$ in \eqref{eq:repr}, and let $j$ be as in \eqref{eq:jval}.
+Then the integer $l^{d_R}F_0(m/l,j)$ vanishes.
+\end{lemma}
+
+\begin{proof}
+For the same divisor $D$, the relations \eqref{eq:repr} and \eqref{eq:jval} give
+\[
+  mb_1+lb_2=D,\qquad Z_0+Aj=DC.
+\]
+Modulo each prime factor of $D$, the pair $(m,l)$ is proportional to $(-b_2,b_1)$ by coprimality of $b_1$, $b_2$.
+Likewise $(j,1)$ is proportional to $(-Z_0,A)$ since $\gcd(A,D)=1$.
+Homogenize $F_0$ separately in the two coordinate pairs.
+It vanishes at the integer representatives of $(R_0,J_0)$, hence on the two reduced pairs at each prime.
+This argument still works if a prime of $D$ divides $l$ or $b_1$, since it uses no modular division by either of these numbers.
+As $D$ is squarefree, this proves $D\mid l^{d_R}F_0(m/l,j)$.
+Its absolute value satisfies
+\[
+  \Bigl|l^{d_R}F_0\Bigl(\frac ml,j\Bigr)\Bigr|\le(d+1)^2\exp\Bigl(\frac h7+88dw_0\Bigr)<\exp\Bigl(\frac h2\Bigr)\le D.
+\]
+Here $dw_0/h\le86700/10^{11}$ by the bounds on $d$ and $h$ in \cref{lem:siegel} and \eqref{eq:hrange}.
+Thus the integer vanishes.
+\end{proof}
+
+Consequently the same curve $F_0=0$ contains every relevant pair $(m/l,j)$.
+
+\begin{proposition}\label{prop:count}
+The number of integers $n$ under consideration with $k\le K$ for which no nonempty product of prime factors satisfies \eqref{eq:mid} is
+\[
+  \ll\sqrt{x}\exp\Bigl(-\Bigl(18-\frac{44}{3}\Bigr)w_0+O(r)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $A$, $a$, $h$ as in \cref{sec:lattice}, and suppose first that the integer points in \eqref{eq:box} are not all collinear.
+By \cref{lem:factor,lem:degree}, the projective closure of the curve $F_0=0$ is an integral plane curve over $\mathbb{Q}$ of degree $12\le s\le2d$.
+The points $(m/l,j)$ have homogeneous coordinates $[m:lj:l]$, hence projective height at most $V=\exp(88w_0)$ by \eqref{eq:jval} and the determinant bounds of \cref{lem:coefficients}.
+By the theorem of Castryck, Cluckers, Dittmann and Nguyen \cite[Theorem~2]{CCDN}, their count is
+\[
+  \ll s^4V^{2/s}\le\exp\Bigl(\frac{44}{3}w_0+O(r)\Bigr).
+\]
+Each $j$ fixes $n$.
+Including the collinear and $l=0$ cases of \cref{lem:collinear,lem:coefficients}, multiplying by the number of $A$ in \eqref{eq:save}, and then summing over the $O(KL)$ choices of $a$, $h$ gives the stated count.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:fixed}]
+The integers with $k>K$ are counted in \cref{lem:large}, and those with $k\le K$ in \cref{prop:mid,prop:count}.
+Together these estimates prove the bound of \cref{prop:fixed} on $x/2<n\le x$ at every fixed nonzero error, with absolute constants independent of that error.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:general}
+
+In this section we prove \cref{cor:signed,thm:main}.
+
+\subsection{The signed conditions}\label{sec:signed}
+
+\begin{proof}[Proof of \cref{cor:signed}]
+The first assertion follows from \cref{lem:signed}, and the second then follows from \cref{thm:main}, which is proved below.
+The second assertion can also be obtained directly.
+By \cref{lem:signed}, the integers in question satisfy \eqref{eq:fixed} with $t=\varepsilon$.
+It therefore suffices to sum the estimate of \cref{prop:fixed} over dyadic intervals down to $\sqrt{x}$.
+The logarithm of the logarithm changes by $O(1)$, and the square-root factors sum geometrically.
+Below $\sqrt{x}$, the elementary divisor split of \cref{lem:greedy} at that smaller height gives $O(x^{1/4}\log x)$ by choosing the larger divisor.
+\end{proof}
+
+The more general bound \eqref{eq:main} follows as well, by the reduction in the next two subsections.
+
+\subsection{Reduction to a fixed error}\label{sec:reduction}
+
+Let $n$ be counted by $H(x,B)$, and let $a$ be a positive integer with $|f(n)-a|\le B/n$.
+Write $n=dm$ with $m=\rad(n)>1$, the product of the distinct prime divisors of $n$.
+
+\begin{lemma}\label{lem:rad}
+We have $f(n)=f(m)$.
+The discrepancy $m(f(m)-a)$ is a nonzero integer, and $d\le B$.
+\end{lemma}
+
+\begin{proof}
+The discrepancy is a nonzero integer by \cref{lem:denominator}, so $d\le B$.
+\end{proof}
+
+Starting at $m$, we remove the largest prime $q$ of the current squarefree number $M$ while $M>1$ and the discrepancy $t=M(f(M)-a)$ has $|t|\ge P=M/q$.
+
+\begin{lemma}\label{lem:removal}
+The removal process has the following properties.
+\begin{enumerate}
+\item\label{it:step} After a removal, the new discrepancy is
+\[
+  t'=P(f(P)-a)=\frac{t-P}{q},\qquad |t'|\le\frac{2|t|}{q}.
+\]
+It stays nonzero even at $P=1$, since then it is $-a$.
+\item\label{it:terminal} If $s$ is the product of the removed primes, the terminal number is $1$ or satisfies \eqref{eq:fixed} with
+\begin{equation}\label{eq:tbound}
+  0<|t|\le\frac{2^{\omega(s)}B}{ds}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The identity and the inequality in (\ref{it:step}) follow from the definitions and $|t|\ge P$.
+Part (\ref{it:terminal}) follows from (\ref{it:step}), the stopping rule and \cref{lem:rad}.
+\end{proof}
+
+\subsection{Summation over the removed factors}\label{sec:summation}
+
+\begin{proof}[Proof of \cref{thm:main}]
+For terminal numbers at most $x^{1/3}$, there are at most $x^{1/3}$ choices per $d$, $s$, and the upper bound for $|t|$ in \eqref{eq:tbound} must be at least one.
+This part contributes
+\[
+  \ll x^{1/3}B\sum_{d\le x}\frac1d\prod_{p\le x}\Bigl(1+\frac2p\Bigr)\ll x^{1/3}BL^3.
+\]
+For larger terminal numbers we use the dyadic estimate of \cref{prop:fixed} up to $x/(ds)$ at each possible nonzero error.
+All these intervals have upper endpoints $y$ with
+\[
+  (\log y)^{1/3}(\log\log y)^{2/3}\gg L^{1/3}r^{2/3},
+\]
+and we shrink $c$ by an absolute factor if necessary.
+Their square-root factors sum to $O(\sqrt{x/(ds)})$.
+The cost beyond the right side of \eqref{eq:main} is bounded by an absolute constant from
+\[
+  \sum_{d\ge1}d^{-3/2}\prod_p\bigl(1+2p^{-3/2}\bigr)<\infty.
+\]
+This proves \cref{thm:main} uniformly in $B$.
+\end{proof}
+
+\section{Divisor sums with small exponents}\label{sec:exponents}
+
+In this section and in \cref{sec:unordered,sec:proof-full} we prove \cref{thm:full}, and $x$ is assumed sufficiently large.
+We keep $L=\log x$, $r=\log L$, $v=\log r$ and $w=\log v$.
+
+\subsection{The exponential integral}\label{sec:integral}
+
+Let $I(t)=\int_1^t\eu^z z^{-1}\,\dd z$, so that $I(s)=r$.
+
+\begin{lemma}\label{lem:integral}
+As $t\to\infty$,
+\[
+  I(t)=\frac{\eu^t}{t}\Bigl(1+\frac1t+O(t^{-2})\Bigr).
+\]
+Consequently $s\sim v$, $\eu^s\sim rv$ and $s-\log s+1/s+O(1/s^2)=v$, and $s$ has the expansion in \eqref{eq:full}.
+\end{lemma}
+
+\begin{proof}
+Two integrations by parts give the formula for $I(t)$.
+For instance, split the remainder integral at $t/2$ to bound it by $O(\eu^t/t^3)$.
+As $t$ tends to infinity this gives the three relations for $s$.
+Substitution gives the expansion in \eqref{eq:full}, because $I'(s)/I(s)$ tends to one.
+\end{proof}
+
+\subsection{Two bounds for small exponents}\label{sec:small}
+
+From now on the letters $a$ and $T$ no longer have the meanings they had in the proof of \cref{thm:main}.
+Set $a=s-v^2/r$, $\eta=a/r$, $\sigma=1-\eta$ and $T=\exp(\eta L)$.
+
+\begin{lemma}\label{lem:parameters}
+We have $a\sim v$, $L^\eta=\eu^a\sim rv$, $\sigma>3/4$ and
+\[
+  I(a)=r-(1+o(1))v^2.
+\]
+\end{lemma}
+
+\begin{proof}
+The first three relations follow from \cref{lem:integral}.
+The last holds since $I'(t)\sim r$ uniformly between $a$ and $s$.
+\end{proof}
+
+For $m\ge1$ define
+\[
+  V(m)=\sum_{d\mid m}d^{-\sigma},\qquad E(m)=\prod_{p-1\mid m}(1+p^{-\sigma}).
+\]
+Write $V_*$, $E_*$ for the separate maxima over $m\le T$.
+
+\begin{lemma}\label{lem:prod}
+We have
+\begin{equation}\label{eq:prod}
+  V_*\le\frac{L}{r^4},\qquad E_*\le\exp(V_*).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The second estimate follows by summing over the different divisors $p-1$.
+For the first, expand the geometric factors at the primes dividing $m$.
+Higher powers cost $O(1)$ since $\sigma>3/4$, giving $\log V(m)\le\sum_{p\mid m}p^{-\sigma}+O(1)$.
+At most $\eta L/r$ of the primes exceed $L$, contributing at most $\eta\eu^a/r=O(v^2/r)$.
+For the others use \eqref{eq:mertens} by partial summation,
+\[
+  \sum_{p\le L}p^{-\sigma}=\int_{\log2}^r\frac{\eu^{\eta t}}{t}\,\dd t+O\Bigl(1+\frac{\eu^a}{r}\Bigr)=I(a)+O(v).
+\]
+The weight has just one minimum, so its variation is bounded by the sum of its endpoint values.
+For the last equality substitute $z=\eta t$.
+The part below $1$ costs $O(1+\log(1/\eta))$.
+The loss of order $v^2$ in $I(a)$ dominates $4v$ and the error of order $v$, proving \eqref{eq:prod}.
+\end{proof}
+
+\section{Sums over unordered sets of products}\label{sec:unordered}
+
+For squarefree $b$, put $\lambda(b)=\lcm_{p\mid b}(p-1)$ and $\lambda(1)=1$.
+We call $\lambda(b)$ the \emph{exponent} of $b$.
+
+\begin{proposition}\label{prop:weighted}
+Uniformly for $y\ge1$,
+\begin{equation}\label{eq:weighted}
+  \sum_{\substack{b\ge y,\ \lambda(b)\le T\\ b\textup{ squarefree}}}\frac1b\le y^{-\eta}\exp\Bigl(O\Bigl(\frac{Lv^2}{r^2}\Bigr)\Bigr).
+\end{equation}
+\end{proposition}
+
+The proof is given at the end of this section.
+
+\subsection{Witness primes}\label{sec:witness}
+
+Let $F(m)$ be the sum of $b^{-\sigma}$ over squarefree $b$ with $\lambda(b)=m\le T$.
+Factor $m=m_0R$, where $m_0$ contains all powers of primes at most $L$, and $R$ contains the remaining full powers.
+For a given $b$, assign each full prime power in $R$ to the least prime $p\mid b$ for which it divides $p-1$; we call $p$ its \emph{witness}.
+Multiply together all powers with the same witness prime, obtaining a product $D$.
+These products constitute an unordered set $\mathcal{D}$ of distinct pairwise coprime integers above $L$, with product $R$.
+Take the empty set for $R=1$.
+
+\begin{lemma}\label{lem:sets}
+With the sum taken over the sets $\mathcal{D}$ just described,
+\[
+  F(m)\le E_*\sum_{\mathcal{D}}\prod_{D\in\mathcal{D}}V_*D^{-\sigma}.
+\]
+\end{lemma}
+
+\begin{proof}
+At each $D$ the possible witnesses cost at most
+\[
+  \sum_{D\mid p-1,\ p-1\mid m}p^{-\sigma}\le D^{-\sigma}\sum_{d\mid m/D}d^{-\sigma}\le D^{-\sigma}V_*.
+\]
+The other primes cost at most $E_*$.
+Allowing extra choices gives the stated bound.
+The set of products already determines $R$ and the partition into groups by unique factorization, so no ordering of the groups has to be counted.
+\end{proof}
+
+\subsection{The weighted sum}\label{sec:weight}
+
+\begin{lemma}\label{lem:weightsum}
+We have
+\[
+  \sum_{m\le T}m^{-2\eta}F(m)\le E_*\prod_{p\le L}(1-p^{-2\eta})^{-1}\prod_{D\in\mathbb{N},\,D>L}(1+V_*D^{-1-\eta}),
+\]
+and the whole bound is $\exp(O(L/r^2))$.
+\end{lemma}
+
+\begin{proof}
+Use the weight $m^{-2\eta}$ in \cref{lem:sets} and relax to all finite sets of integers above $L$.
+Since $\sigma+2\eta=1+\eta$, the inequality follows.
+The logarithm of the final product is $O(V_*L^{-\eta}/\eta)=O(V_*)$, as $L^{-\eta}/\eta\sim1/v^2$.
+In the first product, primes up to $\sqrt{L}$ contribute $O(\sqrt{L}\log(1/\eta))$ in the logarithm.
+Above this $p^{-2\eta}\le\eu^{-a}$, so the remainder costs $O\bigl(\sum_{2\le j\le L}j^{-2\eta}\bigr)=O(L\eu^{-2a})=O(L/(r^2v^2))$.
+The whole bound is $\exp(O(L/r^2))$ by \eqref{eq:prod}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:weighted}]
+Removing the weight in \cref{lem:weightsum} costs at most $T^{2\eta}=\exp(2\eta^2L)$.
+Now use $1/b\le y^{-\eta}b^{-\sigma}$ for $b\ge y$ to obtain \eqref{eq:weighted}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:full}}\label{sec:proof-full}
+
+\subsection{Recovery of the integer from a divisor}\label{sec:recover}
+
+\begin{lemma}\label{lem:modulus}
+Every divisor $d$ of a composite solution $n$ to \eqref{eq:local} fixes $n$ modulo $d^2\lambda(d)$.
+\end{lemma}
+
+\begin{proof}
+This holds since $\lambda(d)\mid n-1$ is coprime to $d$.
+\end{proof}
+
+\begin{lemma}\label{lem:choice}
+Let $n$ be a composite solution to \eqref{eq:local} with $\sqrt{x}<n\le x$ and $k=\omega(n)$, and let $b$ be a product of the largest few prime factors of $n$, possibly empty, with $b^2\lambda(b)\le x$.
+Then there is a divisor $d$ of $n$ divisible by $b$ with
+\begin{equation}\label{eq:choice}
+  \sqrt{\frac{x}{\lambda(b)}}\le d\le(k+1)\sqrt{\frac{x}{\lambda(b)}},
+\end{equation}
+and each such $d$ determines at most one solution.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:prefix} to the prefix $n/b$ to choose $d$.
+Indeed the desired scale $\sqrt{x/\lambda(b)}/b$ lies between $1$ and $n/b$.
+The square of $d$ times its exponent is at least $x$, so each such $d$ determines at most one solution by \cref{lem:modulus}.
+\end{proof}
+
+\begin{corollary}\label{cor:trivial}
+We have $G(x)\ll\sqrt{x}\log x$.
+\end{corollary}
+
+\begin{proof}
+Use $b=1$ in \cref{lem:choice}.
+\end{proof}
+
+At $\sqrt{x}$ this makes the smaller range negligible.
+
+\subsection{Splitting by the exponent of a final product}\label{sec:final}
+
+\begin{proof}[Proof of \cref{thm:full}]
+Let $n$ be a composite solution to \eqref{eq:local} with $\sqrt{x}<n\le x$.
+If any $b$ as in \cref{lem:choice} has $\lambda(b)>T$, then \eqref{eq:choice} gives in total $O(L\sqrt{x/T})$ possibilities for $d$.
+This includes the case of a largest prime $p$ with $p-1>T$.
+Indeed $p^2(p-1)\mid n-p$ by \eqref{eq:local} and $n>p$, so $b=p$ qualifies.
+
+Otherwise all primes are at most $T+1\le2T$.
+Set $y=\sqrt{x}/(4T^2)$.
+Multiply the prime factors in descending order to form $b$, stopping the first time $b\ge y$ or $\lambda(b)>T$.
+The previous product was below $y$ with exponent at most $T$.
+Thus $b\le2Ty$ and $\lambda(b)\le T^2$, giving $b^2\lambda(b)\le x$.
+It remains to treat $b\ge y$ with $\lambda(b)\le T$.
+Here \eqref{eq:choice} gives multiples of $b$ up to $O(L\sqrt{x})$.
+Summing by \eqref{eq:weighted} gives
+\[
+  \ll L\sqrt{x}\,y^{-\eta}\exp\Bigl(O\Bigl(\frac{Lv^2}{r^2}\Bigr)\Bigr)
+  =\sqrt{x}\exp\Bigl(-\frac{\eta L}{2}+O\Bigl(\frac{Lv^2}{r^2}\Bigr)\Bigr).
+\]
+The first case has the same upper bound.
+Substitute $\eta=(s-v^2/r)/r$ to obtain \eqref{eq:full}.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{CCDN}
+W.~Castryck, R.~Cluckers, P.~Dittmann, and K.~H. Nguyen,
+\emph{The dimension growth conjecture, polynomial in the degree and without logarithmic factors},
+Algebra Number Theory \textbf{14} (2020), no.~8, 2261--2294.
+
+\bibitem{GSG}
+J.~M. Grau and R.~S\'anchez Gal\'an,
+\emph{Size and counting bounds for Giuga's primality conjecture},
+preprint, 2026,
+\href{https://arxiv.org/abs/2612.08266v1}{arXiv:2612.08266v1}.
+
+\bibitem{Alder}
+\href{https://hexagonmath.org/pdf/2612.00263v1}{\emph{Size and counting bounds for Giuga--Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski}},
+contributed by F.~Alderliefste, Hexagon 2612.00263v1, 2026.
+
+\bibitem{Four}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/FourPrime.pdf}{\emph{An alternative bound using a four-prime transition}},
+companion manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,494 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,hmargin=1.25in,vmargin=1.19in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\hypersetup{pdftitle={Smith forms and Frobenius lifts for cyclotomic jets},pdfauthor={}}
+\title[Smith forms for cyclotomic jets]{Smith forms and Frobenius lifts for cyclotomic jets}
+\date{December 28, 2026. Revised December 29, 2026 (second revision)}
+\subjclass[2020]{Primary 11C20; Secondary 13D07, 11R18}
+\keywords{cyclotomic polynomials, Smith normal form, integral group rings, resultants, local singular values}
+\thanks{Generated primarily by Claude and ChatGPT. This manuscript has not undergone independent human peer review.}
+\begin{document}
+\begin{abstract}
+We compute the elementary divisors of integral Chinese remainder maps for powers of the cyclotomic factors of $X^N-1$, with $N$ squarefree.
+The powers can be prescribed independently. A local change of variable and a decomposition by residue classes reduce the calculation to minors of a binomial matrix. Each determinantal divisor is given by a minimum over sets of row indices, computable by merging lists on a tree of residue classes.
+When all powers equal $n$, the positive Smith exponents at $p\mid N$, divided by $n$, converge in distribution to the uniform law of mean one and half-width $1/(p-1)$.
+We determine the least source thickness needed to lift Frobenius on the local intersection ring. Its ratio to the target thickness tends to the upper endpoint of this distribution. The same modules occur in every even homological degree of a local derived intersection. We interpret the ring as a quotient in complex $K$-theory and compute its index pairing.
+\end{abstract}
+\maketitle
+\markboth{\MakeUppercase{Smith forms for cyclotomic jets}}{\MakeUppercase{Smith forms for cyclotomic jets}}
+
+\section{Introduction}
+Fix a squarefree integer $N>1$. For each $d\mid N$ let $a_d$ be a positive integer and $\Phi_d$ the $d$th cyclotomic polynomial. Consider
+\[
+ J_{\mathbf a}\colon
+ \mathbb Z[X]\big/\left(\prod_{d\mid N}\Phi_d^{a_d}\right)
+ \longrightarrow\bigoplus_{d\mid N}\mathbb Z[X]/(\Phi_d^{a_d}).
+\]
+All factors are monic and pairwise coprime over $\mathbb Q$. Hence $J_{\mathbf a}$ is an injection of free abelian groups of equal rank, with finite cokernel $M_{\mathbf a}$. For $a_d=1$ the source is the integral group ring of a cyclic group. For $a_d=n$ the source is the quotient by $(X^N-1)^n$, and the target records the jets through degree $n-1$ at the different cyclotomic components. In this case we write $J_n,M_n$.
+
+Mahatab and Sampath \cite[Theorems~2.6 and~A.3]{MS} treat the ordinary cyclotomic Chinese remainder map and give a determinant formula for powers of monic factors. The determinant thus accounts for the sum of the exponents in \cref{main}. Noferini and Williams \cite[Theorem~2.4 and Remark~2.6]{NW} give invariant factors for products of cyclotomic polynomials when one side is squarefree after common factors are canceled. Their \S4.2 relates those presentations to equivariant $K$-theory. At a colliding pair $\Phi_d^a,\Phi_{pd}^b$ with $a,b>1$ there is no common factor to cancel and both sides have multiplicities. We compute all the elementary divisors in this case and obtain their limiting distribution.
+
+\begin{theorem}\label{main}
+For $p\mid N$ the positive $p$-adic valuations of the Smith entries of $J_n$ number $nN/p$, with sum $n^2N/p$. Write them as $\lambda_i$ with repetitions. For every bounded continuous function $f$,
+\[
+ \lim_{n\to\infty}\frac p{nN}\sum_i f(\lambda_i/n)
+ =\frac{p-1}{2}\int_{1-1/(p-1)}^{1+1/(p-1)} f(x)\,dx.
+\]
+No other primes divide the Smith entries.
+\end{theorem}
+
+The second main result concerns the two divisors cut out by $(X^{N/p}-1)^n$ and $\Phi_p(X^{N/p})^n$ over $\mathbb Z_p$. Their intersection has additive group the $p$-primary part of $M_n$. Its special-fiber Frobenius lifts at fixed thickness exactly for $n\le p$. Allowing source thickness $r\ge n$, the least possible $r$ is $n+v_p((n-1)!)$, with a correction of one in certain cases at two. The substitution $X\mapsto X^p$ attains the minimum in every case. See \cref{lift,reindex,two,canonical}.
+
+We give an exact algorithm for arbitrary $\mathbf a$. The local singular values at $p$ are the absolute values of the Smith entries, as in \cite[Definition 11.7]{ATG}. Equivalently, one can take successive differences of the maximal log absolute values of minors, as in the valued-field definition in \cite{Adelic}. We compute a length limit and describe the information lost in passing to it. In \cref{sec:top} the tangent bundle of projective space gives an index pairing and an interpretation of the lifting threshold.
+
+For unequal target thicknesses the lifting threshold can lie on either side of the exponent. The companion paper \cite[Theorems 1.1 and 1.2]{Unequal} gives examples of every signed difference at each odd prime, proves different growth rates for the two signs and gives finite tests for all thicknesses.
+
+\section{The local intersection rings}
+Write $\mathbb Z_p$ for the $p$-adic integers. For $l,b\ge1$ put
+\[
+ B_p(l,b)=\mathbb Z_p[z]/(z^l,(z+p)^b).
+\]
+The substitution $z\mapsto-p-z$ exchanges $l$ and $b$.
+
+\begin{theorem}\label{decomp}
+At $p\nmid N$ the cokernel vanishes locally. For $p\mid N$ put $e=p-1$. As a $\mathbb Z_p$-module,
+\[
+ M_{\mathbf a}\otimes\mathbb Z_p
+ \simeq
+ \bigoplus_{d\mid N/p}
+ \bigoplus_{j=0}^{\min(e,a_d)-1}
+ B_p\left(1+\left\lfloor\frac{a_d-1-j}{e}\right\rfloor,a_{pd}\right)^{\oplus\varphi(d)}.
+\]
+\end{theorem}
+\begin{proof}
+Away from $N$, $X^N-1$ is separable modulo $p$. Monic factors with relatively prime reductions generate the unit ideal over $\mathbb Z_p$, by their unit resultant.
+At $p\mid N$ we have $\Phi_{pd}(X)=\Phi_d(X^p)/\Phi_d(X)$ for $d\mid N/p$. Modulo $p$ this equals $\Phi_d(X)^e$. The factors therefore separate into disjoint pairs indexed by $d\mid N/p$, since $X^{N/p}-1$ has distinct roots on reduction.
+
+For one pair write $f=\Phi_d^a$ and $g=\Phi_{pd}^b$ with $a=a_d$, $b=a_{pd}$.
+Their ideals intersect in $(fg)$ by monicity and coprimality over $\mathbb Q_p$. The difference map on the two quotients identifies the local cokernel for this pair with
+\[
+ H=\mathbb Z_p[X]/(f,g).
+\]
+Extend scalars to the integers $\mathcal O$ in a finite unramified extension splitting $X^d-1$. The primitive $d$th roots have distinct residues. At such a root $\xi$ take $u=X/\xi-1$. In the factor modulo $u^a$, the polynomial $\Phi_{pd}$ is $\Phi_p(1+u)$ times a unit. Indeed its roots are all products of a primitive $d$th root and a nonidentity $p$th root. Only the factors with first coordinate $\xi$ remain nonunits at this component.
+
+Write $\Phi_p(1+u)=pU(u)+u^e$ with $U(0)=1$. The change of variable
+$y=u U(u)^{-1/e}$ is defined over $\mathcal O$ because $e$ is a unit. One may solve successively for the coefficients of the $e$th root with constant coefficient one. The linear coefficient of $y$ is one, and $\Phi_p(1+u)=U(u)(p+y^e)$.
+The resulting quotient is $\mathcal O[y]/(y^a,(p+y^e)^b)$.
+Grouping monomials by their exponents modulo $e$ gives summands generated by $y^j$ over $\mathcal O[z]$ with $z=y^e$. Their lengths before imposing $(p+z)^b$ are the stated numbers of powers of $z$. This proves the decomposition after scalar extension. The uniformizer is still $p$, so the multiplicities of the elementary divisors are unchanged. Classification over $\mathbb Z_p$ gives the assertion.
+\end{proof}
+
+\begin{proposition}\label{tor}
+For the pair above put $A=\mathbb Z_p[X]/(fg)$, $U=A/(f)$ and $V=A/(g)$. Then $\operatorname{Tor}_i^A(U,V)$ is $H$ in every even degree, including zero, and vanishes in odd degree.
+\end{proposition}
+\begin{proof}
+The resolution of $U$ by free rank-one $A$-modules has differentials alternately $f,g$, starting with $f$ in degree one. Exactness follows by canceling $f$ or $g$ in the polynomial ring. After tensoring with $V$ the $g$ maps are zero and the $f$ maps are injective since $V$ is torsion-free over $\mathbb Z_p$ and $f$ is invertible in $V[1/p]$. The remaining quotient is $H$.
+\end{proof}
+\section{Determinantal divisors from one family of minors}
+By symmetry assume $1\le l\le b$. The block $B_p(l,b)$ is presented by multiplication by $(p+z)^b$ modulo $z^l$, with matrix
+\[
+ T_{ij}=p^{b-i+j}\binom b{i-j},\qquad 0\le i,j<l,
+\]
+where a negative lower index gives zero. All entries are divisible by $p$, and $\det T=p^{bl}$. Thus this block contributes $l$ positive exponents. Write $\delta_k$ for the sum of the smallest $k$ exponents, and $\delta_0=0$.
+
+\begin{theorem}\label{energy}
+For $1\le k\le l$ and $R\subseteq\{0,\ldots,l-1\}$ of cardinality $k$ define
+\[
+ E_k(R)=\sum_{i\in R}\left(v_p\binom{b+k-1}{i}-i\right)
+       +\sum_{\substack{i,j\in R\\i<j}}v_p(j-i).
+\]
+Then
+\[
+ \delta_k=kb+\min_{|R|=k} E_k(R)- E_k(\{0,\ldots,k-1\}).
+\]
+\end{theorem}
+\begin{proof}
+The Smith form identifies $\delta_k$ with the least valuation of a nonzero $k$-minor. The first $k$ columns suffice. For any column indices $c_1<\cdots<c_k$ form
+\[
+ \det(z_i^{c_j})_{1\le i,j\le k}\prod_{i=1}^k(p+z_i)^b
+ \quad\bmod (z_1^l,\ldots,z_k^l).
+\]
+The coefficient with exponents $r_1,\ldots,r_k$ is the corresponding minor with those rows in that order. Before truncation the alternant is divisible over $\mathbb Z$ by the Vandermonde product, the alternant for $c_j=j-1$. This follows by divisibility by each distinct irreducible difference $z_j-z_i$ for $j>i$. Thus every coefficient after truncation is an integral combination of coefficients from the first $k$ columns. Repeated rows give zero and permutations change only signs.
+
+Take columns $j=0,\ldots,k-1$. The displayed powers of $p$ give a factor $p^{kb+\binom k2-\sum_{i\in R}i}$ in the determinant. In the binomial matrix remove the factor $b!/(i!(b+k-1-i)!)$ from row $i$ over the rationals. Column $j$ now evaluates at $i$ the polynomial
+\[
+ X^{\underline j}(b+k-1-X)^{\underline{k-1-j}},
+ \qquad X^{\underline m}=\prod_{a=0}^{m-1}(X-a).
+\]
+These polynomials have degree at most $k-1$. Their determinant is a constant times the Vandermonde determinant on $R$ by change from the monomial basis. The constant is nonzero since the original minor on the initial $k$ rows is $p^{kb}$. The removed row factors are constant multiples of $\binom{b+k-1}{i}$ with constant independent of $i$. Comparing with the initial rows proves the formula.
+\end{proof}
+
+\subsection{Evaluation by residue classes}
+For fixed $k$, group the candidate indices successively by residues modulo $p,p^2,\ldots$ until each class is a singleton. The pair sum in $E_k$ counts one for each common positive depth of a pair. Thus every nonroot vertex containing $m$ selected leaves contributes $\binom m2$, in addition to the leaf weights $v_p\binom{b+k-1}i-i$. This is a weighted ultrametric selection problem as in \cite{GP}.
+
+For completeness, compute the minimum at each vertex as a function of the number selected. Its successive differences are nondecreasing. At a leaf there is just one difference, its weight. At an internal vertex merge the sorted lists of differences of the children. Taking the first $m$ terms, breaking ties in the order of each child list, chooses a prefix at each child. This realizes the least sum of child costs for $m$ leaves. Adding $\binom m2$ at a nonroot vertex adds $0,1,\ldots$ to the merged differences and preserves their order. At the root take the sum of the first $k$ merged differences. This computes the minimum without enumerating all subsets.
+
+\begin{example}
+For $p=2$, $l=b=3$ the matrix and its Smith form are
+\[
+ \begin{pmatrix}8&0&0\\12&8&0\\6&12&8\end{pmatrix},
+ \qquad \operatorname{diag}(2,16,16).
+\]
+\end{example}
+
+\section{The limiting measure}
+\begin{lemma}\label{bounds}
+For $1\le k\le l\le b$,
+\[
+ k(b-l+k)\le\delta_k\le k(b-l+k)+k\lfloor\log_p(b+k-1)\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+In each nonzero determinant term the exponent from the displayed powers of $p$ is smallest for the last $k$ rows and first $k$ columns. That exponent is $k(b-l+k)$. For the upper bound take just that minor. Its Vandermonde product agrees with the one from the initial rows. In \cref{energy} the new binomial valuations are each at most $\lfloor\log_p(b+k-1)\rfloor$, by the factorial valuation formula, since each power of $p$ contributes at most one. The subtracted binomial valuations are nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main}]
+At thickness $n$ each block has $b=n$ and $l=n/e+O(1)$, $e=p-1$. For each $d$ the $l$ values sum to $n$ before repetition. Since $\sum_{d\mid N/p}\varphi(d)=N/p$, the count and sum of the exponents follow from \cref{decomp} and $\det T=p^{nl}$.
+
+In one block list the exponents in increasing order and divide them by $n$. Their partial sums divided by $l$ form the values of a convex piecewise linear function at $k/l$, starting at zero. By \cref{bounds} these functions converge uniformly on $[0,1]$ to
+\[
+ F(v)=(1-1/e)v+v^2/e .
+\]
+Indeed the error at the mesh points is $O_p(\log(2n)/n)$ and the mesh tends to zero. The slopes converge at every interior point to $F'(v)$ by bounding them between left and right secants and shrinking the secant intervals. Either adjacent slope works at a mesh point. The slopes are the scaled exponents, so integrating a bounded continuous function of the slopes gives the distribution of $1-1/e+2v/e$ for uniform $v\in[0,1]$ by dominated convergence. There are only boundedly many blocks for fixed $N$, and they have the same limit.
+\end{proof}
+
+\section{Power maps over the integers}
+Write $M_n(N)$ for $M_n$ and put $M_n(1)=0$. At equal thickness $n$, each positive integer $m$ gives an endomorphism $\psi_m$ by pullback along $X\mapsto X^m$. On the target the output at $d$ reads the input at $d/\gcd(d,m)$ by substitution. This is well defined because
+$\Phi_d(X)$ divides $\Phi_{d/\gcd(d,m)}(X^m)$. The source is preserved as well. These operations commute and $\psi_m\psi_{m'}=\psi_{mm'}$.
+
+\begin{theorem}\label{power}
+Put $N'=N/\gcd(N,m)$. Projection to the components indexed by divisors of $N'$ induces an isomorphism
+\[
+ \operatorname{im}(\psi_m:M_n(N)\to M_n(N))\ \xrightarrow{\ \sim\ }\ M_n(N').
+\]
+In particular $\psi_p$ kills the entire $p$-primary part for $p\mid N$, and its reduction on the underlying polynomial ring in characteristic $p$ is Frobenius.
+\end{theorem}
+\begin{proof}
+Projection induces a surjection $\rho$ on cokernels. Since $N$ is squarefree, every output reads an input from a divisor of $N'$. Thus $\psi_m=\iota\rho$, where $\iota:M_n(N')\to M_n(N)$ is the indicated substitution on components. A tuple coming from one polynomial still comes from one polynomial after substitution, so $\iota$ is well defined.
+
+The composite $\rho\iota$ is the power map on $M_n(N')$. At each prime $q\mid N'$ it is invertible. Indeed $(m,N')=1$, so modulo $q$ the substitution permutes the geometric roots of every $\Phi_d$ for $d\mid N'$. At each such nonzero root the derivative $mX^{m-1}$ is nonzero. After splitting, the map on each truncated local ring is therefore invertible, since the multiplicities are constant on each permuted set of roots. This argument applies to the source and target. Their matrices over $\mathbb Z_q$ have unit determinant by reduction, so the induced map on the cokernel is invertible. These are all relevant primes by \cref{decomp}. Hence $\rho\iota$ is an automorphism, proving the assertion.
+\end{proof}
+
+\section{A sharp obstruction to lifting Frobenius}\label{sec:lift}
+The preceding power map is induced on a cokernel of additive groups. There is also an intrinsic ring structure on each primary part, giving a different Frobenius question.
+
+Fix $p\mid N$, put $M=N/p$ and let $e=p-1$. Over $\mathbb Z_p$ the factors indexed by divisors of $M$ are mutually comaximal, as are those indexed by $pd$ with $d\mid M$. Their respective products before thickening are $X^M-1$ and $\Phi_p(X^M)$. By the difference map for these two factors the $p$-primary part is the additive group of
+\[
+ H_{p,n}=\mathbb Z_p[X]/((X^M-1)^n,\Phi_p(X^M)^n).
+\]
+This ring describes the scheme-theoretic intersection of the two thickened divisors over $\operatorname{Spec}\mathbb Z_p$. It has the tensor decomposition
+\begin{equation}\label{tensor}
+ H_{p,n}\simeq\mathbb Z_p[C_M]\otimes_{\mathbb Z_p} R_{p,n},\qquad
+ R_{p,n}=\mathbb Z_p[y]/(y^n,(p+y^e)^n).
+\end{equation}
+Indeed put $u=X^M-1$ and $T=X/(1+u)^{1/M}$. The root with constant coefficient one exists in the truncated ring since $M$ is a unit. Then $T^M=1$, and $X=T(1+u)^{1/M}$ gives the inverse substitution. Apply the change $y=uU(u)^{-1/e}$ of \cref{decomp}.
+
+\begin{theorem}\label{lift}
+The map $x\mapsto x^p$ on $H_{p,n}/pH_{p,n}$ lifts to a unital ring endomorphism of $H_{p,n}$ if and only if $n\le p$.
+\end{theorem}
+\begin{proof}
+If $n\le p$ then $y^p=0$. Also $p^n=0$ in $R_{p,n}$. For $n\le p-1$ this follows from $y^e=0$, while for $n=p$ the polynomial $(p+y^e)^p$ reduces modulo $y^p$ to $p^p(1+y^e)$. The second factor is a unit. Thus $T\mapsto T^p$, $y\mapsto0$ gives a lift.
+
+Conversely suppose $n>p$. Restrict a putative lift to $R_{p,n}$ in \eqref{tensor} and then evaluate $T$ at one. This yields a unital endomorphism of $R_{p,n}$ lifting Frobenius. The image of $y$ has a polynomial representative $F=y^p+pV(y)$. In $R_{p,n}$ we must have
+\[
+ F^n=0,\qquad (p+F^e)^n=0.
+\]
+For odd $p$, write $p+F^e=pW(y)+y^{pe}$. Then $W(0)=1+p^{e-1}V(0)^e$ is a unit. For $p=2$ either $F$ or $2+F$ has the form $pW(y)+y^{pe}$ with $W(0)$ odd. Thus in every case $(pW+y^{pe})^n=0$ with $W(0)$ a unit.
+
+Write $v=v_p(n)$ and $j=v+1$. We have $ej<n$. This is immediate for $v=0$, and for $v=1$ we have $n\ge2p$. For $v\ge2$ use $p^v>(p-1)(v+1)$, by induction starting at $v=2$.
+
+Work modulo $y^{ej+1}$ over $\mathbb Q_p$. The required vanishing makes $(pW+y^{pe})^n$ an integral multiple of $(p+y^e)^n$ in this truncation. Dividing by $(p+y^e)^n$ and the integral unit $W^n$ shows that
+\[
+ \left(1+\frac{y^{pe}}{pW}\right)^n\left(1+\frac{y^e}{p}\right)^{-n}
+\]
+must have integral coefficients. The first factor is an integral unit. Indeed only binomial indices $i\le j/p$ occur, and for $i\ge1$,
+\[
+ v_p\binom ni\ge v-v_p(i)\ge i,
+\]
+since $i+v_p(i)\le2i-1\le v$. In the second factor the coefficient at degree $ej$ has valuation
+\[
+ v_p\binom{n+j-1}{j}-j=v-v_p(j)-j<0.
+\]
+Here $\binom{n+j-1}{j}=(n/j)\prod_{t=1}^{v}(1+n/t)$ and all factors in the product are units since $t\le v<p^v$. This contradiction proves the theorem.
+\end{proof}
+
+At $n=1$ the intersection is $\mathbb F_p[C_M]$ and the internal Frobenius permutes group elements by the $p$th power. On the very same additive group the endomorphism $\psi_p$ induced by substitution before taking the difference is zero. The two operations have different domains of construction.
+
+
+
+\subsection{The exact change of thickness at odd primes}
+For $r\ge n$ let $\rho_{r,n}:H_{p,r}\to H_{p,n}$ be the natural quotient. We ask for a unital homomorphism with reduction modulo $p$ equal to Frobenius after $\rho_{r,n}$.
+
+\begin{theorem}\label{reindex}
+For odd $p$, such a homomorphism exists exactly when
+\[
+ r\ge n+v_p((n-1)!).
+\]
+For all these pairs of indices the substitutions $T\mapsto T^p,\ y\mapsto y^p$ give compatible maps under reduction of the truncations. The least admissible $r$ divided by $n$ tends to $p/(p-1)$.
+\end{theorem}
+\begin{proof}
+The coordinates in \eqref{tensor} are compatible with truncation, since their defining series do not depend on the indices. As above, restricting and evaluating at $T=1$ gives $F=y^p+pV$. Necessarily $(pW+y^{pe})^r=0$ in $R_{p,n}$ with $W(0)$ a unit. We compute precisely the least coefficient valuation of
+\[
+ (pW+y^{pe})^r(p+y^e)^{-n}
+ =p^{r-n}W^r\left(1+\frac{y^{pe}}{pW}\right)^r(1+y^e/p)^{-n}
+ \pmod {y^n}
+\]
+over $\mathbb Q_p$. An integral unit multiplier leaves this least valuation unchanged.
+
+Put $m=n-1$, $a=\lfloor m/e\rfloor$, $v=v_p(m!)$. For $0\le j\le a$ the coefficient at $y^{ej}$ in the last factor has valuation
+\[
+ v_p\binom{m+j}{j}-j
+  =-v+v_p((m+j)!)-v_p((pj)!).
+\]
+This is at least $-v$, with equality at $j=a$ because $pa\le m+a<pa+p$. In general the last two terms contribute at least $\lfloor(m-ej)/p\rfloor$, by counting multiples of $p$ in $(pj,m+j]$.
+
+For a positive index $i$ in the expansion of the preceding factor, only $j\le a-pi$ can contribute to the truncated product, even after expansion of $W^{-i}$. Hence $m-ej\ge epi$. The coefficient loss from $p^{-i}$ is at most $i$, so these terms have valuations at least $-v+(e-1)i>-v$. They cannot cancel the minimum from $i=0$. The required quotient therefore has least valuation $r-n-v$, proving necessity.
+
+For sufficiency take $F=y^p$. Then $F^r=0$ and the quotient calculation with $W=1$ shows $(p+F^e)^r=0$ in the target. The group coordinate can be sent to $T^p$. The ratio follows from $v_p(m!)=\sum_{j\ge1}\lfloor m/p^j\rfloor=m/(p-1)+O_p(\log(m+2))$.
+\end{proof}
+
+At $p=2$ the strict valuation separation used in the proof is unavailable. We treat the cancellation separately.
+
+
+
+\subsection{The correction at two}
+\begin{theorem}\label{two}
+For $p=2$ put $m=n-1$ and $\beta=n+v_2(m!)$. The least admissible $r\ge n$ is $\beta-1$ when $n$ is even, $n\ge4$ and $v_2(m!)$ is even. It is $\beta$ otherwise. In particular the ratio tends to two.
+\end{theorem}
+\begin{proof}
+The case $n\le2$ follows from \cref{lift}. Let $n\ge3$. Use the unit $W$ from the argument at two in \cref{lift}, so that either $F$ or $2+F$ equals $2W+y^2$. Put $v=v_2(m!)$ and
+\[
+ A(y)=2^v(1+y/2)^{-n}\bmod y^n,\qquad
+ B(y)=A(y)\left(1+\frac{y^2}{2W}\right)^r\bmod y^n .
+\]
+The necessary condition is that $2^{r-\beta}B$ be integral. As in \cref{reindex}, the valuation of the coefficient of $y^{m-d}$ in $A$ is
+\[
+ h(d)=v_2((2m-d)!)-v_2((2m-2d)!)
+ =\lfloor d/2\rfloor+v_2\left(\frac{(m-\lceil d/2\rceil)!}{(m-d)!}\right).
+\]
+In particular $A\bmod2=y^{m-1}+y^m$. Each term of index $i\ge1$ in the binomial expansion uses $d\ge2i$. Thus $B$ is integral, and all indices $i\ge2$ contribute even coefficients since the factorial quotient then includes at least two consecutive integers. Taking $F=y^2$ proves sufficiency for $r\ge\beta$.
+
+If $r$ is even, index one also contributes only even coefficients. For odd $r$, the only possible changes modulo two come from $d=2,3$ with $h(d)=1$. If $m$ is even, $h(2)=1$ and $h(3)>1$ when the latter is defined, so the coefficient at $m-1$ remains odd. If $m$ is odd, then $m\ge3$, $h(2)>1$ and $h(3)=1$. The coefficient of $B$ at degree $m-3$ has valuation exactly one. Indeed any index $i\ge1$ contributing there uses $d\ge3+2i$, so $h(d)\ge i+2$ by the same two-consecutive-integers argument. Thus $r\ge\beta-1$ in all cases.
+
+In the remaining case $m$ odd and $r=\beta-1$ odd, take $F=y^2+2y$ so that $W=1+y$ for $2+F$. Now $F^r=0$ since $r\ge n$. The correction from $d=3$ to $B$ modulo two equals $y^{m-1}/(1+y)=y^{m-1}+y^m$ in the truncated ring. It cancels $A\bmod2$, as required. This realizes the claimed exception and the ratio follows from the factorial formula.
+\end{proof}
+
+
+
+\begin{corollary}\label{canonical}
+For every prime $p\mid N$ and every admissible pair $r\ge n$, the substitution $X\mapsto X^p$ itself induces a lift $H_{p,r}\to H_{p,n}$. These lifts commute with the quotient maps whenever both pairs of indices are admissible.
+\end{corollary}
+\begin{proof}
+Under substitution, $u$ goes to $(1+u)^p-1$ and $T$ to $T^p$, by uniqueness of the chosen $M$th root with constant coefficient one. The resulting series $F$ in $y$ has zero constant term and reduces modulo $p$ to $y^p$ by the Frobenius identity for power series over $\mathbb F_p$. Thus $F^r=0$ modulo $y^n$. For odd $p$ the calculation in \cref{reindex} applies to every such $F$, giving $(p+F^e)^r=0$ in $R_{p,n}$. For $p=2$ we have $U=1$, $y=u$, so $F=y^2+2y$. The integrality calculation of \cref{two} for $2+F$ applies for $r\ge\beta$ and for the exceptional $r=\beta-1$ as well. For $n\le2$ at two, use $y^2=0$ and $2^n=0$ in the target. Compatibility follows from using the same substitution before reduction.
+\end{proof}
+
+In particular the least admissible $r$ satisfies
+\[
+ \lim_{n\to\infty}\frac{r}{n}=1+\frac1{p-1}
+\]
+at every prime. This is precisely the upper endpoint of the limiting distribution in \cref{main}. The intersection map substitutes in the difference itself. By contrast, the operation in \cref{power} reads both outputs at $d,pd$ from the single input at $d$ for $d\mid N/p$. These two outputs have the same representative and their difference vanishes.
+
+\section{Lengths and arithmetic information}
+For the tensor interpretation, let $s_{p,i}$ be the $p$-adic absolute values of all $nN$ Smith entries of $J_n$. Then for fixed $t\ge0$ and $e=p-1$,
+\[
+ \lim_{n\to\infty}\frac1{nN}\sum_i s_{p,i}^{t/n}
+ =1-\frac1p+\frac{e}{2p}\int_{1-1/e}^{1+1/e}p^{-tx}\,dx
+ \qquad(p\mid N).
+\]
+This follows from \cref{main} after restoring the unit entries. For the $a$th tensor power of the map, using the same exponent $t/n$ and normalization $(nN)^{-a}$, the limit is the $a$th power of this expression for every fixed positive integer $a$. Indeed tensoring diagonal presentations multiplies their diagonal entries, and sorting their valuations does not change the sum.
+
+For $p\mid N$ let $A_n$ be the $p$-primary part of $M_n$. On finite abelian $p$-groups give an object $B$ the rescaled length
+$\ell_n(B)=\log_p|B|/(n^2N/p)$.
+Then $\ell_n(A_n)=1$. For $t\ge0$ we have
+\begin{equation}\label{limit}
+ \lim_{n\to\infty}\ell_n(p^{\lfloor nt\rfloor}A_n)
+   =\frac e2\int_{1-1/e}^{1+1/e}\max(x-t,0)\,dx,\qquad e=p-1.
+\end{equation}
+Indeed each cyclic summand contributes the positive part of its exponent minus $\lfloor nt\rfloor$ to the unscaled length. Apply \cref{main} to $\min(x,t)$ on the nonnegative half-line, using that the mean scaled exponent is exactly one. Rounding costs at most $1/n$.
+
+This gives an example of the rank ultralimit of length categories in \cite{SAC}. Fix a nonprincipal ultrafilter on the positive integers, take families of bounded rescaled length, and quotient by families whose length tends to zero along that ultrafilter. The latter form a Serre subcategory by additivity of length. The quotient functor is exact, so \eqref{limit} computes the length of the image of the indicated sequence of maps. Only the additive construction is used here.
+
+Multiplication by $p$ becomes invertible on the object represented by $(A_n)$, since its kernel and cokernel have length $1/n$. In contrast, the polynomial power map $\psi_p$ is zero there by \cref{power}. Moreover any sequence of single elements generates cyclic subgroups of vanishing length. Indeed \cref{bounds} at $k=l-1$ and $\delta_l=nl$ bound the largest exponent by $n+l-1\le2n-1$, also valid for $l=1$.
+
+\subsection*{An application and its limit}
+Suppose $p-1\mid N-1$ for every $p\mid N$. Prescribe the value one at $X=1$ and the constant $(N-1)/(p-1)$ modulo $\Phi_p^r$ for each $p\mid N$, leaving composite orders free. At $p$ the intersection for $d=1$ and thicknesses $1,r$ is
+\[
+ \mathbb Z_p[X]/(X-1,\Phi_p^r)=\mathbb Z_p/p^r\mathbb Z_p.
+\]
+By the two-ideal sequence the obstruction is $(N-p)/(p-1)$ in this ring. The different prime orders are pairwise comaximal, so these tests suffice together. At $r=2$ this recovers the cofactor congruences in \cite{Contact}. The calculation illustrates why vanishing of a normalized length cannot certify vanishing of a particular obstruction at finite order. It does not prove that contact of order two extends to order three.
+
+\begin{proposition}\label{degree}
+Suppose $N$ is squarefree and composite and $q-1\mid N-1$ at every prime $q\mid N$. If the internal Frobenius of $H_{p,1}$ has order at most five, then $N/p\not\equiv1\pmod p$.
+\end{proposition}
+\begin{proof}
+Put $M=N/p>1$. Since $H_{p,1}=\mathbb F_p[C_M]$, the order is $d=\operatorname{ord}_M(p)$, also the least extension degree over $\mathbb F_p$ splitting $X^M-1$. The shift assumptions force $N$ odd and $\gcd(M,p-1)=1$. Moreover $d\mid N-1$ by taking the least common multiple of the orders modulo primes of $M$.
+
+Assume $M\equiv1\pmod p$. Since $M\equiv1\pmod{p-1}$ as well, $M\ge A=p^2-p+1$. Put $R_d=(p^d-1)/(p-1)$. Then $H=R_d/M$ is integral, $H\equiv1\pmod p$ and $H\equiv d\pmod{p-1}$. If $d$ is prime, the order at each prime of $M$ must be $d$, since none divides $p-1$. Thus $M\equiv N\equiv1\pmod d$, giving $p\equiv1\pmod d$.
+
+For $d\le2$, $R_d<A$. For $d=3$, $R_3=A+2p$ gives $H<p+1$, hence $H=1$ and $p-1\mid2$, incompatible with $p\equiv1\pmod3$.
+For $d=4$, $R_4=(p+2)A+2p-1$ yields $H<p+3$. As $H$ is even this forces $H=p+1$, making $M=p^2+1$ even.
+Finally $d=5$ implies $p\ge11$. Since
+$R_5=(p^2+2p+2)A+p-1$, we have $H=1+bp$ with $0\le b<p+3$ and $b\equiv4\pmod{p-1}$. Thus $H=4p+1$. Reducing $4^4 R_5$ modulo $H$ gives $256-64+16-4+1=205$. The only divisor of $205$ above $41$ is $205$, which gives $p=51$, a contradiction.
+\end{proof}
+
+For example $N=1105=5\cdot13\cdot17$ satisfies the shift conditions. At $p=13$, $13^2$ is $-1$ modulo both $5$ and $17$, so the order is four. Indeed $85\equiv7\pmod{13}$. No argument above forces an order at most five for arbitrary composite inputs.
+
+\subsection{One set of roots for all prime divisors}
+The test in \cref{degree} uses roots of order dividing $N/p$. There is also a test using one set of $N-1$ roots for all the prime divisors. Put $D=N-1$ and label these roots by $\mathbb Z/D\mathbb Z$. For $p\mid N$ the permutation of exponents is multiplication by $p$, since $p\nmid D$. Write
+\[
+ \Delta_p=\#\{x\in\mathbb Z/D\mathbb Z:px\ne x\}=D-\gcd(D,p-1).
+\]
+Thus $\Delta_p$ is the dimension minus the trace of this permutation representation.
+
+\begin{proposition}\label{commonroots}
+For $N\ge2$, every prime $p\mid N$ and every integer $r\ge1$,
+\[
+ p^r\mid\Delta_p
+ \quad\Longleftrightarrow\quad p-1\mid N-1\ \text{ and }\ p^r\mid N-p.
+\]
+At $r=2$ the second divisibility on the right is equivalent to $N/p\equiv1\pmod p$.
+\end{proposition}
+\begin{proof}
+The fixed exponents form the kernel of multiplication by $p-1$, giving the stated count. If $p\mid\Delta_p$ then $\gcd(D,p-1)\equiv-1\pmod p$. The gcd lies between $1$ and $p-1$, so it must be $p-1$. Conversely, whenever $p-1\mid D$ we have $\Delta_p=N-p$. The last assertion follows by factoring $N-p=p(N/p-1)$.
+\end{proof}
+
+This argument tests one prime without assuming that any other prime passes. When $p-1\mid N-1$, the value $\Delta_p$ generates the same ideal over $\mathbb Z_p$ as $(N-1)/(p-1)-1$. Section~8 of \cite{Unequal} shows how to retain this ideal at positive normalized length for a failing cofactor congruence. Neither test forces a failure.
+
+\paragraph{Formal scope.}
+The standalone Lean file \href{https://github.com/muaddiberrant/math/blob/main/lean/Rows.lean}{\texttt{Rows.lean}} verifies the two divisibility equivalences of \cref{commonroots} on the finite set of exponents, under the names \texttt{RowContact} and \texttt{RowWeak}. The Smith distribution and lifting theorems remain paper proofs.
+
+\section{The tangent bundle, duality and zeta functions}\label{sec:top}
+We give an interpretation of the exponent of the local intersection ring. The relevant topology is the $K$-theory of complex projective space. Throughout this section we distinguish the free lattice on which the Adams operations act from its finite quotient.
+
+\subsection{A quotient by a characteristic class}
+Let $P_n=\mathbb{CP}^{n-1}$ and $L=[\mathcal O(1)]$. The projective bundle formula gives
+$K^0(P_n)=\mathbb Z[u]/u^n$ with $u=L-1$ \cite[Proposition~2.24]{Hatcher}.
+Switching from the tautological line to its dual preserves this presentation because $L^{-1}-1=-L^{-1}(L-1)$.
+For a line bundle $D$ use the convention $\Theta_p(D)=1+D+\cdots+D^{p-1}$ for the Bott cannibalistic class, extended multiplicatively over exact sequences \cite[p.~3]{MR}. The Euler sequence gives
+\[
+ 0\longrightarrow\mathbf 1\longrightarrow
+ \mathcal O(1)^{\oplus n}\longrightarrow T P_n\longrightarrow0,
+ \qquad
+ \theta_n:=\Theta_p(TP_n\oplus\mathbf 1)=\Phi_p(L)^n .
+\]
+The trivial line contributes a factor $p$ and cannot simply be dropped.
+
+For $M=N/p$ define $B_n=\mathbb Z_p[C_M]\otimes_{\mathbb Z}K^0(P_n)$ with group generator $T$. Before the change from $u$ to $y$ in \eqref{tensor}, the presentation reads
+\[
+ H_{p,n}\simeq B_n/\theta_n B_n,\qquad L=X^M,\qquad X=TL^{1/M}.
+\]
+Interpret the group generator as a line character of the dual group. The $p$th Adams operation on the two factors sends $(T,L)$ to $(T^p,L^p)$ \cite[Theorem~2.20]{Hatcher}. Compose this with restriction from $P_r$ to $P_n$ for $r\ge n$, then reduce modulo $\theta_n$. The resulting map descends through $B_r/\theta_r B_r$ exactly for the admissible thicknesses of \cref{canonical}. In fact the formula for $X$ identifies it with substitution by $X^p$. The condition for descent is $\Phi_p(L^p)^r\in\theta_n B_n$.
+
+\subsection{An index pairing}
+Define $\chi$ on the basis $L^j$, $0\le j<n$, by the holomorphic Euler characteristic of $\mathcal O(j)$ and extend by linearity. Write $\lambda(b)=\chi([T^0]b)$, extracting the coefficient of the identity in the group factor. Extend scalars linearly to $\mathbb Q_p$ when needed.
+
+\begin{proposition}\label{linking}
+The pairing on $H_{p,n}$ given by
+\[
+ (\bar a,\bar b)\longmapsto
+ \lambda(ab/\theta_n)\bmod\mathbb Z_p
+ \quad\text{in }\mathbb Q_p/\mathbb Z_p
+\]
+is perfect. For every integer $j$,
+\[
+ \chi(L^j/\theta_n)=
+ \frac1p\binom{(n+j)/p-1}{n-1}
+ =\frac{\prod_{i=1}^{n-1}(j+n-ip)}{p^n(n-1)!}.
+\]
+The additive exponent of $H_{p,n}$ is $p^{n+v_p((n-1)!)}$.
+\end{proposition}
+\begin{proof}
+The index satisfies
+\[
+ \chi(f(L))=[u^{n-1}](1+u)^{n-1}f(1+u).
+\]
+Indeed both sides take the value $\binom{n-1+j}{n-1}$ on the basis $L^j$, $0\le j<n$, by the cohomology of line bundles on projective space \cite{Projective}. In the basis of powers of $u$, the matrix of $\chi(ab)$ has ones on the antidiagonal and zeros beyond it. The group basis pairs each element with its inverse. Thus $\lambda(ab)$ gives a unimodular pairing on $B_n$.
+
+The constant term of $\theta_n$ in $u$ is $p^n$, so $\theta_n$ is invertible after extending scalars to $\mathbb Q_p$. Changing either representative by a multiple of $\theta_n$ changes the pairing by an integral value. If all pairings with $\bar a$ vanish then $a/\theta_n$ belongs to the dual lattice, which equals $B_n$. This proves perfection by finiteness.
+
+To compute the index use the formal variable $v=(1+u)^p-1$ over $\mathbb Q_p$. The identity $u\Phi_p(1+u)=v$ gives
+\[
+ \chi(L^j/\theta_n)
+ =\operatorname{Res}_{u=0}\frac{(1+u)^{n-1+j}}{v^n}\,du
+ =\frac1p[v^{n-1}](1+v)^{(n+j)/p-1}.
+\]
+This proves the formula. The elements $T^iL^j$ span, so the pairings with $1$ have denominators dividing the asserted power of $p$. At $j=1-n$ each numerator factor is a unit. By perfection the element $1$ has exactly that order, which is also the additive exponent of the ring.
+\end{proof}
+
+The exponent also follows from the earlier constant-contact formula \cite[Lemma~2.1]{Barritz} applied to $\Phi_p(1+u)$, Eisenstein of degree $p-1$. The valuation calculation of \cref{reindex} for the last factor evaluates that maximum, also at two. Our lifting problem requires controlling the numerator contributed by a proposed image of $u$. The least source thickness equals the base-$p$ logarithm of the exponent except in the $r=\beta-1$ case of \cref{two}, when it is one smaller.
+
+\subsection{Euler factors on the free lattice}
+Fix $M$ and $n$ and vary the prime $q\nmid M$. On the free integral lattice
+$\mathcal B_n=\mathbb Z[C_M]\otimes_{\mathbb Z} K^0(P_n)$
+let $\Psi^q$ send $(T,L)$ to $(T^q,L^q)$. For a number field $K$ write $\zeta_K^{(M)}$ for its Dedekind zeta function with the Euler factors above all primes dividing $M$ omitted. For $\Re s>n$ we have
+\begin{equation}\label{euler}
+ \prod_{q\nmid M}\det(1-q^{-s}\Psi^q\mid\mathcal B_n\otimes\mathbb C)^{-1}
+ =\prod_{j=0}^{n-1}\prod_{d\mid M}\zeta_{\mathbb Q(\zeta_d)}^{(M)}(s-j),
+\end{equation}
+where $\zeta_d$ denotes a primitive $d$th root of unity. Here the product on the left runs over primes. Indeed on the $j$th graded piece for the $u$-adic filtration the operation is $q^j$ times the permutation $T^i\mapsto T^{qi}$. The elements of order $d$ have $\varphi(d)/f_d$ cycles of length $f_d=\operatorname{ord}_d(q)$, with $f_1=1$. These are precisely the residue degrees and multiplicities for the cyclotomic field at $q$. This gives \eqref{euler} by absolute convergence, with repeated fields counted with their multiplicities.
+
+This is the usual cyclotomic Euler factorization on each graded piece \cite[\S19.3]{Cyclo}. Taking the extended Riemann hypothesis as stated in \cite{ERH} as an external input, the zeros of each indicated factor in $0<\Re(s-j)<1$ lie on $\Re s=j+1/2$. The omitted Euler factors can introduce zeros on the boundary. The identity alone implies no zero-location theorem. It describes the Adams operations before passage to the finite intersection rings.
+
+\begin{thebibliography}{99}
+\bibitem{ATG}
+\emph{Arithmetic Tensor Geometry I. Multilinear algebra and Diophantine approximation}, manuscript, Chapter 11, Definition 11.7 and Theorem 11.25.
+\bibitem{Contact}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/Contact.pdf}{\emph{Cyclotomic contact and a quadratic form for the Agoh--Giuga congruences}},
+companion manuscript, 2026.
+\bibitem{GP}
+D.~Grinberg and F.~Petrov,
+\emph{A greedoid and a matroid inspired by Bhargava's $p$-orderings},
+\href{https://arxiv.org/abs/1909.01965}{arXiv:1909.01965}.
+\bibitem{MS}
+K.~Mahatab and K.~Sampath,
+\emph{Chinese remainder theorem for cyclotomic polynomials in $\mathbb Z[X]$},
+J. Algebra \textbf{435} (2015), 223--262,
+\href{https://arxiv.org/abs/1401.7696}{arXiv:1401.7696}.
+\bibitem{SAC}
+OpenAI,
+\emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch},
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L1593-L1608}{definition of the rank ultralimit and lemma on limits of length categories}, 2026.
+\bibitem{Barritz}
+R.~Barritz, \href{https://hexagonmath.org/pdf/2612.02687v1#page=4}{\emph{Constant gluing for iterated Eisenstein polynomials: growth and exact computation}}, Hexagon 2612.02687v1, Lemma~2.1, 2026.
+\bibitem{NW}
+V.~Noferini and G.~Williams, \href{https://arxiv.org/abs/2610.19205v1}{\emph{Invariant factors from products of cyclotomic polynomials, with applications}}, arXiv:2610.19205v1, 2026.
+\bibitem{Adelic}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L9319-L9328}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, definition of isometries and log singular values, 2026.
+\bibitem{Hatcher}
+A.~Hatcher, \href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{\emph{Vector Bundles and $K$-Theory}}, Theorem~2.20 and Proposition~2.24.
+\bibitem{MR}
+V.~Maillot and D.~R\"ossler, \href{https://www.math.univ-toulouse.fr/~rossler/mypage/pdf-files/fin-cf.pdf#page=3}{\emph{On the determinant bundles of abelian schemes}}, p.~3.
+\bibitem{Projective}
+The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/01XS}{\emph{Cohomology of projective space}}, Tag 01XS.
+\bibitem{Cyclo}
+A.~V. Sutherland, \href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes19.pdf#page=9}{\emph{Cyclotomic zeta functions and Dirichlet $L$-functions}}, MIT 18.785, Lecture 19, \S19.3, 2018.
+
+\bibitem{ERH}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L103-L117}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+December 11, 2026. See also the \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/384.md}{formal scope for family 384}.
+
+\bibitem{Unequal}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/UnequalJets.pdf}{\emph{Frobenius lifting between unequal cyclotomic thickenings}},
+companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

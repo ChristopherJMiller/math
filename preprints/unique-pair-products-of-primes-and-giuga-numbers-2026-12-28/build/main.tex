@@ -1,0 +1,125 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Unique pair products of primes and Giuga numbers},pdfauthor={}}
+\title[Unique pair products]{Unique pair products of primes and Giuga numbers}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11A41; Secondary 11A25, 11B75}
+\keywords{Giuga numbers, multiplicative Sidon sets, arithmetic derivative}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+\begin{document}
+\begin{abstract}
+A product of two members of the union of the primes and the Giuga numbers determines the unordered pair, even if both factors share primes. We recover their sum from the arithmetic derivative of the product. We give a three-factor collision and prove that among any three distinct members some prime divides exactly one of them.
+\end{abstract}
+\maketitle
+\markboth{\MakeUppercase{Unique pair products}}{\MakeUppercase{Unique pair products}}
+
+\section{Recovering the two factors}
+Let $\mathcal G$ consist of the squarefree integers $n>1$ such that
+\begin{equation}\label{row}
+ n/p\equiv 1\pmod p\qquad(p\mid n,\ p\text{ prime}).
+\end{equation}
+Its composite members are the Giuga numbers. We impose no condition modulo $p-1$.
+For a positive integer $t$ write
+\[
+ D(t)=t\sum_{p\mid t}\frac{v_p(t)}p .
+\]
+Here and below $p$ ranges over primes. This arithmetic derivative satisfies
+$D(ab)=aD(b)+bD(a)$, even if $\gcd(a,b)>1$.
+For squarefree $n$, reducing $D(n)=\sum_{p\mid n}n/p$ modulo every $p\mid n$ gives the classical equivalence of \eqref{row} with $D(n)\equiv1\pmod n$ \cite{GO}.
+
+\begin{theorem}\label{main}
+If $a,b\in\mathcal G$ and $t=ab$, the unique representative of $D(t)$ modulo $t$ in $\{1,\ldots,t\}$ equals $a+b$. Thus $\mathcal G$ is multiplicatively Sidon, meaning that equal pair products come from the same unordered pair with multiplicity.
+\end{theorem}
+\begin{proof}
+The product rule gives $D(t)\equiv a+b\pmod t$. Since $a,b\ge2$,
+\[
+ t-a-b=(a-1)(b-1)-1\ge0 .
+\]
+The specified representative therefore gives the sum, including $a=b=2$. The two factors are the roots of $X^2-(a+b)X+t$.
+\end{proof}
+
+In particular, for every finite $A\subseteq\mathcal G$ of size $s$,
+\[
+ |AA|=\binom{s+1}{2},\qquad
+ \#\{(a,b,c,d)\in A^4:ab=cd\}=2s^2-s .
+\]
+Indeed each off-diagonal product has two ordered representations and each square has one. This is a restriction on the arithmetic of the elements of $A$. A bound on their numbers of prime factors alone would allow $2\cdot8=4\cdot4$.
+
+\begin{corollary}
+Fix an integer $r\ne0$. The integers $n\ge 2|r|$ with $D(n)\equiv r\pmod n$ form a multiplicative Sidon set.
+\end{corollary}
+\begin{proof}
+For two such factors, $\operatorname{sgn}(r)D(ab)\equiv |r|(a+b)\pmod{ab}$.
+As $|r|(1/a+1/b)\le1$, its positive representative determines the sum.
+\end{proof}
+
+\section{Restrictions on prime divisors}
+Let $\mathcal P$ be a finite set of primes containing every prime divisor of every member of $A$. For nonnegative $x_p$ put $w(a)=\prod_{p\mid a}x_p$.
+\begin{proposition}
+One has
+\[
+ \frac{(\sum_{a\in A}w(a))^2+\sum_{a\in A}w(a)^2}{2}
+ \le \prod_{p\in\mathcal P}(1+x_p+x_p^2)-1 .
+\]
+In particular $s(s+1)/2\le3^{|\mathcal P|}-1$.
+\end{proposition}
+\begin{proof}
+The left side sums $w(a)w(b)$ once for each unordered pair with repetition. By \cref{main} the exponent vectors $(v_p(ab))_{p\in\mathcal P}$ are distinct. Each has entries in $\{0,1,2\}$ and at least one positive entry. Expanding the right side gives the bound term by term.
+\end{proof}
+
+\begin{theorem}
+For distinct $n_1,n_2,n_3\in\mathcal G$, some prime divides exactly one of them.
+\end{theorem}
+\begin{proof}
+Otherwise every prime occurs twice or three times. Grouping primes by incidence gives
+\[
+ n_1=Bab,\qquad n_2=Bac,\qquad n_3=Bbc
+\]
+with $B,a,b,c$ pairwise coprime positive integers. At $p\mid a$ the first two congruences \eqref{row} give $B(a/p)b\equiv B(a/p)c\equiv1\pmod p$. Canceling the common unit and using squarefreeness gives $a\mid b-c$.
+By symmetry $b\mid a-c$ and $c\mid a-b$.
+If $a$ is largest, $|b-c|<a$, forcing $b=c$ and $n_1=n_2$.
+\end{proof}
+
+Consequently the symmetric difference of the prime divisor sets of two distinct members cannot be the prime divisor set of a third member. Every prime in such a triple would occur exactly twice.
+
+\section{The limit at three factors}
+The pair statement fails for triples. The identities
+\[
+ 858=2\cdot3\cdot11\cdot13,\qquad 1722=2\cdot3\cdot7\cdot41
+\]
+give $D(858)=859$ and $D(1722)=1723$. Hence all six factors in
+\[
+ 858\cdot7\cdot41=1722\cdot11\cdot13=246246
+\]
+belong to $\mathcal G$. The triples even have equal sums of reciprocals, both $41471/246246$. This example uses primes and composites together. It gives no collision restricted to composite members.
+
+The accompanying program \href{https://github.com/muaddiberrant/math/blob/main/checks/giuga.py}{\texttt{checks/giuga.py}} enumerates pairs and triples from the primes through $59$ together with $30,858,1722,66198$. The displayed product is the only repeated triple product in this finite test.
+\begin{thebibliography}{9}
+\bibitem{GO}
+J.~M. Grau and A.~M. Oller-Marc\'en,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL15/Oller/oller5.html}{\emph{Giuga numbers and the arithmetic derivative}},
+J. Integer Seq. \textbf{15} (2012), Article 12.4.1.
+\end{thebibliography}
+\end{document}

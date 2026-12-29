@@ -1,0 +1,660 @@
+{
+  "families": {
+    "Logarithmic connections": "Curvature controls convergence and the growth of denominators.",
+    "Cyclotomic rings and Frobenius": "Compare Smith exponents with the thickness required to lift Frobenius for common and independent multiplicities.",
+    "Lattices and cyclic symmetry": "Denominators, norm conditions and integral realizations constrain symmetries of rational configurations.",
+    "Prime products and digit permutations": "Short products enter collision tests modulo shifted primes and questions of uniqueness over the integers.",
+    "Counting by reciprocal sums": "Two estimates for near-integral reciprocal sums lead to a shared theorem under additional congruences.",
+    "Square classes and multiplicative rank": "Valuations and quadratic characters detect independence among sums of prime cofactors.",
+    "Cyclotomic contact and trace": "These tests express prime-divisor conditions through interpolation, reflection, traces and denominators.",
+    "Prime factors and divisibility": "Bounds on individual primes and pairs complement restrictions on fixed patterns of offsets.",
+    "Conditional constructions": "Relaxing a fraction of the congruences allows a conditional approach to constructing near misses.",
+    "Computational reports": "The stronger numerical bounds depend on missing interpolation and coverage witnesses."
+  },
+  "papers": {
+    "M0001": {
+      "family": "Logarithmic connections",
+      "directory": "a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29",
+      "title": "A curvature criterion for extremal denominators of logarithmic jets",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "For an integral logarithmic connection with nilpotent residue of index $m\\ge2$, a coefficient of the $m$th power of logarithmic $p$-curvature detects both the minimum radius $p^{-m/(p-1)}$ and maximal projector denominator growth.",
+      "result": "If the induced map is nilpotent of index $h$, the sharp radius gain is a factor $p^{1/(p(h+1))}$ in general and $p^{1/(ph)}$ for integral Jordan blocks all of size $m$.",
+      "note": "ChatGPT generated the arguments and manuscript. Review was internal.",
+      "related": [
+        "M0002"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Curvature",
+      "history": [
+        "ab7caedfb5b2418b6961d17cb5b12a8a55df0873"
+      ]
+    },
+    "M0002": {
+      "family": "Cyclotomic rings and Frobenius",
+      "directory": "smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28",
+      "title": "Smith forms and Frobenius lifts for cyclotomic jets",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026 (second revision)",
+      "abstract": "For squarefree $N$, binomial minors determine the Smith forms of Chinese remainder maps for independently chosen powers of the cyclotomic factors of $X^N-1$.",
+      "result": "For common power $n$ and $p\\mid N$, positive Smith exponents divided by $n$ converge in distribution to the uniform law on $[1-1/(p-1),1+1/(p-1)]$. The limiting Frobenius lift thickness ratio is its upper endpoint.",
+      "note": "Only Proposition 7.2 has Lean bindings. The Agoh–Giuga application assumes Frobenius order at most five. The zero-location discussion invokes the extended Riemann hypothesis.",
+      "related": [
+        "M0003"
+      ],
+      "lean": [
+        "Rows"
+      ],
+      "checks": [
+        "jets.py"
+      ],
+      "report": false,
+      "legacy": "Jets",
+      "history": [
+        "cc4c7103bbd0a96ac4142f00fcdf5d5aa2315175",
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "d544a921106f276de31f81adfd000379220af354"
+      ]
+    },
+    "M0003": {
+      "family": "Cyclotomic rings and Frobenius",
+      "directory": "frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29",
+      "title": "Frobenius lifting between unequal cyclotomic thickenings",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "For two cyclotomic components of independent multiplicities at an odd prime, the lift threshold minus the base-$p$ logarithm of the additive exponent takes every integer value. Positive extremes grow logarithmically and negative extremes doubly logarithmically in magnitude.",
+      "result": "At most $p^{6p-3}$ substitutions suffice for odd $p$, independent of the multiplicities. Three quadratic tests suffice at two.",
+      "note": "",
+      "related": [
+        "M0002"
+      ],
+      "lean": [],
+      "checks": [
+        "unequal_jets.py"
+      ],
+      "report": false,
+      "legacy": "UnequalJets",
+      "history": [
+        "cc4c7103bbd0a96ac4142f00fcdf5d5aa2315175"
+      ]
+    },
+    "M0004": {
+      "family": "Lattices and cyclic symmetry",
+      "directory": "denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28",
+      "title": "Denominators of rational cyclic Gram matrices with long orthonormal windows",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For a rational cyclic Gram matrix of rank below odd squarefree $N$, suppose every $h$ consecutive vectors are orthonormal. The length of the window imposes a parity constraint on clearing denominators.",
+      "result": "If $w=N-2h$ satisfies $0<w<N/2$ and $bw\\tan(\\pi w/N)<1$, the positive clearing denominator $b$ must be even.",
+      "note": "",
+      "related": [
+        "M0006"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Windows",
+      "history": [
+        "a5a5cca6c96c5402caa1aef21cf7008ea833014e",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0005": {
+      "family": "Lattices and cyclic symmetry",
+      "directory": "positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28",
+      "title": "Positive trace twists and a single reflection in cyclotomic unitary groups",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For odd squarefree $d$ with at least two prime factors and odd prime $q\\nmid d$, a totally positive trace twist gives a unitary action of order $q$ in dimension $q-1$ over $K=\\mathbb Q(\\zeta_d)$.",
+      "result": "Requiring the reflection $i\\mapsto-i$ to conjugate the matrix to its inverse makes existence equivalent to $q$ being a norm from $K$ to its real subfield.",
+      "note": "",
+      "related": [
+        "M0007"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Unitary",
+      "history": [
+        "0448d68ad8306292ed6b8ee131f6f96434f55367",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0006": {
+      "family": "Lattices and cyclic symmetry",
+      "directory": "rigidity-of-unit-vectors-in-integral-lattices-of-residue-classes-2026-12-28",
+      "title": "Rigidity of unit vectors in integral lattices of residue classes",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For odd squarefree composite $N$ with signed cofactor congruences, the residue-class configuration has an integral realization of rank $1+\\sum_{p\\mid N}(p-1)$.",
+      "result": "In a positive integral lattice containing the configuration, transitive isometries and a unit pairing nontrivially with the vector sum force a standard orthogonal summand of rank $N$.",
+      "note": "",
+      "related": [
+        "M0007"
+      ],
+      "lean": [
+        "Transitive",
+        "Moments"
+      ],
+      "checks": [],
+      "report": false,
+      "legacy": "Rigidity",
+      "history": [
+        "3313d9fa887a93e130d647820e3ccd1e6575ee60",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0007": {
+      "family": "Lattices and cyclic symmetry",
+      "directory": "rational-translations-on-products-of-prime-digit-sets-2026-12-28",
+      "title": "Rational translations on products of prime digit sets",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "Let $N$ be a product of at least three distinct odd primes satisfying the Giuga cofactor congruences, and fix a prime divisor $q$. The paper minimizes squared error between retained slices under rational period-$q$ isometries commuting with the complementary translations and their simultaneous negation, in rank below $N$.",
+      "result": "At minimum rank, dropping periodicity allows exact consecutive transitions with order $q(q-1)$ or $2q(q-1)$.",
+      "note": "",
+      "related": [
+        "M0005"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Translations",
+      "history": [
+        "be592eed46fbae256524ae259ae89edb5fef7f93",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0008": {
+      "family": "Prime products and digit permutations",
+      "directory": "short-product-collisions-in-normal-sets-of-primes-2026-12-28",
+      "title": "Short product collisions in normal sets of primes",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "In a finite set of at least three odd primes with no member dividing another minus one, consider products of at most two distinct members other than $p$, including the empty product.",
+      "result": "The primes $p$ for which the residue modulo $p-1$ always determines the residue modulo $p$ have reciprocal sum below $1/2$.",
+      "note": "",
+      "related": [
+        "M0009"
+      ],
+      "lean": [
+        "Normal"
+      ],
+      "checks": [],
+      "report": false,
+      "legacy": "Normal",
+      "history": [
+        "4d2ba71d2f499b48e867f294138cff399d7e4037",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0009": {
+      "family": "Prime products and digit permutations",
+      "directory": "mixed-radix-shuffles-integral-projections-and-fixed-site-tests-2026-12-28",
+      "title": "Mixed-radix shuffles, integral projections and fixed-site tests",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For squarefree composite $N$, a positive power of the matrix comparing residue and interval readings of mixed-radix digits is integral exactly when that power is idempotent.",
+      "result": "The matrix itself is integral exactly when $N/p\\equiv1\\pmod p$ for every prime divisor. The fixed-site comparison uses the companion bound on exceptional primes in normal sets.",
+      "note": "",
+      "related": [
+        "M0008"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Shuffles",
+      "history": [
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0010": {
+      "family": "Prime products and digit permutations",
+      "directory": "unique-pair-products-of-primes-and-giuga-numbers-2026-12-28",
+      "title": "Unique pair products of primes and Giuga numbers",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "A product of two elements of the union of primes and Giuga numbers determines the unordered pair with multiplicity, even for factors sharing primes. Uniqueness fails for triples.",
+      "result": "For $t=ab$, the arithmetic derivative of $t$ reduced modulo $t$ to the interval $[1,t]$ equals $a+b$.",
+      "note": "",
+      "related": [
+        "M0008"
+      ],
+      "lean": [],
+      "checks": [
+        "giuga.py"
+      ],
+      "report": false,
+      "legacy": "Products",
+      "history": [
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "2b68abd539d6606824c1210a462e02753aa4e0d6"
+      ]
+    },
+    "M0011": {
+      "family": "Counting by reciprocal sums",
+      "directory": "counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28",
+      "title": "Counting integers with near-integral sums of prime reciprocals",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026",
+      "abstract": "Let $H(x,B)$ count integers $2\\le n\\le x$ whose sum of distinct prime-divisor reciprocals lies within $B/n$ of a positive integer. The estimate is uniform for $B\\ge1$ and applies to both signs of the cofactor congruences.",
+      "result": "For some absolute $c>0$, $H(x,B)\\ll B\\sqrt{x}\\exp(-c(\\log x)^{1/3}(\\log\\log x)^{2/3})$.",
+      "note": "",
+      "related": [
+        "M0012"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Counting",
+      "history": [
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0012": {
+      "family": "Counting by reciprocal sums",
+      "directory": "an-alternative-bound-using-a-four-prime-transition-2026-12-28",
+      "title": "An alternative bound using a four-prime transition",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026",
+      "abstract": "A cubic surface controls a transition between two runs of skipped primes when counting $2\\le n\\le x$ whose distinct prime-divisor reciprocals sum to within $B/n$ of a positive integer.",
+      "result": "With $r=\\log\\log x$, the count is at most $B\\sqrt{x}\\exp(-3r^2/(2\\log 7)+O(r\\log r))$ uniformly for $B\\ge1$. The full-congruence theorem and proof are shared with the companion counting paper.",
+      "note": "",
+      "related": [
+        "M0011"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "FourPrime",
+      "history": [
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0013": {
+      "family": "Square classes and multiplicative rank",
+      "directory": "independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28",
+      "title": "Independent square classes in shifted sums of prime cofactors",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026",
+      "abstract": "For $N$ with $k$ distinct prime factors, the valuations of nonempty shifted sums $\\sum_{p\\in T}N/p-1$ outside $N(N-1)$ have exponential rank modulo two for large $k$ assuming a uniform linear height bound for rational points on quintic hyperelliptic curves.",
+      "result": "When $\\log N=o(k^{3/2})$, an unconditional identity submatrix gives rank at least $\\exp(c k\\log k/(\\log N)^{2/3})$ over every field for some $c>0$.",
+      "note": "Theorem 1.1 is conditional. Section 2 discusses the moving binary forms estimate as an alternative input.",
+      "related": [
+        "M0015"
+      ],
+      "lean": [],
+      "checks": [
+        "parity.py"
+      ],
+      "report": false,
+      "legacy": "Parity",
+      "history": [
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "f4a33caf4ddc9cbd3b61e75102a936c77e99ba2f"
+      ]
+    },
+    "M0014": {
+      "family": "Square classes and multiplicative rank",
+      "directory": "multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28",
+      "title": "Multiplicative rank of subset sums from the Giuga congruences",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For an odd Giuga number $N$ with $k\\ge128$ prime factors, no one dividing another minus one, the shifted nonempty cofactor sums have multiplicative rank greater than $(6/25)2^{\\lfloor k/2\\rfloor}$.",
+      "result": "The bound survives deletion of all prime powers supported on $NM$ for any fixed integer $1\\le M\\le N^{2^{40}}$.",
+      "note": "",
+      "related": [
+        "M0013"
+      ],
+      "lean": [],
+      "checks": [
+        "giuga.py"
+      ],
+      "report": false,
+      "legacy": "Rank",
+      "history": [
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "2b68abd539d6606824c1210a462e02753aa4e0d6"
+      ]
+    },
+    "M0015": {
+      "family": "Square classes and multiplicative rank",
+      "directory": "square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28",
+      "title": "Square classes from one and two prime divisors of a Giuga number",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For a Giuga number with $t>0$ prime divisors congruent to three modulo four, singletons and pairs sharing a fixed prime give at least $\\lfloor t/2\\rfloor-1$ independent square classes outside the prime support.",
+      "result": "The construction uses at most $t$ integers and combines quadratic reciprocity with linear algebra over $\\mathbb F_2$.",
+      "note": "",
+      "related": [
+        "M0013"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "SquareClasses",
+      "history": [
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "2b68abd539d6606824c1210a462e02753aa4e0d6"
+      ]
+    },
+    "M0016": {
+      "family": "Cyclotomic contact and trace",
+      "directory": "cyclotomic-contact-and-a-quadratic-form-for-the-agoh-giuga-congruences-2026-12-28",
+      "title": "Cyclotomic contact and a quadratic form for the Agoh–Giuga congruences",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For $N\\ge2$, cyclotomic contact of order $r$ is equivalent to $p^r(p-1)\\mid N-p$ at every prime divisor. Order two gives the Agoh–Giuga congruences and order three gives primality. The implication from two to three remains open.",
+      "result": "The associated positive definite integral form represents one exactly at contact of order at least two, then by a single pair of opposite vectors.",
+      "note": "",
+      "related": [
+        "M0020"
+      ],
+      "lean": [
+        "Contact",
+        "Rounded"
+      ],
+      "checks": [],
+      "report": false,
+      "legacy": "Contact",
+      "history": [
+        "6ff2e5e13ddfcda87afbb45a43045e3b5cfb23ca",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0017": {
+      "family": "Cyclotomic contact and trace",
+      "directory": "reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28",
+      "title": "Reflection and cyclotomic contact for Giuga numbers",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For squarefree $N$, the mean reflection defect of the Chinese remainder height has reduced denominator equal to the product of primes where the Giuga congruence fails.",
+      "result": "If the largest prime factor $q$ satisfies $q-1\\mid N-1$, one equally spaced sample detects every failure.",
+      "note": "",
+      "related": [
+        "M0016"
+      ],
+      "lean": [
+        "Reflection",
+        "PairHeights"
+      ],
+      "checks": [
+        "giuga.py"
+      ],
+      "report": false,
+      "legacy": "Carries",
+      "history": [
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "2b68abd539d6606824c1210a462e02753aa4e0d6"
+      ]
+    },
+    "M0018": {
+      "family": "Cyclotomic contact and trace",
+      "directory": "sharp-trace-inequalities-for-cyclotomic-periods-with-prescribed-local-coefficients-2026-12-28",
+      "title": "Sharp trace inequalities for cyclotomic periods with prescribed local coefficients",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For odd squarefree composite $N$, prescribed local coefficients constrain traces in the compositum of the degree-$p$ subfields of $\\mathbb Q(\\zeta_{p^2})$ for $p\\mid N$. At each attainable trace the mean-square minimizers form one Galois orbit.",
+      "result": "With additional scalar conditions, trace $N$ is attainable exactly when Giuga’s power-sum congruence holds.",
+      "note": "",
+      "related": [
+        "M0016"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Periods",
+      "history": [
+        "fb0c20042815936137bffb334fb3522d6539eb16",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0019": {
+      "family": "Cyclotomic contact and trace",
+      "directory": "denominators-of-logarithmic-derivatives-at-a-product-of-primes-2026-12-28",
+      "title": "Denominators of logarithmic derivatives at a product of primes",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For a product $N$ of $k$ distinct odd primes satisfying the Agoh–Giuga conditions, let $f$ be monic with those simple roots. The reduced denominator of $N^2(N-1)f'(N)/f(N)$ has logarithm at least $(1-o(1))k\\log\\log k$.",
+      "result": "For $k\\ge8146$ the denominator exceeds $\\exp(5Pkm/9)$, where $P$ is the least prime factor and $m=\\sum_{p\\mid N}1/p-1/N$.",
+      "note": "",
+      "related": [
+        "M0020"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Derivative",
+      "history": [
+        "6ff2e5e13ddfcda87afbb45a43045e3b5cfb23ca",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0020": {
+      "family": "Cyclotomic contact and trace",
+      "directory": "a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28",
+      "title": "A nonintegral weighted residue under the Agoh–Giuga conditions",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For a squarefree composite $N$ satisfying both Agoh–Giuga prime-divisor conditions, the specified weighted residue sum is integral at powers one and three but nonintegral at power $4k+1$, where $k$ counts prime factors.",
+      "result": "A stationary Laurent interpolant gives integral sums at every odd power but changes the third-power sum.",
+      "note": "",
+      "related": [
+        "M0016"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Residues",
+      "history": [
+        "a5a5cca6c96c5402caa1aef21cf7008ea833014e",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0021": {
+      "family": "Prime factors and divisibility",
+      "directory": "prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28",
+      "title": "Prime factor bounds for the Agoh–Giuga conjecture",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026",
+      "abstract": "A composite solution $N$ of Giuga’s power-sum congruence requires at least 8,146 distinct prime factors, and its Carmichael exponent requires at least 375.",
+      "result": "For prime divisors $p<q$ the paper gives $(pq)^{27}<10^{13}N^{16}$ and the paper-only refinement $(pq)^{76}<10^{51}N^{45}$.",
+      "note": "The 8,146 bound also appears in [Lin, Theorem 1](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/7609002dd0505fc751a9494bf814c2c54ba03d9c/paper/README.md). The 375 bound has a separate C++ check.",
+      "related": [
+        "M0026"
+      ],
+      "lean": [
+        "Count8146",
+        "Largest",
+        "Second",
+        "Third",
+        "Fourth",
+        "Height",
+        "Pairs"
+      ],
+      "checks": [
+        "factor_certificate.py",
+        "tight/check.py",
+        "tight/combined.py",
+        "support/high.cpp"
+      ],
+      "report": false,
+      "legacy": "Count8146",
+      "history": [
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0022": {
+      "family": "Prime factors and divisibility",
+      "directory": "two-divisibilities-and-a-trace-at-zero-and-one-2026-12-28",
+      "title": "Two divisibilities and a trace at zero and one",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026",
+      "abstract": "For integers $2\\le p<q$ and $t\\ge1$ satisfying $p^2\\mid1+t(q-1)(p+q)$ and $p-1\\mid(q-1)(1+tq^2)$, traces over zero and one give $p\\le(2t)^{C_\\varepsilon}q^{3/4+\\varepsilon}$ for every $\\varepsilon>0$.",
+      "result": "For prime factors of an Agoh–Giuga counterexample $N$ with fixed $t=(N/q-1)/(q(q-1))$, this yields $pq=O_{t,\\varepsilon}(N^{7/12+\\varepsilon})$.",
+      "note": "",
+      "related": [
+        "M0023"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Pair-trace",
+      "history": [
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "be592eed46fbae256524ae259ae89edb5fef7f93",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0023": {
+      "family": "Prime factors and divisibility",
+      "directory": "a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28",
+      "title": "A common-divisor bound for two Agoh–Giuga congruences",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For prime divisors $p<q$ of a composite solution $N$ of Giuga’s power-sum congruence, fixing $t=(N/q-1)/(q(q-1))$ gives $p\\le q^{3/4+o(1)}$.",
+      "result": "The exponent improves as $\\log\\gcd(p-1,q-1)/\\log p$ moves away from $1/3$.",
+      "note": "",
+      "related": [
+        "M0022"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Common-divisor",
+      "history": [
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0024": {
+      "family": "Prime factors and divisibility",
+      "directory": "prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28",
+      "title": "Prime divisors at fixed gaps in Giuga's congruence",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "If $k$ prime divisors of a composite solution $N$ of Giuga’s power-sum congruence have fixed offsets from the smallest of them, $p$, then $N\\gg p^{3k}$ for every triple, every arithmetic progression and almost all patterns of fixed length.",
+      "result": "Among even offset patterns starting at zero and ending at most at $H$, at most $H^{k-2+o(1)}$ can fail the bound.",
+      "note": "",
+      "related": [
+        "M0021"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "Fixed-patterns",
+      "history": [
+        "03ad2fc6b89f3cc82a975e464d06fbdbe0028911",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0025": {
+      "family": "Conditional constructions",
+      "directory": "carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28",
+      "title": "Carmichael numbers satisfying almost all Giuga congruences",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026",
+      "abstract": "Assuming (S) on primes with smooth predecessor and (G) on uniform square-root cancellation after the main term in prime character sums, the construction sketch allows between one and $\\varepsilon k$ failed Giuga congruences for Carmichael numbers with $k$ prime factors tending to infinity.",
+      "result": "For fixed integer $m\\ge1$, real $A\\ge1$ and $0<\\varepsilon<1$, the target reciprocal sum $\\mu$ satisfies $1/N<\\mu-m<k^{-A}$. Neither analytic input is proved.",
+      "note": "",
+      "related": [
+        "M0017"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "legacy": "FewFailures",
+      "history": [
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0026": {
+      "family": "Computational reports",
+      "directory": "size-and-prime-divisors-of-an-agoh-giuga-counterexample-2026-12-28",
+      "title": "Size and prime divisors of an Agoh–Giuga counterexample",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026. Revised December 29, 2026",
+      "abstract": "Combining companion factor bounds with finite computations, the report gives $N>2\\cdot10^{67550}$ for a composite Agoh–Giuga solution and $N>10^{93000}$ below 8,154 prime factors. Full interpolation and coverage witnesses are missing.",
+      "result": "The Lean height result gives only $N>10^{90200}$ under the hypothesis of fewer than 8,154 prime factors. Independent replication of the full report remains pending.",
+      "note": "",
+      "related": [
+        "M0021"
+      ],
+      "lean": [
+        "Count8146",
+        "Largest",
+        "Second",
+        "Third",
+        "Fourth",
+        "Height",
+        "Pairs"
+      ],
+      "checks": [],
+      "report": true,
+      "legacy": "Size",
+      "history": [
+        "174215ff5089899d0a6d42620ab4e9b0d1914ee0",
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    },
+    "M0027": {
+      "family": "Computational reports",
+      "directory": "five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28",
+      "title": "Five large primes in the first remaining case of Agoh–Giuga",
+      "published": "2026-12-28",
+      "edition": "December 28, 2026",
+      "abstract": "For a composite Agoh–Giuga solution with exactly 8,146 prime factors, this computational report gives a minimum of 93,108 decimal digits and a fifth largest prime exceeding $10^{71.05}$. Full interpolation and coverage witnesses are missing.",
+      "result": "The reported separation between distinct such solutions exceeds $10^{91751}$. Independent replication remains pending.",
+      "note": "The stronger size input comes from the companion computational report.",
+      "related": [
+        "M0026"
+      ],
+      "lean": [
+        "Count8146",
+        "Largest",
+        "Second",
+        "Third",
+        "Fourth",
+        "Height"
+      ],
+      "checks": [],
+      "report": true,
+      "legacy": "Fifth",
+      "history": [
+        "6c213a2a555e4b1001737fe5a2ce21797b99577d",
+        "91e4f608c79ba0cce2e7277a0201f3060827974e",
+        "1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea"
+      ]
+    }
+  }
+}

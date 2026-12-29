@@ -2,6 +2,8 @@
 
 ## 28 December 2026
 
+- Added [Independent square classes in shifted sums of prime cofactors](preprints/Parity.pdf) and [finite checks](checks/parity.py). Theorem 1.1 assumes a uniform height estimate for quintic curves. Theorems 1.2 and 5.1 give unconditional results in restricted size ranges.
+
 - Completed the LaTeX conversion of all 21 preprints and both computational reports. The last eight conversions are [Common-divisor](preprints/Common-divisor.tex), [Count8146](preprints/Count8146.tex), [Counting](preprints/Counting.tex), [FewFailures](preprints/FewFailures.tex), [Fifth](preprints/Fifth.tex), [FourPrime](preprints/FourPrime.tex), [Shuffles](preprints/Shuffles.tex) and [Size](preprints/Size.tex). The triangle diagram in Fifth is drawn directly in TikZ. The catalogue links to the current LaTeX sources. Earlier Markdown and Typst files remain available for comparison.
 - Standardized running titles, subject classifications and keywords in [Products](preprints/Products.tex), [Carries](preprints/Carries.tex), [Rank](preprints/Rank.tex) and [SquareClasses](preprints/SquareClasses.tex). Rebuilt all 23 documents independently with TeX Live 2026.
 

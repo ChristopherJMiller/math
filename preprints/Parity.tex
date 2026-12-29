@@ -1,0 +1,326 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Independent square classes in shifted sums of prime cofactors},pdfauthor={}}
+\title[Square classes in shifted cofactor sums]{Independent square classes in shifted sums of prime cofactors}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11N25; Secondary 11D41, 11B75, 11L07}
+\keywords{prime cofactors, subset sums, square classes, Cauchy determinants, hyperelliptic curves}
+\thanks{Generated primarily by Claude and ChatGPT. This manuscript has not undergone independent human peer review. The unrestricted size result assumes the effective height estimate stated in Section~\ref{sec:height}.}
+\newcommand{\sfpart}{\operatorname{sf}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\begin{document}
+
+\begin{abstract}
+Let $N$ have $k$ distinct prime factors. We study the values of
+$\sum_{p\in T}N/p-1$ as $T$ runs over nonempty sets of those factors.
+We discard every prime dividing $N(N-1)$ and consider the rank of the remaining valuations modulo two.
+Assuming a uniform linear height estimate for rational points on quintic hyperelliptic curves, we obtain rank at least $2^{ck}$ for some absolute $c>0$ and all sufficiently large $k$.
+If the product of the available primes is small enough, five subsets with small squarefree parts would violate the height estimate on one curve.
+A Cauchy determinant converts this observation to a rank bound.
+Independently, when $\log N=o(k^{3/2})$, we prove unconditionally that the integer valuation matrix contains an identity submatrix of order at least $\exp(c' k\log k/(\log N)^{2/3})$.
+Neither result requires squarefreeness or a congruence hypothesis on $N$.
+\end{abstract}
+
+\maketitle
+\markboth{\MakeUppercase{Square classes in shifted cofactor sums}}{\MakeUppercase{Square classes in shifted cofactor sums}}
+\section{Introduction}
+Let $S$ denote the set of prime divisors of a positive integer $N$, with $k=|S|\ge2$.
+For $\varnothing\ne T\subseteq S$ put
+\[
+ W_T=\sum_{p\in T}\frac Np-1,\qquad
+ V_N=\big(v_q(W_T)\big)_{q\nmid N(N-1),\,\varnothing\ne T\subseteq S},
+\]
+where $q$ ranges over primes and we omit zero rows. Each $W_T$ is positive.
+The rank $s_N$ of $V_N$ over $\Ftwo$ counts independent square classes of these integers after removal of all prime factors of $N(N-1)$.
+All logarithms are natural. Write $L=\log N$.
+
+\begin{theorem}[Conditional on \eqref{eq:height}]\label{thm:all}
+Suppose the height estimate \eqref{eq:height} holds with absolute constants $C,B\ge1$.
+For all sufficiently large $k$, depending only on these constants,
+\[
+ s_N>\frac{1}{20C}\,2^{\lfloor k/(200C)\rfloor}.
+\]
+The columns indexed by subsets of the smallest $2\lfloor k/(200C)\rfloor$ primes already give this bound.
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+Along any sequence with $k\to\infty$ and $L=o(k^{3/2})$, the integer matrix $V_N$ contains, for all sufficiently large $k$, an identity submatrix of order at least
+\[
+ \exp\left(c\,\frac{k\log k}{L^{2/3}}\right)
+\]
+for an absolute $c>0$. In particular this bounds the rank from below over every field.
+\end{theorem}
+
+For instance, if $L=O(k\log k)$ the exponent in \cref{thm:small} is $\gg(k\log k)^{1/3}$. The two results differ in what they detect. A prime that occurs to exponent three can contribute to $s_N$, whereas a diagonal entry in the identity submatrix must be exactly one.
+
+\begin{example}
+For $N=60$, the singleton values are $29,19,11$, the pairs in lexicographic order give $49,41,31$, and the full set gives $61$. These numbers are coprime to $60\cdot59$. Thus $s_{60}=6$, with the pair $\{2,3\}$ giving a zero column modulo two.
+\end{example}
+
+\subsection*{Relation to the Giuga congruences}
+If $N/p\equiv1\pmod p$ for every $p\in S$, then $d_T=\prod_{p\in T}p$ divides $W_T$.
+Replacing $W_T$ by $W_T/d_T$ leaves $V_N$ unchanged. This connects the rational rank problem in \cite{Rank} with the square classes for one or two primes in \cite{Squares}. A rank estimate over $\mathbb Q$ alone need not survive reduction modulo two.
+If also $p-1\mid N-1$, the discarded primes include all those in the shifts $p-1$.
+The results give no upper bound for $s_N$ on this more restricted family and do not resolve the Agoh--Giuga conjecture.
+
+\section{Five subsets and a quintic curve}\label{sec:height}
+For a positive integer $a$, let $\sfpart(a)$ denote the product of the primes occurring in $a$ to odd exponent. Define
+\[
+ \pi_T=\prod_{\substack{q\nmid N(N-1)\\v_q(W_T)\text{ odd}}}q,\qquad
+ D_T=\sum_{p\in T}d_T/p,\qquad Z_T=D_T N-d_T=d_T W_T .
+\]
+We use the following external hypothesis only for \cref{thm:all}.
+
+\paragraph{Quintic height estimate.}
+For every squarefree polynomial $f\in\mathbb Z[X]$ of degree five and integers $x\ge2$, $y$ with $y^2=f(x)$, assume
+\begin{equation}\label{eq:height}
+ \log x\le C\log\|f\|_\infty+B ,
+\end{equation}
+where $\|f\|_\infty$ is the largest absolute coefficient. The constants must be independent of the polynomial, including its leading coefficient. Squarefreeness here means that the roots are distinct over $\mathbb C$.
+
+The superelliptic part of \texttt{EffectiveMordellSharp.Special} in the readable release \cite{Sharp,Checks} gives this input on taking exponent $2$, degree $5$, field $\mathbb Q$ and the integer $3$ in the condition $5+1=3\cdot2$. The sum of the coefficient heights is at most $6\log\|f\|_\infty$. Thus the stated estimate would permit
+\[
+ A=90^{2\cdot10^8},\qquad C=6A,\qquad B=A+90^{4\cdot10^{15}} .
+\]
+In the separate rewriting \cite{Sernau}, the superelliptic bound uses the maximum coefficient height, with $2\cdot2<(2-1)5$ and degree bound $5$. It would permit $C=75^{2\cdot10^8}$ and $B=75^{10^{15}}$.
+We use \eqref{eq:height} as an explicit premise. We have not replayed either external development or formalized this application. These constants give no useful numerical conclusion at $k=8146$.
+
+\begin{lemma}\label{lem:five}
+Let $I\subseteq S$ and $P=\prod_{p\in I}p$. For any five different nonempty subsets $T$ of $I$, collected in $\mathcal J$, there is a squarefree integral quintic $f$ with $f(N)$ a square and
+\[
+ \log\|f\|_\infty\le\sum_{T\in\mathcal J}\log\pi_T+15\log P+10\log(k+1).
+\]
+\end{lemma}
+\begin{proof}
+At each prime $p\mid d_T$ just the summand $d_T/p$ in $D_T$ survives reduction. Hence $\gcd(D_T,d_T)=1$, so $D_T\ne d_T$ and the fractions $D_T/d_T$ have pairwise distinct reduced denominators.
+Set
+\[
+ c_0=\sfpart\left(\prod_{T\in\mathcal J}Z_T\right),\qquad
+ f(X)=c_0\prod_{T\in\mathcal J}(D_T X-d_T).
+\]
+The roots are distinct. Multiplying a positive integer by its squarefree part makes a square, so $f(N)$ is a square.
+
+If $q\mid N$ and $q\mid Z_T$, then $q\mid d_T$. If $q\mid N-1$ and $q\mid Z_T$, then $q\mid D_T-d_T$. At every other prime the valuations of $Z_T$ and $W_T$ agree. Consequently
+\[
+ c_0\mid \prod_{T\in\mathcal J}\pi_T d_T |D_T-d_T|.
+\]
+Each $d_T\le P$ and both $|D_T-d_T|$ and $D_T+d_T$ are at most $(k+1)P$.
+The coefficient norm of the product is at most $c_0\prod_T(D_T+d_T)$, proving the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:mass}
+Assume \eqref{eq:height} and let $\delta=1/(100C)$. For sufficiently large $k$, if $P\le N^\delta$ at most four nonempty subsets of $I$ satisfy $\log\pi_T<L/(10C)$.
+\end{corollary}
+\begin{proof}
+Five such subsets would imply
+$L\le(1/2+15/100)L+10C\log(k+1)+B$.
+This is impossible for large $k$ since $L\ge k\log 2$.
+\end{proof}
+
+\section{A determinant for the parity of valuations}
+Let $I$ have size $2h$, $h\ge1$, and write $n=2^h$, $R=N/P$. Put $\pi_\varnothing=1$.
+
+\begin{proposition}\label{prop:det}
+If $s$ is the rank over $\Ftwo$ restricted to columns from $I$, then
+\[
+ \frac{\sum_{T\subseteq I}\log\pi_T}{n^2 L}
+ \le \frac{\log P}{L}+\frac{s}{n}\left(1+\frac{\log k}{L}\right)
+       +\frac1n+\frac{\log(n!)}{n^2L}+\frac{\log k}{L}.
+\]
+\end{proposition}
+\begin{proof}
+Choose $s$ basis columns and let $b$ be the product of their $W_T$, using $b=1$ in rank zero.
+A row nonzero on any column must be nonzero on some basis column. Thus $\pi_T\mid b$ simultaneously for all $T$, and $b\le(kN)^s$.
+
+Write $w(U)=\sum_{p\in U}N/p$ and $F_T=1-w(T)$. Divide $I$ into two disjoint sets of $h$ primes and index the rows and columns of a square matrix by their respective subsets $U,V$. Put $x_U=w(U)$, $y_V=w(V)$, $C_T=|F_T|/\pi_T$. In particular $C_\varnothing=1$.
+The number
+\[
+ Z=\left(\prod_{T\subseteq I} C_T\right)
+       \det\left(\frac{b}{1-x_U-y_V}\right)_{U,V}
+\]
+is integral. In each term of the determinant expansion the denominators have different subset labels. Each $\pi_T$ cancels against one copy of $b$, and $C_T$ cancels against its corresponding factor outside the determinant.
+
+Each list has distinct entries because $w(U)/N$ has reduced denominator $d_U$ for nonempty $U$, and the empty sum is zero. The Cauchy determinant formula now gives
+\[
+ 0< |Z|\prod_{T\subseteq I}\pi_T
+   =b^n\prod_{U<U'}|x_U-x_{U'}|\prod_{V<V'}|y_V-y_{V'}|,
+\]
+using arbitrary orderings. Every difference is divisible by $R$, since $R\mid N/p$ for $p\in I$. All $\pi_T$ are coprime to $R$, so $R^{n(n-1)}\mid Z$.
+On the other hand $|Z|\le n! b^n\prod_T C_T$, by expansion and $|F_T|\ge1$. Taking logarithms and using $|F_T|\le kN$ gives the inequality.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:all}]
+Choose $h=\lfloor k/(200C)\rfloor$ and take the smallest $2h$ primes. Their average logarithm is at most $L/k$, so $\log P\le L/(100C)$.
+By \cref{cor:mass} the left side of \cref{prop:det} is at least $(1-5/n^2)/(10C)$, allowing for the empty set. If $s\le n/(20C)$, the right side is at most $0.06/C+o(1)$, since $\log n\le L$ and $\log k=o(L)$. This contradicts the lower bound for sufficiently large $k$.
+\end{proof}
+
+\section{A Fourier estimate for subset sums}\label{sec:fourier}
+We now turn to the unconditional argument. We need a concentration estimate of Hal\'asz type \cite{Halasz} for composite as well as prime moduli. We include the proof to make the dependence on the modulus explicit.
+
+\begin{lemma}\label{lem:fourier}
+Let $a_1,\ldots,a_s$ be units modulo $b>1$, and include each index in a random set $T$ independently with probability $1/2$. For a positive integer $t$, let $R_b$ be the probability that
+\[
+ \sum_{j=1}^{2t}\epsilon_j a_{I_j}\equiv0\pmod b,
+\]
+where the indices $I_j$ are independent uniform draws with replacement from $\{1,\ldots,s\}$ and the signs are independent fair signs, independent of the indices. For any integer $z$,
+\[
+ \left|\Pr\left(\sum_{i\in T}a_i\equiv z\pmod b\right)-\frac1b\right|
+ \ll \sqrt{t/s}\,R_b+\exp(-c_1s/t)
+\]
+with absolute constants.
+\end{lemma}
+
+\begin{proof}
+For $u\in\mathbb Z/b\mathbb Z$ put
+\[
+ D(u)=\sum_i\|ua_i/b\|_{\mathbb R/\mathbb Z}^2,\qquad
+ \phi(u)=s^{-1}\sum_i\cos(2\pi ua_i/b),
+\]
+where $\|x\|$ denotes distance to the nearest integer.
+By Fourier inversion, the discrepancy is at most
+\[
+ \frac1b\sum_{u\ne0}\prod_i|\cos(\pi u a_i/b)|
+ \le\frac1b\sum_{u\ne0}\exp(-2D(u)).
+\]
+Here $|\cos(\pi x)|\le\exp(-2\|x\|^2)$.
+Orthogonality gives $R_b=b^{-1}\sum_u\phi(u)^{2t}$.
+
+Let $A(v)=\{u:D(u)\le v\}$ and $V=s/(100t)$.
+On $A(V)$, the inequality $1-\cos(2\pi x)\le2\pi^2\|x\|_{\mathbb R/\mathbb Z}^2$ yields $\phi(u)\ge1-1/(5t)$. Hence $\phi(u)^{2t}\ge3/5$, so $|A(V)|\le5bR_b/3$.
+Moreover, $A(V)$ contains no nonzero subgroup. Indeed multiplication by $a_i$ permutes each subgroup. On one of order $d\ge2$ the mean squared distance to zero after division by $b$ is
+\[
+ \begin{cases}
+ (1-d^{-2})/12,& d\ \text{odd},\\
+ (1+2d^{-2})/12,& d\ \text{even},
+ \end{cases}
+\]
+by summing the squares of the least absolute representatives divided by $d^2$. Both are at least $2/27$, so the mean of $D$ exceeds $V$.
+
+For integers $1\le j\le V$ set $r=\lfloor\sqrt{V/j}\rfloor$. The triangle inequality for $\sqrt D$ gives $rA(j)\subseteq A(V)$, where $rA$ denotes the sum of $r$ copies of $A$.
+We claim
+\[
+ |A(j)\setminus\{0\}|\le 3|A(V)|/r.
+\]
+If $A(j)$ is nontrivial, choose an element of its generated subgroup outside $rA(j)$ and a shortest expression for it as a sum of elements of $A(j)$. The length exceeds $r$ since $0\in A(j)$. The partial sums at indices $0,3,6,\ldots$ up to $r-1$ have disjoint translates of $A(j)$. Otherwise symmetry would shorten an intervening segment to at most two terms. These translates lie in $rA(j)$ and number at least $r/3$, proving the claim. For $A(j)=\{0\}$ it is immediate.
+
+Finally sum $\exp(-2(j-1))|A(j)\setminus\{0\}|$ over these levels and bound the tail by $b\exp(-2\lfloor V\rfloor)$. Using $1/r\le2\sqrt{j/V}$ and dividing by $b$ proves the estimate.
+\end{proof}
+
+\section{Isolating primes to exponent one}
+We give a version allowing an extra integer $M$ whose primes are to be avoided.
+\begin{theorem}\label{thm:pool}
+Suppose $N$ has $h$ specified distinct prime divisors at most $X$, where $h\to\infty$ and $\log X=o(\sqrt h)$.
+There exists an absolute $\eta>0$ such that, for
+\[
+ t=\left\lfloor\eta\left(\frac{\sqrt h}{\log X}\right)^{2/3}\right\rfloor,
+ \qquad Q=\lfloor h^{t/8}\rfloor,
+\]
+the following holds for all sufficiently large $h$.
+If $M\ge1$ is integral and $\log(NM)\le\sqrt Q$, there is a set $\mathcal P$ of at least $\sqrt Q$ primes in $[Q/64,Q]$ outside the prime divisors of $NM$, and for each $q\in\mathcal P$ a nonempty subset $T_q$ of the specified primes with
+\[
+ v_r(W_{T_q})=\mathbf1_{r=q}\qquad(r,q\in\mathcal P).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $0<\eta<1$ to be chosen sufficiently small. Then $t\to\infty$ and $t\le h^{1/3}$. Choose $s=\lfloor h/2\rfloor$ of the specified primes above $2t$ and put $a_i=N/p_i$ on this list. Use the random subset of \cref{lem:fourier}, identifying indices with their primes and setting $W_\varnothing=-1$.
+
+Let $\mathcal Q$ be the primes in $[Q/64,Q]$ not dividing $NM$. By the prime number theorem and the exclusion of at most $\sqrt Q/\log(Q/64)$ primes,
+$|\mathcal Q|\gg Q/\log Q$. We will apply \cref{lem:fourier} at $q,q^2$ and $qr$ for distinct $q,r\in\mathcal Q$.
+
+\subsection*{Counting signed relations}
+For each signed draw defining $R_b$, put
+$Y=\sum_{j=1}^{2t}\epsilon_j/p_{I_j}$ and let $d$ be the product of its distinct denominators.
+If $Y=0$, reduction of $dY$ at each denominator forces its net signed multiplicity to vanish, since every denominator exceeds $2t$. The positions can then be paired at equal indices. There are at most $(2t)^t$ pairings, and for a given pairing the indices match with probability $s^{-t}$. Hence $\Pr(Y=0)\le\Delta=(2t/s)^t$.
+
+Otherwise $0<|dY|\le2tX^{2t}$ and the congruence in $R_b$ is equivalent to $b\mid dY$ since $d$ and $N$ are units modulo $b$. At most
+\[
+ D_*=\frac{\log(2tX^{2t})}{\log(Q/64)}\ll\frac{t\log X}{\log Q}
+\]
+members of $\mathcal Q$ divide $dY$. Averaging the counts of primes and ordered pairs gives
+\[
+ \sum_{q\in\mathcal Q} R_q\le Q\Delta+D_*,
+ \qquad
+ \sum_{\substack{q,r\in\mathcal Q\\q\ne r}} R_{qr}\le Q^2\Delta+D_*^2.
+\]
+Also $R_{q^2}\le R_q$. Both $Q^2\Delta\le(6h^{-5/12})^t$ and
+$Q^2\exp(-c_1s/t)$ decay faster than any fixed inverse power of $h$.
+
+\subsection*{Selecting the rows}
+Let $E_q$ be the event $q\mid W_T$ and $B_q$ the event $q^2\mid W_T$.
+Applying \cref{lem:fourier} at residue one and summing gives
+\begin{align*}
+ \sum_{q\in\mathcal Q}
+ \left|\Pr(E_q\setminus B_q)-(1/q-1/q^2)\right|
+ &\ll \sqrt{t/h}\,\frac{t\log X}{\log Q}+o(1/\log Q)\\
+ &\ll \frac{\eta^{3/2}+o(1)}{\log Q}.
+\end{align*}
+The implied constants are absolute. Each prime with $\Pr(E_q\setminus B_q)<1/(2Q)$ contributes at least $1/(3Q)$ for large $Q$. Choosing $\eta$ sufficiently small, at least half the primes remain. Denote the remaining set by $\mathcal G$.
+For the intersections the same argument gives
+\[
+ \sum_{\substack{q,r\in\mathcal G\\q\ne r}}\Pr(E_q\cap E_r)
+ \ll 1+\sqrt{t/h}\left(\frac{t\log X}{\log Q}\right)^2=O(h).
+\]
+Here $\sum_{q\in\mathcal G}1/q\le64$, $\log X\le\sqrt h$ eventually and $t/\log Q\ll1/\log h$.
+
+Independently of $T$, select each prime of $\mathcal G$ with probability $\alpha=h^{-3}$, independently across primes. Discard a selected $q$ when the sum of $\Pr(E_q\cap E_r)$ over other selected $r$ is at least $1/(4Q)$. The expected number discarded is at most
+\[
+ 4Q\alpha^2\!\!\sum_{\substack{q,r\in\mathcal G\\q\ne r}}\Pr(E_q\cap E_r)
+ \ll Q\alpha^2 h=o(\alpha|\mathcal G|),
+\]
+since $\log Q=O(h^{1/3}\log h)$. Some retained set $\mathcal P$ therefore has size at least $\alpha|\mathcal G|/2>\sqrt Q$ for large $h$, as $t\to\infty$. For each retained $q$, the probability of $E_q\setminus B_q$ with every other retained $E_r$ absent exceeds $1/(4Q)$ by the union bound. Such a subset is nonempty and supplies exactly the desired column.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:small}]
+Take the smallest $h=\lfloor k/2\rfloor$ prime divisors and put $X=\exp(2L/k)$.
+The $h$th smallest is at most $X$ since at least $k/2$ prime divisors are at least as large.
+Now $\log X=o(\sqrt h)$ and $t\gg k/L^{2/3}\to\infty$. Thus $\sqrt Q$ grows faster than any fixed power of $k$, so $\log(N(N-1))\le 2L\le\sqrt Q$ eventually. Apply \cref{thm:pool} with $M=N-1$ and use $\log\sqrt Q\gg t\log k$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Sharp}
+L.~Alp\"oge, an anonymous collaborator and Claude,
+\emph{Effective Mordell, sharp form},
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/EffectiveMordellSharp.lean#L67-L71}{statement of the superelliptic estimate} and
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/03-effective-mordell-skolem-ridout/src/Statements/EffectiveMordellSharpProvedA.lean}{proof file for the special cases}, readable edition, 2026.
+\bibitem{Halasz}
+G.~Hal\'asz,
+\emph{Estimates for the concentration function of combinatorial number theory and probability},
+Period. Math. Hungar. \textbf{8} (1977), 197--211.
+\bibitem{Rank}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/Rank.pdf}{\emph{Multiplicative rank of subset sums from the Giuga congruences}},
+companion manuscript, 2026.
+\bibitem{Sernau}
+L.~Sernau and Claude,
+\emph{abc, Riemann, Vojta and related theorems, in Lean 4},
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Mordell.lean#L164-L178}{effective Mordell for superelliptic curves}, 2026.
+\bibitem{Squares}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/SquareClasses.pdf}{\emph{Square classes from one and two prime divisors of a Giuga number}},
+companion manuscript, 2026.
+\bibitem{Checks}
+A.~V. Sutherland,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{\emph{Independent checks of the Lean proofs of the 41 announced statements}},
+entry 14, 2026.
+\end{thebibliography}
+\end{document}

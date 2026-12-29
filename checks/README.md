@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Square classes in shifted cofactor sums
+
+Run `python3 -B parity.py` for the [square-class manuscript](../preprints/Parity.pdf). It checks 3,003 choices of five linear factors for each of four integers and verifies the exact Cauchy determinant identity. The Fourier examples check subgroup averages, signed relations, and the selection of primes with individual witnesses. The small examples use separate finite parameters. These checks do not establish the asymptotic estimates or the external height hypothesis.
+
 ## Products, carries and multiplicative rank
 
 Run `python3 -B giuga.py` with the standard library. It checks the [pair and triple products](../preprints/Products.pdf) for 21 integers and the [reflection and sampling formulas](../preprints/Carries.pdf) on six squarefree inputs. For the [rank theorem](../preprints/Rank.pdf) it reproduces the six rational bounds in Lemma 2.1 and checks the starting inequalities at 128 prime factors. The general estimates are proved in the manuscript.

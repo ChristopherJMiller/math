@@ -1,12 +1,12 @@
 # Manuscripts
 
-The titles link to PDFs. Each source is available in Markdown with TeX equations or in Typst. The [formal index](../lean/STATEMENTS.md) gives the exact hypotheses and proofs of selected statements. The [numerical checks](../checks/README.md) cover selected factor bounds.
+The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX equations or in Typst. The [formal index](../lean/STATEMENTS.md) gives the exact hypotheses and proofs of selected statements. The [numerical checks](../checks/README.md) cover selected factor bounds.
 
 ## Congruences and prime products
 
 | Manuscript | Result | Source and checks |
 |---|---|---|
-| [Short product collisions](Normal.pdf) | In a normal set of at least three odd primes, the exceptional primes have reciprocal sum below $1/2$. | [Markdown](Normal.md) · [Lean](../lean/STATEMENTS.md#normal) |
+| [Short product collisions](Normal.pdf) | In a normal set of at least three odd primes, the exceptional primes have reciprocal sum below $1/2$. | [LaTeX](Normal.tex) · [Lean](../lean/STATEMENTS.md#normal) |
 | [Cyclotomic contact and a quadratic form](Contact.pdf) | Order two characterizes the Agoh–Giuga congruences. Order three characterizes primality. The implication from two to three remains open. | [Markdown](Contact.md) · [Contact](../lean/STATEMENTS.md#contact) · [Form](../lean/STATEMENTS.md#rounded) |
 | [Logarithmic derivatives at a product of primes](Derivative.pdf) | Lower bounds for reduced denominators of weighted sums. | [Markdown](Derivative.md) |
 | [Trace inequalities for cyclotomic periods](Periods.pdf) | Minimum mean square for simultaneous local coefficients in one field. | [Markdown](Periods.md) |
@@ -45,4 +45,6 @@ The full interpolation and coverage witnesses are absent from the archive. The [
 
 ## Source formats
 
-GitHub renders the Markdown manuscripts. To build a Typst manuscript, run `typst compile Count8146.typ` from this directory with the relevant filename. The PDFs use Typst 0.15.2, Libertinus Serif and Helvetica Neue. Keep `cover.svg` next to `Fifth.typ`.
+The LaTeX manuscripts use the AMS `amsart` class with Latin Modern. Each is a single file. To build one, run `latexmk -pdf Normal.tex` from this directory with a standard TeX Live installation.
+
+GitHub renders the Markdown manuscripts. To build a Typst manuscript, run `typst compile Count8146.typ` from this directory with the relevant filename. The remaining PDFs use Typst 0.15.2, Libertinus Serif and Helvetica Neue. Keep `cover.svg` next to `Fifth.typ`.

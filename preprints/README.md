@@ -1,11 +1,15 @@
 # Manuscripts
 
-The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX equations or in Typst. The [formal index](../lean/STATEMENTS.md) gives the exact hypotheses and proofs of selected statements. The [numerical checks](../checks/README.md) cover selected factor bounds.
+The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX equations or in Typst. The [formal index](../lean/STATEMENTS.md) gives the exact hypotheses and proofs of selected statements. The [numerical checks](../checks/README.md) cover selected factor bounds and finite calculations for the manuscripts.
 
 ## Congruences and prime products
 
 | Manuscript | Result | Source and checks |
 |---|---|---|
+| [Unique pair products of primes and Giuga numbers](Products.pdf) | The arithmetic derivative of a pair product recovers the sum of the factors. Uniqueness fails for triples. | [LaTeX](Products.tex) · [Examples](../checks/giuga.py) |
+| [Reflection and cyclotomic contact for Giuga numbers](Carries.pdf) | A reflection test detects failed congruences under the largest shift. For Giuga numbers the first nonzero coefficient of each branch at a root of odd order generates an explicit field. | [LaTeX](Carries.tex) · [Reflection](../lean/STATEMENTS.md#reflection) · [Heights](../lean/STATEMENTS.md#pairheights) · [Examples](../checks/giuga.py) |
+| [Multiplicative rank of subset sums from the Giuga congruences](Rank.pdf) | For an odd Giuga number with $k\ge128$ prime factors forming a normal set, the rank exceeds $(6/25)2^{\lfloor k/2\rfloor}$ even after removing the specified primes. | [LaTeX](Rank.tex) · [Prefix calculation](../checks/giuga.py) |
+| [Square classes from one and two prime divisors of a Giuga number](SquareClasses.pdf) | For $t>0$ prime factors congruent to three modulo four, singletons and pairs with one fixed prime give at least $\lfloor t/2\rfloor-1$ independent square classes outside the support. | [LaTeX](SquareClasses.tex) |
 | [Short product collisions](Normal.pdf) | In a normal set of at least three odd primes, the exceptional primes have reciprocal sum below $1/2$. | [LaTeX](Normal.tex) · [Lean](../lean/STATEMENTS.md#normal) |
 | [Cyclotomic contact and a quadratic form](Contact.pdf) | Order two characterizes the Agoh–Giuga congruences. Order three characterizes primality. The implication from two to three remains open. | [LaTeX](Contact.tex) · [Contact](../lean/STATEMENTS.md#contact) · [Form](../lean/STATEMENTS.md#rounded) |
 | [Logarithmic derivatives at a product of primes](Derivative.pdf) | Lower bounds for reduced denominators of weighted sums. | [LaTeX](Derivative.tex) |

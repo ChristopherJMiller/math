@@ -2,6 +2,19 @@
 
 Each row links the proposition in `AgohLock`, the proof used to establish it and the final theorem followed by its `#print axioms` command. See the [verification record](README.md#verification-record) for the status of each file.
 
+## Reflection
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`GridDetect`](Reflection.lean#L29) | [`Reflection.GridDetect`](Reflection.lean#L168) | [`locked_GridDetect`](Reflection.lean#L199) |
+| [`GridInverse`](Reflection.lean#L38) | [`Reflection.GridInverse`](Reflection.lean#L93) | [`locked_GridInverse`](Reflection.lean#L202) |
+
+## PairHeights
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`PairHeights`](PairHeights.lean#L20) | [`Reflection.PairHeights`](PairHeights.lean#L128) | [`locked_PairHeights`](PairHeights.lean#L204) |
+
 ## Normal
 
 | Statement | Proof | Binding |

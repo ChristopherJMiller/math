@@ -1,6 +1,6 @@
 # Lean proofs
 
-The 33 standalone files contain 70 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
+The 35 standalone files contain 73 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
 
 ## Reproduction
 
@@ -16,12 +16,14 @@ Use `sh check.sh` to run all files sequentially. The large factor certificates c
 
 ## Verification record
 
-The initial release compiled 27 files. For six large certificates, the released source matched a previously compiled input byte for byte. The release checks also compared the recorded statement and log digests. The reported axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`.
+The two additions on reflection and heights compiled separately with the pinned versions above. The initial release compiled 27 files. For six large certificates, the released source matched a previously compiled input byte for byte. The release checks also compared the recorded statement and log digests. The reported axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`.
 
 The scope of each check is the proposition in `AgohLock`. A definition alone proves nothing. For example, the orbit criterion requires an orbit with the stated properties. Its existence for every candidate composite remains unresolved.
 
 | File and subject | Checked bindings | Release check |
 |---|---|---|
+| [Reflection.lean](Reflection.lean) · Sampled detection of failed cofactor congruences and existence of inverses | [`GridDetect`](Reflection.lean#L29), [`GridInverse`](Reflection.lean#L38) | Compiled |
+| [PairHeights.lean](PairHeights.lean) · Heights at two specified arguments and their predecessors | [`PairHeights`](PairHeights.lean#L20) | Compiled |
 | [Normal.lean](Normal.lean) · Short products and the exceptional reciprocal sum | [`NormalCount`](Normal.lean#L25), [`NormalTail`](Normal.lean#L59), [`NormalMass`](Normal.lean#L69) | Compiled |
 | [Contact.lean](Contact.lean) · Cyclotomic divisibility, the two classical congruences and the open implication | [`ContactRows`](Contact.lean#L136), [`ContactOne`](Contact.lean#L140), [`ContactTwoSum`](Contact.lean#L144), [`ContactTwoAgoh`](Contact.lean#L147), [`ContactThree`](Contact.lean#L150), [`ExtensionCriteria`](Contact.lean#L157) | Compiled |
 | [Rounded.lean](Rounded.lean) · The quadratic representation criterion, coordinates and positivity | [`RoundedRows`](Rounded.lean#L144), [`RoundedAxes`](Rounded.lean#L149), [`RoundedGiuga`](Rounded.lean#L153), [`RoundedAgoh`](Rounded.lean#L157), [`RoundedPositive`](Rounded.lean#L161) | Compiled |

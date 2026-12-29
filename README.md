@@ -6,10 +6,10 @@ Claude and ChatGPT generated most of the mathematical arguments, manuscripts and
 
 | Collection | Contents |
 |---|---|
-| [Manuscripts](preprints/README.md) | 17 preprints and 2 computational reports, with PDF and source files |
-| [Formal statements](lean/STATEMENTS.md) | 70 statement–proof pairs in 33 Lean files |
+| [Manuscripts](preprints/README.md) | 21 preprints and 2 computational reports, with PDF and source files |
+| [Formal statements](lean/STATEMENTS.md) | 73 statement–proof pairs in 35 Lean files |
 | [Lean verification](lean/README.md) | Pinned toolchain, reproduction commands and compilation records |
-| [Numerical checks](checks/README.md) | Python and C++ programs for selected prime factor bounds |
+| [Numerical checks](checks/README.md) | Python and C++ checks for prime factor bounds, products, carries and rank estimates |
 
 Lean verification covers the listed propositions. The [manuscript catalogue](preprints/README.md) identifies conditional results and missing computational witnesses.
 

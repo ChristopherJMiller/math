@@ -1,0 +1,105 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage[letterpaper,hmargin=1.2in,vmargin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdftitle={Square classes from one and two prime divisors of a Giuga number},pdfauthor={}}
+\title[Square classes from prime divisors]{Square classes from one and two prime divisors of a Giuga number}
+\date{December 28, 2026}
+\thanks{Generated primarily by Claude and ChatGPT.
+This manuscript has not undergone independent human peer review.}
+\begin{document}
+\begin{abstract}
+Suppose a Giuga number $N$ has $t$ prime divisors congruent to three modulo four. We construct at most $t$ positive integers from single primes and pairs sharing one fixed prime. After removing every factor supported on $N$, their square classes have dimension at least $\lfloor t/2\rfloor-1$. A stronger bound using more pairs applies when some cofactor congruences hold modulo prime squares. The proofs use quadratic reciprocity and binary linear algebra.
+\end{abstract}
+\maketitle
+
+\section{Two types of integers}
+Let $N$ be a Giuga number. Thus $N$ is squarefree and composite, with $N/p\equiv1\pmod p$ for every prime $p\mid N$ \cite{GO}. We allow even $N$. For distinct primes $i,j$ dividing $N$ define
+\[
+ a_i=\frac{N/i-1}{i},\qquad a_{ij}=\frac{(N/(ij))(i+j)-1}{ij}.
+\]
+Both are positive integers. In the second numerator reduction at $i$ gives $N/i-1$ and likewise at $j$. Each integer is coprime to the prime divisors of $N$ other than its displayed indices. For $B=N/(ij)$ we have
+\begin{equation}\label{rec}
+ a_i=j a_{ij}-B,\qquad a_j=i a_{ij}-B.
+\end{equation}
+Write $[z]$ for the vector of $v_\ell(z)\bmod2$ at primes $\ell\nmid N$. For positive integers this represents the rational square class after removing every prime factor of $N$.
+
+Put $S=\{p\mid N:p\text{ prime},\ p\equiv3\pmod4\}$ and $t=|S|$.
+For $r\in S$ let $\chi_r$ be zero on nonzero squares modulo $r$ and one on nonsquares. Evaluating all these additive bits on a product of primes outside $N$ gives a linear map on the vectors $[z]$. Before removing factors, at $r$ distinct from the displayed indices we have
+\begin{equation}\label{bits}
+ \chi_r(a_i)=1+\chi_r(i),\qquad
+ \chi_r(a_{ij})=1+\chi_r(i)+\chi_r(j).
+\end{equation}
+Indeed $ia_i$ and $ija_{ij}$ reduce to $-1$ modulo $r$.
+
+\begin{lemma}\label{matrix}
+Let $M$ be a binary matrix indexed by $n$ members of $S$, with off-diagonal entries $1+\chi_r(i)$ in row $r$, column $i$. For any diagonal,
+\[
+ \operatorname{rank}M\ge\lfloor n/2\rfloor,\qquad
+ \operatorname{rank}[M\ \mathbf1]\ge\lceil n/2\rceil .
+\]
+\end{lemma}
+\begin{proof}
+Quadratic reciprocity gives $M+M^{\mathsf T}=I+\mathbf1\mathbf1^{\mathsf T}$, whose rank is $2\lfloor n/2\rfloor$ because its kernel consists of constant vectors of even weight. The rank of the sum is at most twice the rank of $M$. Append a column of ones and then a zero row. The same identity holds in size $n+1$, proving the second assertion.
+\end{proof}
+
+\section{Pairs with one fixed prime}
+\begin{theorem}
+If $t>0$, some $h\in S$ permits a choice of at most $t$ vectors among $[a_i]$ for $i\in S$ and $[a_{hi}]$ for $i\in S\setminus\{h\}$ with span of dimension at least $\lfloor t/2\rfloor-1$. If every $v_i(a_i)$ for $i\in S$ is even, the singleton vectors alone have rank at least $\lfloor t/2\rfloor$.
+\end{theorem}
+\begin{proof}
+In the even-valuation case removing the powers of $i$ leaves the off-diagonal characters unchanged. Apply \cref{matrix} to the resulting columns.
+Otherwise take $h$ with $v_h(a_h)$ odd. After removing the powers of $h$, the column of $[a_h]$ restricted to $S\setminus\{h\}$ equals $\mathbf1$ by \eqref{bits}.
+
+For each remaining $i$, choose $[a_i]$ if $v_i(a_i)$ is even, and $[a_{hi}]$ otherwise. In the latter case $h\mid a_h$ and $i\mid a_i$, so \eqref{rec} makes $a_{hi}$ a unit at both $h$ and $i$. It is therefore coprime to $N$. By \eqref{bits}, on the remaining $n=t-1$ rows our columns have matrix
+\[
+ [M+uv^{\mathsf T}\ \mathbf1],\qquad
+ u_r=\chi_r(h),\qquad v_i=\operatorname{ord}_i(a_i)\bmod2,
+\]
+where $M$ has the off-diagonal entries in \cref{matrix} and its diagonal is chosen to give the actual values. A perturbation of rank at most one reduces rank by at most one. Thus the character image has dimension at least $\lceil(t-1)/2\rceil-1$, as required.
+\end{proof}
+
+\section{Congruences modulo prime squares}
+Let $V=\{i\in S:N/i\equiv1\pmod {i^2}\}$, $U=S\setminus V$, $d=|V|$, $u=|U|$.
+\begin{theorem}
+If $d\ge3$, the vectors $[a_{ij}]$ for distinct $i,j\in V$ together with $[a_i]$ for $i\in U$ span a space of dimension at least $d-3+\lceil u/2\rceil$. At least $d-3$ distinct odd primes outside $N$ occur to odd exponent among the pair terms alone.
+\end{theorem}
+\begin{proof}
+Every indicated integer is coprime to $N$. For $i\in U$ this follows from $i\nmid a_i$. For $i,j\in V$ we have $jB\equiv1\pmod i$ and $i\mid a_i$, whence \eqref{rec} gives $j^2a_{ij}\equiv1\pmod i$, and likewise at $j$. Moreover $a_{ij}$ is odd since $i+j$ is even. The character column $f_{ij}$ therefore vanishes at both endpoints and satisfies \eqref{bits} elsewhere.
+
+For three different vertices $i,j,k\in V$ let
+\[
+ b_{ijk}=f_{ij}+f_{jk}+f_{ki}+\mathbf1.
+\]
+This vector vanishes off the triangle and has entry $\chi_i(j)+\chi_i(k)$ at $i$. Direct the edge from $i$ to $j$ when $\chi_i(j)=1$. Reciprocity gives exactly one direction on each edge. In any remaining set of at least three vertices some vertex $i$ has both an incoming and an outgoing edge, since at most one vertex has only incoming edges and at most one has only outgoing edges. Use these two neighbors for $j,k$, then remove $i$. The resulting $d-2$ vectors are independent because each has a one at its removed vertex and all later vectors vanish there. Adding the first to each of the others gives $d-3$ independent vectors supported on $V$ in the actual pair span, since the artificial ones columns cancel.
+
+Projection onto $U$ retains a column of ones from any uncorrected triangle sum. The singleton columns there have the matrix of \cref{matrix}. The projection thus has rank at least $\lceil u/2\rceil$, which adds to the preceding kernel bound. The pair integers are odd, so their rank requires at least $d-3$ odd prime coordinates outside $N$.
+\end{proof}
+
+If $N\equiv1\pmod4$ and $d=t\ge3$, adjoining any $[a_i]$ with $i\in S$ to the pair vectors gives dimension at least $t-2$. Indeed $N/i\equiv3\pmod4$, so $v_2(a_i)=1$ while every pair term is odd. These results give no lower bound on $d$ itself.
+\begin{thebibliography}{9}
+\bibitem{GO}
+J.~M. Grau and A.~M. Oller-Marc\'en,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL15/Oller/oller5.html}{\emph{Giuga numbers and the arithmetic derivative}},
+J. Integer Seq. \textbf{15} (2012), Article 12.4.1.
+\end{thebibliography}
+\end{document}

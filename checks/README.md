@@ -1,6 +1,14 @@
 # Numerical checks
 
-These are the public computational supplements to [Prime factor bounds](../preprints/Count8146.pdf). Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
+Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
+
+## Products, carries and multiplicative rank
+
+Run `python3 -B giuga.py` with the standard library. It checks the [pair and triple products](../preprints/Products.pdf) for 21 integers and the [reflection and sampling formulas](../preprints/Carries.pdf) on six squarefree inputs. For the [rank theorem](../preprints/Rank.pdf) it reproduces the six rational bounds in Lemma 2.1 and checks the starting inequalities at 128 prime factors. The general estimates are proved in the manuscript.
+
+## Prime factor bounds
+
+The following programs accompany [Prime factor bounds](../preprints/Count8146.pdf).
 
 ```sh
 python3 -B factor_certificate.py

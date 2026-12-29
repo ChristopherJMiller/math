@@ -2,6 +2,8 @@
 
 ## 29 December 2026
 
+- Added [M0033](CONTENTS.md#m0033) on Gaussian selection, trace norm bounds and a sharper Fourier approximation estimate, with [finite checks](checks/README.md#gaussian-selection).
+
 - Added [M0032](CONTENTS.md#m0032) on Fourier approximation of functions with separated translates, with a Collatz application and [finite checks](checks/README.md#separated-translates).
 
 - Added [M0031](CONTENTS.md#m0031) on the conditional entropy of an erased block of binary digits or halving counts in a bounded Collatz trajectory.

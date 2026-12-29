@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Gaussian selection
+
+Run `python3 -B gaussian_kernels.py` for [Gaussian selection and approximation of homogeneous kernels](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/paper.pdf). This standard-library check uses signs of the affine functions on binary three-space for a finite instance of the construction in Section 7. It verifies the symmetries, rank 16, minimum squared row distance $1/2$ and squared Hilbert–Schmidt norm $7/32$ of the block between the indicated invariant subspaces on 128 points. It also checks selected Chebyshev polynomial identities from Section 8. These computations do not establish the asymptotic results.
+
 ## Separated translates
 
 Run `python3 -B separated_translates.py` for [Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/paper.pdf). The standard-library check compares 1,568 terms in each of two groups of order 256 with their regrouping by signed support in Lemma 2.1. The maximum multiplicities are 5 in the cyclic group and 10 in the binary vector space. These examples test collisions at $d=8$ and $r=3$, outside the lemma’s numerical range. The script separately tests the coefficient bounds at fourteen pairs with $d\ge64r$, and checks scalar inequalities from the cycle arguments. The asymptotic theorems are proved in the paper.
@@ -58,3 +62,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0029 · Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md) — collatz_windows.py, collatz_windows.csv
 - [M0030 · A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md) — confined_collatz.py, confined_collatz.csv
 - [M0032 · Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) — separated_translates.py
+- [M0033 · Gaussian selection and approximation of homogeneous kernels](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/README.md) — gaussian_kernels.py

@@ -1,0 +1,400 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{095B67}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Gaussian selection and approximation of homogeneous kernels}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lm}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Gaussian selection and homogeneous kernels]{Gaussian selection and approximation of homogeneous kernels}
+\date{December 29, 2026}
+\keywords{Gaussian comparison, Fourier algebra, trace norm, homogeneous spaces, approximate rank}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and verification code. Checks were internal. There has been no independent human peer review. No priority claim is made.}
+\begin{document}
+\begin{abstract}
+Let $L=\log P$, where a real invariant kernel bounded by one has $P$ rows separated by a fixed positive distance in $L^2$ on a compact homogeneous probability space. Suppose the polar factor of the associated operator extends to an equivariant orthogonal operator commuting with all equivariant self-adjoint operators. At squared error at most $c\exp(-r)$, $1\le r\le L$, we obtain a lower bound of order $Lr(\log(2L/r)/\log(2L))^2$ on the squared trace norm of any approximant. For abelian Fourier approximation this gives an error floor $\exp[-C(1+k/L)]$ at Fourier algebra norm $\sqrt k$ up to $k=L^{2-\delta}$. The key estimate controls the $L^2$ norm of a joint density in terms of the Gaussian correlation and the number of possible choices. Conversely, low cost forces a block of substantial Hilbert--Schmidt norm between two orthogonal invariant subspaces. Transitivity alone permits exact rank $O(L)$ even for symmetric kernels on finite groups with all rows separated.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Results}
+
+All measures on compact groups and their homogeneous spaces are normalized to mass one. All logarithms are natural. We begin with the abelian consequence. Let $G$ be a compact abelian group, let $\|f\|_\infty\le1$, and suppose $P$ translates of $f$ are at pairwise squared $L^2$ distance at least $\rho$, $0<\rho\le1$. Write $L=\log P$ and, for integers $k\ge1$, define
+\[
+ D_k(f)=\inf\big\{\|f-g\|_2^2:\ \|g\|_{A(G)}
+                    =\sum_{\gamma\in\widehat G}|\widehat g(\gamma)|\le\sqrt{k}\big\}.
+\]
+Here $g$ ranges over the Fourier algebra and may have infinite support in frequency.
+
+\begin{theorem}\label{abel}
+For each fixed $0<\delta<1$ and all large $P$, uniformly for $1\le k\le L^{2-\delta}$,
+\begin{equation}\label{floor}
+              D_k(f)\ge \exp[-C_{\rho,\delta}(1+k/L)].
+\end{equation}
+For every fixed $a>0$, as $P$ tends to infinity,
+\begin{align}
+ D_k(f)\le L^{-a}&\ \Longrightarrow\
+                   k\gg_{\rho,a} L\log L, \label{med}\\
+ D_k(f)\le \exp(-a L/\log L)&\ \Longrightarrow\
+      k\gg_{\rho,a} \frac{L^2(\log\log L)^2}{(\log L)^3},\label{near}\\
+ D_k(f)\le P^{-a}&\ \Longrightarrow\
+                   k\gg_{\rho,a} L^2/(\log L)^2. \label{full}
+\end{align}
+The conclusions also hold with best squared $k$-term Fourier error in place of $D_k$.
+\end{theorem}
+
+The last assertion follows since orthogonal truncation to $k$ characters has Fourier algebra norm at most $\sqrt{k}\,\|f\|_2$, by Cauchy--Schwarz. The earlier preprint \cite[Theorem 1.1]{previous} gives $(1+k/L)\log(2+k/L)$ in the exponent of \eqref{floor}, $L\log L/\log\log L$ in \eqref{med}, and $L^2/(\log L)^4$ in \eqref{near}. Its cyclic examples have $P=|G|$ and exact support $O(L^2)$. Thus a logarithmic gap remains at the exact endpoint.
+
+\subsection{The symmetry condition}
+Let a compact metrizable group $H$ act continuously and transitively on a compact metrizable space $\Omega$ with invariant probability $\mu$. Work on the real Hilbert space $\HH=L^2(\Omega,\mu;\R)$ with action $\pi(h)v(x)=v(h^{-1}x)$. An operator is equivariant if it commutes with every $\pi(h)$. Consider a real measurable kernel $F$ such that
+\[
+ |F(x,y)|\le1,\quad F(hx,hy)=F(x,y),\qquad
+ Tu(x)=\int F(x,y)u(y)\,d\mu(y).
+\]
+We assume the displayed kernel identities hold pointwise for a Borel representative. Its rows $F_x=F(x,\cdot)$ obey $F_{hx}=\pi(h)F_x$. The associated operator $T$ is Hilbert--Schmidt, with norm $\|F\|_{L^2(\mu\times\mu)}\le1$. We use $|T|=(T^*T)^{1/2}$. Our hypothesis on the polar factor is
+\begin{equation}\label{polar}
+   \begin{gathered}
+     T=U|T|,\qquad U\text{ equivariant and orthogonal},\\
+     UC=CU\quad\text{for every bounded self-adjoint equivariant }C.
+   \end{gathered}
+\end{equation}
+On a space with a commutative algebra of equivariant operators, \eqref{polar} holds for every such $F$. Indeed $T$ is normal, its polar isometry extends by the identity on the common kernel of $T$ and $T^*$, and this extension is equivariant. More generally the same reasoning applies when $T$ belongs to the center of that algebra. In particular kernels $F(x,y)=f(x^{-1}y)$ given by class functions on a compact group satisfy \eqref{polar}. For a class function, the integral operator is an average of left translations with scalar weights since the left and right convolution formulas agree.
+
+\begin{theorem}\label{general}
+Let $0<\rho\le1$. Suppose \eqref{polar} holds and $\|F_{x_i}-F_{x_j}\|_2^2\ge\rho$ at $P$ points for all $i\ne j$. Let $L=\log P\ge1$. For $1\le r\le L$, every trace-class operator $S$ satisfying
+\begin{equation}\label{err}
+            \|T-S\|_{\HS}^2\le 2^{-10}\rho\, e^{-r}
+\end{equation}
+obeys
+\begin{equation}\label{generalbound}
+           \|S\|_*^2\ \ge\ c\rho^2 Lr
+               \left(\frac{\log(2L/r)}{\log(2L)}\right)^2 ,
+\end{equation}
+where $\|\cdot\|_*$ is the trace norm and $c>0$ is absolute. Up to an absolute factor the same right side bounds $\rank S$ from below. The approximant need not be equivariant.
+\end{theorem}
+
+For $N$ points with uniform measure, a matrix of entries $A$ represents $A/N$ in orthonormal coordinates. The error in \eqref{err} is the mean squared error per entry, and the trace norm in \eqref{generalbound} is the matrix trace norm divided by $N$. Theorem~\ref{inv} shows that a violation of this lower bound forces energy transfer between invariant subspaces. In the absence of \eqref{polar}, Section~\ref{negative} gives symmetric invariant matrices with all $N$ rows separated at an absolute scale and exact rank $O(\log N)$.
+
+\subsection{Method and antecedents}
+We compare a Gaussian maximum on $P$ rows with the first derivative of a correlation function. The linear Gaussian projection is isolated using the Mehler operator. Related methods of Gaussian domination and isolation of the first degree occur in Pisier \cite[Theorem 1.10 and Remark 1.16]{Pisier}, including the logarithmic cost of the projection and its connection to M\'ela's argument. Sanders \cite[Sections 2--5]{Sanders} uses auxiliary measures to bound large spectra. These precedents concern the projection step. In the positive-error case we also bound the density of a coupling obtained by a finite choice rule.
+
+The issue at positive error is that a test of small total variation can still give excessive weight to exceptional sets. We use a randomized selection of one among $P$ rows. A joint density estimate with cost $P^{t^2/(1+t^2)}$ at correlation $t$ allows the use of mean square error. This cost depends on the size of the packing even when the approximation has very many singular vectors. The polar condition permits a rotation in Gaussian space which prevents cancellation in the derivative. Without that condition we can still optimize the derivative over all rotations to locate a large block of the original operator between invariant subspaces.
+
+\section{A density bound for two selections}
+
+Let $V$ be a finite-dimensional real Hilbert space with standard Gaussian law $\gamma$. For $-1<t<1$ write
+\[
+  M_t v(\xi)=\int v(t\xi+\sqrt{1-t^2}\,\eta)\,d\gamma(\eta).
+\]
+For a measurable set $E\subset V$,
+\begin{equation}\label{smallset}
+               \|M_t\ind_E\|_2^2\le\gamma(E)^{2/(1+t^2)} .
+\end{equation}
+Indeed, conditionally independent samples from the Gaussian kernel with the same initial point have correlation $t^2$ after averaging over that point. The left side is the probability that both lie in $E$. Their joint covariance is bounded in the positive semidefinite order by $(1+t^2)I$, so \eqref{smallset} follows from the Gaussian H\"older inequality \cite[Theorem 1(i)]{CDP} with both exponents $1+t^2$.
+
+\begin{lm}[Selection among finitely many choices]\label{sel}
+Let $\xi$ have law $\gamma$ and let $h$ have probability law $\nu$, independently of $\xi$. A measurable rule chooses an index $i=i(h,\xi)$ in $\{1,\ldots,P\}$ and returns $X=x_i(h)$ in a probability space with marginal law $\mu$. Suppose $\PP_\xi(i(h,\xi)=j)=p_j$ is independent of $h$, for almost every $h$. Define
+\[
+               Bv(\xi)=\E_h v(x_{i(h,\xi)}(h)).
+\]
+Then $B:L^2(\mu)\to L^2(\gamma)$ is contractive and
+\begin{equation}\label{hs}
+          \|M_t B\|_{\HS}\le
+           \left(\sum_{j:p_j>0}p_j^{(1-t^2)/(1+t^2)}\right)^{1/2}
+           \le P^{t^2/(1+t^2)} .
+\end{equation}
+In particular, take independent standard Gaussians $\xi,\eta$ and an orthogonal $R$. Use two copies of the rule with independent auxiliary randomness, independent also of the Gaussians, and inputs $(\xi,tR\xi+\sqrt{1-t^2}\,\eta)$. The resulting pair has density of $L^2(\mu\times\mu)$ norm at most $P^{t^2/(1+t^2)}$.
+\end{lm}
+
+\begin{proof}
+Contractivity follows by conditional Jensen. Put $E_{h,j}=\{\xi:i(h,\xi)=j\}$. The marginal is the image of $\nu(dh)p_j$ under $(h,j)\mapsto x_j(h)$. Hence $J_0v(h,j)=v(x_j(h))$ is an isometry into $L^2(\nu\times p)$. Omit the zero weights. The map $M_tB$ is the composition of $J_0$ with the integral operator of kernel
+\[
+        K_t(\xi;h,j)=\frac{M_t\ind_{E_{h,j}}(\xi)}{p_j}.
+\]
+Thus the squared Hilbert--Schmidt norm of $M_t B$ is bounded by the sum of $p_j^{-1}\int\|M_t\ind_{E_{h,j}}\|_2^2\,d\nu(h)$. By \eqref{smallset}, the contribution at index $j$ is at most $p_j^{2/(1+t^2)-1}$. Summing and using concavity gives \eqref{hs}.
+
+Write $C_{t,R}v(\xi)=(M_t v)(R\xi)$. The bilinear form for the joint law is
+\[
+       \E[v(X)w(Y)]=\ip{Bv}{C_{t,R}Bw}.
+\]
+Therefore $B^*C_{t,R}B$ has Hilbert--Schmidt norm bounded by \eqref{hs}. Its kernel agrees with the joint law on rectangles, which proves the last assertion.
+\end{proof}
+
+The same proof works if $p_j$ depends on $h$. Use the measure $\nu(dh)p_j(h)$, omit null cells, and integrate the sum in \eqref{hs} before taking the square root.
+
+\section{Reduction and the Gaussian maximum}
+
+We prove Theorem~\ref{general}. Denote $\|S\|_*$ by $A$. If $A\ge L$ the conclusion follows at once. We assume $A<L$.
+
+\subsection{A finite-dimensional approximation}
+For each distinct positive singular value $\sigma$ of $T$, let $P_\sigma$ be its right singular projection, of finite rank $m_\sigma$. These projections commute with $\pi$ and with $U$. The operators $UP_\sigma/\sqrt{m_\sigma}$ are orthonormal in the real Hilbert space of Hilbert--Schmidt operators. Write
+\[
+    b_\sigma=\max\left(0,\frac{\ip{S}{UP_\sigma}_{\HS}}{m_\sigma}\right).
+\]
+Orthogonal projection onto their closed span and replacing negative coefficients by zero do not increase the Hilbert--Schmidt error to $T$. To obtain $\sum_\sigma m_\sigma b_\sigma\le A$, take any finite collection of positive coefficients. The partial sum is the pairing of $S$ with $U$ times an orthogonal projection, of operator norm at most one.
+
+Truncate the resulting series to obtain
+\[
+ D=\sum_{\sigma\in I} b_\sigma P_\sigma,\qquad
+ T_0=UD,\qquad \tr D\le A,\qquad
+ \|T-T_0\|_{\HS}\le 2^{-4}\sqrt{\rho}\,e^{-r/2},
+\]
+where $I$ is finite and only positive coefficients are kept. The factor two of slack covers truncation even in the case of zero initial error. For a complex approximant to a real kernel one may first take its real part, averaging it with its conjugate. This cannot increase the trace norm or error. Keep $A$ equal to the original trace norm, so that the final rank bound uses the original operator.
+
+We use a particular representative of the rows of $T_0$, namely
+\[
+    z_x=\sum_{\sigma\in I}(b_\sigma/\sigma)P_\sigma F_x
+        \quad\text{in } V=\bigoplus_{\sigma\in I}P_\sigma\HH.
+\]
+Indeed $TP_\sigma=\sigma UP_\sigma$. The vectors satisfy $z_{hx}=\pi(h)z_x$. By transitivity the norm $\|F_x-z_x\|_2$ is constant. Its squared integral is $\|T-T_0\|_{\HS}^2$, so this is a uniform row estimate. Consequently
+\begin{equation}\label{row}
+           \|z_{x_i}-z_{x_j}\|_2\ge \sqrt\rho/2\qquad(i\ne j).
+\end{equation}
+Write $e_j$ for an orthonormal basis of $V$ diagonalizing $D$ with eigenvalues $s_j$. The finite kernel of $T_0$ is
+\[
+   F_0(x,y)=\sum_j s_j(Ue_j)(x)e_j(y),\qquad
+             \ip{z_x}{e_j}=s_j(Ue_j)(x)
+\]
+almost everywhere. We use the equivariant vector formula for $z_x$ in pointwise selections.
+
+\subsection{The choice of row}
+With standard Gaussian $\xi$ in $V$ and independent Haar $h$ in $H$, choose the least index $i$ maximizing $\ip{\xi}{z_{hx_i}}$, and output $X=h x_i$. The selection probabilities are independent of $h$ by orthogonality. For each fixed $i$, $hx_i$ has law $\mu$, so $X$ also has law $\mu$. The corresponding $B$ of Lemma~\ref{sel} intertwines $\pi$ with the orthogonal action on Gaussian functions given by precomposition with $\pi(h)^{-1}$. This follows by transforming $\xi$ and the auxiliary group element by the same $h$. Explicitly, $X(kh,\pi(k)\xi)=kX(h,\xi)$ for $k\in H$, because every score is unchanged. This also handles ties.
+
+Let $\mathcal L:V\to L^2(\gamma)$ be $\mathcal L v(\xi)=\ip{\xi}{v}$ and put $J=\mathcal L^* B:\HH\to V$. Thus $\mathcal L J$ is the projection of $B$ onto the linear Gaussian functions. Both $\mathcal L$ and $B$ intertwine the respective actions, so $J\pi(h)=\pi(h)|_V J$. In particular $J^*J$ is a bounded self-adjoint equivariant operator.
+
+By the Gaussian comparison principle \cite[Theorem 4.1]{survey} and \eqref{row},
+\begin{equation}\label{max}
+ w=\E\ip{\xi}{z_X}\ge c_1\sqrt{\rho L}.
+\end{equation}
+Indeed, for each $h$ compare to $P$ independent centered Gaussians of variance $\rho/8$. Their pairwise increment variances are at most those of the given process. The expected maximum of $P$ standard Gaussians is bounded below by a constant times $\sqrt{\log P}$ by the elementary one-dimensional Gaussian tail estimate. On the other hand,
+\[
+ w=\sum_j s_j\ip{JUe_j}{e_j},\qquad
+ \sum_j s_j\|JUe_j\|^2\ \ge\ \frac{w^2}{A}.
+\]
+The first identity uses the actual joint law of $(X,\xi)$. The second follows from weighted Cauchy--Schwarz and $\sum_j s_j\le A$. In particular $A>0$.
+
+\section{Aligning the first derivative}
+
+Condition \eqref{polar} gives $U^*J^*JU=J^*J$. Thus the rule $Jv\mapsto JUv$ is a well-defined isometry of the range of $J$ onto itself. Extend it to an orthogonal map $R^*$ of $V$ so that
+\begin{equation}\label{align}
+                         R^*J=JU .
+\end{equation}
+This is the point where operator symmetry enters the argument. Self-adjointness of $T$ alone need not permit this alignment.
+
+Make the two selections $X,Y$ of Lemma~\ref{sel} using this $R$, and for $-1<t<1$ set
+\[
+ h(t)=\E F_0(X,Y)
+       =\sum_j s_j\ip{B Ue_j}{C_{t,R}B e_j}.
+\]
+The joint density estimate gives
+\begin{equation}\label{bound}
+   |h(t)|\le 1+2^{-4}\sqrt\rho\,e^{-r/2}P^{t^2/(1+t^2)}.
+\end{equation}
+In particular $|h(t)|\le2$ for $|t|\le a=\tfrac12\sqrt{r/L}$. The term one comes from $F$, while the second term uses only the Hilbert--Schmidt error. Bounding the selected values by the average error without paying the density cost would be unjustified.
+
+Let $\Pi_n$ denote orthogonal projection onto the degree $n$ Hermite subspace. The Mehler expansion is $M_t=\sum_{n\ge0} t^n\Pi_n$ for $|t|<1$. One can see the multiplier $t^n$ by applying the Gaussian integral to the generating function $\exp(\ip{v}{\xi}-\|v\|^2/2)$, which replaces $v$ by $tv$. The Hermite subspaces span $L^2(\gamma)$, and precomposition by an orthogonal map preserves each of them. In particular
+\begin{equation}\label{deriv}
+ h(t)=\sum_{n\ge0} c_n t^n,\quad |c_n|\le A,\qquad
+ h'(0)=\sum_j s_j\ip{JUe_j}{R^*Je_j}
+       =\sum_j s_j\|JUe_j\|^2\ \ge\ c_1^2\rho L/A .
+\end{equation}
+Indeed $\Pi_1=\mathcal L\mathcal L^*$, and evaluating $\mathcal L v$ at $R\xi$ gives $\mathcal L(R^*v)(\xi)$. Each coefficient is bounded by $\sum_j s_j$ by contractivity of $B$ and the projections. The equality of the two sums uses \eqref{align}.
+
+For clarity, truncate the series through degree
+\[
+      m=\max\left(1,\ceil{\frac{\log(2+2A)}{\log(1/a)}}\right).
+\]
+On $[-a,a]$ the discarded part has modulus at most $Aa^{m+1}/(1-a)\le1$. The truncation has the same first derivative and supremum at most three there. The interior Bernstein inequality therefore gives $|h'(0)|\le 3m/a$. Alternatively the weaker constant $3e$ follows by composing the truncated polynomial with $a\cos z$. The resulting Laurent polynomial in $e^{iz}$ has degrees from $-m$ to $m$. The maximum principle on each side of the unit circle gives the bound $3e^{m|\operatorname{Im}z|}$. Cauchy's estimate at $\pi/2$ on the circle of radius $1/m$ gives the derivative estimate with that weaker constant.
+
+Since $1\le r\le L$ and $A<L$,
+\[
+    m\ll\frac{\log(2L)}{\log(2L/r)},\qquad
+    A\gg\rho\sqrt{Lr}\frac{\log(2L/r)}{\log(2L)}.
+\]
+This proves \eqref{generalbound}. If $S$ has finite rank, then $A\le\sqrt{\rank S}\,\|S\|_{\HS}\le 2\sqrt{\rank S}$ by \eqref{err}. This proves the rank assertion and completes the proof of Theorem~\ref{general}.
+
+\subsection*{What the argument needs}
+In \eqref{max} one can retain the actual expected maximum instead of using separation. In \eqref{bound} one can keep the power sum of the winning probabilities from \eqref{hs}. The proof thus involves the law of the selected index. Replacing $P$ by the dimension of the ambient representation can lose the positive-error estimate.
+
+\section{Abelian groups and the cyclic application}
+
+\begin{proof}[Proof of Theorem~\ref{abel}]
+First take $f$ real and $G$ compact metrizable. Use the kernel $F(x,y)=f(x-y)$. Its rows have the translate distances in the hypothesis, since inversion preserves Haar measure. Equivariant operators are diagonal on the complex characters after complexification, so \eqref{polar} holds. For a real approximant $g$, the corresponding convolution operator has trace norm $\sum|\widehat g|$ and Hilbert--Schmidt error $\|f-g\|_2$. Thus Theorem~\ref{general} applies.
+
+A general compact abelian group reduces to a metrizable one. The Fourier supports of $f$ and $g$ are countable, because their coefficients are square summable. Map $G$ to the product of circles indexed by their combined support by evaluating these characters. The image is a compact metrizable group with the pushforward Haar measure. Distinct original frequencies on the list remain distinct characters on the image. Fourier expansion in $L^2$ gives functions there with the same norms, error and translate distances. The essential bound is preserved since the original function equals the pullback almost everywhere.
+
+For a complex signal use a packing in one real component. Greedily select a maximal subset of the $P$ translates whose real parts are separated by $\sqrt{\rho}/4$ in $L^2$. If it has at least $\sqrt P$ members, use it. Otherwise one of the real-part balls contains at least $\sqrt P$ translates. In it the real-part distances are at most $\sqrt{\rho}/2$, so the imaginary parts are separated by at least $\sqrt{3\rho/4}$. For either choice, passing to the corresponding component of $g$ cannot increase the algebra norm or the error. Indeed conjugation is an isometry of the Fourier algebra.
+
+Writing $L'$ for the logarithm of the chosen size, we have $L/2\le L'\le L$. Use $r'=\min(r,L')$ and the squared separation $\rho/16$. For $L\ge2$ and $1\le r\le L$ the general theorem gives absolute $c_2,c_3>0$ such that
+\begin{equation}\label{transfer}
+ D_k(f)<c_2\rho e^{-r}\quad\Longrightarrow\quad
+         k\ge c_3\rho^2 Lr\left(\frac{\log(2L/r)}{\log(2L)}\right)^2 .
+\end{equation}
+Here the strict inequality allows choosing a single approximant below the threshold. The right side changes only by an absolute factor on replacing $(L,r)$ by $(L',r')$, since $L'r'\ge Lr/4$ and $\log(2L'/r')\ge \tfrac12\log(2L/r)$.
+
+For \eqref{floor} put $r=B(1+k/L)$, with $B$ a sufficiently large constant depending on $\rho,\delta$. For large $L$, $k\le L^{2-\delta}$ implies $r\le L$ and the logarithmic ratio in \eqref{transfer} is at least $\delta/2$. The conclusion of \eqref{transfer} would imply $k\ge c_3\rho^2\delta^2 B(L+k)/4$, impossible. Its premise must fail. Absorb $c_2\rho$ into the constant in the exponent. For \eqref{med}, \eqref{near}, and \eqref{full} take $r$ equal to a sufficiently small fixed multiple of $\log L$, $L/\log L$, and $L$, respectively. In each case the assumed errors imply the strict premise for large $L$. This proves the theorem.
+\end{proof}
+
+\subsection*{A consequence for integer cycles}
+Consider a positive integer Collatz cycle of least odd period $u$ and odd-site ratio at most a fixed $R$. Let $p_i$ count the halvings through $i$ odd returns and $f_i$ be $p_i-ip_u/u$ minus its mean over one lap. The rotation estimate of \cite[Theorem 5.1]{previous} gives a uniform bound on $f$ and a positive lower bound on the squared distances between its $u$ translates, both depending only on $R$. Using that external preprint result, approximation of $f$ to squared error $O_R(1/\log u)$ requires
+\[
+                        k\gg_R\log u\,\log\log u
+\]
+Fourier modes. Indeed divide by the fixed uniform bound, then apply \eqref{med} with $a=1/2$ for large $u$. This deduction is conditional on the cited rotation argument. No Collatz input enters the kernel or Fourier approximation theorems. No upper approximation estimate proving finiteness is supplied.
+
+\section{An inverse statement for general actions}\label{inverse}
+
+The same argument locates a specific obstruction when the lower bound fails. For an orthogonal projection $Q$ commuting with the action, both its range and its kernel are invariant. The next result finds a large block between these two subspaces in the original operator.
+
+\begin{theorem}\label{inv}
+Assume the hypotheses of Theorem~\ref{general} except for \eqref{polar}. Let $L$ be sufficiently large, with an absolute threshold, and put $A=\|S\|_*$. Either
+\[
+   A^2\ge c\rho^2 Lr\left(\frac{\log(2L/r)}{\log(2L)}\right)^2
+\]
+or there is an equivariant orthogonal projection $Q$ satisfying
+\[
+      \rank Q\le C A^2/\rho,\qquad
+      \|Q T(I-Q)\|_{\HS}\ge \sqrt\rho/16 ,
+\]
+where $c,C>0$ are absolute.
+\end{theorem}
+
+\begin{proof}
+Use the polar partial isometry $U$ of $T$ on the positive singular subspaces. It intertwines the action there since $T$ and $|T|$ do. The finite approximation in Section~3 still works. In fact $UP_\sigma$ are Hilbert--Schmidt orthogonal, their initial and final spaces are separately orthogonal across different $\sigma$, and the row construction uses only $TP_\sigma=\sigma UP_\sigma$. In particular $U$ need not preserve $V$. Use the same choice of row and the same map $J$. For all sufficiently large $L$ we may take
+\[
+       w\ge\tfrac14\sqrt{\rho L}
+\]
+in \eqref{max}, since the maximum of $P$ independent standard Gaussians has expectation $(1+o(1))\sqrt{2L}$ by Gaussian tail integration.
+
+We need two bounds that require no commutation hypothesis. First
+\begin{equation}\label{info}
+                       \|J\|_{\HS}^2\le2L .
+\end{equation}
+To see this, represent $Jv=\E[\xi v(X)]$ by the vector function $\E[\xi\mid X]$. Conditioning on the more informative pair of auxiliary group element and selected index only increases its squared $L^2$ norm. On a Gaussian cell of probability $p>0$, the conditional mean $b$ satisfies $\|b\|^2\le 2\log(1/p)$. Indeed $p\exp(\|b\|^2)\le\E\exp(\ip{b}{\xi})=\exp(\|b\|^2/2)$ by Jensen. Average this bound over the winning cells. Their entropy is at most $\log P$.
+
+Second, the bound on $|h'(0)|$ in Section~4 before using its lower bound holds for \emph{every} orthogonal $R$. With $A<L$, optimizing the derivative by trace duality gives
+\begin{equation}\label{optest}
+      \|J T_0 J^*\|_*
+        \le C_1 \sqrt{L/r}\,\frac{\log(2L)}{\log(2L/r)} .
+\end{equation}
+Indeed $\sum_j s_j\ip{JUe_j}{R^*Je_j}=\tr(RJT_0J^*)$, and the supremum over orthogonal $R$ is the sum of singular values. The case $A\ge L$ already gives the first alternative.
+
+Let $\iota:V\to\HH$ be inclusion, and put $\tau=\sqrt{\rho L}/(32A)$. Take $Q$ to be the spectral projection of $(J^*J)^{1/2}$ on $[\tau,\infty)$. It is equivariant and has rank at most $2L/\tau^2$ by \eqref{info}. We have $\|J(I-Q)\|_{\rm op}\le \tau$ and $Q=J^*Z$ for some $Z:\HH\to V$ with $\|Z\|_{\rm op}\le1/\tau$ by the singular value decomposition. Now
+\[
+ \begin{aligned}
+ w&=\tr(JT_0\iota)\\
+  &=\tr(JT_0Q\iota)+\tr(J(I-Q)T_0(I-Q)\iota)
+                      +\tr(JQT_0(I-Q)\iota)\\
+  &\le \tau^{-1}\|JT_0J^*\|_*+\tau A+
+                \sqrt{2L}\,\|QT_0(I-Q)\|_{\HS}.
+ \end{aligned}
+\]
+Here the first term uses $Q=J^*Z$, the second uses trace duality, and the third uses Hilbert--Schmidt Cauchy--Schwarz. In particular, the projection is the same on the input and output sides. If the first alternative fails for sufficiently small $c$, \eqref{optest} bounds the first term by $\sqrt{\rho L}/32$. The second term equals that same quantity. It follows that $\|QT_0(I-Q)\|_{\HS}\ge 3\sqrt{\rho}/(16\sqrt 2)$. Replacing $T_0$ by $T$ loses at most $2^{-4}\sqrt{\rho}\,e^{-r/2}$, leaving more than $\sqrt\rho/16$.
+\end{proof}
+
+\section{Failure without the polar condition}\label{negative}
+
+\begin{theorem}\label{negative-thm}
+There are finite nonabelian groups of arbitrarily large order $N$ and real symmetric kernels $F(x,y)=f(x^{-1}y)$ on them with entries in $\{-1,0,1\}$ and exact rank $O(\log N)$ such that $\|F_x-F_y\|_2^2\ge c$ for every $x\ne y$, with an absolute $c>0$. The squared trace norm in probability normalization is also $O(\log N)$.
+\end{theorem}
+
+\begin{proof}
+We use the existence of asymptotically good binary dihedral codes of rate one half, due to Bazzi and Mitter \cite{BM}. For a precise sufficient version take the self-dual codes of Fan and Lin \cite[Theorem 1.1]{FL} over $\F_2$ at any fixed sufficiently small positive relative distance $\Delta$ with binary entropy below $1/4$. Thus for unbounded even $s$ there is a linear subspace $C\subseteq\F_2^s$ of dimension $s/2$ and minimum distance at least $\Delta s$, invariant under a regular dihedral permutation group $D$ of order $s$ on the coordinates. We use only these properties.
+
+Identify binary words with sign vectors under componentwise multiplication. Under uniform $v\in C$, the coordinate signs $v_i$ are centered and pairwise orthogonal for large $s$. No coordinate can be constant by transitivity and positive dimension. If two coordinate functions coincide, the classes of coincident coordinates all have the same size $b\ge2$. Dimension $s/2$ requires $b\le2$. With $b=2$ all assignments of signs to the $s/2$ classes are possible, contradicting minimum distance for large $s$. Distinct nonconstant coordinates are distinct characters of the code group, proving orthogonality.
+
+Take $\Omega=C\times\{1,\ldots,s\}$ with uniform measure and put
+\begin{equation}\label{counter}
+       F((v,i),(w,j))=\tfrac12(v_i w_i+v_j w_j).
+\end{equation}
+The semidirect product $H=C\rtimes D$ acts by $(c,\sigma)(v,i)=(c\cdot\sigma v,\sigma i)$. Its action is regular and preserves $F$. Identifying $\Omega$ with $H$ by a base point gives the required group kernel. The group has order $N=s2^{s/2}$. The first term of \eqref{counter} has rank at most $s$ and the second is its transpose. The stated trace norm bound follows from the rank bound and $\|F\|_2\le1$.
+
+Compare $(v,i)$ and $(v',i')$ at a uniform column $(w,j)$. If $i=i'$, then for $j\ne i$ the conditional squared distance is
+\[
+ \tfrac14\big((v_i-v'_i)^2+(v_j-v'_j)^2\big).
+\]
+At $j=i$ the squared distance is $(v_i-v'_i)^2$. Averaging gives at least the relative Hamming distance between $v$ and $v'$. If $i\ne i'$, condition on any $j\notin\{i,i'\}$. Orthogonality gives at least $(v_i^2+(v'_{i'})^2)/4=1/2$. Hence a fixed positive separation holds for every two different row indices, including different addresses of the same word.
+\end{proof}
+
+The order $\log N$ of the rank in this example is optimal without further assumptions. In any real rank-$d$ matrix with entries bounded by one, the rows lie in the unit ball of a $d$-dimensional Euclidean space in probability normalization. Disjoint balls of radius $\sqrt{\rho}/2$ around separated rows give $N\le(1+2/\sqrt\rho)^d$.
+
+\subsection*{Where the rotation fails}
+There is a direct way to see the sign obstruction. In the row Hilbert space put
+\[
+    u_j(v,i)=v_j,\qquad v_j'(v,i)=\sqrt{s}\,\ind_{i=j}v_j .
+\]
+Both families are orthonormal, with cross inner products $\delta_{jk}/\sqrt{s}$. Using $v\otimes w:h\mapsto v\ip{w}{h}$, the operator of \eqref{counter} is
+\[
+         \frac{1}{2\sqrt{s}}\sum_j
+             (v_j'\otimes u_j+u_j\otimes v_j') .
+\]
+The sums $u_j+v_j'$ are positive eigenvectors and the differences $u_j-v_j'$ negative eigenvectors. Its polar factor must exchange $u_j$ and $v_j'$. The span of the $u_j$ is invariant, so its orthogonal projection is equivariant and self-adjoint. It does not commute with that exchange. This exhibits the failure of \eqref{polar} inside the nonzero spectral space itself.
+
+For that projection $Q$ and the associated operator $T$, direct evaluation gives
+\[
+       \|QT(I-Q)\|_{\HS}^2=\frac14(1-1/s).
+\]
+Indeed the second factors in the surviving tensor sum are $v_j'-u_j/\sqrt s$. Conversely $\|T\|_{\rm op}=(1+1/\sqrt s)/(2\sqrt s)\le1/\sqrt s$, so every projection giving a block of Hilbert--Schmidt norm bounded below by a fixed positive constant has rank $\gg s$. For $S=T$ we have $\|S\|_*=\sqrt s$ by the same eigenvectors. Thus the order $A^2$ of the rank allowance in Theorem~\ref{inv} is necessary at constant separation.
+
+\section{A question at the endpoint}
+
+For fixed separation, \eqref{generalbound} with $r=L$ gives trace norm at least a constant times $L/\log L$. Is the bound $c_\rho L$ valid for every bounded abelian convolution kernel with $P$ separated rows, even just at error zero? The example of Section~\ref{negative} prevents passing to arbitrary transitive actions to answer this. In the proof here the remaining factor is the price of isolating the linear coefficient of a bounded analytic series with controlled coefficients. One possible extra restriction comes from the fact that the powers in the series arise from a single selection rule.
+
+\subsection*{An obstruction to improving the scalar estimate}
+
+Here is one test of the remaining logarithmic gap. The analytic bounds used in the derivative step have the right scale for scalar polynomials. Fix $\rho=1$, $L$ large and $1\le r\le L$. Set
+\[
+ s=\frac{\log(2L)}{\log(2L/r)},\qquad
+ B_0=\frac{\sqrt{Lr}}s,\qquad b=4\sqrt{r/L}.
+\]
+Let $n$ be the largest odd integer at most $s/16$, or one if that set is empty. Then $n\asymp s$ and $n\le r$, since $s\le1+\log_2 r$. With the Chebyshev polynomial $T_n(\cos x)=\cos(nx)$ put $p(t)=T_n(t/b)$. We have
+\[
+ |p'(0)|=n/b\asymp L/B_0,\qquad
+ \sum_j |[t^j]p(t)|\ll B_0 .
+\]
+For $n=1$ this is immediate. Otherwise the coefficient sum is at most $(1+2/b)^n$ by the three-term recurrence, hence at most $(2L)^{1/16}$ since $1+2/b\le 2L/r$. This is $O(B_0)$.
+
+For $|t|\le1$ the counterpart of \eqref{bound} is
+\[
+ |p(t)|\le 1+\tfrac1{16}\exp\left(-r/2+\frac{Lt^2}{1+t^2}\right).
+\]
+Indeed $|p(t)|\le1$ on $|t|\le b$. For $x=|t|/b>1$, use $|T_n(x)|\le(2x)^n$, $n\le r$, and $Lt^2/(1+t^2)\ge8rx^2$. Thus the size and coefficient bounds alone permit the derivative at the scale of Theorem~\ref{general}. This polynomial is not asserted to arise from an actual selection rule. Improving the argument requires more information about the correlations that can occur.
+
+\begin{thebibliography}{9}
+\bibitem{BM} L.~M.~J. Bazzi and S.~K. Mitter,
+\href{https://mitter.lids.mit.edu/publications/108_some_randomized_IEEE.pdf}{Some randomized code constructions from group actions}, IEEE Trans. Inform. Theory 52 (2006).
+\bibitem{CDP} W.-K. Chen, N. Dafnis and G. Paouris,
+\href{https://arxiv.org/pdf/1306.2410}{Improved H\"older and reverse H\"older inequalities for correlated Gaussian random vectors}, Theorem~1(i).
+\bibitem{FL} Y. Fan and L. Lin, \href{https://arxiv.org/pdf/2001.09402v3}{Dihedral group codes over finite fields}, Theorem~1.1.
+\bibitem{Pisier} G. Pisier, \href{https://arxiv.org/pdf/1602.02430}{On uniformly bounded orthonormal Sidon systems}, Theorem~1.10 and Remark~1.16.
+\bibitem{survey} G. Pisier, \href{https://arxiv.org/pdf/1607.01053}{Subgaussian sequences in probability and Fourier analysis}, Theorem~4.1.
+\bibitem{Sanders} T. Sanders, \href{https://arxiv.org/pdf/math/0605522v2}{The Littlewood--Gowers problem}, Sections~2--5.
+\bibitem{previous} \emph{Separated translates and the cost of Fourier approximation},
+\href{https://github.com/muaddiberrant/math/blob/2d9f1326004da1019fcfaa23ccaf1feae8445d6e/preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/paper.pdf}{Number theory archive, M0032}, December 29, 2026.
+\end{thebibliography}
+\end{document}

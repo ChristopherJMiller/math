@@ -17,7 +17,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Conditional constructions](#conditional-constructions) (1)
 - [Computational reports](#computational-reports) (2)
 - [Collatz dynamics](#collatz-dynamics) (4)
-- [Harmonic analysis](#harmonic-analysis) (1)
+- [Harmonic analysis](#harmonic-analysis) (2)
 
 ## Logarithmic connections
 
@@ -493,3 +493,18 @@ The spectral estimate gives necessary conditions for cycles. It does not establi
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [separated_translates.py](checks/separated_translates.py)
+
+### M0033
+
+**[Gaussian selection and approximation of homogeneous kernels](preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+Let $L=\log P$ for $P$ translates of a function of modulus at most one on a compact abelian group, separated by a fixed positive distance in $L^2$. For each fixed $0<\delta<1$ and $1\le k\le L^{2-\delta}$, approximation by a function of Fourier algebra norm at most $\sqrt{k}$ incurs mean square error at least $\exp[-C(1+k/L)]$, with $C$ depending on the separation and $\delta$. The proof bounds the trace norm and rank required to approximate an invariant kernel under a condition on its polar factor. Low cost forces a large block between invariant subspaces. Symmetric examples on nonabelian groups attain exact rank $O(\log N)$ with all $N$ rows separated.
+
+A logarithmic gap remains at zero error. The integer-cycle application uses the rotation estimate in M0032. The finite checks concern a 128-row matrix and selected polynomial identities.
+
+[M0033 record and build](preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/README.md) · [LaTeX](preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/build/main.tex) · Related [M0032](#m0032)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [gaussian_kernels.py](checks/gaussian_kernels.py)

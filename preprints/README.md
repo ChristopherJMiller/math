@@ -98,6 +98,8 @@
 
 [M0032](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) · [Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/paper.pdf)
 
+[M0033](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/README.md) · [Gaussian selection and approximation of homogeneous kernels](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

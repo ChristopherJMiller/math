@@ -2,6 +2,8 @@
 
 ## 29 December 2026
 
+- Added [M0031](CONTENTS.md#m0031) on the conditional entropy of an erased block of binary digits or halving counts in a bounded Collatz trajectory.
+
 - Added [M0030](CONTENTS.md#m0030), a uniform count for confined Collatz trajectories. The [reproducible calculation](checks/README.md#confined-collatz-trajectories) verifies the finite moment bound used in the proof.
 
 - Added [M0028](CONTENTS.md#m0028) on edit distance between Collatz trajectories and [M0029](CONTENTS.md#m0029) on leading digits and local hitting times. Included two [Lean rank inequalities](lean/STATEMENTS.md#orbitcuts) and a [finite reproduction](checks/README.md#collatz-windows). Both manuscripts credit ChatGPT. The Collatz conjecture remains open.

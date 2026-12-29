@@ -92,6 +92,8 @@
 
 [M0030](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md) · [A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf)
 
+[M0031](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) · [Erasing a block of a bounded Collatz trajectory](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

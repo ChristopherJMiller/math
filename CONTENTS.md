@@ -16,7 +16,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Prime factors and divisibility](#prime-factors-and-divisibility) (4)
 - [Conditional constructions](#conditional-constructions) (1)
 - [Computational reports](#computational-reports) (2)
-- [Collatz dynamics](#collatz-dynamics) (3)
+- [Collatz dynamics](#collatz-dynamics) (4)
 
 ## Logarithmic connections
 
@@ -459,3 +459,17 @@ The constants are ineffective. The exact calculation covers seventeen intervals 
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [confined_collatz.py](checks/confined_collatz.py), [confined_collatz.csv](checks/confined_collatz.csv)
+
+### M0031
+
+**[Erasing a block of a bounded Collatz trajectory](preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+For every fixed strip width, consider positive odd starts in an interval of $Y$ consecutive integers whose halving counts satisfy the strip constraint through $\lceil\log_2 Y\rceil$ odd returns. Under any distribution on these starts, split the binary digits of the source offset into consecutive blocks of maximum length $o(\log Y)$. The sum of the conditional entropies of the individual blocks given their respective complements is $o(\log Y)$. The same erasure estimate holds for a specified initial segment of the halving sequence. The proof combines the Subspace Theorem with an entropy inequality for maps into cyclic groups of order a power of two. It yields a power saving relative to large Cartesian products of sufficiently many blocks.
+
+The onset is ineffective. The unrestricted sub-square-root count at arbitrary fixed width remains open. ChatGPT generated the arguments and manuscript. Checks were internal.
+
+[M0031 record and build](preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) · [LaTeX](preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/build/main.tex) · Related [M0030](#m0030) · [M0029](#m0029)
+
+- No associated Lean proof.

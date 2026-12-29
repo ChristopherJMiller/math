@@ -1,0 +1,268 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Erasing a block of a bounded Collatz trajectory}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\tc}{\operatorname{TC}}
+\newcommand{\dc}{\operatorname{DC}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\smark}[1]{\par\smallskip\noindent\textbf{#1}}
+\title[Erasing a block of a Collatz trajectory]{Erasing a block of a bounded Collatz trajectory}
+\date{December 29, 2026}
+\keywords{Collatz map, Shannon entropy, total correlation, erasure, Subspace Theorem}
+\thanks{ChatGPT generated the mathematical arguments and manuscript. Checks were internal. There has been no independent human peer review. No priority claim is made.}
+
+\begin{document}
+\begin{abstract}
+In an interval of $Y$ consecutive integers, consider the positive odd starts whose cumulative halving counts stay in a strip of fixed width about a line of slope $\log_2 3$ through $\lceil\log_2 Y\rceil$ odd returns. For any distribution on these starts, partition the binary digits of the source offset into consecutive blocks of maximum length $o(\log Y)$. The sum, over blocks, of the conditional entropy of each block given all the others is $o(\log Y)$. The same conclusion holds for a specified initial segment of the halving sequence. The proof combines a two-dimensional application of the Subspace Theorem with an entropy inequality for partially defined additive maps into cyclic groups of order a power of two. We obtain a power saving relative to large Cartesian products of sufficiently many blocks. The unrestricted sub-square-root counting problem at arbitrary fixed width remains open.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The statement}
+If all but one of the blocks of a record are known, how uncertain is the missing block? We study this question under a bound on the discrepancy of the halving counts. In the title, boundedness refers to this discrepancy over a finite time horizon.
+
+All logarithms are binary. Put $\alpha=\log 3$, fix $R>1$, set $W=\log R$, and let $m=\log Y$ for an integer $Y\ge2$. In any interval $[a,a+Y)$, $a\in\Z$, take positive odd integers $x$. Write
+\[
+ x_0=x,\qquad g_i=v_2(3x_i+1),\qquad
+ x_{i+1}=(3x_i+1)/2^{g_i},\qquad p_i=\sum_{r<i}g_r .
+\]
+Call $x$ admissible if some single real $\phi$ satisfies
+\[
+          0\le\phi+i\alpha-p_i\le W\qquad (0\le i\le\ceil m).
+\]
+Phases may differ between sources. Let $X$ have \emph{any} law on admissible starts. Use either record $Z$ below, taking $Y$ sufficiently large for $T\le\ceil m$.
+\begin{align*}
+ &\text{The $\ceil m$ bits of $X-a$, low bit first, padded with zeros, or}\\
+ &\text{the gaps } (g_0,\ldots,g_{T-1}),\qquad T=\ceil{(m+W+4)/\alpha}.
+\end{align*}
+For a set of positions $I$, let $Z_I$ be the restriction and $I^c$ its complement in this record. Write $H$ for Shannon entropy in bits.
+
+\begin{thm}[Erasure]\label{main}
+Let $\mathcal P$ partition the record into consecutive blocks. If $\max_{I\in\mathcal P}|I|=o(m)$, then
+\[
+                \sum_{I\in\mathcal P} H(Z_I\mid Z_{I^c})=o_R(m).
+                \tag{1}
+\]
+Precisely, for every $\eps>0$ there exist $\delta>0$ and $Y_0$ depending only on $R,\eps$ such that for $Y\ge Y_0$ the sum is at most $\eps m$ whenever every block has length at most $\delta m$. The onset is ineffective.
+\end{thm}
+
+For $n$ nearly equal blocks with $n\to\infty$, the mean uncertainty of a uniformly chosen erased block is $o(m/n)$ bits. The different summands condition on different complements. The theorem does not assert simultaneous recovery after erasing many blocks.
+
+\section{A finite entropy inequality}
+
+Let $G=\Z/2^l\Z$ for integers $l\ge K\ge1$. Call $S\subset G$ \emph{porous to depth $K$} if after each low-bit prefix of length $e\le l-K$ at most $2^K-1$ of the next $2^K$ continuations occur. Throughout Sections~2 and~3 assume $S$ has this property. Translation preserves it. Write $B=2^K$. For finite random variables $V=(V_1,\ldots,V_k)$ use the total correlation and dual total correlation
+\[
+ \tc(V)=\sum_i H(V_i)-H(V),\qquad
+ \dc(V)=H(V)-\sum_i H(V_i\mid V_{-i}).
+\]
+The notation $-i$ leaves out coordinate $i$. Both quantities are nonnegative by the chain rule. We will use $\tc\le(k-1)\dc$. Indeed, for each $i$, expanding $H(V)$ starting with $V_i$ gives $H(V_i)+\sum_{j\ne i}H(V_j\mid V_{-j})\le H(V)$. Sum over $i$.
+
+\begin{lem}[Sums avoiding continuations]\label{por}
+Suppose $S$ is porous to depth $K$, $V_i\in G^n$ with any joint law, and $\sum_i V_i\in S^n$ surely. Then
+\[
+ H(V)\le n(Bl+kK)+C_{K,k}\tc(V).                              \tag{2}
+\]
+\end{lem}
+
+\begin{proof}
+For a single group coordinate consider $k$ random $K$-bit words with a joint law $P$ such that their sum modulo $B$ omits one value. If $P$ is a product, at most $B-2$ of the inputs have a nondeterministic low bit. Indeed each such input offers two choices differing by an odd element. Adding a two-element set with odd difference to a nonempty proper subset of $\Z/B\Z$ increases its size by at least one. Invariance under that difference would force the entire group. Thus $B-1$ such inputs would cover the group.
+
+Consequently there is a finite constant $C$ such that for any such joint law
+\[
+              \sum_{i=1}^k H(\text{low bit of input }i)\le B+C\tc(P).
+                                                                   \tag{3}
+\]
+For detail, the compact set of laws missing a sum and having left side at least $B$ contains no product law. On it $\tc$ is continuous and positive by the equality case of entropy subadditivity. Take $C=k/\min\tc$ if the set is nonempty and $C=0$ otherwise.
+
+Read the $n$ coordinates in order, each in low-bit order. At position $e$ within a coordinate, condition on all earlier bits of all inputs. The borrow or carry into this position is fixed. At a full $K$-bit window the conditional law misses a sum modulo $B$ by porosity, so (3) applies. The entropy of the joint next bits is bounded by the sum in (3). The final $K-1$ positions in each coordinate cost at most $k$ bits each.
+
+The sum of the expected total correlations of all full windows is at most $K\tc(V)$. To see this, group their starts by $e\bmod K$. For each group complete the disjoint windows to a partition by inserting leftover bits. Sum the conditional correlations in order. The joint entropy terms telescope, while conditioning each input on the entire past can only decrease its own entropy relative to conditioning on its own past. Omitted terms are nonnegative. This proves (2) with $C_{K,k}=KC$.
+\end{proof}
+
+\clearpage
+\section{From complete rectangles to arbitrary laws}
+
+Let $S\subset G$ be porous to depth $K$ and let $E$ be a subset of a product of $k\ge2$ finite alphabets. Suppose $F:E\to S$ is injective when all but one input coordinate are fixed. Suppose also that on each complete two-coordinate rectangle in $E$, opposite corners have equal sums of $F$ in $G$. In other words, for any such four vertices, $F(u_{00})+F(u_{11})=F(u_{01})+F(u_{10})$. We impose no condition on rectangles with a missing vertex.
+
+\begin{thm}[A restriction on independent choices]\label{box}
+For every law of $U$ on $E$,
+\[
+             H(U)\le Bl+kK+D_{K,k}\dc(U)                       \tag{4}
+\]
+with $D_{K,k}$ finite, independent of $l$, the alphabets and the law. This applies conditionally on additional data when the hypotheses hold separately at each value of those data.
+\end{thm}
+
+\begin{proof}
+First work with the product of $n$ copies of the map, denoted by $F^n$. Group the input coordinates by axis, so an axis is now an $n$-tuple. Let $E'$ be any subset of its domain inside a box $\prod_i A_i$ of size $P=\prod_i|A_i|$, with density $p>0$ there. If each axis is sampled twice independently and uniformly, all $2^k$ mixed vertices lie in $E'$ with probability at least $p^{2^k}$. This follows by duplicating one axis at a time. Conditional on the other axes the probability after each duplication is a square, so Jensen gives the lower bound.
+
+Fix the first vertex $v$ so at least $Pp^{2^k}$ choices of a second vertex $w$ complete a box with $v$. Choose $w$ uniformly from these choices. On the complete box, replacing one coordinate changes the output by the same amount regardless of which other coordinates have already been replaced, by the rectangle identity. Therefore
+\[
+ F^n(w)= F^n(v)+\sum_{i=1}^k V_i,\qquad
+ V_i=F^n(v_1,\ldots,v_{i-1},w_i,v_{i+1},\ldots,v_k)-F^n(v).
+\]
+Each $V_i$ is an injective function of the occurring $w_i$. Thus
+\[
+ H(V)\ge\log P-2^k\log(1/p),\qquad
+ \tc(V)\le\log P-H(V)\le2^k\log(1/p).
+\]
+Apply (2) to $V$, adding the constant $F^n(v)$ to one input. It gives
+\[
+        \log P\le n(Bl+kK)+2^k(1+C_{K,k})\log(1/p).           \tag{5}
+\]
+
+Now take the joint typical set of $n$ independent copies of $U$, intersected with all marginal typical sets. Its log size is $nH(U)+o(n)$ and the product of the marginal typical sets has log size $n\sum_i H(U_i)+o(n)$. These statements follow by applying the law of large numbers to the negative log probabilities, with tolerances tending to zero sufficiently slowly. In (5), $\log(1/p)=n\tc(U)+o(n)$. Divide by $n$, pass to the limit and use $\tc\le(k-1)\dc$. We can take $D_{K,k}=2^k(1+C_{K,k})(k-1)$. Conditioning follows by averaging.
+\end{proof}
+
+The auxiliary $n$ tends to infinity for each fixed finite model. No growing-dimensional Diophantine theorem is used.
+\section{The arithmetic input at a later cut}
+
+Write $y=x_T$, $P=p_T$, $K=\ceil{\alpha+W}+1$. At selected boundaries, fix the values of $p$ including $P$. Also fix $x,y$ modulo $\ceil{m^2}$. With any fixed number of boundaries this gives only $m^{O(1)}$ classes since $|p_i-i\alpha|\le W$. The identity
+\[
+      2^P y=3^T x+A(x),\qquad A(x)=\sum_{i<T}3^{T-1-i}2^{p_i}
+                                                              \tag{6}
+\]
+gives $2^P3^{-T}y=x+O_R(m)$ and $P\ge m+4$. In particular the gap record determines the start, since equality of the record implies $2^P\mid x-x'$.
+
+Our output is $F(x)=y\bmod 2^l$ with $l\le m/2+O(1)$ and $l$ a positive fixed fraction of $m$, up to rounding. Its support is porous to depth $K$. Indeed the shortcut steps halve an even input and send an odd input $z$ to $(3z+1)/2$. Two inputs whose difference has valuation $j$ have identical parities for the first $j$ steps and different parities at the next input. Hence low-bit prefixes and parity prefixes correspond bijectively and compatibly. Every gap is at most $\alpha+W$. An all-even continuation of length $K$ is impossible. There are enough remaining steps since $p_{\ceil m}-P\ge(\alpha-1)m-O_R(1)>l$ eventually.
+
+\smark{The rectangle identity.} On a rectangle use $[g]=g_{00}+g_{11}-g_{01}-g_{10}$. For a rectangle of source digit choices, $[x]=0$. By (6), $[y]=O_R(m)$, whence $[y]=0$ by the residue class. For a rectangle of gap blocks with their boundary clocks fixed, each block contributes independently to $A(x)$ in (6). So $[A(x)]=0$, giving $2^P\mid[x]$ and $[x]=0$ since $|[x]|\le2Y$. Again $[y]=0$. Each of these assertions uses only rectangles whose four vertices actually occur.
+
+\begin{lem}[One varying block]\label{axis}
+Suppose two members of a class differ only inside one block. In the digit record let $s$ be its bit length. In the gap record let $s$ be $\alpha$ times its length in odd steps, with clocks fixed at its two ends. If $l\ge s+\gamma m$ for fixed $\gamma>0$, then equality of $F$ implies equality of the starts for sufficiently large $m$, uniformly in the interval and block.
+\end{lem}
+\begin{proof}
+Suppose $d=x-x'\ne0$ and put $z=2^P3^{-T}(y-y')$. Then $z-d=O_R(m)$, $|z|_2\le 2^{-P-l}$ and $z\ne0$. Otherwise $d=O_R(m)$ would vanish by the source residue class.
+
+For a bit block $[a_0,b_0)$, $2^{a_0}\mid d$, $|d|\le 2^{b_0}$ and $|z|_3\le3^T$. For a gap block $[a_0,b_0)$ one has $2^{p_{a_0}}\mid d$ by the common prefix and $|d|\le Y$. The common suffix has identical powers in (6) because $p_{b_0}$ is fixed. Thus $z=d+(A(x)-A(x'))3^{-T}$ has denominator dividing $3^{b_0}$.
+For the two coordinates $(d,z)$ use the coordinate forms at two and three and the forms $d,z-d$ over the reals. In both cases the product is at most
+\[
+ |d|\,|z-d|\,|d|_2|z|_2|d|_3|z|_3
+ \ \le\ 2^{s-l+O_R(\log m)}.
+\]
+For digits this uses $\alpha T-P\le W$. For gaps it uses $m-P\le0$ and $\alpha b_0-p_{a_0}\le s+W$. Clear denominators by $3^T$. This preserves the product and gives integral height at most $2^{O_R(m)}$. By Schlickewei's integral Subspace Theorem \cite[Thm.~2.3]{bilu}, an unbounded sequence of failures has a subsequence with $z=c d$ for one fixed nonzero rational $c$.
+
+If $c\ne1$, then $|d|=O_{R,c}(m)$, impossible by the fixed source residue for large $m$. If $c=1$, then $2^{P+l}\mid d$ and $|d|\le Y$, also impossible. The forms and dimension are fixed. No uniformity as $\gamma\downarrow0$ is asserted.
+\end{proof}
+
+The use of both primes is visible in the gap case. The prefix makes the integer difference divisible at two. The suffix lowers the denominator bound at three. Both gains concern the same pair of sources, independently of the interval origin.
+
+\section{Entropy at successive scales}
+
+For a record of length $D$ and a given fine partition $\mathcal P$, set
+$\Psi(\mathcal P)=\sum_{I\in\mathcal P}H(Z_I\mid Z_{I^c})$.
+Refining a partition can only decrease $\Psi$, by the chain rule. Choose any fixed $k\ge 5$ and depth $d_*\ge1$. Form a tree of consecutive blocks of depth $d_*$ in which each node has $k$ children. Use boundaries of the fine partition closest to $jD/k^r$ at level $r$, breaking ties consistently. The levels are nested. If the largest fine block is at most $D/(8k^{d_*})$, each level-$r$ block differs in length from $D/k^r$ by at most $D/(4k^{d_*})$. This condition holds for sufficiently small fixed mesh relative to $m$.
+
+Condition on the class $\mathcal C$ from Section 4, using the boundaries of this \emph{fixed} tree. In the bit case the only needed clock is $P$. Write
+\[
+ h(I)=H(Z_I\mid Z_{I^c},\mathcal C),\quad
+ S_r=\sum_{I\text{ at level }r}h(I).
+\]
+Then $S_0\le m$. In a level-$r$ parent $I$, fix the class and all outside entries and take the $k$ children as axes. Choose
+\[
+                         l_r=\ceil{2m/k^{r+1}}.
+\]
+Each child's length in the units of Lemma \ref{axis} is at most $(5/4)(m+O_R(1))/k^{r+1}$. Thus the lemma applies with fixed positive slack at every level, for all sufficiently large $m$.
+The restriction of $F$ to this conditional family satisfies Theorem \ref{box}. Averaging that theorem and using the definition of dual total correlation gives
+\[
+  h(I)\le B l_r+kK+D_{K,k}\left(h(I)-\sum_{J\ {\rm child\ of}\ I} h(J)\right).
+\]
+This identity of the entropy loss is the reason to condition on the whole complement of each child. Put $D_*=D_{K,k}\ge1$. Summing over parents yields
+\[
+ S_{r+1}\le (1-1/D_*)S_r+
+       \frac1{D_*}\left(\frac{2Bm}{k}+O_{k,K,d_*}(1)\right).
+\]
+Iterating and then dropping the class conditioning at the leaves gives
+\[
+ \frac{\Psi(\mathcal P)}m\ \le\ \frac{2B}{k}+
+       (1-1/D_*)^{d_*}+o_{R,k,d_*}(1).                         \tag{7}
+\]
+Indeed the fine partition refines the leaves, and removing $\mathcal C$ at the leaves costs at most $k^{d_*}H(\mathcal C)=O_{R,k,d_*}(\log m)$ bits. Choose first $k$ large, then $d_*$ large, then the mesh sufficiently small, and finally $Y$ large. This proves Theorem \ref{main}. In particular the number of clock boundaries used for the arithmetic argument stays fixed as $m$ grows.
+
+\section{A power saving for products, and a remaining obstruction}
+
+\smark{A single split already excludes dense products.}
+Fix $0<\sigma\le1$. Split the source bit record into $k$ consecutive almost equal blocks. In each block allow any prescribed set of strings. Let the resulting product have size $P_0\ge Y^\sigma$, including any strings beyond the end of the interval. For sufficiently large fixed $k=k(R,\sigma)$ the number of admissible starts in it is at most
+\[
+                            P_0 Y^{-\delta(R,\sigma)}
+\]
+for some positive $\delta(R,\sigma)$. To see this, choose $2B/k<\sigma/2$. Within a class use (5) with $n=1$, $l=\ceil{2m/k}$ and $p$ the density of that class of admissible starts in the given product. Then
+\[
+  2^k(1+C_{K,k})\log(1/p)\ \ge\ (\sigma-2B/k)m-O_{R,k}(1).
+\]
+The polynomial class cost is absorbed by decreasing the saving. The same proof works for block lengths within $O_k(1)$ of equal lengths and for products of gap blocks. In that case partition the occurring records by boundary clocks and apply (5) inside the original product to each resulting class.
+
+In particular take $Y=16^{4N}$ and allow digits $0,1,2,3$ independently in each base-16 position except $O(\log N)$ fixed positions. Use $k$ nearly equal blocks ending on digit boundaries. The product size is $Y^{1/2-o(1)}$. Every fixed-width admissible subfamily loses a positive power relative to this product. No claim about arbitrary sets of the same size follows from that special case.
+
+\smark{The ten-step obstruction.} Take $W=14$ and $Y=\floor{3^{10r}/2^{18}}$, so $T=10r$ for large $r$. At $10j$ prescribe $p_{10j}=\floor{10j\alpha}$. The totals are $15$ or $16$ and hence admit at least $\binom{14}{9}=2002$ compositions into ten positive integers. All the resulting lists satisfy the strip through $10r$ with $\phi=7$. Indeed, $s$ steps into a block, $0\le s\le9$, the additional sum lies in $[s,s+6]$. The discrepancy then lies in $[1+(\alpha-1)s,8+(\alpha-1)s)\subset [0,14]$, and the last endpoint also satisfies the bound. Choose any $243=3^5$ of them separately in each block. The product has size $3^{5r}\asymp\sqrt Y$. Group whole blocks into $k$ nearly equal consecutive parts. By the preceding bound, at most $O_R(Y^{1/2-\delta})$ of the chosen lists can come from starts in one interval that continue to satisfy the strip through $\ceil m$. The continuation is essential. With all $2002$ choices per block the same proportional saving need not lower the exponent below one half.
+\section{Recovery from differences under a dependence bound}
+
+Let $L$ be any finite-valued observation correlated with an admissible start $X$. The observation may have arbitrarily many possible values as $Y$ grows. For a partition $\mathcal P$ of either record define
+\[
+ \mathcal D_{\mathcal P}(L)=
+      \sum_{I\in\mathcal P}H(Z_I\mid L)-H(Z\mid L).
+\]
+This is the mean relative entropy, in bits, of the conditional law from the product of its conditional block marginals. The record $Z$ determines $X$. The next assertion applies to any choice of the sampling weights.
+
+\begin{thm}[A conditional recovery criterion]\label{predict}
+For fixed $k\ge5$ and the partition $\mathcal P_k$ into $k$ almost equal consecutive blocks, uniformly in $L$,
+\[
+ H(X\mid L)\ \le\ \frac{2B}{k}m+
+         2^k(1+C_{K,k})\mathcal D_{\mathcal P_k}(L)+O_{R,k}(\log m).
+                                                               \tag{8}
+\]
+In particular, if $\mathcal D_{\mathcal P}(L)=o(m)$ for partitions with largest block $o(m)$, then $H(X\mid L)=o(m)$.
+\end{thm}
+
+\begin{proof}
+Use the total correlation version of (4) before converting to dual total correlation. Apply it conditionally on $L$ and the class $\mathcal C$ at the root with $l=\ceil{2m/k}$. For fixed $k$, removing $\mathcal C$ on the left costs at most $H(\mathcal C)=O_{R,k}(\log m)$. The conditional total correlation on the right can exceed $\mathcal D_{\mathcal P_k}(L)$ by at most $H(\mathcal C)$, since conditioning lowers each marginal entropy. This proves (8). For an arbitrary fine partition use the closest boundaries as in Section 5. Merging blocks cannot increase total correlation. Pass first to the limit at fixed $k$, then let $k$ grow.
+\end{proof}
+
+\smark{Application to the pair law.}
+Take a finite nonempty set $A$ of admissible starts. For two fixed observation times $s,t$ in the trajectory and a fixed integer $b\ge1$ let $U(x)=(x_s\bmod 2^b,x_t\bmod 2^b)$. Draw $X$ uniformly on $A$ and resample $X'$ uniformly among members of $A$ with $U(X')=U(X)$. Write $U=U(X)$. Condition this law on $D=X-X'\ne0$, whenever possible. The weight at a particular ordered pair before conditioning is $1/(|A|n_w)$ if the shared value $w$ occurs $n_w$ times in $A$. Use this precise law throughout (8) with $L=D$. Since $U$ is a function of $X$,
+\[
+ H(U\mid D)\ge\lambda m,\qquad k>4B/\lambda
+ \quad\Longrightarrow\quad
+ \mathcal D_{\mathcal P_k}(D)\ge
+       \frac{\lambda m}{3\cdot 2^k(1+C_{K,k})}
+\]
+for large $Y$. Thus appreciable hidden prefix information requires a linear amount of conditional dependence between blocks, in \emph{both} records. An upper bound below this threshold for either record would suffice for the prefix estimate. The inequality does not supply that upper bound.
+
+\smark{Shared information.}
+More generally any latent variable $L$ making fine blocks conditionally independent, or making their total correlation sublinear, must carry $I(X;L)=H(X)-o(m)$ bits. In particular an exact mixture of product distributions on these blocks representing the uniform law on $A$ must have at least $|A|2^{-o(m)}$ components. This use of (8) permits hidden information shared globally by many blocks.
+
+\section{Testing the implication to counting}
+\smark{Why erasure alone does not count all starts.}
+In the binary cube of dimension $D$, greedily select strings and remove the Hamming ball of radius $\floor{D/20}$ around each selection. The number selected is at least
+\[
+          2^D\bigg/\sum_{j\le D/20}\binom Dj
+             \ \ge\ 2^{(1-H_2(1/20))D}>2^{0.7D},
+\]
+where $H_2$ is binary entropy. The complement of any block of at most $D/20$ bits determines the selected string. Indeed two different selections differ in more than $D/20$ positions. Thus all the corresponding conditional entropies vanish for every law supported on the selections. This tests the logical strength of (1) alone. These strings are not claimed to be Collatz records.
+
+\smark{What remains in the difference problem.}
+For the pair law in Section~7, one would like to recover the common prefixes from the signed integer difference with small conditional entropy, for some choice of well-separated times and $b$ of order $m$. Theorem \ref{main} supplies the entire complement of a short block to the decoder. The difference need not supply that information. The gap is substantial even though one can apply the theorem conditionally to a chosen distribution on starts.
+
+The missing implication would have to use further arithmetic of the same translating pairs. One precise sufficient step would be to obtain a large subset in a product of $k$ consecutive bit blocks at density $Y^{-o(1)}$ whenever such a prediction fails at the critical scale. The product calculation excludes this outcome for fixed large $k$ and positive product exponent. No such extraction is proved. In particular a large number of pairs of equal difference does not itself give all corners of a rectangle.
+
+\section{Context and status}
+The three-place comparison specializes a method in Plasma AI's sparse-values argument \cite{plasma} and the proof of the counting theorem at ratio $11/2$ in \cite{confined}. Here we use conditional injectivity in one varying block, followed by an entropy inequality that measures dependence between input blocks. The proof gives no effective onset for the power savings. They do not require an irrationality-exponent premise on $\log_2 3$.
+
+The box count uses repeated Cauchy--Schwarz, and the passage to laws uses ordinary typical sets. Inverse entropy results for convolutions \cite{hochman,shmerkin} provide background. Here the relevant group is cyclic of order a power of two, the bits are read from the low end, and the input variables may be dependent. The argument above uses elementary entropy inequalities and the law of large numbers. The paper makes no claim of cycle finiteness or universal convergence.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{bilu} Y. Bilu, \href{https://arxiv.org/pdf/0907.2098v1\#page=4}{The many faces of the Subspace Theorem}, Theorem 2.3.
+\bibitem{plasma} Plasma AI, \href{https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/paper/parts/p05_non_reaching_orbits/sparse_values.tex}{Sparse values}, revision 71b53079.
+\bibitem{confined} \emph{A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories}, December 29, 2026. \href{https://github.com/muaddiberrant/math/blob/a35dc9b930d76d6852fa443d115fdf6519d1849f/preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf}{Number theory archive, M0030}.
+\bibitem{hochman} M. Hochman, \href{https://annals.math.princeton.edu/2014/180-2/p07}{On self-similar sets with overlaps and inverse theorems for entropy}, 2014.
+\bibitem{shmerkin} P. Shmerkin, \href{https://arxiv.org/abs/2308.09846}{Inverse theorems for discretized sums and $L^q$ norms of convolutions in $\R^d$}.
+\end{thebibliography}
+\end{document}

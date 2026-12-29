@@ -17,7 +17,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Conditional constructions](#conditional-constructions) (1)
 - [Computational reports](#computational-reports) (2)
 - [Collatz dynamics](#collatz-dynamics) (4)
-- [Harmonic analysis](#harmonic-analysis) (2)
+- [Harmonic analysis](#harmonic-analysis) (3)
 
 ## Logarithmic connections
 
@@ -478,7 +478,7 @@ Lean 4.36.0 verifies Theorem 1 for both records by a direct additive argument. T
 
 ## Harmonic analysis
 
-Separation between translates imposes a cost on Fourier approximation.
+Separation between translates imposes a cost on Fourier approximation. Minimizing Gaussian widths can force large cancelling entries in a decomposition.
 
 ### M0032
 
@@ -509,3 +509,18 @@ A logarithmic gap remains at zero error. The integer-cycle application uses the 
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [gaussian_kernels.py](checks/gaussian_kernels.py)
+
+### M0034
+
+**[Sharp moment growth in optimal Gaussian row and column splittings](preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+Write $F=B+C$ and minimize the Gaussian width of the rows of $B$ plus that of the columns of $C$. For symmetric $N$ by $N$ inputs bounded by one with uniform weights, the worst required entry bound at additive tolerance $0\le a\le1$ has order $\min\{\log N,\log\log N+\log(1/a)\}$ for large $N$. At $a=0$ the second term is infinite. One optimal split satisfies simultaneous $L^p$ bounds of order $p$ as $p\to\infty$. A quadratic minimization forced inside the Gaussian problem gives the matching lower order. Alternating tests give a second obstruction at fixed error and a sharp exponential integrability threshold on compact metrizable groups.
+
+The proof uses Burkholder’s martingale transform inequality and Gaussian comparison. The uniform interpolation law concerns additive error. The finite checks test selected algebraic identities with model rates. The proof has had internal review only.
+
+[M0034 record and build](preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/README.md) · [LaTeX](preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/build/main.tex) · Related [M0033](#m0033)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [optimal_splits.py](checks/optimal_splits.py)

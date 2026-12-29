@@ -1,0 +1,646 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{105D60}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Sharp moment growth in optimal Gaussian row and column splittings},pdfauthor={}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\title[Optimal Gaussian splittings]{Sharp moment growth in optimal Gaussian row and column splittings}
+\date{December 29, 2026}
+\keywords{Gaussian width, matrix decomposition, martingale transforms, convolution, compact groups}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and verification code. The checks were internal. There has been no independent human peer review. No priority claim is made.}
+\begin{document}
+\begin{abstract}
+We minimize the sum of the Gaussian width of the rows of one summand and the Gaussian width of the columns of the other. For every real finite matrix there is one optimal splitting with both summands bounded in $L^p$ by $(p^*/2)$ times the input norm for all $1<p<\infty$. Conversely, for arbitrarily large $N$ there are symmetric $N$ by $N$ matrices bounded by one for which every splitting within $1/N$ of the optimum has an entry of magnitude at least $c\log N$ in one summand. The order of growth is sharp also for $p\to\infty$. At fixed positive additive tolerance the worst required bound drops to order $\log\log N$. We give the full interpolation between these regimes. For a transitive action with commutative invariant algebra the half split of an invariant matrix is optimal, while the logarithmic example already occurs on groups with an abelian subgroup of index two. For bounded functions on compact groups admitting finite-cost splits, exponential integrability is attainable. For every prescribed superlinear growth in the exponent we construct a continuous example excluding that improvement for all finite-cost splits. The upper bound follows by identifying two reversible generators at a regularized optimum. For the lower bound a perturbation of a product of Gaussian maximization problems forces a prescribed quadratic splitting on a thin set of blocks.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The question}
+Take nonempty finite sets $X,Y$ with strictly positive probability weights $\mu,\nu$. For real arrays on $X\times Y$ write
+\[
+ \RR(B)=\E\max_{i\in X}\sum_{j\in Y} B_{ij}\sqrt{\nu_j}\,g_j,
+ \qquad
+ \CC(C)=\E\max_{j\in Y}\sum_{i\in X} C_{ij}\sqrt{\mu_i}\,h_i ,
+\]
+where $g,h$ are standard Gaussian vectors. A split $F=B+C$ is optimal if it attains
+\[
+                  \W(F)=\inf_{B+C=F}\big(\RR(B)+\CC(C)\big).
+\]
+All matrix $L^p$ norms use the product probabilities and all logarithms are natural. All uniform entry bounds refer to the largest absolute entry. A constant can be moved between the summands at no cost. The question is whether a bounded input always has a bounded optimum with dimension-free control. This matters because a decomposition of small width may otherwise have large entries that cancel. We distinguish additive and multiplicative errors in the objective.
+
+\begin{thm}\label{upper}
+There exists a single optimal split such that for all $1<p<\infty$, with $p^*=\max(p,p/(p-1))$,
+\begin{equation}\label{upperp}
+   \|B-C\|_p\le (p^*-1)\|F\|_p,\qquad
+   \max(\|B\|_p,\|C\|_p)\le (p^*/2)\|F\|_p .
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{lower}
+For an unbounded sequence of sizes $N$ there are real symmetric $N$ by $N$ matrices $F$ with $\|F\|_\infty\le1$ for which every split at uniform weights with $\RR(B)+\CC(C)\le\W(F)+1/N$ satisfies
+\[
+                    \max(\|B\|_\infty,\|C\|_\infty)\ge c\log N .
+\]
+The constant $c>0$ is absolute. The sizes may be taken to be $2^{2001(n+2)}$ for all sufficiently large integers $n$.
+\end{thm}
+
+For uniform square matrices, taking $p=2\log N$ in \eqref{upperp} gives the matching upper order for $N\ge3$, since $\|B\|_\infty\le N^{2/p}\|B\|_p$. Conversely take $n=\lfloor p\rfloor$ in Theorem~\ref{lower}. Then $N^{-2/p}$ is bounded below by a positive absolute constant for large $p$. Thus
+\[
+ \sup_{\substack{N\ge1,\ \|F\|_\infty\le1\\ F=F^{\mathsf T}}}
+       \ \inf_{\text{optimal splits}}\max(\|B\|_p,\|C\|_p)\ \asymp\ p
+                  \qquad(p\to\infty).
+\]
+The constants in the lower construction are deliberately loose. In Section~\ref{hecke} we obtain the same lower order with convolution matrices on groups whose irreducible representations all have dimension at most two. Section~\ref{tolerance} determines the worst bound for additive tolerance $0\le a\le1$ up to universal factors. It has order
+\[
+      \min\{\log N,\ \log\log N+\log(1/a)\}.
+\]
+There we also rule out a dimension-free entry bound under any fixed multiplicative relaxation. Section~\ref{compact} gives a corresponding sharp integrability statement on compact groups.
+
+\subsection*{Background}
+Khot and Naor \cite[Lemma~3.7]{KN} relate a Gaussian partition problem to expected maxima of Gaussian scores. We use the viewpoint of score maximizers and cell moments in the formulation of \cite[Lemma~2.1]{propeller}. A second starting point was the nonnegative pair-weight identity in \cite{gln}, where a Gaussian integral involving a grading is represented by a sum over pairs. Here the pair weights for distinct vertices are the negatives of the expected mixed second derivatives of a smoothed maximum. We derive them directly.
+
+For prescribed second-order Riesz transforms, martingale methods give sharp $L^p$ estimates \cite{DP} and logarithmic and exponential estimates \cite[Theorem~1.4]{DOP}. In our problem the optimizer itself determines two generators. To prove a lower bound we must force the large values to persist across \emph{all} competing splits of sufficiently low cost. Sections~3--6 do this by isolating a strictly convex quadratic problem inside the original minimization. Section~\ref{tolerance} uses a separate sequence of alternating tests to handle fixed error. The probability inequalities we invoke are Burkholder's transform bound and the Gaussian comparison principle.
+
+\section{Reversible generators at the optimum}
+
+For $\theta>0$ replace each maximum by $\theta^{-1}\log\sum_i e^{\theta s_i}$ for its list of scores. The error is uniform, at most $(\log|X|+\log|Y|)/\theta$ for the objective. An optimizer exists with $\E_{\mu\times\nu}B=\E_{\mu\times\nu}F/2$. Indeed the only common null directions of the two original seminorms are constants. Each seminorm is zero exactly when all its vectors coincide, by considering any pair. On the mean-zero subspace their sum is a norm. The triangle inequality then gives coercivity on the indicated affine slice. The smoothed objective is invariant under moving a constant, so the constrained optimizer is also an unconstrained one.
+
+Let $a_i(g)$ be the row exponential weights divided by their sum. Differentiating with respect to $B_{ij}$ and integrating by parts gives
+\[
+ \sqrt{\nu_j}\E[g_j a_i]=
+      \nu_j\sum_{i'} w_{ii'}(B_{ij}-B_{i'j}),\qquad
+                w_{ii'}=\theta\E[a_i a_{i'}].
+\]
+The differentiation is justified by Gaussian integrability and bounded first derivatives of the soft weights at fixed $\theta,B$. The column formula gives symmetric weights $w'_{jj'}$. Define
+\[
+ L_X f(i)=\mu_i^{-1}\sum_{i'} w_{ii'}(f(i)-f(i')),\qquad
+ L_Y f(j)=\nu_j^{-1}\sum_{j'} w'_{jj'}(f(j)-f(j')) .
+\]
+They act on separate variables. At the optimum the two derivatives are equal, so
+\[
+                    L_X B=L_Y C,\qquad (L_X+L_Y)B=L_Y F .
+\]
+Both generators are nonnegative and self-adjoint in their weighted spaces. Their zero eigenspaces are the constants by strict positivity of the weights. Their negative exponentials are reversible Markov operators, for example by taking limits of powers of sufficiently small stochastic Euler steps.
+
+In a product eigenbasis with eigenvalues $\lambda,\kappa$, respectively, the operator taking $F$ to $B-C$ for these fixed generators has multiplier
+\begin{equation}\label{mult}
+   \frac{\kappa-\lambda}{\kappa+\lambda}
+       \quad(\kappa+\lambda>0),\qquad 0\quad(\kappa=\lambda=0).
+\end{equation}
+The choice at the origin uses the prescribed mean. The generators can depend on the optimizer.
+
+\begin{lem}\label{mart}
+For any such pair of generators, the $L^p$ operator norm of \eqref{mult} is at most $p^*-1$.
+\end{lem}
+\begin{proof}
+Start the product chain at stationarity. Alternate the transitions $P=e^{-tL_X}$ and $Q=e^{-tL_Y}$ for $m$ pairs, $t>0$, writing $Z_j$ for the successive states from $Z_0$ through $Z_{2m}$. Let $K_j$ be the product of the first $j$ transitions. The conditional expectation of $F(Z_0)$ given $Z_j,\ldots,Z_{2m}$ is $(K_j F)(Z_j)$ by the Markov property, reversibility and commutation. This gives a martingale in reverse order. Use multiplier zero on the initial value in that order. For the difference from time $j$ back to $j-1$ use $-1$ if the forward transition was $P$ and $+1$ if it was $Q$. Burkholder's martingale transform bound \cite[Theorem 1.1.2]{B} gives norm at most $(p^*-1)\|F\|_p$. Project the transform back onto $Z_0$. Since the expectation of $(K_j F)(Z_j)$ given $Z_0$ is $K_j^2F$, the multiplier on an eigenpair is
+\[
+ \sum_{k=0}^{m-1}(ab)^k\big[-(1-a)+a(1-b)\big],
+      \qquad a=e^{-2t\lambda},\quad b=e^{-2t\kappa}.
+\]
+At the origin this is zero. Elsewhere take $m\to\infty$, then $t\downarrow0$, to obtain \eqref{mult}. All operator limits are finite-dimensional.
+\end{proof}
+
+Apply the lemma at the smoothed optimum. Using $2B=F+(B-C)$ and $2C=F-(B-C)$ gives \eqref{upperp}. The bounds at $p=2$ give compactness in the fixed finite space. Along a convergent subsequence as $\theta\to\infty$ the uniform approximation of the objective gives an optimum, and continuity of every $p$-norm passes all the inequalities to that same limit. This proves Theorem~\ref{upper}.
+
+\section{A finite Gaussian model}
+We prepare a family of quadratic minimizers which will be forced on a small part of a larger optimal split. Fix $n$, let $d=n+2$, $q=2^d$ and $X_0=\{-1,1\}^d$. Use the orthonormal Walsh characters $\chi_S(x)=\prod_{i\in S}x_i$ for the uniform measure. Write $V=\R^{q-1}$ with coordinates the nonempty subsets, and $v(x)=(\chi_S(x))_{S\ne\varnothing}$. Throughout, $\|Z\|_{\HS}$ of a coefficient array means its ordinary Frobenius norm. For $Z:V\to V$ put
+\[
+    [Z](x,y)=v(x)^{\mathsf T} Z v(y),\qquad
+    \omega(Z)=\E\max_x v(x)^{\mathsf T}Zg
+\]
+with $g$ standard on $V$. Thus $[Z]$ is centered in each variable. Its matrix of Walsh coefficients is $Z$ and its entrywise $L^2$ norm is $\|Z\|_{\HS}$. For general kernels we use their full Walsh matrices, including the constant character. Restriction to $V\times V$ corresponds to subtracting both marginal means and adding back the grand mean.
+
+Set $\delta=q^{-30}$ and let $D$ be diagonal with entries
+\[
+       d_{\{i\}}=16^{-i},\qquad d_S=\delta\quad(|S|>1).
+\]
+For large $q$, $\|[D]\|_\infty\le\sum_S d_S\le1$. Write $I(g)$ for the unique maximizer of $v(x)^{\mathsf T}Dg$ outside a Gaussian null set. All distinct score differences have nonzero variance. Define
+\[
+           M=\E[v(I(g))g^{\mathsf T}],\qquad L=MD^{-1}.
+\]
+Changing the signs of the coordinates of $g$ according to the characters evaluated at any fixed group element translates $I(g)$. Therefore $I(g)$ is uniform and $M$ is diagonal.
+
+\begin{lem}\label{rates}
+For all sufficiently large $q$, the entries of $L$ satisfy
+\[
+       \tfrac12 c_0\,16^{\max S}\le L_S\le 2c_0\,16^{\max S},
+       \qquad c_0=\sqrt{2/\pi}.
+\]
+In particular $L\ge I$, $q^{-30}I\le M\le I$, and $D\ge q^{-30}I$.
+\end{lem}
+\begin{proof}
+Put $a_i=16^{-i}$, $z_i=\sgn(g_{\{i\}})$ and $r_i=a_i|g_{\{i\}}|$. The score omitting higher characters has maximizer $z$. Restrict for now to $\max_S|g_S|\le q$ and assume at most one $i$ has $r_i\le 2\delta q^2$. Flipping a coordinate with larger $r_i$ away from $z_i$ loses more than the range of the perturbation, even with all other coordinates fixed. Consequently we may compute each coordinate's possible change by fixing every other coordinate at $z$. The best sign at $i$ in that case is
+\[
+   u_i=\sgn\left(a_i g_{\{i\}}+\delta
+          \sum_{R\ni i,\ |R|>1}g_R\chi_{R\setminus\{i\}}(z)\right).
+\]
+For $|S|>1$, on the indicated event,
+\begin{equation}\label{decompose}
+ \chi_S(I(g))=\chi_S(z)+
+        \sum_{i\in S}\chi_{S\setminus\{i\}}(z)(u_i-z_i).
+\end{equation}
+Since $a_i\ge q^{-4}$, the probability of two small $r_i$ is at most $Cq^{14}\delta^2$ by independence and the bounded normal density. The contribution of the exceptional set to \eqref{decompose} after multiplying by $g_S$ and integrating is $O(q^{16}\delta^2)+O(e^{-q^2/4})$. Indeed on the bounded event the integrand error is $O(q^2)$, and on its complement a Gaussian tail integral suffices.
+
+For each term in the sum condition on the singleton signs other than $i$. The signed linear form defining $u_i$ is centered Gaussian of variance $a_i^2+m_i\delta^2$, with $m_i\le q$ the number of its higher characters. Its covariance with $g_S$ is $\delta\chi_{S\setminus\{i\}}(z)$. Gaussian regression now gives
+\[
+    M_S=c_0\delta\sum_{i\in S}(a_i^2+m_i\delta^2)^{-1/2}
+          +O(q^{16}\delta^2+e^{-q^2/4}).
+\]
+After division by $\delta$ this is $(1+o(1))c_0\sum_{i\in S}16^i$ uniformly. For singleton $S=\{i\}$, the winner agrees with $z_i$ outside a set of probability $O(q^6\delta)+O(qe^{-q^2/2})$, giving $M_S=c_0+o(1)$ uniformly by Cauchy--Schwarz. The geometric sum proves the displayed bounds. The upper bound $M\le I$ follows directly from $\E|g_S|=c_0$.
+\end{proof}
+
+\section{A bounded probe with an unbounded quadratic split}
+Write points as $x=(w,u,x_1,\ldots,x_n)$ and $y=(w',u',y_1,\ldots,y_n)$ in the order used for the singleton weights. Put
+\[
+ H(x,y)=\sum_{j=1}^n\frac{x_j-y_j}{2}
+       \prod_{k<j}\frac{(1+x_k)(1+y_k)}{4},
+       \qquad [P](x,y)=ww'\frac{u-u'}{2}\,H(x,y).
+\]
+Only the first position where at least one sign fails to be $+1$ can give a nonzero term. Hence $|[P]|\le1$. The two antisymmetric factors make $P$ symmetric and the factors $w,w'$ remove both marginal means. In particular $\|P\|_{\HS}\le1$.
+
+Consider the weighted quadratic minimum
+\begin{equation}\label{quad}
+      \mathcal A(C)=\tr(C^{\mathsf T}LC),\qquad C+C^{\mathsf T}=P.
+\end{equation}
+The unique minimizer is
+\[
+        (C_*)_{ST}=\frac{L_T}{L_S+L_T}P_{ST},\qquad
+        \mathcal A(C)-\mathcal A(C_*)=\mathcal A(C-C_*).
+\]
+Indeed $LC_*$ is symmetric and all feasible differences are skew. We have $\|C_*\|_{\HS}\le1$.
+
+At $x_*=(1,1,1,\ldots,1)$ and $y_*=(1,-1,1,\ldots,1)$ each term with $+x_j/2$ totals $1/2$ in its Walsh expansion and each term with $-y_j/2$ totals $-1/2$. There is no cancellation within either of these two expansions at the specified point. For the former terms the largest row coordinate index is $j+2$ and the largest column index is at most $j+1$. Thus $L_S/L_T\ge4$ by Lemma~\ref{rates}. The multiplier in $C_*$ is at most $1/5$. For the latter terms it is at least $4/5$ by symmetry of the estimates. Summing gives
+\begin{equation}\label{spike}
+                  [C_*](x_*,y_*)\le -3n/10 .
+\end{equation}
+The remainder of the proof is needed because the generators in Section~2 cannot be prescribed in advance.
+
+\section{Two estimates for small perturbations}
+Here $D,M,L$ are the positive diagonal matrices in Section~3. Use a parameter $q^{-801}\le\eps\le q^{-800}$, and independent standard Gaussians $g,h$ in $V$. The estimates are uniform as $q\to\infty$.
+
+\begin{lem}\label{perturb}
+If $\|C\|_{\HS}\le1$, then
+\begin{equation}\label{up-expansion}
+  \E\max_x v(x)^{\mathsf T}(Dg+\eps Ch)
+       \le \omega(D)+\frac{\eps^2}{2}\mathcal A(C)+O(\eps^2 q^{-100}).
+\end{equation}
+If $\|C\|_{\HS}\le q$, there is a choice $I'$ depending only on $g,h$ and uniform in $X_0$ such that for every skew matrix $K$,
+\begin{equation}\label{low-expansion}
+   \E v(I')^{\mathsf T}\big((D+K)g+\eps Ch\big)
+       \ge \omega(D)+\frac{\eps^2}{2}\mathcal A(C)-O(\eps^2 q^{-100}).
+\end{equation}
+The second estimate is independent of the size of $K$.
+\end{lem}
+
+\begin{proof}
+First put $D'=(D^2+\eps^2 CC^{\mathsf T})^{1/2}$ and $E=D'-D$. Gaussian covariance gives the left side of \eqref{up-expansion} as $\omega(D')$. Monotonicity of the positive square root and $D\ge q^{-30}I$ give $0\le E\le q^{30}\eps^2 I$. All uses of square-root monotonicity here also follow by integrating the order-preserving map $A\mapsto I-t(A+tI)^{-1}$ against $dt/(\pi\sqrt t)$.
+
+Using the old winner as a test gives first-order increment $\tr ME$. The extra gain from changing the winner is at most
+\[
+                 O(q^{100}\eps^4)+O(e^{-q^2/4}).
+\]
+To check it, take $\max_S |g_S|\le q$. The largest perturbation of a score is at most $q^{32}\eps^2$ by the Euclidean norm bound. A change requires two old scores within $2q^{32}\eps^2$. Their difference has standard deviation at least $q^{-30}$ since the Walsh evaluation vectors differ. A union bound over at most $q^2$ pairs gives probability $O(q^{64}\eps^2)$. The gain is at most twice the perturbation on this event. The excluded Gaussian tail contributes exponentially little. By $DE+ED+E^2=\eps^2 CC^{\mathsf T}$,
+\[
+           2\tr ME=\eps^2\mathcal A(C)-\tr(LE^2)
+                   \le \eps^2\mathcal A(C).
+\]
+This proves \eqref{up-expansion}, using the stated range of $\eps$.
+
+For \eqref{low-expansion} let
+\[
+ H_1=D^{-1}C,\quad R_1=\eps H_1,\quad
+ S=(M(I-R_1R_1^{\mathsf T})M)^{1/2},\qquad R_0=M^{-1}S.
+\]
+Here $\|H_1\|_{\op}\le q^{31}$, so all matrices are defined and $R_0R_0^{\mathsf T}+R_1R_1^{\mathsf T}=I$. Set $I'=I(R_0g+R_1h)$. The argument is a standard Gaussian, so this winner is uniform. Gaussian regression gives the two moment matrices $MR_0=S$ and $MR_1$ against $g$ and $h$. Since $S$ is symmetric the pairing with $K$ vanishes. The resulting expected score equals
+\[
+                     \tr DS+\eps^2\mathcal A(C).
+\]
+For $X=M-S$ we have
+\[
+ MX+XM=\eps^2 M H_1H_1^{\mathsf T} M+X^2,\qquad
+       0\le X\le\eps^2 q^{62}M .
+\]
+The order bound follows by first comparing $S^2$ with $M^2$ and $(1-\eps^2 q^{62})M^2$. Taking the trace after multiplication by $DM^{-1}$ yields
+\[
+ 2\tr DX=\eps^2\mathcal A(C)+\tr(DM^{-1}X^2)
+             \le\eps^2\mathcal A(C)+q^{155}\eps^4.
+\]
+Since $\tr DM=\omega(D)$, this proves \eqref{low-expansion}. The rotation is chosen to make the first moment symmetric before evaluating the score, which is essential for allowing arbitrary skew perturbations.
+\end{proof}
+
+\section{Forcing the quadratic minimum}
+
+Let $m=q^{2000}$, and let the address group $G$ be the binary vector space of size $m$. Its dimension is even. If $a=(a_1,a_2)$ denotes the two equal halves of an address, take
+\[
+           H_{ab}=(-1)^{(a_1+b_1)\cdot(a_2+b_2)},\qquad
+           r_{ab}=\ind_{a=b}-1/m .
+\]
+The matrix $H$ is symmetric, invariant under simultaneous translations, and $HH^{\mathsf T}=mI$. At a nonzero shift the exponent difference is a nonconstant affine linear function. In Fourier language the hyperbolic quadratic phase is its own normalized Walsh transform. Indeed,
+\[
+   m^{-1/2}\sum_{a_1,a_2}(-1)^{a_1\cdot a_2+\xi_1\cdot a_1+\xi_2\cdot a_2}
+       =(-1)^{\xi_1\cdot \xi_2}.
+\]
+Summing first over $a_2$ proves the identity. We only use this elementary finite-field cancellation. Put
+\[
+   \alpha=q^{-200},\qquad \tau=\sqrt{(1-1/m)/m},\qquad
+   \eps=\tau/\alpha .
+\]
+This gives the range required in Lemma~\ref{perturb}. On $G\times X_0$ with uniform measure define
+\begin{equation}\label{target}
+   F((a,x),(b,y))=2H_{ab}+2\alpha[D](x,y)+r_{ab}[P](x,y).
+\end{equation}
+Its absolute entries are at most five, and $N=mq$. Rescaling at the end will give the unit bound.
+
+Given any split $B_0,C_0$ within $5/N$ of the minimum for \eqref{target}, average it with $(C_0^{\mathsf T},B_0^{\mathsf T})$ and then over simultaneous address translations. By convexity and invariance this yields a pair within the same tolerance, denoted $B,B^{\mathsf T}$ with $\|B\|_\infty\le\max(\|B_0\|_\infty,\|C_0\|_\infty)$. Write $B_{ab}$ for its core blocks and $\bar B=m^{-1}\sum_b B_{ab}$, independent of $a$. Take the centered Walsh coefficient matrix $C$ of
+\[
+                       \frac{B_{aa}-\bar B}{1-1/m}.
+\]
+The address row and column averages agree by translation invariance. The Walsh transform at zero gives
+\[
+           \bar B+\bar B^{\mathsf T}=2m^{-1/2}\mathbf 1+2\alpha[D],
+\]
+where $\mathbf 1$ denotes the all-ones block. Subtract this from the diagonal identity, then double center to remove the constant. This gives $C+C^{\mathsf T}=P$. The centered coefficient matrix of $\bar B$ is $\alpha D$ plus a skew matrix. If $\|C\|_{\HS}>q$, the desired lower bound on $\|B\|_\infty$ already holds by contraction of centering in $L^2$. Hence assume $\|C\|_{\HS}\le q$.
+
+Write the Gaussian input for the row score in the orthonormal Walsh basis independently within each column block $b$. Its constant part is $u_b$, and its remaining vector is $g_b\in V$. All these inputs are independent standard Gaussians. Put
+\[
+   Z_a=m^{-1/2}\sum_b H_{ab}u_b,\quad
+   g=m^{-1/2}\sum_b g_b,\qquad
+   h_a=(g_a-g/\sqrt m)/\sqrt{1-1/m}.
+\]
+The $Z_a$ are independent standard normals. For each $a$, $g,h_a$ are independent standard Gaussian vectors and independent of the entire address process. The vectors $h_a$ need not be independent across $a$.
+
+\begin{prop}\label{sandwich}
+Let $w_m=\E\max_a Z_a$. For the above $B$ and the feasible comparison
+\[
+       B^*_{ab}= H_{ab}+\alpha[D]+r_{ab}[C_*]
+\]
+one has
+\begin{align}
+ \RR(B)&\ge w_m+\alpha\omega(D)
+            +\tfrac12\alpha\eps^2\mathcal A(C)-O(\alpha\eps^2 q^{-100}),\label{minlow}\\
+ \RR(B^*)&\le w_m+\alpha\omega(D)
+            +\tfrac12\alpha\eps^2\mathcal A(C_*)+O(\alpha\eps^2 q^{-100}).\label{minup}
+\end{align}
+\end{prop}
+
+\begin{proof}
+First choose $a_0$ maximizing $Z_a$ alone. In that row block choose $x$ by the uniform rule of \eqref{low-expansion} on $g,h_{a_0}$. Conditional on the constant inputs $u_b$, the chosen $x$ is uniform. Hence for the part of the score linear in the $u_b$ only the grand mean of each block survives in expectation. The matrix of these means is $H$ plus a skew matrix $J$ by $B+B^{\mathsf T}=F$. For the skew part the expected score against the selected address is zero. In fact the matrix
+\[
+                  \E[\ind_{a_0=a}u_b]_{a,b}
+\]
+is invariant under simultaneous translations since the Gaussian law and $H$ are invariant. In a group of exponent two such a matrix is symmetric since translation by $a+b$ exchanges $a,b$. Its pairing with $J$ vanishes. Thus the constant inputs give precisely $w_m$.
+
+In the part of the score linear in the $g_b$, the constant row character contributes mean zero since $a_0$ is independent of these inputs and that term does not depend on $x$. Write $A_{ab}$ for the centered Walsh coefficient matrices of $B_{ab}$, and $\bar A$ for their row average. By Gaussian regression conditional on $g,h_a$,
+\[
+ \E\left[m^{-1/2}\sum_b A_{ab}g_b\,\middle|\,g,h_a\right]
+      =\bar A g+\frac{A_{aa}-\bar A}{\sqrt{m(1-1/m)}}\,h_a
+      =\alpha\big((D+K)g+\eps C h_a\big)
+\]
+for a skew $K$. The row evaluation is multiplication on the left by $v(x)^{\mathsf T}$. The rule only uses $g,h_a$ after the address is fixed, so Lemma~\ref{perturb} gives \eqref{minlow}.
+
+For the upper bound the row score at $(a,x)$ for $B^*$ is exactly
+\[
+       Z_a+\alpha v(x)^{\mathsf T}Dg+\tau v(x)^{\mathsf T}C_* h_a .
+\]
+Maximizing over $x$ at $a_0$ gives the right side of \eqref{minup} as an upper bound by \eqref{up-expansion}. To allow the address also to change, put
+\[
+            R=2\tau\max_{a,x}|v(x)^{\mathsf T}C_*h_a| .
+\]
+The additional gain is at most $R\ind_{\text{gap}\le R}$, where the gap is the difference of the top two $Z_a$. This follows by comparing the perturbed scores at the same $x$. The gap is independent of $R$.
+
+For $t\ge0$ and $Z_{\max}=\max Z_a$, elementary Gaussian integration gives
+\[
+ \PP(\text{gap}>t)=m\int_{\R}\varphi(s+t)\Phi(s)^{m-1}\,ds
+       =\E\exp(-tZ_{\max}-t^2/2)\ \ge\ 1-tw_m-t^2/2
+\]
+with $\varphi,\Phi$ the standard normal density and distribution function. Therefore the expected gain is at most $w_m\E R^2+\frac12\E R^3$. Each variable in the maximum before scaling has variance at most $q$, since $\|C_*\|_{\HS}\le1$. Gaussian tail integration and the union bound give $\E R^j\ll_j \tau^j(q\log(2mq))^{j/2}$ for $j=2,3$. As $w_m\ll\sqrt{\log m}$ this expected gain is $O(\alpha\eps^2 q^{-100})$, using $\alpha\eps^2=\tau^2/\alpha$ and $\alpha=q^{-200}$. This proves \eqref{minup}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+Both pairs have objective twice the row width of the first summand. Therefore $\RR(B)\le\RR(B^*)+5/(2N)$. Since $N^{-1}=q^{-2001}=o(\alpha\eps^2 q^{-100})$, Proposition~\ref{sandwich} implies
+\[
+   \|C-C_*\|_{\HS}^2\le \mathcal A(C-C_*)
+            =\mathcal A(C)-\mathcal A(C_*)\ll q^{-100}.
+\]
+Consequently $\|[C]-[C_*]\|_\infty\le q\|C-C_*\|_{\HS}=o(1)$. By \eqref{spike}, $\|[C]\|_\infty\ge3n/10-o(1)$. But double centering has supremum norm at most four and $\|B_{aa}-\bar B\|_\infty\le2\|B\|_\infty$. Thus $\|[C]\|_\infty\le 8\|B\|_\infty/(1-1/m)$. The lower bound transfers to the original pair by symmetrization. Dividing \eqref{target} by five takes the allowed objective error $5/N$ to $1/N$ by homogeneity. Since $\log N=2001(n+2)\log 2$, the conclusion follows.
+\end{proof}
+
+
+\section{A transition at multiplicity two}\label{hecke}
+
+Let a finite group act transitively by permutations of an index set. Its commutant is the algebra of matrices invariant under the simultaneous action on rows and columns. Equivalently, on a coset space this is the finite Hecke algebra in its permutation representation. In this section both measures are uniform.
+
+\begin{thm}\label{lift}
+If the commutant is commutative, every real invariant matrix $F$ has the optimal split $F/2,F/2$. The conclusion of Theorem~\ref{lower}, including additive tolerance $1/N$, holds along an unbounded sequence of symmetric convolution matrices on groups with an abelian subgroup of index two. Every irreducible complex representation of each of these groups has dimension at most two. Yet for symmetric convolution matrices on any finite group with an abelian subgroup of index two the half split always costs at most four times the optimum.
+\end{thm}
+
+\begin{proof}[Commutative case]
+Average a split under the simultaneous action. The cost does not increase. For each invariant summand $B$, the transpose is invariant, hence $BB^{\mathsf T}=B^{\mathsf T}B$. Its row and column Gaussian processes have the same covariance and hence the same width. Subadditivity of row width now proves the assertion.
+\end{proof}
+
+We give the construction for the other direction. We first specify what is needed to reuse the proof of Theorem~\ref{lower}. In Sections 5 and 6 the core can be any set of size $q$ with a uniform orthonormal basis consisting of the constant and $q-1$ centered functions whose evaluation vector $v(x)$ has norm $\sqrt{q-1}$. Distinct evaluation vectors are at distance $\sqrt{2q}$. The required inputs are
+\begin{enumerate}
+\item a positive diagonal $D$ with $\|[D]\|_\infty\le1$, uniform Gaussian winner and diagonal moment matrix $M$,
+\item bounds $q^{-120}I\le D,M\le I$ and $L=MD^{-1}\ge I$,
+\item a centered symmetric probe $[P]$ bounded by one for which the quadratic minimizer in \eqref{quad} has $\|[C_*]\|_\infty\gg\log q$.
+\end{enumerate}
+The looser eigenvalue bound does not change the comparison. In the upper estimate of Lemma~\ref{perturb} the perturbation of a score is now at most $q^{122}\eps^2$ on the bounded event, the union bound costs $O(q^{244}\eps^2)$ and the expected gain is $O(q^{366}\eps^4+e^{-q^2/4})$. In the lower estimate $\|H_1\|_{\op}\le q^{121}$, $X\le\eps^2 q^{242} M$ and the quadratic remainder is at most $q^{605}\eps^4$. Both are $O(\eps^2 q^{-100})$. The proof in Section 6 otherwise uses only orthonormality, centering, the evaluation norm and the three inputs above.
+
+\subsection*{Two copies of the Walsh space}
+Let $E=\{-1,1\}^{d}$ for $d=n+2$ and let
+\[
+            K=(E\times E)\rtimes\F_2
+\]
+where the nonidentity bit exchanges the two factors. Write core points as $(x,y,t)$, and put $Q=2^{2d}$, $q=2Q$. Use the centered function $(-1)^t$ and the functions
+\[
+           \sqrt2\,\ind_{t=i}\chi_S(x)\chi_T(y),
+            \quad i\in\{0,1\},\quad (S,T)\ne(\varnothing,\varnothing).
+\]
+With the constant these form the required basis. In layer $i=0$ order the singleton variables as $y$ then $x$, in layer $i=1$ as $x$ then $y$. Take the diagonal of Section 3 on $2d$ bits in each layer, with parameter $Q$ in place of its former size. Multiply these entries by $\zeta=q^{-80}$, and give $(-1)^t$ coefficient $1/4$. The resulting kernel $[D]$ is bounded by one and left invariant on $K$. Translations by the normal subgroup change signs of characters, and the other generator swaps the layers and the factors together.
+
+Let $g_*$ be the Gaussian of the layer bit. In layer $t$ the maximum equals
+\[
+       (-1)^t g_*/4+\sqrt2\,\zeta\, V_t,
+\]
+where $V_0,V_1$ are two independent copies of the within-layer maximum from Section 3, independent of $g_*$. The full winner is uniform by transitivity and uniqueness. Its moment matrix is diagonal. Indeed the Gaussian coordinates and evaluation vectors in a single layer can be translated by any element of $E\times E$ independently of the other layer. Such a translation preserves the two maximum values, changes signs by the individual characters, and forces the mixed moments between distinct characters or different layers to vanish. This argument concerns symmetries of the Gaussian scores and does not require the probe to have those additional symmetries.
+
+Except on a set of probability $O(q^2\zeta+qe^{-q^2/2})$ the winning layer is the one selected by $g_*$ alone. To see this, bound the absolute values of all Gaussian inputs by $q$, so each $|V_t|\le q^2$, and use the density bound for $g_*$. By symmetry and Gaussian regression, the moment of the layer bit is therefore $c_0+o(1)$. By Cauchy--Schwarz, each remaining moment is $1/\sqrt2$ times the corresponding moment of Section 3 plus $O(q^{-39})$, uniformly. Since those moments are at least $Q^{-30}$, the errors are relatively $o(1)$. We obtain the required bounds on $D,M,L$. For a layer coordinate with last occupied position $j$, the corresponding $L$ lies between
+\[
+          \frac{0.49 c_0}{\sqrt2\,\zeta}\,16^j
+    \qquad\text{and}\qquad
+          \frac{2.01 c_0}{\sqrt2\,\zeta}\,16^j
+\]
+for large $n$.
+
+\subsection*{A convolution probe}
+Denote the probe of Section 4 on $E\times E$ by $p(x,y)$ and put
+\[
+ [P]\big((x,y,t),(x',y',t')\big)
+                =\ind_{t\ne t'}p(xx',yy').
+\]
+It is symmetric, centered and bounded by one. It is invariant under simultaneous left translations by $K$, since $p$ is symmetric. In the new basis the only nonzero coefficients are between the two layers with the same character pair $(S,T)$, and equal $\widehat p(S,T)/2$. This follows by averaging over the two independent layer bits. Both $S$ and $T$ are nonempty on the support by the two marker signs in Section 4.
+
+Evaluate the quadratic split from layer zero to layer one with $xx'=x_*$ and $yy'=y_*$. The factor $1/2$ in the coefficient is cancelled by the two $\sqrt2$ factors. The row rate has last index $d+\max S$ and the column rate has last index $d+\max T$. Their ratio for each positive term of Section 4 is at least $16(0.49)/2.01>3$ and for a negative term at most $1/3$. Hence the value is at most $-n/4$ by the same sign calculation. This verifies the third input.
+
+Apply the address construction of Section 6 with this core. The full kernel is invariant under the left regular action of $G\times K$, since both core kernels are invariant and the address factors are translation invariant. This group has an abelian subgroup of index two. For completeness, take a common eigenvector for the abelian subgroup in an irreducible unitary representation. Its span together with its image under a coset representative is invariant under the whole group, by normality and the square of the representative lying in the subgroup. Hence the dimension is at most two. This proves the lower-bound assertion of Theorem~\ref{lift}.
+
+\begin{proof}[The factor-four assertion]
+Let $A$ be an abelian subgroup of index two. Average an optimum as before under left translations and transposition with exchange of the summands. We may assume it is $B,B^{\mathsf T}$ with $B$ a convolution matrix. To compare widths subtract the grand mean from $B$, leaving both widths unchanged. All rows and columns now have mean zero and the same $L^2$ norm $\sigma$. In a row Gaussian process the scores sum to zero, so the expected maximum dominates the mean positive part of one score. Thus $\sigma/\sqrt{2\pi}\le\RR(B)$.
+
+Partition both indices into the two cosets. On each block the entries are $b(u^{-1} d v)$, $u,v\in A$, for a fixed $d$ in the group. Since $A$ is normal, relabeling $u$ by $d^{-1}ud$ gives an abelian convolution on $A$. Its row and column widths are equal by inversion. With probability normalization inside the block each is at most $\sqrt2\RR(B)$, by restricting rows and dropping unused Gaussian coordinates. For a fixed column coset the expected maximum of the full column scores in it is at most $2\RR(B)$ by adding the two contributions with factors $1/\sqrt2$.
+
+Take one representative score in each column coset. The expected maximum of those two scores is at most the sum of their mean positive parts, at most $2\RR(B)$. Within each coset the maximum excess above its representative is nonnegative and has expectation at most $2\RR(B)$. Hence $\CC(B)\le6\RR(B)$. The half split of the original $F$ costs $\RR(F)\le\RR(B)+\CC(B)\le(7/2)\W(F)$, since $\W(F)=2\RR(B)$. The centering changes this calculation only by a constant matrix, which has zero width.
+\end{proof}
+
+
+\section{The effect of allowing error}\label{tolerance}
+
+For $N\ge3$ and $0\le a\le1$, let $\Lambda_N(a)$ be the supremum over symmetric real matrices on $N$ uniformly weighted points, of entrywise norm at most one, of the least possible $\max(\|B\|_\infty,\|C\|_\infty)$ among splits with cost at most $\W(F)+a$.
+
+\begin{thm}\label{crossover}
+Uniformly for sufficiently large $N$ and $0\le a\le1$,
+\begin{equation}\label{law}
+ \Lambda_N(a)\asymp
+      \min\{\log N,\ \log\log N+\log(1/a)\},
+\end{equation}
+where $\log(1/0)=+\infty$. Moreover, for every fixed $K\ge1$, there exist arbitrarily large finite groups of order $N$ and symmetric convolution matrices on them with entries in $\{0,1\}$ for which every split of cost at most $K\W(F)$ has a summand with an absolute entry of size at least $c_K\log\log N$.
+\end{thm}
+
+\subsection*{Clipping and redistribution}
+Take the optimum from Theorem~\ref{upper}. Truncate both summands to $[-t,t]$, $t\ge2$, calling the clipped matrices $B',C'$. Their respective widths do not increase. Indeed Gaussian increment variances can only decrease under this coordinatewise contraction, so the Gaussian comparison principle applies \cite[Theorem~4.1]{survey}. On the uniform product space the set where a summand changed has probability at most $2^{1-t}$ by \eqref{upperp} with $p=t$. The remainder $R=F-B'-C'$ is bounded by one. If a summand is clipped, the two original entries have opposite signs and the clipped sum lies between the original sum and zero.
+
+Put $b=2^{(1-t)/2}$. Mark the rows where more than a fraction $b$ of the entries changed. They make up at most a fraction $b$ of all rows. Add the remainder on unmarked rows to $B'$ and the remainder on marked rows to $C'$. The first addition has every row of $L^2$ norm at most $\sqrt b$, and the second has the same bound in every column. Their widths cost at most $2\sqrt{2b\log N}$ in total by the Gaussian maximum bound. The resulting split is bounded by $t+1$. For $a>0$ choose $t=O(1+\log\log N+\log(1/a))$ sufficiently large. Together with the exact bound this gives the upper half of \eqref{law}.
+
+\subsection*{An alternating sequence of tests}
+The lower bound at fixed positive tolerance uses a different construction. Let $q\ge4$ now be a fixed integer, $n$ even, $k_j=q^j$ for $1\le j\le n$, and $p=1/q$. All the following variables are independent uniform inputs across levels and sides. At odd level $j$ the row holds a list $z\in(\Z/q\Z)^{k_j}$ and the column holds a pair $(r,s)\in\Z/k_j\Z\times\Z/q\Z$. At even levels the roles are reversed. Write $E_j$ for the test $z_r=s$, $S_j=\bigcap_{i\le j}E_i$, with $S_0$ certain, and set
+\[
+              F=\sum_{j=1}^n(-1)^{j+1}\ind_{S_j}.
+\]
+Thus $F$ is zero or one. Given either full input, the probability of $S_j$ over the other side is $p^j$.
+
+For a matrix $D$ define
+\[
+             \Delta_j D=\E[D\mid S_j]-\E[D\mid S_{j-1}].
+\]
+The important estimate charges the whole sum of increments with a single Gaussian maximum.
+\begin{lem}\label{adaptive}
+Let $b_q$ be the expected maximum of $q$ independent standard normals and $c_q=q b_q/(q-1)$. Then
+\[
+ \RR(B)\ge c_q\sum_{j\ {\rm odd}}|\Delta_j B|,\qquad
+ \CC(C)\ge c_q\sum_{j\ {\rm even}}|\Delta_j C|.
+\]
+\end{lem}
+
+\begin{proof}
+View the row scores as pairings with a standard Gaussian vector in the probability Hilbert space of column functions. Construct a random row sequentially. At even levels draw the row input independently. At odd $j$, the past row choices specify an indicator $A(y)$ of $S_{j-1}$ on the column space, of mean $p^{j-1}$. For each pair $(r,s)$ at the current level take the Gaussian coordinates against the orthonormal family
+\[
+             A(y)\ind_{y_j=(r,s)}\sqrt{k_jq/p^{j-1}} .
+\]
+For each $r$ set the row letter $z_r$ to the maximizing $s$, or to the minimizing $s$ if $\Delta_j B<0$.
+
+Here one must remove the common Gaussian offset in each group of $q$ coordinates. Both choices depend only on the contrasts. The contrast subspace belongs to the deterministic space of functions of the first $j$ column inputs with conditional mean zero given the first $j-1$. These deterministic spaces are mutually orthogonal. Hence the Gaussian data used at level $j$ are fresh given all prior choices, although the indicator $A$ is chosen adaptively. In particular, the row is uniform. More explicitly, let $\mathcal F_j$ include the Gaussian projections onto all increment spaces through level $j$ and the auxiliary randomness used through that level. Each next row input is conditionally uniform given $\mathcal F_j$. Iterating conditional expectation from the last level backwards, the conditional law of the whole future row given $\mathcal F_j$ is the product of the uniform laws. Hence conditioning on those future choices leaves the conditional mean of an earlier Gaussian block unchanged.
+
+For independent normal scores the conditional mean in a position given the maximizing letter is $b_q$ at that letter and $-b_q/(q-1)$ elsewhere by symmetry and independence of the common offset. For the minimum the signs reverse. Therefore, given the full chosen row, the mean contribution of the $j$th Gaussian block as a column function is
+\[
+ \pm\frac{b_q}{q-1}\sqrt{\frac{k_jq}{p^{j-1}}}
+                 \,\ind_{S_{j-1}}(q\ind_{E_j}-1)
+    =\pm c_q\left(\frac{\ind_{S_j}}{p^j}
+                       -\frac{\ind_{S_{j-1}}}{p^{j-1}}\right).
+\]
+All unused orthogonal directions have zero conditional mean. This follows by first fixing the past, projecting onto the indicated contrasts, and then using the independence from future choices just proved. The expected score at this row is the claimed sum. The maximum dominates that score. Interchanging the roles proves the second assertion.
+\end{proof}
+
+If $F=B+C$ and $M=\max(\|B\|_\infty,\|C\|_\infty)$, then
+\[
+ \Delta_j F=(-1)^{j+1}(1-p)\sum_{i=0}^{n-j}(-p)^i .
+\]
+In particular $\Delta_j F\le-1/2$ for even $j$. Summing $\Delta_j B$ over all $j$ telescopes to a difference between two averages of $B$, of modulus at most $2M$. Substituting $B=F-C$ on even steps and using Lemma~\ref{adaptive} yields
+\begin{equation}\label{trade}
+             \RR(B)+\CC(C)\ \ge\ c_q(n/4-2M).
+\end{equation}
+
+There is a split of cost at most $C_0 n\sqrt{\log q/q}$ for an absolute $C_0$. Assign the even terms to $B$ and the odd terms to $C$. For an even $j$, the rows of $\ind_{S_j}$ have norm $q^{-j/2}$ and at most
+\[
+       q^{\sum_{i<j,\ i\ {\rm odd}}q^i+
+                       \sum_{i\le j,\ i\ {\rm even}}(i+1)}
+                 \le q^{4q^{j-1}}
+\]
+distinct values as vectors. The Gaussian bound on the expected maximum of the absolute scores is $O(\sqrt{\log q/q})$. The analogous column estimate applies at every odd $j$, including $j=1$. Absolute maxima may be used throughout this upper bound.
+
+\subsection*{A symmetric group realization}
+The matrix just constructed is rectangular. At a level with list length $k$, let the group $(\Z/q\Z)^k\rtimes\Z/k\Z$ act by
+\[
+           z'_r=z_{r-u}+v_r,\qquad
+           (r,s)\mapsto (r+u,s+v_{r+u})
+\]
+for group element $(v,u)$. Both actions are transitive and the test is invariant. Let $D$ be the product of the level groups. Choose base inputs and map $g\in D$ to the row $x(g)$ and column $y(g)$ it produces. Both are uniform under uniform $g$. The lift $A(g,h)=F(x(g),y(h))$ is invariant under simultaneous left translation.
+
+On $D\times\Z/3\Z$ put the block $A$ from layer $t$ to layer $t+1$, its transpose in reverse and zero within a layer. Denote this symmetric convolution matrix by $J$. For the upper bound lift the explicit split $F=B+C$ from above. Put the lift of $B$ in forward blocks of the first summand, the transpose of the lift of $C$ in backward blocks and zero on the diagonal. Take the transpose as the other summand. Lifting preserves the Gaussian score laws within a block since the maps preserve measure. Bounding the maximum by the sum of absolute maxima over the six blocks gives
+\[
+                         \W(J)\le C_1 n\sqrt{\log q/q}.
+\]
+Conversely restrict any split to one forward block and average over the two fibres of the maps. This gives a split of $F$ with no larger entry bound and cost at most $\sqrt3$ times the full cost. To see this for the row width, restricting rows only decreases the maximum. Dropping other column blocks cannot increase it in expectation by conditional Jensen, and renormalizing the retained column block costs $\sqrt3$. Averaging columns within fibres is orthogonal projection of the row scores in the column Hilbert space. Averaging rows replaces the list by convex combinations. The column proof is identical.
+
+It follows from \eqref{trade} that, for every fixed $K\ge1$, one may choose $q$ sufficiently large depending only on $K$ so that splits of $J$ of cost at most $K\W(J)+K$ satisfy $M\ge n/16$ for all large even $n$. Indeed $c_q\gtrsim\sqrt{\log q}$, whereas the upper estimate has the extra factor $q^{-1/2}$. The matrix size is
+\[
+                     N_n=3\,q^{\sum_{j=1}^n(q^j+j)},
+           \qquad \log\log N_n=n\log q+O_q(1).
+\]
+This proves the assertion about multiplicative error.
+
+\subsection*{Filling the gaps between sizes}
+Given a symmetric array of size $M\le N/2$, make $N$ indices by copying each index either $\lfloor N/M\rfloor$ or $\lceil N/M\rceil$ times, with the same counts on both axes. Write $\theta=M/N\le1/2$. Lifting a split costs at most a factor $\sqrt{1+\theta}$, by comparing increment variances and applying Gaussian comparison. Conversely averaging a split on the copies back to the original costs at most $(1-\theta)^{-1/2}$ and preserves a uniform entry bound. This uses the preceding fibre argument followed by comparison of the resulting weights with uniform. In particular an additive-$a$ split on the copies gives an original split of cost at most
+\begin{equation}\label{pad}
+          \sqrt{(1+\theta)/(1-\theta)}\,\W(F)+a/\sqrt{1-\theta}.
+\end{equation}
+For the fixed-error lower bound take $K=3$ and the largest even $n$ with $N_n\le N/2$. Formula \eqref{pad} gives the required $3\W(J)+3$ bound. As $\log\log N_n$ increases by a bounded amount at successive even indices, this proves $\Lambda_N(a)\gtrsim\log\log N$ for every $a\le1$.
+
+For the fine-error lower bound take the largest size $M$ in Theorem~\ref{lower} at most $\min(N^{1/3},1/(4a))$, using $1/0=+\infty$. For large $M$, $\W(F)\le\sqrt{2\log M}$ by putting the entire input in the first summand. Thus the excess in \eqref{pad} is at most $O(M\sqrt{\log M}/N)+\sqrt2 a\le1/M$. Theorem~\ref{lower} now forces a lower bound of order $\log M$. These available sizes are a geometric sequence with an absolute common ratio. Therefore we obtain $\Lambda_N(a)\gtrsim\min(\log N,\log(1/a))$ whenever this minimum exceeds a sufficiently large absolute constant. The other cases are covered by the fixed-error lower bound. Combining the two estimates proves \eqref{law}.
+
+
+\section{A sharp integrability threshold on compact groups}\label{compact}
+
+Let $K$ be a compact metrizable group with Haar probability measure. Use a real isonormal Gaussian process $G$ on $L^2(K)$, meaning a linear Gaussian family with covariance given by the inner product. For $b\in L^2(K)$ define
+\[
+ \begin{aligned}
+ w_L(b)&=\sup_{E\subset K\ {\rm finite,\ nonempty}}
+             \E\max_{g\in E}G(b(g^{-1}\,\cdot)),\\
+ w_R(b)&=\sup_{E\subset K\ {\rm finite,\ nonempty}}
+             \E\max_{g\in E}G(b(\,\cdot\,g)),\\
+ \W_K(f)&=\inf_{b+c=f}\big(w_L(b)+w_R(c)\big),
+ \end{aligned}
+\]
+where both summands must be in $L^2$. Each translate is well defined as an $L^2$ class. The widths are unchanged by constant shifts of a summand. They are the row and column widths for convolution matrices, because inversion preserves Haar probability. These are one-sided Gaussian processes. For background on random Fourier series on compact groups see \cite[Section~4]{random}.
+
+\begin{thm}\label{orlicz}
+If $f$ is real, $\|f\|_\infty\le1$ and $\W_K(f)<\infty$, an attaining split exists with
+\[
+        \max(\|b\|_p,\|c\|_p)\le(p^*/2)\|f\|_p\qquad(1<p<\infty).
+\]
+In particular both summands have finite exponential moments at a common absolute positive parameter.
+
+For every nonnegative nondecreasing $\Psi$ on $[0,\infty)$ with $\Psi(s)/s\to\infty$ as $s\to\infty$, there is a compact metrizable profinite group and a continuous real function $0\le f\le1$, $f(x^{-1})=f(x)$, with $\W_K(f)<\infty$ such that for every split of finite cost and every $t>0$,
+\begin{equation}\label{diverges}
+      \int_K e^{t\Psi(|b|)}=\int_K e^{t\Psi(|c|)}=+\infty .
+\end{equation}
+The example admits a finite-cost split whose two indicated Gaussian processes have continuous sample paths. For example, a single construction with $\Psi(s)=s\log(2+s)$ excludes all powers $s^\beta$ with $\beta>1$.
+\end{thm}
+
+\begin{proof}[Existence and upper bound]
+Put $F(x,y)=f(x^{-1}y)$. Take increasing finite Borel partitions of $K$ generating the Borel sets and condition $F$ on the product partitions to get $F_j$. Use the atom probabilities as weights, discarding null atoms. Thus $F_j\to F$ in $L^2$. Every split of $f$ induces one of $F_j$ by conditional expectation. This operation cannot increase the respective widths. For the row term, projecting the column variable onto block constants decreases all Gaussian increment variances. Averages over row blocks lie in the closed convex hull of the rows. For a finite list of such averages, approximate each in $L^2$ by a finite convex combination and use convexity of the maximum. The column term works the same way after inversion. Hence $\W(F_j)\le\W_K(f)$.
+
+Choose an optimal split $B_j+C_j=F_j$ from Theorem~\ref{upper}. Extend the two finite arrays to step functions on $K\times K$ and average over simultaneous left translations,
+\[
+     b_j(z)=\int_K B_j(u,uz)\,du,\qquad
+     c_j(z)=\int_K C_j(u,uz)\,du .
+\]
+This gives convolution kernels with $w_L(b_j)+w_R(c_j)\le\W_K(f)$ by convexity and invariance. In detail, for each finite list of rows the averages are integrals in a finite product of $L^2$ spaces. The expected Gaussian maximum is convex and continuous on this product, and the common translate acts isometrically on the column coordinate. The same holds for columns. Any null atoms can be assigned to positive-measure atoms without changing these integrals. Jensen gives
+\[
+  \max(\|b_j\|_p,\|c_j\|_p)\le(p^*/2)\|F_j\|_p
+               \le(p^*/2)\|f\|_p .
+\]
+Simultaneous averaging is contractive in $L^2$, fixes $F$, and thus $b_j+c_j\to f$ in $L^2(K)$.
+
+Pass to one weakly convergent subsequence in the product of two Hilbert spaces using $p=2$. Every finite-list expected maximum is convex and continuous in $L^2$, hence weakly lower semicontinuous. The same is true of the suprema and the extended $L^p$ norms, using Fatou for norm lower semicontinuity. The limits therefore give the asserted optimum for all $p$ simultaneously. The exponential assertion follows by expanding the series, using $\|b\|_j,\|c\|_j\le j/2$ for integers $j\ge2$ and $j!\ge(j/e)^j$.
+\end{proof}
+
+\begin{proof}[The example]
+Fix $\Psi$ as in the statement. At scale $\ell\ge1$ take
+\[
+             a_\ell=2^{-\ell},\qquad q_\ell=\lceil\exp(2^{4\ell})\rceil .
+\]
+Choose even $n_\ell$ so large that $a_\ell n_\ell\ge\ell^2$ and
+\begin{equation}\label{choose}
+  \Psi(s)\ \ge\ \frac{\ell\log q_\ell}{a_\ell}s
+                  \qquad\text{for every }s\ge a_\ell n_\ell/\ell .
+\end{equation}
+This is possible by superlinearity. Use the symmetric group realization of Section~\ref{tolerance}, denoting the finite group by $K_\ell$ and its convolution function by $f_\ell$. The explicit upper split there is itself a pair of convolution kernels. Each prefix event is invariant, and the forward and reverse blocks depend on the difference of layer indices. Denote their functions by $b_\ell,c_\ell$.
+
+\emph{Dilution.} Set $m_\ell=n_\ell^2$. Enlarge the group to $K_\ell'=K_\ell\times\Z/m_\ell\Z$ and set
+\[
+            f_\ell'(x,z)=f_\ell(x)\ind_{z=0}
+\]
+with the same convention for both summands. This produces $m_\ell$ diagonal copies and zero elsewhere. Dropping subscripts locally, the expected absolute Gaussian maxima of the two summands in their respective directions have sum at most
+\begin{equation}\label{thin}
+       \frac{C}{\sqrt m}
+       \left(n\sqrt{\frac{\log q}{q}}+
+                          \sqrt{\frac{\log(2m)}q}\right).
+\end{equation}
+Indeed for the term of level $j$, each of the six block lists used in Section~\ref{tolerance} now has at most $m q^{4q^{j-1}}$ distinct vectors with norm at most $q^{-j/2}/\sqrt m$. Apply the elementary Gaussian maximum bound, use $\sqrt{x+y}\le\sqrt x+\sqrt y$, and sum $\sum_{j=1}^n q^{-j/2}\le2/\sqrt q$ for the part involving $\log(2m)$. The absolute maxima control the two $L^2$ norms up to a constant by evaluating at a single translate. Since $m=n^2$, the right side of \eqref{thin} stays bounded independently of the choices of $n_\ell$.
+
+Let $K=\prod_{\ell\ge1}K_\ell'$ and define
+\[
+      f(x)=\sum_{\ell\ge1}a_\ell f_\ell'(x_\ell).
+\]
+The series converges uniformly to a continuous symmetric function between zero and one. The corresponding series for the two summands converge in $L^2$ and have finite cost. In fact use the same isonormal process on the full group for every coordinate. The expected suprema of the absolute values of the finite-coordinate processes are summable after multiplication by $a_\ell$. Almost surely the series of continuous sample functions converge uniformly, giving continuous versions by mean square convergence at each fixed translate.
+
+\emph{Obstruction for all decompositions.} Take any split $f=b+c$ of finite cost $W_0$. Condition both summands on factor $\ell$, drop the constant contributed by other factors from the first summand, and divide both by $a_\ell$. This gives a split of $f_\ell'$ of cost at most $W_0/a_\ell$, since projection onto one factor commutes with translations and contracts all increment distances. Restrict the resulting convolution matrices to one diagonal copy, then to one forward block, and average over fibres. As in Section~\ref{tolerance}, this gives a split $B+C=F$ of the rectangular alternating example with
+\[
+ \RR(B)+\CC(C)\le\sqrt{3m_\ell}\,W_0/a_\ell,
+ \qquad \|B\|_p\le (3m_\ell)^{1/p}(\|b\|_p+1)/a_\ell .
+\]
+For the second assertion, on the chosen block the group difference in the extra cyclic coordinate is zero and the difference of the layer indices is one. Together these specify a slice of probability $1/(3m_\ell)$. The common address group difference is uniform. Fibre averaging is contractive.
+
+Now $c_{q_\ell}\gtrsim\sqrt{\log q_\ell}\ge 2^{2\ell}$ up to an absolute factor, whereas $\sqrt{m_\ell}/a_\ell=n_\ell 2^\ell$. The cost is $o(n_\ell c_{q_\ell})$ for every fixed $W_0$. Use the telescoping argument for \eqref{trade} before bounding the difference of two averages by $2M$. It gives for all large $\ell$
+\[
+      |\E[B\mid S_{n_\ell}]-\E B|\ge n_\ell/8.
+\]
+At $p_\ell=n_\ell\log q_\ell$, H\"older's inequality costs exactly $e$ in the conditional average since $\PP(S_{n_\ell})=q_\ell^{-n_\ell}$. As $(3m_\ell)^{1/p_\ell}$ is bounded, it follows that
+\begin{equation}\label{lpforce}
+                   \|b\|_{p_\ell}+1\gg a_\ell n_\ell .
+\end{equation}
+The same lower bound up to an additive constant holds for $c=f-b$.
+
+If $J=\int_K\exp(t\Psi(|b|))<\infty$ for some $t>0$, split at $a_\ell n_\ell/\ell$ and use \eqref{choose}. Maximizing $s^p e^{-\lambda s}$ on $s\ge0$ gives
+\[
+ \|b\|_{p_\ell}\le
+     \frac{a_\ell n_\ell}{\ell}
+       + J^{1/p_\ell}\frac{p_\ell a_\ell}{e\,t\,\ell\log q_\ell}
+       =o(a_\ell n_\ell),
+\]
+contradicting \eqref{lpforce}. The same argument works for $c$. The choices of $q_\ell,n_\ell$ depend on $\Psi$ but are independent of the split, its cost, and $t$.
+\end{proof}
+\section{Scope and remaining question}
+The sharp interpolation in Theorem~\ref{crossover} concerns additive error. For fixed multiplicative tolerance it supplies the same upper order $O(\log\log N)$ when $\W(F)$ is bounded below by a fixed positive constant and the factor is strictly larger than one. Our upper bound in that regime is not uniform as $\W(F)\downarrow0$. The group examples already rule out a dimension-free bound at any fixed factor. These results concern the size of summands. They do not settle whether the minimum width itself admits a log-free trace norm estimate.
+
+\begin{thebibliography}{9}
+\bibitem{B} R. Ba\~nuelos,
+\href{https://arxiv.org/pdf/1012.4850}{The foundational inequalities of D.L. Burkholder and some of their ramifications}, Theorem~1.1.2.
+\bibitem{DP} K. Domelevo and S. Petermichl,
+\href{https://arxiv.org/pdf/1507.03796}{Sharp $L^p$ estimates for discrete second order Riesz transforms}, Theorems~1--2.
+\bibitem{DOP} K. Domelevo, A. Os\k{e}kowski and S. Petermichl,
+\href{https://arxiv.org/pdf/1701.04106}{Various sharp estimates for semi-discrete Riesz transforms of the second order}, Theorem~1.4.
+\bibitem{KN} S. Khot and A. Naor,
+\href{https://cs.nyu.edu/~khot/papers/kernel.pdf}{Approximate kernel clustering}, Lemma~3.7.
+\bibitem{propeller} OpenAI,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026/main.pdf}{The Gaussian propeller bound in every dimension}, September 24, 2026, Section~2.
+\bibitem{random} G. Pisier, \href{https://arxiv.org/pdf/1607.05674}{Spectral gap properties of the unitary groups: around Rider's results on non-commutative Sidon sets}, Section~4.
+\bibitem{survey} G. Pisier, \href{https://arxiv.org/pdf/1607.01053}{Subgaussian sequences in probability and Fourier analysis}, Theorem~4.1.
+\bibitem{gln} constantterm/gln,
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/MaassForms/HardSubspace/Permutations/GaussianMeanWidth.lean\#L66-L95}{GaussianMeanWidth.lean}, theorem \texttt{exists\_weights}, revision \texttt{9924a353}.
+\end{thebibliography}
+\end{document}

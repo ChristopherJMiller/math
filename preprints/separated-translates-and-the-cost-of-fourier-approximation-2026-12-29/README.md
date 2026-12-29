@@ -2,7 +2,7 @@
 
 [M0032](../../CONTENTS.md#m0032) · Preprint · December 29, 2026
 
-**Harmonic analysis** · Separation between translates imposes a cost on Fourier approximation.
+**Harmonic analysis** · Separation between translates imposes a cost on Fourier approximation. Minimizing Gaussian widths can force large cancelling entries in a decomposition.
 
 ## Abstract
 

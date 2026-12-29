@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Optimal Gaussian splittings
+
+Run `python3 -B optimal_splits.py` for [Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/paper.pdf). The standard-library script tests the Walsh probe for one through five levels and the two-layer version for one through four levels using idealized rates. It also checks a noncommuting two-dimensional trace identity, skew cancellation, the quadratic sign matrices through order 64, and finite identities for the alternating tests and group action. The script does not compute the actual Gaussian rates, optimize the large matrices or verify the limiting arguments.
+
 ## Gaussian selection
 
 Run `python3 -B gaussian_kernels.py` for [Gaussian selection and approximation of homogeneous kernels](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/paper.pdf). This standard-library check uses signs of the affine functions on binary three-space for a finite instance of the construction in Section 7. It verifies the symmetries, rank 16, minimum squared row distance $1/2$ and squared Hilbert–Schmidt norm $7/32$ of the block between the indicated invariant subspaces on 128 points. It also checks selected Chebyshev polynomial identities from Section 8. These computations do not establish the asymptotic results.
@@ -63,3 +67,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0030 · A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md) — confined_collatz.py, confined_collatz.csv
 - [M0032 · Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) — separated_translates.py
 - [M0033 · Gaussian selection and approximation of homogeneous kernels](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/README.md) — gaussian_kernels.py
+- [M0034 · Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/README.md) — optimal_splits.py

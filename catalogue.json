@@ -11,7 +11,7 @@
     "Conditional constructions": "Relaxing a fraction of the congruences allows a conditional approach to constructing near misses.",
     "Computational reports": "The stronger numerical bounds depend on missing interpolation and coverage witnesses.",
     "Collatz dynamics": "Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence. A count of confined trajectories bounds the number of starts in a fixed logarithmic strip.",
-    "Harmonic analysis": "Separation between translates imposes a cost on Fourier approximation."
+    "Harmonic analysis": "Separation between translates imposes a cost on Fourier approximation. Minimizing Gaussian widths can force large cancelling entries in a decomposition."
   },
   "papers": {
     "M0001": {
@@ -773,6 +773,25 @@
       "lean": [],
       "checks": [
         "gaussian_kernels.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0034": {
+      "family": "Harmonic analysis",
+      "directory": "sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29",
+      "title": "Sharp moment growth in optimal Gaussian row and column splittings",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "Write $F=B+C$ and minimize the Gaussian width of the rows of $B$ plus that of the columns of $C$. For symmetric $N$ by $N$ inputs bounded by one with uniform weights, the worst required entry bound at additive tolerance $0\\le a\\le1$ has order $\\min\\{\\log N,\\log\\log N+\\log(1/a)\\}$ for large $N$. At $a=0$ the second term is infinite.",
+      "result": "One optimal split satisfies simultaneous $L^p$ bounds of order $p$ as $p\\to\\infty$. A quadratic minimization forced inside the Gaussian problem gives the matching lower order. Alternating tests give a second obstruction at fixed error and a sharp exponential integrability threshold on compact metrizable groups.",
+      "note": "The proof uses Burkholder’s martingale transform inequality and Gaussian comparison. The uniform interpolation law concerns additive error. The finite checks test selected algebraic identities with model rates. The proof has had internal review only.",
+      "related": [
+        "M0033"
+      ],
+      "lean": [],
+      "checks": [
+        "optimal_splits.py"
       ],
       "report": false,
       "versions": []

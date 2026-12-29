@@ -6,7 +6,8 @@ The titles link to PDFs. Each LaTeX link opens the complete source for that PDF.
 
 | Manuscript | Result | Source and checks |
 |---|---|---|
-| [Smith forms and Frobenius lifts for cyclotomic jets](Jets.pdf) | For squarefree $N$, the limiting distribution of the positive Smith exponents determines the asymptotic thickness needed to lift Frobenius. Section 8 gives a tangent bundle interpretation, a perfect pairing and a cyclotomic zeta factorization on the free lattice. | [LaTeX](Jets.tex) · [Checks](../checks/jets.py) |
+| [Smith forms and Frobenius lifts for cyclotomic jets](Jets.pdf) | For squarefree $N$, the limiting distribution of the positive Smith exponents determines the asymptotic thickness needed to lift Frobenius. Section 8 gives a tangent bundle interpretation, a perfect pairing and a cyclotomic zeta factorization on the free lattice. | [LaTeX](Jets.tex) · [Checks](../checks/jets.py) · [Lean, Proposition 7.2](../lean/STATEMENTS.md#rows) |
+| [Frobenius lifting between unequal cyclotomic thickenings](UnequalJets.pdf) | At each odd prime the signed difference between the lift threshold and the logarithm of the additive exponent takes every integer value. Its positive extremes grow logarithmically and its negative extremes doubly logarithmically. | [LaTeX](UnequalJets.tex) · [Checks](../checks/unequal_jets.py) |
 | [Unique pair products of primes and Giuga numbers](Products.pdf) | The arithmetic derivative of a pair product recovers the sum of the factors. Uniqueness fails for triples. | [LaTeX](Products.tex) · [Examples](../checks/giuga.py) |
 | [Reflection and cyclotomic contact for Giuga numbers](Carries.pdf) | A reflection test detects failed congruences under the largest shift. For Giuga numbers the first nonzero coefficient of each branch at a root of odd order generates an explicit field. | [LaTeX](Carries.tex) · [Reflection](../lean/STATEMENTS.md#reflection) · [Heights](../lean/STATEMENTS.md#pairheights) · [Examples](../checks/giuga.py) |
 | [Independent square classes in shifted sums of prime cofactors](Parity.pdf) | For $k$ distinct prime divisors, exponential rank modulo two **assuming a uniform quintic height bound**. Section 2 also derives the height input conditionally from the moving binary forms estimate. An unconditional identity submatrix when $\log N=o(k^{3/2})$ gives a rank bound over every field. | [LaTeX](Parity.tex) · [Checks](../checks/parity.py) |
@@ -51,7 +52,7 @@ The full interpolation and coverage witnesses are absent from the archive. The [
 
 ## Building the preprints
 
-Each source is a standalone AMS `amsart` document with Latin Modern fonts. The diagram in [Fifth.tex](Fifth.tex) uses TikZ. All references and figures are included in the corresponding source file.
+Each source is a standalone AMS `amsart` document with Latin Modern fonts. The diagrams in [Fifth.tex](Fifth.tex) and [UnequalJets.tex](UnequalJets.tex) use TikZ. All references and figures are included in the corresponding source file.
 
 With TeX Live and `latexmk` installed, run the following from this directory for one manuscript or for the full collection.
 

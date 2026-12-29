@@ -2,6 +2,15 @@
 
 Each row links the proposition in `AgohLock`, the proof used to establish it and the final theorem followed by its `#print axioms` command. See the [verification record](README.md#verification-record) for the status of each file.
 
+## Rows
+
+[Proposition 7.2 of Jets](../preprints/Jets.pdf#page=9) tests each prime divisor of the same integer using the exponents modulo that integer minus one. These bindings cover the finite permutation criterion. The unequal-thickness discrepancy bounds have separate mathematical proofs.
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`RowContact`](Rows.lean#L12) | [`CyclotomicRows.rowContact`](Rows.lean#L70) | [`locked_RowContact`](Rows.lean#L103) |
+| [`RowWeak`](Rows.lean#L16) | [`CyclotomicRows.rowWeak`](Rows.lean#L93) | [`locked_RowWeak`](Rows.lean#L106) |
+
 ## Reflection
 
 | Statement | Proof | Binding |

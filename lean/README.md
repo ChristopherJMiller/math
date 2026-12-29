@@ -1,6 +1,6 @@
 # Lean proofs
 
-The 35 standalone files contain 73 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
+The 36 standalone files contain 75 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
 
 ## Reproduction
 
@@ -10,18 +10,20 @@ Use [elan](https://lean-lang.org/install/) with Lean 4.28.0 and [Mathlib at bb46
 lake update
 lake exe cache get
 sh check.sh Normal.lean
+sh check.sh Rows.lean
 ```
 
 Use `sh check.sh` to run all files sequentially. The large factor certificates can take several minutes each. Compile the files separately because they reuse definitions.
 
 ## Verification record
 
-The two additions on reflection and heights compiled separately with the pinned versions above. The initial release compiled 27 files. For six large certificates, the released source matched a previously compiled input byte for byte. The release checks also compared the recorded statement and log digests. The reported axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`.
+The files on Frobenius rows, reflection and heights compiled separately with the pinned versions above. The row proofs also passed a fresh replay against independently written statements. The initial release compiled 27 files. For six large certificates, the released source matched a previously compiled input byte for byte. The release checks also compared the recorded statement and log digests. The reported axioms are drawn from `propext`, `Classical.choice` and `Quot.sound`.
 
 The scope of each check is the proposition in `AgohLock`. A definition alone proves nothing. For example, the orbit criterion requires an orbit with the stated properties. Its existence for every candidate composite remains unresolved.
 
 | File and subject | Checked bindings | Release check |
 |---|---|---|
+| [Rows.lean](Rows.lean) · Divisibility of the number of exponents moved by multiplication by a prime, as in [Jets, Proposition 7.2](../preprints/Jets.pdf#page=9) | [`RowContact`](Rows.lean#L12), [`RowWeak`](Rows.lean#L16) | Compiled and replayed |
 | [Reflection.lean](Reflection.lean) · Sampled detection of failed cofactor congruences and existence of inverses | [`GridDetect`](Reflection.lean#L29), [`GridInverse`](Reflection.lean#L38) | Compiled |
 | [PairHeights.lean](PairHeights.lean) · Heights at two specified arguments and their predecessors | [`PairHeights`](PairHeights.lean#L20) | Compiled |
 | [Normal.lean](Normal.lean) · Short products and the exceptional reciprocal sum | [`NormalCount`](Normal.lean#L25), [`NormalTail`](Normal.lean#L59), [`NormalMass`](Normal.lean#L69) | Compiled |

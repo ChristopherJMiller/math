@@ -24,7 +24,7 @@
 
 \hypersetup{pdftitle={Smith forms and Frobenius lifts for cyclotomic jets},pdfauthor={}}
 \title[Smith forms for cyclotomic jets]{Smith forms and Frobenius lifts for cyclotomic jets}
-\date{December 28, 2026. Revised December 29, 2026}
+\date{December 28, 2026. Revised December 29, 2026 (second revision)}
 \subjclass[2020]{Primary 11C20; Secondary 13D07, 11R18}
 \keywords{cyclotomic polynomials, Smith normal form, integral group rings, resultants, local singular values}
 \thanks{Generated primarily by Claude and ChatGPT. This manuscript has not undergone independent human peer review.}
@@ -61,6 +61,8 @@ No other primes divide the Smith entries.
 The second main result concerns the two divisors cut out by $(X^{N/p}-1)^n$ and $\Phi_p(X^{N/p})^n$ over $\mathbb Z_p$. Their intersection has additive group the $p$-primary part of $M_n$. Its special-fiber Frobenius lifts at fixed thickness exactly for $n\le p$. Allowing source thickness $r\ge n$, the least possible $r$ is $n+v_p((n-1)!)$, with a correction of one in certain cases at two. The substitution $X\mapsto X^p$ attains the minimum in every case. See \cref{lift,reindex,two,canonical}.
 
 We give an exact algorithm for arbitrary $\mathbf a$. The local singular values at $p$ are the absolute values of the Smith entries, as in \cite[Definition 11.7]{ATG}. Equivalently, one can take successive differences of the maximal log absolute values of minors, as in the valued-field definition in \cite{Adelic}. We compute a length limit and describe the information lost in passing to it. In \cref{sec:top} the tangent bundle of projective space gives an index pairing and an interpretation of the lifting threshold.
+
+For unequal target thicknesses the lifting threshold can lie on either side of the exponent. The companion paper \cite[Theorems 1.1 and 1.2]{Unequal} gives examples of every signed difference at each odd prime, proves different growth rates for the two signs and gives finite tests for all thicknesses.
 
 \section{The local intersection rings}
 Write $\mathbb Z_p$ for the $p$-adic integers. For $l,b\ge1$ put
@@ -351,6 +353,30 @@ $R_5=(p^2+2p+2)A+p-1$, we have $H=1+bp$ with $0\le b<p+3$ and $b\equiv4\pmod{p-1
 
 For example $N=1105=5\cdot13\cdot17$ satisfies the shift conditions. At $p=13$, $13^2$ is $-1$ modulo both $5$ and $17$, so the order is four. Indeed $85\equiv7\pmod{13}$. No argument above forces an order at most five for arbitrary composite inputs.
 
+\subsection{One set of roots for all prime divisors}
+The test in \cref{degree} uses roots of order dividing $N/p$. There is also a test using one set of $N-1$ roots for all the prime divisors. Put $D=N-1$ and label these roots by $\mathbb Z/D\mathbb Z$. For $p\mid N$ the permutation of exponents is multiplication by $p$, since $p\nmid D$. Write
+\[
+ \Delta_p=\#\{x\in\mathbb Z/D\mathbb Z:px\ne x\}=D-\gcd(D,p-1).
+\]
+Thus $\Delta_p$ is the dimension minus the trace of this permutation representation.
+
+\begin{proposition}\label{commonroots}
+For $N\ge2$, every prime $p\mid N$ and every integer $r\ge1$,
+\[
+ p^r\mid\Delta_p
+ \quad\Longleftrightarrow\quad p-1\mid N-1\ \text{ and }\ p^r\mid N-p.
+\]
+At $r=2$ the second divisibility on the right is equivalent to $N/p\equiv1\pmod p$.
+\end{proposition}
+\begin{proof}
+The fixed exponents form the kernel of multiplication by $p-1$, giving the stated count. If $p\mid\Delta_p$ then $\gcd(D,p-1)\equiv-1\pmod p$. The gcd lies between $1$ and $p-1$, so it must be $p-1$. Conversely, whenever $p-1\mid D$ we have $\Delta_p=N-p$. The last assertion follows by factoring $N-p=p(N/p-1)$.
+\end{proof}
+
+This argument tests one prime without assuming that any other prime passes. When $p-1\mid N-1$, the value $\Delta_p$ generates the same ideal over $\mathbb Z_p$ as $(N-1)/(p-1)-1$. Section~8 of \cite{Unequal} shows how to retain this ideal at positive normalized length for a failing cofactor congruence. Neither test forces a failure.
+
+\paragraph{Formal scope.}
+The standalone Lean file \href{https://github.com/muaddiberrant/math/blob/main/lean/Rows.lean}{\texttt{Rows.lean}} verifies the two divisibility equivalences of \cref{commonroots} on the finite set of exponents, under the names \texttt{RowContact} and \texttt{RowWeak}. The Smith distribution and lifting theorems remain paper proofs.
+
 \section{The tangent bundle, duality and zeta functions}\label{sec:top}
 We give an interpretation of the exponent of the local intersection ring. The relevant topology is the $K$-theory of complex projective space. Throughout this section we distinguish the free lattice on which the Adams operations act from its finite quotient.
 
@@ -461,5 +487,8 @@ A.~V. Sutherland, \href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes1
 OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L103-L117}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
 December 11, 2026. See also the \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/384.md}{formal scope for family 384}.
 
+\bibitem{Unequal}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/UnequalJets.pdf}{\emph{Frobenius lifting between unequal cyclotomic thickenings}},
+companion manuscript, 2026.
 \end{thebibliography}
 \end{document}

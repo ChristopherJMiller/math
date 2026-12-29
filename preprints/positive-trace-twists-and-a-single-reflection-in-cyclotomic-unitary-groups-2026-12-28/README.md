@@ -33,4 +33,4 @@ latexmk -pdf -halt-on-error main.tex
 
 PDF snapshots include presentation changes. Only revisions stated above count as manuscript revisions.
 
-[Earlier .md source](../Unitary.md) · [0448d68a](https://github.com/muaddiberrant/math/blob/0448d68ad8306292ed6b8ee131f6f96434f55367/preprints/Unitary.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Unitary.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Unitary.pdf)
+[Earlier .md source](archive/source.md) · [0448d68a](https://github.com/muaddiberrant/math/blob/0448d68ad8306292ed6b8ee131f6f96434f55367/preprints/Unitary.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Unitary.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Unitary.pdf)

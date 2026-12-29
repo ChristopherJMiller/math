@@ -33,4 +33,4 @@ latexmk -pdf -halt-on-error main.tex
 
 PDF snapshots include presentation changes. Only revisions stated above count as manuscript revisions.
 
-[Earlier .md source](../Periods.md) · [fb0c2004](https://github.com/muaddiberrant/math/blob/fb0c20042815936137bffb334fb3522d6539eb16/preprints/Periods.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Periods.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Periods.pdf)
+[Earlier .md source](archive/source.md) · [fb0c2004](https://github.com/muaddiberrant/math/blob/fb0c20042815936137bffb334fb3522d6539eb16/preprints/Periods.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Periods.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Periods.pdf)

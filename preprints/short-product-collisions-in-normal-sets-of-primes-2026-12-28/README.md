@@ -34,4 +34,4 @@ latexmk -pdf -halt-on-error main.tex
 
 PDF snapshots include presentation changes. Only revisions stated above count as manuscript revisions.
 
-[Earlier .md source](../Normal.md) · [4d2ba71d](https://github.com/muaddiberrant/math/blob/4d2ba71d2f499b48e867f294138cff399d7e4037/preprints/Normal.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Normal.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Normal.pdf)
+[Earlier .md source](archive/source.md) · [4d2ba71d](https://github.com/muaddiberrant/math/blob/4d2ba71d2f499b48e867f294138cff399d7e4037/preprints/Normal.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Normal.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Normal.pdf)

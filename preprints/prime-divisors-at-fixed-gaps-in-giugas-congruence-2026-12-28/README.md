@@ -33,4 +33,4 @@ latexmk -pdf -halt-on-error main.tex
 
 PDF snapshots include presentation changes. Only revisions stated above count as manuscript revisions.
 
-[Earlier .typ source](../Fixed-patterns.typ) · [03ad2fc6](https://github.com/muaddiberrant/math/blob/03ad2fc6b89f3cc82a975e464d06fbdbe0028911/preprints/Fixed-patterns.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Fixed-patterns.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Fixed-patterns.pdf)
+[Earlier .typ source](archive/source.typ) · [03ad2fc6](https://github.com/muaddiberrant/math/blob/03ad2fc6b89f3cc82a975e464d06fbdbe0028911/preprints/Fixed-patterns.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Fixed-patterns.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Fixed-patterns.pdf)

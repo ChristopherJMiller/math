@@ -24,6 +24,6 @@ Before publication, check links, replay affected proofs and programs, review att
 
 ## Revisions and withdrawals
 
-Record substantive changes and corrections in [HISTORY.md](HISTORY.md). Add the previous full commit hash to the record’s `versions` array before replacing a canonical PDF. Update the printed revision and explain changes in scope. Update any legacy copies byte for byte. A typesetting rebuild alone does not create a mathematical revision.
+Record substantive changes and corrections in [HISTORY.md](HISTORY.md). Add the previous full commit hash to the record’s `versions` array before replacing a canonical PDF. Update the printed revision and explain changes in scope. Keep only manuscript directories and the title index in `preprints/`. Put earlier source formats in each manuscript’s `archive/` directory. Pin companion citations to a published Git commit. A typesetting rebuild alone does not create a mathematical revision.
 
 For withdrawal, retain the identifier and a prominent notice explaining the gap on the manuscript page and in the catalogue. Preserve a commit link to the withdrawn text and flag affected dependencies. Give a distinct work its own identifier.

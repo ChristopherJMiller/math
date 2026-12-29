@@ -46,7 +46,8 @@ contents = ["# Research catalogue",
             "Titles open the published PDF. Each permanent identifier links to a record with build instructions and edition history. Dates refer to first publication here and revisions stated in the source.",
             "Lean labels describe the [recorded checks](lean/README.md) for individual statements. Finite calculations cover only the indicated cases. The Agoh–Giuga conjecture remains open."]
 index = ["# Manuscripts", "[Full catalogue with abstracts](../CONTENTS.md) · [Earlier filenames](../MIGRATION.md)"]
-migration = ["# Path migration", "The original PDF and LaTeX URLs remain available as identical copies. Use the destinations below for current citations. All other paths from the [preceding tree](https://github.com/muaddiberrant/math/tree/ab7caedfb5b2418b6961d17cb5b12a8a55df0873) retain their names, including earlier Markdown and Typst sources, the [figure](preprints/cover.svg), programs and Lean modules.",
+snapshot = "a347a402064950cbcd173db1357399e6ba37aea8"
+migration = ["# Path migration", "Each former path opens its archived file at the [last release with loose files](https://github.com/muaddiberrant/math/tree/a347a402064950cbcd173db1357399e6ba37aea8). Replace old bookmarks on main with the canonical links below. Earlier source formats and figures accompany their manuscripts under `archive/`.",
              "| Work | Original path | Canonical path |\n|---|---|---|"]
 back = {"lean": [], "checks": []}
 toc = []
@@ -88,14 +89,21 @@ for family, intro in families.items():
                 back[key].append(f"- [{pid} · {title}](../{record}) — " + ", ".join(p[key]))
         editions = []
         if old:
-            for ext, target in [("pdf", "paper.pdf"), ("tex", "build/main.tex")]:
-                src = f"preprints/{old}.{ext}"
-                dest = path + target
-                assert Path(src).read_bytes() == Path(dest).read_bytes(), src
-                migration.append(f"| [{pid}]({record}) | [{src}]({src}) | [{dest}]({dest}) |")
+            files = [("pdf", "paper.pdf"), ("tex", "build/main.tex")]
             for ext in ("typ", "md"):
-                if Path(f"preprints/{old}.{ext}").exists():
-                    editions.append(f"[Earlier .{ext} source](../{old}.{ext})")
+                target = "archive/source." + ext
+                if Path(path + target).exists():
+                    files.append((ext, target))
+                    editions.append(f"[Earlier .{ext} source]({target})")
+            if Path(path + "archive/cover.svg").exists():
+                files.append(("svg", "archive/cover.svg"))
+                editions.append("[Earlier figure](archive/cover.svg)")
+            for ext, target in files:
+                basename = "cover" if ext == "svg" else old
+                src = f"preprints/{basename}.{ext}"
+                dest = path + target
+                assert Path(dest).is_file(), dest
+                migration.append(f"| [{pid}]({record}) | [{src}]({root}{snapshot}/{src}) | [{dest}]({dest}) |")
             editions.extend(f"[{sha[:8]}]({root}{sha}/preprints/{old}.pdf)" for sha in p["history"])
         editions.extend(f"[{sha[:8]}]({root}{sha}/{path}paper.pdf)" for sha in p.get("versions", []))
         companions = "\n".join(f"- [{i} · {papers[i]['title']}](../../{folder(i)}README.md)"
@@ -112,6 +120,9 @@ for family, intro in families.items():
                       "## Archived files" if editions else "",
                       "PDF snapshots include presentation changes. Only revisions stated above count as manuscript revisions." if editions else "",
                       " · ".join(editions)])
+for item in Path("preprints").iterdir():
+    if item.name != "README.md":
+        assert item.is_dir() and str(item) + "/" in seen, item
 assert len(seen) == len(papers)
 contents.insert(4, "\n".join(toc))
 save("CONTENTS.md", contents)

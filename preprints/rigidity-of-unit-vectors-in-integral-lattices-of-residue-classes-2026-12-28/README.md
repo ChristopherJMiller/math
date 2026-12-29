@@ -34,4 +34,4 @@ latexmk -pdf -halt-on-error main.tex
 
 PDF snapshots include presentation changes. Only revisions stated above count as manuscript revisions.
 
-[Earlier .md source](../Rigidity.md) · [3313d9fa](https://github.com/muaddiberrant/math/blob/3313d9fa887a93e130d647820e3ccd1e6575ee60/preprints/Rigidity.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Rigidity.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Rigidity.pdf)
+[Earlier .md source](archive/source.md) · [3313d9fa](https://github.com/muaddiberrant/math/blob/3313d9fa887a93e130d647820e3ccd1e6575ee60/preprints/Rigidity.pdf) · [91e4f608](https://github.com/muaddiberrant/math/blob/91e4f608c79ba0cce2e7277a0201f3060827974e/preprints/Rigidity.pdf) · [1ca5c82a](https://github.com/muaddiberrant/math/blob/1ca5c82a8967553f2d6f3f6bcde4ce25fbb152ea/preprints/Rigidity.pdf)

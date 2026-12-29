@@ -90,6 +90,8 @@
 
 [M0029](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md) · [Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/paper.pdf)
 
+[M0030](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md) · [A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

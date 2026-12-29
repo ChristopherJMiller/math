@@ -10,7 +10,7 @@
     "Prime factors and divisibility": "Bounds on individual primes and pairs complement restrictions on fixed patterns of offsets.",
     "Conditional constructions": "Relaxing a fraction of the congruences allows a conditional approach to constructing near misses.",
     "Computational reports": "The stronger numerical bounds depend on missing interpolation and coverage witnesses.",
-    "Collatz dynamics": "Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence."
+    "Collatz dynamics": "Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence. A count of confined trajectories bounds the number of starts in a fixed logarithmic strip."
   },
   "papers": {
     "M0001": {
@@ -692,6 +692,27 @@
       "checks": [
         "collatz_windows.py",
         "collatz_windows.csv"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0030": {
+      "family": "Collatz dynamics",
+      "directory": "a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29",
+      "title": "A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "In every interval of $Y$ consecutive integers, at most $O(Y^{0.4986})$ positive odd starts have cumulative halving counts in a strip of slope $\\log_2 3$ and width $\\log_2(11/2)$ through $\\lceil\\log_2 Y\\rceil$ odd returns. Each start may use its own fixed intercept.",
+      "result": "At most $O(M^{0.4986})$ odd starts stay in $[M,11M/2]$ through $\\lceil\\log_2(6M)\\rceil$ odd returns. The proof uses the Subspace Theorem and a third moment of difference multiplicities.",
+      "note": "The constants are ineffective. The exact calculation covers seventeen intervals of phases. The paper makes no claim of cycle finiteness or universal convergence.",
+      "related": [
+        "M0028",
+        "M0029"
+      ],
+      "lean": [],
+      "checks": [
+        "confined_collatz.py",
+        "confined_collatz.csv"
       ],
       "report": false,
       "versions": []

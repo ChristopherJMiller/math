@@ -2,6 +2,12 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Confined Collatz trajectories
+
+Run `python3 -B confined_collatz.py` for [A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf). The standard-library program checks the return gaps, reconstructs the 17 phase intervals of Proposition 7 and counts ordered sextuples of admissible lists with three equal differences modulo a power of three. It also compares the recursion to direct histograms on all 80 contiguous subwords through length eight.
+
+The program compares its results with [confined_collatz.csv](confined_collatz.csv). The first two columns are the rational endpoints in the coordinate $q=2^v$. Read the schedule as text. Each digit equals $2(D-1)+h-1$ for label cap $D$ and outgoing floor increment $h$. The last column is the exact integer moment. The expected outward bounds on the normalized integral, multiplied by $10^{20}$, are 49858189514821473977 and 49858189514821473978. A successful run ends with `PASS`. The separation argument and the passage to the uniform asymptotic count are proved in the manuscript.
+
 ## Collatz windows
 
 Run `python3 -B collatz_windows.py` to reproduce the 12 finite samples in [collatz_windows.csv](collatz_windows.csv) for [Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/paper.pdf). The script checks the integer deadline and the exact counts, including ties. It uses affine blocks of 13 steps and prefix sums. The table came from a separate direct iteration using a rolling window. The ten bins have left endpoints 0 through 0.9 and width 0.1. Exactly full windows have a separate column. The last sample has 16,777,216 origins and width 4,096. These data illustrate finite behavior and do not prove a limiting inequality.
@@ -46,3 +52,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0017 · Reflection and cyclotomic contact for Giuga numbers](../preprints/reflection-and-cyclotomic-contact-for-giuga-numbers-2026-12-28/README.md) — giuga.py
 - [M0021 · Prime factor bounds for the Agoh–Giuga conjecture](../preprints/prime-factor-bounds-for-the-agoh-giuga-conjecture-2026-12-28/README.md) — factor_certificate.py, tight/check.py, tight/combined.py, support/high.cpp
 - [M0029 · Predicting Collatz labels from leading digits](../preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md) — collatz_windows.py, collatz_windows.csv
+- [M0030 · A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](../preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md) — confined_collatz.py, confined_collatz.csv

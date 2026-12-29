@@ -2,7 +2,7 @@
 
 [M0028](../../CONTENTS.md#m0028) · Preprint · December 29, 2026
 
-**Collatz dynamics** · Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence.
+**Collatz dynamics** · Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence. A count of confined trajectories bounds the number of starts in a fixed logarithmic strip.
 
 ## Abstract
 

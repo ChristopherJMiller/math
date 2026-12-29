@@ -1,13 +1,15 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-f7e4df35cabe7eaa75a0aec8455a1a361717c96fbd0040505556899adab252f9  CONTENTS.md
-1f146a904d89e4695033528713935f7c49f57aadd845a844ce022a871b0a78bc  HISTORY.md
+9718c65b32ed8fb9892a8c3626630da04b5d5ebb41a9de5cbe899830628d9772  CONTENTS.md
+e5f3f7e47b6af462b3435c679ecb429723608e834d335c61ebd6f355d385c9c3  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-be4a965339f82526dda784f024e7d7482b87ea086ae424983d0cd5997a5c517f  README.md
-03133648665f21c9696d5607a0e17de8c2fcd2da4fcb3a10429d351a6ae799fd  catalogue.json
-67edd8e296b50f2d7af9233c64062b0641e712227a53b7abc9e35693b5a978cf  checks/README.md
+a9ba1da43264312187b1ca933f0f4ac9eddd2f769291b0eb481bcb34d7f70513  README.md
+1723cf83493da35b5c6c4f7a94f0cbd8889772df6cb458da6838978ab882de98  catalogue.json
+0a673669ae064bc9017bb44e530031370d8f4dbe4e008011a228172192058825  checks/README.md
 c3cdb4df51388926af7824ae15b571a8365dd6ad75db8419f83979e274d6169e  checks/collatz_windows.csv
 7d1def647dc68fa9fa2b49959217109066ebbef1680fa5eb5b6e539947f7da0b  checks/collatz_windows.py
+31116697caf1d45f74813564b68c4a418ab230c384e7c3dd7bd05b77eb6f53fe  checks/confined_collatz.csv
+1baed15cf85c1252b54a739d0c47762546e5e8dfbb64e6052898d882a9abb5b3  checks/confined_collatz.py
 90fda24db8ce0cc82f2a55bc8ad1be4414b39aed67d4ac884d5765e2cd18f801  checks/factor_certificate.py
 a4f794193dcff0ad89a548eb8dbe48b10c57f7c5f556510e2e223ab87e48bd8d  checks/giuga.py
 ac894816869b3c5e7df657d093ec17b5c51db395d17de447b9a4be385891ed59  checks/jets.py
@@ -58,7 +60,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-274cdb275306835980bc2b91980f34488b274bef00dc9010e4126f3fa87a9aa1  preprints/README.md
+fb296d066173ddbe5df00397aa64023d00a729ae40263d0145bcfe304cc2ea1d  preprints/README.md
 e48817c4e1bbe750022ec3de530a6acde8aace177c1296195554378ac7f5365b  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/README.md
 c782e83a15687d14ca44cc1de7fb6cff9ce0f02a5934a82a791d51bf2322ebd3  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/archive/source.typ
 32de280f6a63977dc57d70e4dac2ef2110c54d491875c02b0926311b61f00dcc  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/build/main.tex
@@ -70,6 +72,9 @@ bf44e39a1dfefe074c1c15fcc1370aecd0d4e19f136f80ec4a67f63a389ff003  preprints/a-cu
 1aeb2c512d95707aa1e966b8bda1b8f33e741d7176860542c51c1f9cd9c756ea  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/archive/source.md
 fc0c52e0328bd571cb4c0905ce2c0b31496f465bbb2e9eebbe0506858ece54c2  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/build/main.tex
 451c64d7b0d32b177631dab7190471f159dd7dc11e75662f400c93a27a3b2029  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/paper.pdf
+59b9884f8ed389086c2671d50faef4a61e2ac2ef052d67764b29c173fdade9f1  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md
+1960f7cd0f81141e7ad32e5aa154033ac0e9e875cdee40e8554cc7d28cae4ee2  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/build/main.tex
+3048add11a357acab7d78bc80406b9e4c76282842749633f0a1f316d239bff4e  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf
 dd937125a235fa5879bcf64090864c80b2b7e7d6a0324b5980f27fc6456454fd  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/README.md
 4e6980d699012852285a36ffa97981285f740dee7fbe5236a666d5c644752754  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/archive/source.typ
 3efcbff0982df4261bc5b6732bbcb43b8dcbca97605c5cbe7cbd1fa938fe24d2  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/build/main.tex
@@ -94,7 +99,7 @@ b976197f584f2e156c4088abe3359daa3bc18cb06f2dcc0073c06a7994de488e  preprints/deno
 5bf0df281060d45f1fca9a4f6626e3cc64052f4a09f0c22355e92437206c2c0c  preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/archive/source.md
 5d6a19c114c7a91fae840c7a98247bbec93559d68fee12da5913ce69d7e97b62  preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/build/main.tex
 8a187208dcecf3b3447b88c5fbf3033654884b16e02cd1ed4ebd184b8c3640bc  preprints/denominators-of-rational-cyclic-gram-matrices-with-long-orthonormal-windows-2026-12-28/paper.pdf
-999a86f4e63920ccdc6d03c71b480a62a491b4738d644d6e862912c7222f4de4  preprints/edit-distance-between-collatz-trajectories-2026-12-29/README.md
+3e92876c549d9e8ff7d18d84b58b2983e23392adfd4414ce34bca017947d3e2c  preprints/edit-distance-between-collatz-trajectories-2026-12-29/README.md
 13a532e864a59f014eb13fa72b96cffd2b2f932c533f881bab83ba2d78fd9f1d  preprints/edit-distance-between-collatz-trajectories-2026-12-29/build/main.tex
 5da6b94cc8a7e03810996c9d7042e487f2ae5081b23bb298bb102571f3cf3807  preprints/edit-distance-between-collatz-trajectories-2026-12-29/paper.pdf
 810ac1017ffa5784f28c8ffbedada9f38670774e056160960e96e22910ae6034  preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/README.md
@@ -119,7 +124,7 @@ aa4b5b7b50ce5ab06b92e37a7c7d9707608eca4eabe68ea7af538107e485cefe  preprints/mult
 1ed1f94d5c46a1d9d44a0bb1ca141ebaf27e36efc40f35236f8a88d8d9769921  preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/archive/source.md
 3626df603eb4840ba46b13c6b07ea8f190c58416a4d638e711b98d2b7a2a7788  preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/build/main.tex
 17706c3ce1572d8fcc679105f7e047967516eeef66281c4536bb95bce7390515  preprints/positive-trace-twists-and-a-single-reflection-in-cyclotomic-unitary-groups-2026-12-28/paper.pdf
-c1ecbd099f76c1ab4a993939ec1020a0232429158dede33df36ca5332f89ee7d  preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md
+432be0baec322364c0000b2f0705487dc63a3c0aebf1bd1a12107141000b2f40  preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md
 ee0d63167cabbf807e98011261a1ee3fb20bec7f891837be20a282f56e820bc2  preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/build/main.tex
 9863fc4829cf8b63899447fd3dc14d7b4bdfa1e2e991a225db5f350f1e1c6d5e  preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/paper.pdf
 38c42abfdee33890b2ebfe6926e82b3799abe181c7b67c732265144fa4d9de04  preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/README.md

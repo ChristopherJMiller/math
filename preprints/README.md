@@ -6,6 +6,7 @@ The titles link to PDFs. Each LaTeX link opens the complete source for that PDF.
 
 | Manuscript | Result | Source and checks |
 |---|---|---|
+| [Smith forms and Frobenius lifts for cyclotomic jets](Jets.pdf) | For squarefree $N$, the limiting distribution of the positive Smith exponents determines the asymptotic thickness needed to lift Frobenius. Includes the exact threshold at every prime and a small-order exclusion for Giuga's congruence. | [LaTeX](Jets.tex) · [Checks](../checks/jets.py) |
 | [Unique pair products of primes and Giuga numbers](Products.pdf) | The arithmetic derivative of a pair product recovers the sum of the factors. Uniqueness fails for triples. | [LaTeX](Products.tex) · [Examples](../checks/giuga.py) |
 | [Reflection and cyclotomic contact for Giuga numbers](Carries.pdf) | A reflection test detects failed congruences under the largest shift. For Giuga numbers the first nonzero coefficient of each branch at a root of odd order generates an explicit field. | [LaTeX](Carries.tex) · [Reflection](../lean/STATEMENTS.md#reflection) · [Heights](../lean/STATEMENTS.md#pairheights) · [Examples](../checks/giuga.py) |
 | [Independent square classes in shifted sums of prime cofactors](Parity.pdf) | For $k$ distinct prime divisors, exponential rank modulo two **assuming a uniform quintic height bound**. An unconditional identity submatrix when $\log N=o(k^{3/2})$ gives a rank bound over every field. | [LaTeX](Parity.tex) · [Checks](../checks/parity.py) |

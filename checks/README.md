@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Cyclotomic jets
+
+Run `python3 -B jets.py` for [Smith forms and Frobenius lifts for cyclotomic jets](../preprints/Jets.pdf). The script compares the formula for the local Smith exponents with direct elimination on 72 cyclotomic reduction matrices counted by prime and thickness. It tests 837 power substitutions by direct polynomial division, including the correction at two. The finite examples check the canonical substitution. The proof excluding arbitrary lifts below the threshold is in Section 6.
+
 ## Square classes in shifted cofactor sums
 
 Run `python3 -B parity.py` for the [square-class manuscript](../preprints/Parity.pdf). It checks 3,003 choices of five linear factors for each of four integers and verifies the exact Cauchy determinant identity. The Fourier examples check subgroup averages, signed relations, and the selection of primes with individual witnesses. The small examples use separate finite parameters. These checks do not establish the asymptotic estimates or the external height hypothesis.

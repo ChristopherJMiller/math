@@ -31,7 +31,7 @@ The titles link to PDFs. Each source is available in LaTeX, in Markdown with TeX
 | [Four-prime transition](FourPrime.pdf) | An alternative counting bound. | [Typst](FourPrime.typ) |
 | [Two divisibilities and a trace at zero and one](Pair-trace.pdf) | An estimate for the two-prime parameters. | [LaTeX](Pair-trace.tex) |
 | [A common-divisor bound](Common-divisor.pdf) | A refinement of the two-prime estimate. | [Typst](Common-divisor.typ) |
-| [Prime divisors at fixed gaps](Fixed-patterns.pdf) | Restrictions on triples, arithmetic progressions and fixed offsets. | [Typst](Fixed-patterns.typ) |
+| [Prime divisors at fixed gaps](Fixed-patterns.pdf) | Restrictions on triples, arithmetic progressions and fixed offsets. | [LaTeX](Fixed-patterns.tex) |
 | [Carmichael numbers satisfying almost all Giuga congruences](FewFailures.pdf) | **Conditional** construction assuming both analytic inputs (S) and (G). | [Typst](FewFailures.typ) |
 
 ## Computational reports

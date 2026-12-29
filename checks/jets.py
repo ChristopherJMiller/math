@@ -1,6 +1,7 @@
 """Finite, exact checks for Smith forms and Frobenius lifts for cyclotomic jets."""
 from itertools import combinations
-from math import comb, factorial
+from math import comb, factorial, prod
+from fractions import Fraction
 from functools import cache
 
 
@@ -171,8 +172,66 @@ def compare_lifts():
     print(count, 'power substitutions including p=2, n=8')
 
 
+def binomial_integer(a, i):
+    return prod(a-j for j in range(i)) // factorial(i)
+
+
+def check_pairing():
+    """Compare coefficient division in the projective ring with the residue formula."""
+    comparisons = 0
+    for p in (2, 3, 5, 7, 11, 13):
+        for n in range(1, 19):
+            theta = power([comb(p,i+1) for i in range(p)], n, n)
+            beta = n+vp(factorial(n-1), p)
+            for j in range(1-n, n+1):
+                coeff = [binomial_integer(j+n-1, i) for i in range(n)]
+                for i in range(n):
+                    c = Fraction(coeff[i], theta[0])
+                    for h in range(1,n-i):
+                        coeff[i+h] -= c*theta[h]
+                expected = Fraction(prod(j+n-i*p for i in range(1,n)),
+                                    p**n * factorial(n-1))
+                assert c == expected
+                assert vp(c.denominator,p) <= beta
+                if j == 1-n:
+                    assert vp(c.denominator,p) == beta
+                comparisons += 1
+    print(comparisons, "index pairings verified by exact division")
+
+
+def check_euler():
+    """Compare permutation cycles with cyclotomic residue degrees at good primes."""
+    count = 0
+    for m in (1, 2, 3, 5, 6, 10, 15, 21, 30, 35, 42):
+        for q in (2, 3, 5, 7, 11, 13, 17):
+            if m % q == 0:
+                continue
+            remaining = set(range(m))
+            cycles = []
+            while remaining:
+                i = min(remaining)
+                a, length = i, 0
+                while a in remaining:
+                    length += 1
+                    remaining.remove(a)
+                    a = q*a % m
+                assert a == i
+                cycles.append(length)
+            degrees = []
+            for d in divisors(m):
+                f = next(f for f in range(1, d+1) if (q**f-1) % d == 0)
+                multiplicity, rem = divmod(len(phi(d))-1, f)
+                assert rem == 0
+                degrees.extend([f] * multiplicity)
+            assert sorted(cycles) == sorted(degrees)
+            count += 1
+    print(count, "Euler factor cycle decompositions verified")
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
     compare_smith()
     compare_lifts()
+    check_pairing()
+    check_euler()

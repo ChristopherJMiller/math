@@ -1,5 +1,12 @@
 # Revision history
 
+## 29 December 2026
+
+- [Cyclotomic jets](preprints/Jets.pdf) now distinguishes the results of Mahatab and Sampath, Noferini and Williams, and Barritz from the calculation with two powered factors. Section 8 interprets the intersection via the tangent bundle of complex projective space and proves a perfect pairing formula. Its Euler product uses the free lattice before taking the finite quotient. The zero-location discussion invokes the extended Riemann hypothesis explicitly. [Finite checks](checks/jets.py)
+- [Independent square classes](preprints/Parity.pdf) gives a second way to obtain its conditional quintic height estimate from Theorem B of OpenAI’s [abc manuscript](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L166-L197). This argument supplies no effective constants. [Almost all Giuga congruences](preprints/FewFailures.pdf) identifies the zero-location input for its prime-character estimate and retains both analytic hypotheses.
+- [Prime factor bounds](preprints/Count8146.pdf) and [Size](preprints/Size.pdf) now cite Mathias Lin for the shared 8,146-factor result. Size, [Counting](preprints/Counting.pdf), [Four-prime transition](preprints/FourPrime.pdf) and [Almost all Giuga congruences](preprints/FewFailures.pdf) compare with [Hexagon 2612.00263v1](https://hexagonmath.org/2612.00263v1).
+- The counting manuscripts now each describe their shared proof. [Two divisibilities](preprints/Pair-trace.pdf) points to the refinement in [A common-divisor bound](preprints/Common-divisor.pdf). The existing Lean verification record has not changed.
+
 ## 28 December 2026
 
 - Added [Smith forms and Frobenius lifts for cyclotomic jets](preprints/Jets.pdf) and its [exact checks](checks/jets.py). The paper computes the elementary divisors and compares their limiting distribution with the least thickness required for a Frobenius lift. Its application to the Agoh–Giuga conjecture requires a Frobenius order of at most five.

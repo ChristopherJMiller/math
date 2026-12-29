@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \usepackage{amssymb,mathtools}
 \usepackage{booktabs,array}
-\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage[letterpaper,hmargin=1.25in,vmargin=1.19in]{geometry}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
@@ -24,7 +24,7 @@
 
 \hypersetup{pdftitle={Smith forms and Frobenius lifts for cyclotomic jets},pdfauthor={}}
 \title[Smith forms for cyclotomic jets]{Smith forms and Frobenius lifts for cyclotomic jets}
-\date{December 28, 2026}
+\date{December 28, 2026. Revised December 29, 2026}
 \subjclass[2020]{Primary 11C20; Secondary 13D07, 11R18}
 \keywords{cyclotomic polynomials, Smith normal form, integral group rings, resultants, local singular values}
 \thanks{Generated primarily by Claude and ChatGPT. This manuscript has not undergone independent human peer review.}
@@ -33,7 +33,7 @@
 We compute the elementary divisors of integral Chinese remainder maps for powers of the cyclotomic factors of $X^N-1$, with $N$ squarefree.
 The powers can be prescribed independently. A local change of variable and a decomposition by residue classes reduce the calculation to minors of a binomial matrix. Each determinantal divisor is given by a minimum over sets of row indices, computable by merging lists on a tree of residue classes.
 When all powers equal $n$, the positive Smith exponents at $p\mid N$, divided by $n$, converge in distribution to the uniform law of mean one and half-width $1/(p-1)$.
-We determine the least source thickness needed to lift Frobenius on the local intersection ring. Its ratio to the target thickness tends to the upper endpoint of this distribution. The same modules occur in every even homological degree of a local derived intersection.
+We determine the least source thickness needed to lift Frobenius on the local intersection ring. Its ratio to the target thickness tends to the upper endpoint of this distribution. The same modules occur in every even homological degree of a local derived intersection. We interpret the ring as a quotient in complex $K$-theory and compute its index pairing.
 \end{abstract}
 \maketitle
 \markboth{\MakeUppercase{Smith forms for cyclotomic jets}}{\MakeUppercase{Smith forms for cyclotomic jets}}
@@ -47,7 +47,7 @@ Fix a squarefree integer $N>1$. For each $d\mid N$ let $a_d$ be a positive integ
 \]
 All factors are monic and pairwise coprime over $\mathbb Q$. Hence $J_{\mathbf a}$ is an injection of free abelian groups of equal rank, with finite cokernel $M_{\mathbf a}$. For $a_d=1$ the source is the integral group ring of a cyclic group. For $a_d=n$ the source is the quotient by $(X^N-1)^n$, and the target records the jets through degree $n-1$ at the different cyclotomic components. In this case we write $J_n,M_n$.
 
-Mahatab and Sampath \cite{MS} computed the Smith form for the unthickened map, allowing general $N$. We fix squarefree $N$ and vary the thicknesses. The result below concerns the distribution of the individual Smith exponents, which carries more information than their sum given by the resultant.
+Mahatab and Sampath \cite[Theorems~2.6 and~A.3]{MS} treat the ordinary cyclotomic Chinese remainder map and give a determinant formula for powers of monic factors. The determinant thus accounts for the sum of the exponents in \cref{main}. Noferini and Williams \cite[Theorem~2.4 and Remark~2.6]{NW} give invariant factors for products of cyclotomic polynomials when one side is squarefree after common factors are canceled. Their \S4.2 relates those presentations to equivariant $K$-theory. At a colliding pair $\Phi_d^a,\Phi_{pd}^b$ with $a,b>1$ there is no common factor to cancel and both sides have multiplicities. We compute all the elementary divisors in this case and obtain their limiting distribution.
 
 \begin{theorem}\label{main}
 For $p\mid N$ the positive $p$-adic valuations of the Smith entries of $J_n$ number $nN/p$, with sum $n^2N/p$. Write them as $\lambda_i$ with repetitions. For every bounded continuous function $f$,
@@ -60,7 +60,7 @@ No other primes divide the Smith entries.
 
 The second main result concerns the two divisors cut out by $(X^{N/p}-1)^n$ and $\Phi_p(X^{N/p})^n$ over $\mathbb Z_p$. Their intersection has additive group the $p$-primary part of $M_n$. Its special-fiber Frobenius lifts at fixed thickness exactly for $n\le p$. Allowing source thickness $r\ge n$, the least possible $r$ is $n+v_p((n-1)!)$, with a correction of one in certain cases at two. The substitution $X\mapsto X^p$ attains the minimum in every case. See \cref{lift,reindex,two,canonical}.
 
-The proof gives an exact algorithm for arbitrary $\mathbf a$. Its local singular values at $p$ are the absolute values of its Smith entries, as in \cite[Definition 11.7]{ATG}. We also give a length interpretation and explain which arithmetic obstruction is lost in that passage.
+We give an exact algorithm for arbitrary $\mathbf a$. The local singular values at $p$ are the absolute values of the Smith entries, as in \cite[Definition 11.7]{ATG}. Equivalently, one can take successive differences of the maximal log absolute values of minors, as in the valued-field definition in \cite{Adelic}. We compute a length limit and describe the information lost in passing to it. In \cref{sec:top} the tangent bundle of projective space gives an index pairing and an interpretation of the lifting threshold.
 
 \section{The local intersection rings}
 Write $\mathbb Z_p$ for the $p$-adic integers. For $l,b\ge1$ put
@@ -351,7 +351,79 @@ $R_5=(p^2+2p+2)A+p-1$, we have $H=1+bp$ with $0\le b<p+3$ and $b\equiv4\pmod{p-1
 
 For example $N=1105=5\cdot13\cdot17$ satisfies the shift conditions. At $p=13$, $13^2$ is $-1$ modulo both $5$ and $17$, so the order is four. Indeed $85\equiv7\pmod{13}$. No argument above forces an order at most five for arbitrary composite inputs.
 
-\begin{thebibliography}{9}
+\section{The tangent bundle, duality and zeta functions}\label{sec:top}
+We give an interpretation of the exponent of the local intersection ring. The relevant topology is the $K$-theory of complex projective space. Throughout this section we distinguish the free lattice on which the Adams operations act from its finite quotient.
+
+\subsection{A quotient by a characteristic class}
+Let $P_n=\mathbb{CP}^{n-1}$ and $L=[\mathcal O(1)]$. The projective bundle formula gives
+$K^0(P_n)=\mathbb Z[u]/u^n$ with $u=L-1$ \cite[Proposition~2.24]{Hatcher}.
+Switching from the tautological line to its dual preserves this presentation because $L^{-1}-1=-L^{-1}(L-1)$.
+For a line bundle $D$ use the convention $\Theta_p(D)=1+D+\cdots+D^{p-1}$ for the Bott cannibalistic class, extended multiplicatively over exact sequences \cite[p.~3]{MR}. The Euler sequence gives
+\[
+ 0\longrightarrow\mathbf 1\longrightarrow
+ \mathcal O(1)^{\oplus n}\longrightarrow T P_n\longrightarrow0,
+ \qquad
+ \theta_n:=\Theta_p(TP_n\oplus\mathbf 1)=\Phi_p(L)^n .
+\]
+The trivial line contributes a factor $p$ and cannot simply be dropped.
+
+For $M=N/p$ define $B_n=\mathbb Z_p[C_M]\otimes_{\mathbb Z}K^0(P_n)$ with group generator $T$. Before the change from $u$ to $y$ in \eqref{tensor}, the presentation reads
+\[
+ H_{p,n}\simeq B_n/\theta_n B_n,\qquad L=X^M,\qquad X=TL^{1/M}.
+\]
+Interpret the group generator as a line character of the dual group. The $p$th Adams operation on the two factors sends $(T,L)$ to $(T^p,L^p)$ \cite[Theorem~2.20]{Hatcher}. Compose this with restriction from $P_r$ to $P_n$ for $r\ge n$, then reduce modulo $\theta_n$. The resulting map descends through $B_r/\theta_r B_r$ exactly for the admissible thicknesses of \cref{canonical}. In fact the formula for $X$ identifies it with substitution by $X^p$. The condition for descent is $\Phi_p(L^p)^r\in\theta_n B_n$.
+
+\subsection{An index pairing}
+Define $\chi$ on the basis $L^j$, $0\le j<n$, by the holomorphic Euler characteristic of $\mathcal O(j)$ and extend by linearity. Write $\lambda(b)=\chi([T^0]b)$, extracting the coefficient of the identity in the group factor. Extend scalars linearly to $\mathbb Q_p$ when needed.
+
+\begin{proposition}\label{linking}
+The pairing on $H_{p,n}$ given by
+\[
+ (\bar a,\bar b)\longmapsto
+ \lambda(ab/\theta_n)\bmod\mathbb Z_p
+ \quad\text{in }\mathbb Q_p/\mathbb Z_p
+\]
+is perfect. For every integer $j$,
+\[
+ \chi(L^j/\theta_n)=
+ \frac1p\binom{(n+j)/p-1}{n-1}
+ =\frac{\prod_{i=1}^{n-1}(j+n-ip)}{p^n(n-1)!}.
+\]
+The additive exponent of $H_{p,n}$ is $p^{n+v_p((n-1)!)}$.
+\end{proposition}
+\begin{proof}
+The index satisfies
+\[
+ \chi(f(L))=[u^{n-1}](1+u)^{n-1}f(1+u).
+\]
+Indeed both sides take the value $\binom{n-1+j}{n-1}$ on the basis $L^j$, $0\le j<n$, by the cohomology of line bundles on projective space \cite{Projective}. In the basis of powers of $u$, the matrix of $\chi(ab)$ has ones on the antidiagonal and zeros beyond it. The group basis pairs each element with its inverse. Thus $\lambda(ab)$ gives a unimodular pairing on $B_n$.
+
+The constant term of $\theta_n$ in $u$ is $p^n$, so $\theta_n$ is invertible after extending scalars to $\mathbb Q_p$. Changing either representative by a multiple of $\theta_n$ changes the pairing by an integral value. If all pairings with $\bar a$ vanish then $a/\theta_n$ belongs to the dual lattice, which equals $B_n$. This proves perfection by finiteness.
+
+To compute the index use the formal variable $v=(1+u)^p-1$ over $\mathbb Q_p$. The identity $u\Phi_p(1+u)=v$ gives
+\[
+ \chi(L^j/\theta_n)
+ =\operatorname{Res}_{u=0}\frac{(1+u)^{n-1+j}}{v^n}\,du
+ =\frac1p[v^{n-1}](1+v)^{(n+j)/p-1}.
+\]
+This proves the formula. The elements $T^iL^j$ span, so the pairings with $1$ have denominators dividing the asserted power of $p$. At $j=1-n$ each numerator factor is a unit. By perfection the element $1$ has exactly that order, which is also the additive exponent of the ring.
+\end{proof}
+
+The exponent also follows from the earlier constant-contact formula \cite[Lemma~2.1]{Barritz} applied to $\Phi_p(1+u)$, Eisenstein of degree $p-1$. The valuation calculation of \cref{reindex} for the last factor evaluates that maximum, also at two. Our lifting problem requires controlling the numerator contributed by a proposed image of $u$. The least source thickness equals the base-$p$ logarithm of the exponent except in the $r=\beta-1$ case of \cref{two}, when it is one smaller.
+
+\subsection{Euler factors on the free lattice}
+Fix $M$ and $n$ and vary the prime $q\nmid M$. On the free integral lattice
+$\mathcal B_n=\mathbb Z[C_M]\otimes_{\mathbb Z} K^0(P_n)$
+let $\Psi^q$ send $(T,L)$ to $(T^q,L^q)$. For a number field $K$ write $\zeta_K^{(M)}$ for its Dedekind zeta function with the Euler factors above all primes dividing $M$ omitted. For $\Re s>n$ we have
+\begin{equation}\label{euler}
+ \prod_{q\nmid M}\det(1-q^{-s}\Psi^q\mid\mathcal B_n\otimes\mathbb C)^{-1}
+ =\prod_{j=0}^{n-1}\prod_{d\mid M}\zeta_{\mathbb Q(\zeta_d)}^{(M)}(s-j),
+\end{equation}
+where $\zeta_d$ denotes a primitive $d$th root of unity. Here the product on the left runs over primes. Indeed on the $j$th graded piece for the $u$-adic filtration the operation is $q^j$ times the permutation $T^i\mapsto T^{qi}$. The elements of order $d$ have $\varphi(d)/f_d$ cycles of length $f_d=\operatorname{ord}_d(q)$, with $f_1=1$. These are precisely the residue degrees and multiplicities for the cyclotomic field at $q$. This gives \eqref{euler} by absolute convergence, with repeated fields counted with their multiplicities.
+
+This is the usual cyclotomic Euler factorization on each graded piece \cite[\S19.3]{Cyclo}. Taking the extended Riemann hypothesis as stated in \cite{ERH} as an external input, the zeros of each indicated factor in $0<\Re(s-j)<1$ lie on $\Re s=j+1/2$. The omitted Euler factors can introduce zeros on the boundary. The identity alone implies no zero-location theorem. It describes the Adams operations before passage to the finite intersection rings.
+
+\begin{thebibliography}{99}
 \bibitem{ATG}
 \emph{Arithmetic Tensor Geometry I. Multilinear algebra and Diophantine approximation}, manuscript, Chapter 11, Definition 11.7 and Theorem 11.25.
 \bibitem{Contact}
@@ -370,5 +442,24 @@ J. Algebra \textbf{435} (2015), 223--262,
 OpenAI,
 \emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch},
 \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L1593-L1608}{definition of the rank ultralimit and lemma on limits of length categories}, 2026.
+\bibitem{Barritz}
+R.~Barritz, \href{https://hexagonmath.org/pdf/2612.02687v1#page=4}{\emph{Constant gluing for iterated Eisenstein polynomials: growth and exact computation}}, Hexagon 2612.02687v1, Lemma~2.1, 2026.
+\bibitem{NW}
+V.~Noferini and G.~Williams, \href{https://arxiv.org/abs/2610.19205v1}{\emph{Invariant factors from products of cyclotomic polynomials, with applications}}, arXiv:2610.19205v1, 2026.
+\bibitem{Adelic}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L9319-L9328}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, definition of isometries and log singular values, 2026.
+\bibitem{Hatcher}
+A.~Hatcher, \href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{\emph{Vector Bundles and $K$-Theory}}, Theorem~2.20 and Proposition~2.24.
+\bibitem{MR}
+V.~Maillot and D.~R\"ossler, \href{https://www.math.univ-toulouse.fr/~rossler/mypage/pdf-files/fin-cf.pdf#page=3}{\emph{On the determinant bundles of abelian schemes}}, p.~3.
+\bibitem{Projective}
+The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/01XS}{\emph{Cohomology of projective space}}, Tag 01XS.
+\bibitem{Cyclo}
+A.~V. Sutherland, \href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes19.pdf#page=9}{\emph{Cyclotomic zeta functions and Dirichlet $L$-functions}}, MIT 18.785, Lecture 19, \S19.3, 2018.
+
+\bibitem{ERH}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L103-L117}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+December 11, 2026. See also the \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/384.md}{formal scope for family 384}.
+
 \end{thebibliography}
 \end{document}

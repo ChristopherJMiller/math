@@ -6,10 +6,10 @@ The titles link to PDFs. Each LaTeX link opens the complete source for that PDF.
 
 | Manuscript | Result | Source and checks |
 |---|---|---|
-| [Smith forms and Frobenius lifts for cyclotomic jets](Jets.pdf) | For squarefree $N$, the limiting distribution of the positive Smith exponents determines the asymptotic thickness needed to lift Frobenius. Includes the exact threshold at every prime and a small-order exclusion for Giuga's congruence. | [LaTeX](Jets.tex) · [Checks](../checks/jets.py) |
+| [Smith forms and Frobenius lifts for cyclotomic jets](Jets.pdf) | For squarefree $N$, the limiting distribution of the positive Smith exponents determines the asymptotic thickness needed to lift Frobenius. Section 8 gives a tangent bundle interpretation, a perfect pairing and a cyclotomic zeta factorization on the free lattice. | [LaTeX](Jets.tex) · [Checks](../checks/jets.py) |
 | [Unique pair products of primes and Giuga numbers](Products.pdf) | The arithmetic derivative of a pair product recovers the sum of the factors. Uniqueness fails for triples. | [LaTeX](Products.tex) · [Examples](../checks/giuga.py) |
 | [Reflection and cyclotomic contact for Giuga numbers](Carries.pdf) | A reflection test detects failed congruences under the largest shift. For Giuga numbers the first nonzero coefficient of each branch at a root of odd order generates an explicit field. | [LaTeX](Carries.tex) · [Reflection](../lean/STATEMENTS.md#reflection) · [Heights](../lean/STATEMENTS.md#pairheights) · [Examples](../checks/giuga.py) |
-| [Independent square classes in shifted sums of prime cofactors](Parity.pdf) | For $k$ distinct prime divisors, exponential rank modulo two **assuming a uniform quintic height bound**. An unconditional identity submatrix when $\log N=o(k^{3/2})$ gives a rank bound over every field. | [LaTeX](Parity.tex) · [Checks](../checks/parity.py) |
+| [Independent square classes in shifted sums of prime cofactors](Parity.pdf) | For $k$ distinct prime divisors, exponential rank modulo two **assuming a uniform quintic height bound**. Section 2 also derives the height input conditionally from the moving binary forms estimate. An unconditional identity submatrix when $\log N=o(k^{3/2})$ gives a rank bound over every field. | [LaTeX](Parity.tex) · [Checks](../checks/parity.py) |
 | [Multiplicative rank of subset sums from the Giuga congruences](Rank.pdf) | For an odd Giuga number with $k\ge128$ prime factors forming a normal set, the rank exceeds $(6/25)2^{\lfloor k/2\rfloor}$ even after removing the specified primes. | [LaTeX](Rank.tex) · [Prefix calculation](../checks/giuga.py) |
 | [Square classes from one and two prime divisors of a Giuga number](SquareClasses.pdf) | For $t>0$ prime factors congruent to three modulo four, singletons and pairs with one fixed prime give at least $\lfloor t/2\rfloor-1$ independent square classes outside the support. | [LaTeX](SquareClasses.tex) |
 | [Short product collisions](Normal.pdf) | In a normal set of at least three odd primes, the exceptional primes have reciprocal sum below $1/2$. | [LaTeX](Normal.tex) · [Lean](../lean/STATEMENTS.md#normal) |
@@ -32,10 +32,10 @@ The titles link to PDFs. Each LaTeX link opens the complete source for that PDF.
 
 | Manuscript | Result | Source and checks |
 |---|---|---|
-| [Prime factor bounds](Count8146.pdf) | A composite solution has at least 8,146 distinct prime factors. Additional bounds concern large factors and pairs. | [LaTeX](Count8146.tex) · [Count](../lean/STATEMENTS.md#count8146) · [Pairs](../lean/STATEMENTS.md#pairs) · [Programs](../checks/README.md) |
+| [Prime factor bounds](Count8146.pdf) | The 8,146-factor bound also appears in [Lin, Theorem 1](https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/7609002dd0505fc751a9494bf814c2c54ba03d9c/paper/README.md). Further results concern the Carmichael exponent, four large primes and pair products. | [LaTeX](Count8146.tex) · [Count](../lean/STATEMENTS.md#count8146) · [Pairs](../lean/STATEMENTS.md#pairs) · [Programs](../checks/README.md) |
 | [Near-integral sums of prime reciprocals](Counting.pdf) | Counting estimates with and without the shift conditions. | [LaTeX](Counting.tex) |
-| [Four-prime transition](FourPrime.pdf) | An alternative counting bound. | [LaTeX](FourPrime.tex) |
-| [Two divisibilities and a trace at zero and one](Pair-trace.pdf) | An estimate for the two-prime parameters. | [LaTeX](Pair-trace.tex) |
+| [Four-prime transition](FourPrime.pdf) | An alternative method for the reciprocal-sum estimate. The full-congruence theorem and proof are shared with [Counting](Counting.pdf). | [LaTeX](FourPrime.tex) |
+| [Two divisibilities and a trace at zero and one](Pair-trace.pdf) | The two-fiber argument for the pair estimate, refined in [A common-divisor bound](Common-divisor.pdf). | [LaTeX](Pair-trace.tex) |
 | [A common-divisor bound](Common-divisor.pdf) | A refinement of the two-prime estimate. | [LaTeX](Common-divisor.tex) |
 | [Prime divisors at fixed gaps](Fixed-patterns.pdf) | Restrictions on triples, arithmetic progressions and fixed offsets. | [LaTeX](Fixed-patterns.tex) |
 | [Carmichael numbers satisfying almost all Giuga congruences](FewFailures.pdf) | **Conditional** construction sketch assuming both analytic inputs (S) and (G). | [LaTeX](FewFailures.tex) |

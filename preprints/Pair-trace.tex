@@ -24,7 +24,7 @@
 \hypersetup{pdftitle={Two divisibilities and a trace at zero and one},pdfauthor={}}
 
 \title[Two divisibilities and a trace]{Two divisibilities and a trace at zero and one}
-\date{December 28, 2026}
+\date{December 28, 2026. Revised December 29, 2026}
 \subjclass[2020]{Primary 11A07; Secondary 11A41, 11D79}
 \keywords{divisibility conditions, auxiliary polynomials, prime divisors, Agoh--Giuga conjecture}
 \thanks{Generated primarily by Claude and ChatGPT.
@@ -69,6 +69,8 @@ The theorem applies to the Agoh--Giuga conjecture.
 A \emph{composite counterexample} to this conjecture is a composite integer $N$ whose power sum $\sum_{k=1}^{N-1}k^{N-1}$ is congruent to $-1$ modulo~$N$; the conjecture asserts that none exists \cite{BBBG}.
 If $p<q$ are prime divisors of a composite counterexample $N$, then the two divisibilities \eqref{eq:div} hold for a positive integer $t$ determined by $N$ and~$q$; see \cref{prop:application}.
 \Cref{cor:product} records the resulting bounds for the product~$pq$.
+
+The companion paper~\cite{Gcd} strengthens \cref{thm:main} by tracking $\gcd(p-1,q-1)$ and making the dependence of $C_\varepsilon$ on $\varepsilon$ explicit. This paper gives the underlying two-fiber argument.
 
 \Cref{sec:application} contains this application.
 The remaining sections prove \cref{thm:main}.
@@ -390,6 +392,10 @@ In that case \cref{prop:trace} gives $v=-t$, contradicting $R(p,q)>0$.
 D.~Borwein, J.~M. Borwein, P.~B. Borwein, and R.~Girgensohn,
 \emph{Giuga's conjecture on primality},
 Amer. Math. Monthly \textbf{103} (1996), no.~1, 40--50.
+
+\bibitem{Gcd}
+\href{https://github.com/muaddiberrant/math/blob/main/preprints/Common-divisor.pdf}{\emph{A common-divisor bound for two Agoh--Giuga congruences}},
+companion manuscript, 2026.
 
 \end{thebibliography}
 

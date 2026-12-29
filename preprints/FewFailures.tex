@@ -37,7 +37,7 @@
 \hypersetup{pdftitle={Carmichael numbers satisfying almost all Giuga congruences},pdfauthor={}}
 
 \title[Almost all Giuga congruences]{Carmichael numbers satisfying almost all Giuga congruences}
-\date{December 28, 2026}
+\date{December 28, 2026. Revised December 29, 2026}
 \subjclass[2020]{Primary 11N25; Secondary 11A07, 11A51, 11N13}
 \keywords{Carmichael numbers, Giuga's conjecture, smooth shifted primes, Dirichlet characters, primes in arithmetic progressions}
 \thanks{Generated primarily by Claude and ChatGPT.
@@ -99,7 +99,10 @@ No uniformity in $\beta$ is used.
 Hypothesis \HypG{} follows, by removing prime powers and partial summation, from the standard estimate for $\psi(x,\chi)$ under the generalized Riemann hypothesis for Dirichlet $L$-functions \cite[p.~3]{Park}.
 Condition \HypG{} is an explicit hypothesis, including for $d>x$.
 The Alp\"oge and Claude announcement \cite{Alpoge} motivated its use.
-Neither external proof has been independently established here, and both \HypS{} and \HypG{} are used strictly as hypotheses.
+The Dedekind zeta theorem and the corollary on finite-order Hecke characters in~\cite{ERH} supply the zero-location statements used in this deduction, including the Riemann zeta case. The release also lists GRH for primitive Dirichlet characters. The prime sum in \eqref{eq:G} is a further analytic consequence. Passing from a primitive character of conductor dividing $d$ to its induced character removes at most $\omega(d)\le\log d/\log 2$ prime terms, within the allowed error even for $d>x$.
+We retain \HypS{} and \HypG{} as explicit hypotheses. We have not independently verified the external proofs or formalized this construction.
+
+Theorem~1.4 of~\cite{Alder} imposes cofactor residues on a fixed set of odd primes in which no member divides another minus one. This follows from a progression theorem of Larsen. Our conditional construction instead estimates the number and reciprocal weight of failures over the entire growing set of prime factors.
 
 \subsection{The main result}\label{sec:result}
 
@@ -642,6 +645,14 @@ P.~S. Park,
 \emph{The Bombieri--Vinogradov theorem},
 manuscript, July 29, 2016,
 \url{https://scholar.harvard.edu/files/pspark/files/bv.pdf}.
+
+\bibitem{Alder}
+\href{https://hexagonmath.org/pdf/2612.00263v1}{\emph{Size and counting bounds for Giuga--Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski}},
+contributed by F.~Alderliefste, Hexagon 2612.00263v1, 2026.
+
+\bibitem{ERH}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L103-L117}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+December 11, 2026. See also the \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/384.md}{formal scope for family 384}.
 
 \end{thebibliography}
 

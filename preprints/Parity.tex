@@ -23,10 +23,10 @@
 
 \hypersetup{pdftitle={Independent square classes in shifted sums of prime cofactors},pdfauthor={}}
 \title[Square classes in shifted cofactor sums]{Independent square classes in shifted sums of prime cofactors}
-\date{December 28, 2026}
+\date{December 28, 2026. Revised December 29, 2026}
 \subjclass[2020]{Primary 11N25; Secondary 11D41, 11B75, 11L07}
 \keywords{prime cofactors, subset sums, square classes, Cauchy determinants, hyperelliptic curves}
-\thanks{Generated primarily by Claude and ChatGPT. This manuscript has not undergone independent human peer review. The unrestricted size result assumes the effective height estimate stated in Section~\ref{sec:height}.}
+\thanks{Generated primarily by Claude and ChatGPT. This manuscript has not undergone independent human peer review. The unrestricted size result assumes the uniform height estimate stated in Section~\ref{sec:height}.}
 \newcommand{\sfpart}{\operatorname{sf}}
 \newcommand{\Ftwo}{\mathbb F_2}
 \begin{document}
@@ -105,6 +105,20 @@ The superelliptic part of \texttt{EffectiveMordellSharp.Special} in the readable
 \]
 In the separate rewriting \cite{Sernau}, the superelliptic bound uses the maximum coefficient height, with $2\cdot2<(2-1)5$ and degree bound $5$. It would permit $C=75^{2\cdot10^8}$ and $B=75^{10^{15}}$.
 We use \eqref{eq:height} as an explicit premise. We have not replayed either external development or formalized this application. These constants give no useful numerical conclusion at $k=8146$.
+
+\paragraph{An alternative input from moving binary forms.}
+Theorem~B of~\cite{Moving}, taken as an external hypothesis, also implies \eqref{eq:height}. We give the reduction since it needs uniformity in the coefficients.
+Write $H=\|f\|_\infty$ and let $g>0$ be its content. The primitive binary sextic
+\[
+ F(X,Y)=Y^6 f(X/Y)/g
+\]
+has five distinct finite roots and a simple root at infinity. Its logarithmic projective height is $\log(H/g)$. At $(x:1)$ with $y\ne0$ the truncated count equals $\log\operatorname{rad}(|f(x)/g|)$, since both the form and the point are primitive. Every prime counted divides $y$. With field $\mathbb Q$, degree six and error $1/2$, Theorem~B gives an absolute $K\ge1$ for which
+\[
+ \tfrac72\log x\le\log |y|+K(1+\log H)
+ \le\tfrac52\log x+\tfrac12\log(6H)+K(1+\log H).
+\]
+For $y=0$ the root bound gives $x\le1+H$. Thus $C=K+1/2$ and $B=K+(\log6)/2$ suffice in both cases.
+Theorem~B supplies no effective value of $K$. We use the moving-form statement in the manuscript, whose separate formal scope document does not list that statement as a direct comparator target.
 
 \begin{lemma}\label{lem:five}
 Let $I\subseteq S$ and $P=\prod_{p\in I}p$. For any five different nonempty subsets $T$ of $I$, collected in $\mathcal J$, there is a squarefree integral quintic $f$ with $f(N)$ a square and
@@ -322,5 +336,9 @@ companion manuscript, 2026.
 A.~V. Sutherland,
 \href{https://math.mit.edu/~drew/alpoge-anon-claude/}{\emph{Independent checks of the Lean proofs of the 41 announced statements}},
 entry 14, 2026.
+\bibitem{Moving}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L166-L197}{\emph{The $abc$ conjecture}},
+December 11, 2026, Theorem~B. See also the \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/383.md}{formal scope for family 383}.
+
 \end{thebibliography}
 \end{document}

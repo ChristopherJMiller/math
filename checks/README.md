@@ -4,7 +4,7 @@ Run the Python scripts from this directory with assertions enabled, using Python
 
 ## Cyclotomic jets
 
-Run `python3 -B jets.py` for [Smith forms and Frobenius lifts for cyclotomic jets](../preprints/Jets.pdf). The script compares the formula for the local Smith exponents with direct elimination on 72 cyclotomic reduction matrices counted by prime and thickness. It tests 837 power substitutions by direct polynomial division, including the correction at two. The finite examples check the canonical substitution. The proof excluding arbitrary lifts below the threshold is in Section 6.
+Run `python3 -B jets.py` for [Smith forms and Frobenius lifts for cyclotomic jets](../preprints/Jets.pdf). The script compares the formula for the local Smith exponents with direct elimination on 72 cyclotomic reduction matrices counted by prime and thickness. It tests 837 power substitutions by direct polynomial division, including the correction at two. Section 8 is illustrated by 2,052 exact index calculations and 58 comparisons of permutation cycles with cyclotomic residue degrees. These finite checks concern the pairing, Euler factors and canonical substitution. The proof excluding arbitrary lifts below the threshold is in Section 6.
 
 ## Square classes in shifted cofactor sums
 

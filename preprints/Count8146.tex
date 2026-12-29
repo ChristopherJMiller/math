@@ -28,7 +28,7 @@
 \hypersetup{pdftitle={Prime factor bounds for the Agoh--Giuga conjecture},pdfauthor={}}
 
 \title[Prime factor bounds for the Agoh--Giuga conjecture]{Prime factor bounds for the Agoh--Giuga conjecture}
-\date{December 28, 2026}
+\date{December 28, 2026. Revised December 29, 2026}
 \subjclass[2020]{Primary 11A41; Secondary 11A07, 11Y11}
 \keywords{Agoh--Giuga conjecture, Giuga's congruence, prime factors, normal sets of primes, Carmichael function, continued fractions, computer-assisted proof}
 \thanks{Generated primarily by Claude and ChatGPT.
@@ -154,6 +154,9 @@ The exponent of $N$ in the bound on $pq$ decreases from $16/27$ to $45/76$.
 \subsection*{Related work}
 The proof of \cref{thm:count} draws on the weighted prime graph of Hughes~\cite{Hughes}, and on the comparison with a reference product in Grau and S\'anchez Gal\'an~\cite[Proposition~S6]{GrauSanchez}.
 The numerical bounds in those works are unnecessary for the proof here.
+Lin~\cite[Theorem~1]{Lin} reports the same lower bound of $8146$ distinct prime factors for a composite solution, together with a largest prime factor of at least $740189$.
+Both count arguments compare prime sets and use continued fractions.
+We make no priority claim for the count. We give our own certificates and also study the Carmichael exponent, the four largest factors when the count is $8146$, and products of pairs.
 For \cref{cor:carmichael}, Theorem~5 of~\cite{GrauSanchez} gives $151$ in place of $375$.
 
 \subsection*{Computer assistance}
@@ -1100,6 +1103,10 @@ T.~B. Hughes, \emph{How many prime factors could a counterexample to Giuga's con
 
 \bibitem{Size}
 \emph{Size and prime divisors of an Agoh--Giuga counterexample}, companion manuscript, 2026, \url{https://github.com/muaddiberrant/math/blob/main/preprints/Size.pdf}.
+
+\bibitem{Lin}
+M.~Lin, \href{https://github.com/dogoragaofficial/giuga-counterexample-bounds/blob/7609002dd0505fc751a9494bf814c2c54ba03d9c/paper/README.md}{\emph{Prime factors of a possible counterexample to Giuga's conjecture}},
+preprint, December 18, 2026.
 
 \end{thebibliography}
 

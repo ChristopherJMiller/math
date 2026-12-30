@@ -450,11 +450,11 @@ The median inequality remains open. The proof uses Tao’s Syracuse offset estim
 
 **[A Sub-Square-Root Counting Theorem for Confined Collatz Trajectories](preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf)**
 
-Preprint · December 29, 2026
+Preprint · December 29, 2026 (second edition)
 
-In every interval of $Y$ consecutive integers, at most $O(Y^{0.4986})$ positive odd starts have cumulative halving counts in a strip of slope $\log_2 3$ and width $\log_2(11/2)$ through $\lceil\log_2 Y\rceil$ odd returns. Each start may use its own fixed intercept. At most $O(M^{0.4986})$ odd starts stay in $[M,11M/2]$ through $\lceil\log_2(6M)\rceil$ odd returns. The proof uses the Subspace Theorem and a third moment of difference multiplicities.
+In every interval of $Y$ consecutive integers, at most $O(Y^{0.4986})$ positive odd starts have cumulative halving counts in a strip of slope $\log_2 3$ and width $\log_2(11/2)$ through $\lceil\log_2 Y\rceil$ odd returns. Each start may use its own fixed intercept. At most $O(M^{0.4986})$ odd starts stay in $[M,11M/2]$ through $\lceil\log_2(6M)\rceil$ odd returns. The proof uses the Subspace Theorem and a third moment of difference multiplicities. Combining the count with the external result $\mu(\log_2 3)=2$, Corollary 8 gives finiteness of positive integer cycles whose largest odd member is at most $11/2$ times their smallest.
 
-The constants are ineffective. The exact calculation covers seventeen intervals of phases. The paper makes no claim of cycle finiteness or universal convergence.
+Only the cycle deduction requires the irrationality bound. The constants are ineffective. The calculation checks seventeen phase intervals. Finiteness for unrestricted ratios and universal convergence remain open.
 
 [M0030 record and build](preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md) · [LaTeX](preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/build/main.tex) · Related [M0028](#m0028) · [M0029](#m0029)
 

@@ -1,10 +1,10 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-3e7b56ac556468ccf9b88baf8728d5420f12649afa4a6dfb9930aea8a84e7640  CONTENTS.md
-a6d5ad97de4f1677fd803374efc052a47879579241992cd86d8a478bedf8e490  HISTORY.md
+adce1c336b5a0f7839165218b720022ae80c43f67a7d4a9d7ad8d6f7627eb433  CONTENTS.md
+e064a463192ce3edceb59242f99dbf8768b634d33ca70de2f025475322c13000  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
 f8f29b8cda5ae998b4d7cd6b4dc784c4220e84e96a9b43fa7b4a9706a2360f0f  README.md
-df84eb19e9fff341f82ca537af45f923b4558ce2ba0e3cf37ada995672890b9f  catalogue.json
+9a4276c13a07391eaedb710266a59329c2d5e5ea0681bcbf7ce75d0ebf140d2d  catalogue.json
 4ecf4eaaef0800a3b0cae641813a307b17d711ebf3cc05addc00e548762cabc5  checks/README.md
 c3cdb4df51388926af7824ae15b571a8365dd6ad75db8419f83979e274d6169e  checks/collatz_windows.csv
 7d1def647dc68fa9fa2b49959217109066ebbef1680fa5eb5b6e539947f7da0b  checks/collatz_windows.py
@@ -81,9 +81,9 @@ bf44e39a1dfefe074c1c15fcc1370aecd0d4e19f136f80ec4a67f63a389ff003  preprints/a-cu
 1aeb2c512d95707aa1e966b8bda1b8f33e741d7176860542c51c1f9cd9c756ea  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/archive/source.md
 fc0c52e0328bd571cb4c0905ce2c0b31496f465bbb2e9eebbe0506858ece54c2  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/build/main.tex
 451c64d7b0d32b177631dab7190471f159dd7dc11e75662f400c93a27a3b2029  preprints/a-nonintegral-weighted-residue-under-the-agoh-giuga-conditions-2026-12-28/paper.pdf
-59b9884f8ed389086c2671d50faef4a61e2ac2ef052d67764b29c173fdade9f1  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md
-1960f7cd0f81141e7ad32e5aa154033ac0e9e875cdee40e8554cc7d28cae4ee2  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/build/main.tex
-3048add11a357acab7d78bc80406b9e4c76282842749633f0a1f316d239bff4e  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf
+f1aa27e035985640943b3f4903e47e4404d12f99e2843ff4443df1cb94db1406  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/README.md
+d0e9c4b34ead80b9725c9a2da1b73d0960a593276e10d0a4d3ccc569c61044bc  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/build/main.tex
+17171b499f0dde92d211cdbc0132aea4c38c183778816895e2bf90b7a0ead0c1  preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf
 dd937125a235fa5879bcf64090864c80b2b7e7d6a0324b5980f27fc6456454fd  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/README.md
 4e6980d699012852285a36ffa97981285f740dee7fbe5236a666d5c644752754  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/archive/source.typ
 3efcbff0982df4261bc5b6732bbcb43b8dcbca97605c5cbe7cbd1fa938fe24d2  preprints/an-alternative-bound-using-a-four-prime-transition-2026-12-28/build/main.tex

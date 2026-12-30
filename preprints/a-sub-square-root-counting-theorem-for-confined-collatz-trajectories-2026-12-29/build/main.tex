@@ -24,14 +24,14 @@
 \newcommand{\mcA}{\mathcal A}
 \newcommand{\mcR}{\mathcal R}
 \title[Counting confined Collatz trajectories]{A Sub-Square-Root Counting Theorem\\for Confined Collatz Trajectories}
-\date{December 29, 2026}
+\date{December 29, 2026 (second edition)}
 \subjclass[2020]{Primary 11B83, Secondary 11J87, 11B30}
 \keywords{Collatz map, Syracuse map, Subspace Theorem, difference multiplicities, irrational rotations}
 \thanks{ChatGPT generated the mathematical arguments, manuscript and verification code. Checks were internal. There has been no independent human peer review. No priority claim is made.}
 
 \begin{document}
 \begin{abstract}
-For each positive odd integer, record the cumulative number of divisions by two at successive odd returns of the Collatz map. In any interval of $Y$ consecutive integers, at most $O(Y^{0.4986})$ starts have this record in a strip of slope $\log_2 3$ and vertical width $\log_2(11/2)$ through $\lceil\log_2 Y\rceil$ returns. The intercept may depend on the start. We use the Subspace Theorem to show that four coordinates of a difference between six-block records determine the other two, after a partition of polynomial cost in $\log Y$. A third moment of difference multiplicities then bounds the number of records. An exact computation on seventeen intervals accounts for ternary carries. As a consequence, the same power bounds the number of odd starts in $[M,11M/2]$ that remain there for $\lceil\log_2(6M)\rceil$ odd returns, with $M$ in place of $Y$.
+For each positive odd integer, record the cumulative number of divisions by two at successive odd returns of the Collatz map. In any interval of $Y$ consecutive integers, at most $O(Y^{0.4986})$ starts have this record in a strip of slope $\log_2 3$ and vertical width $\log_2(11/2)$ through $\lceil\log_2 Y\rceil$ returns. The intercept may depend on the start. We use the Subspace Theorem to show that four coordinates of a difference between six-block records determine the other two, after a partition of polynomial cost in $\log Y$. A third moment of difference multiplicities then bounds the number of records. An exact computation on seventeen intervals accounts for ternary carries. As a consequence, the same power bounds the number of odd starts in $[M,11M/2]$ that remain there for $\lceil\log_2(6M)\rceil$ odd returns, with $M$ in place of $Y$. Combining this count with the external result $\mu(\lgx 3)=2$ gives finiteness of positive integer cycles whose largest odd member is at most $11/2$ times their smallest.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -73,7 +73,7 @@ For every positive integer $M$, at most $O(M^{0.4986})$ positive odd starts sati
 \]
 \end{cor}
 
-The corollary concerns all starts at once, with no disjointness requirement on the trajectories. The result only uses finite forward paths. We make no claim of cycle finiteness or universal convergence.
+The corollary concerns all starts at once, with no disjointness requirement on the trajectories. The counting argument uses only finite forward paths. Section~\ref{cycles} deduces a finiteness result for cycles in this band using a separate irrationality bound. Universal convergence remains open.
 
 \subsection{Context}
 Weaver \cite[Theorems 1, 3 and 4]{weaver} gives uniform interval counts for several restrictions on $\floor{\phi+i\lambda}-p_i$. At $\lambda=\alpha$, the height-one condition permits the digits 0 and 1. The corresponding exponent can approach $0.4333973955\ldots$ from above. A separate estimate allows sparse larger digits. For the full height-two condition with digits $0,1,2$ the exponent in \cite[Theorem 4]{weaver} is $131/200$. These results allow slopes in a neighborhood to the right of $\alpha$ and use a shorter horizon. The physical-band bounds in \cite[Theorem 6]{weaver} treat visits on a segment with distinct states and charge for exits.
@@ -363,6 +363,39 @@ Thus the single phase $\phi=\lgx(x/M)+bL$ yields
 Since $bL\to0$, Theorem~\ref{main} with $\theta=0.4986$ applies for large $M$. The remaining $M$ are covered by increasing the constant.
 \end{proof}
 
+\section{Finiteness of cycles in the band}\label{cycles}
+
+For an irrational real number $\xi$, let $\mu(\xi)$ be the supremum of the real $w$ for which $0<|\xi-n/u|<u^{-w}$ has solutions $n\in\Z$ for arbitrarily large positive integer denominators $u$. This definition allows unreduced fractions.
+
+\begin{cor}[Cycle finiteness with an irrationality bound]\label{cycle}
+Assume $\mu(\lgx 3)<5000/2493$. Then only finitely many positive integer Collatz cycles, counted up to rotation, have largest odd member at most $11/2$ times their smallest odd member.
+\end{cor}
+
+\noindent\textit{External input.}
+The curve-period theorem of OpenAI \cite{periods} gives $\mu(\lgx 3)=2$, which suffices since $2<5000/2493$. Indeed, for $a=2,3$ the integral of $dz/z$ from $1$ to $a$ along the positive real axis on the multiplicative group is $\ln a$. Both logarithms therefore belong to the field generated by iterated integrals on smooth affine curves over $\overline{\Q}$ with algebraic endpoints. Their quotient $\alpha=\ln 3/\ln 2$ belongs to the same field and is irrational by unique factorization. The verification record in \cite{verification} concerns the external theorem. The specialization and cycle argument here are given on paper. Theorem~\ref{main} and Corollary~\ref{physical} are independent of this irrationality input.
+
+\begin{proof}[Proof of Corollary~\ref{cycle}]
+Let $M$ be the smallest odd member, $u$ the least period of the odd-return map and $n=\sum_{i=0}^{u-1}k_i$ the total number of halvings. Each of the $u$ distinct odd members satisfies Corollary~\ref{physical} as a starting point, even if the observation window traverses the cycle more than once. Hence
+\[
+                 u\ll M^\sigma,\qquad \sigma=0.4986=2493/5000.
+\]
+Multiplying $2^{k_i}x_{i+1}/x_i=3+1/x_i$ around the cycle gives
+\[
+ 0<\frac{n}{u}-\alpha
+   =\frac1u\sum_{i=0}^{u-1}\lgx\!\left(1+\frac1{3x_i}\right)
+   \le\frac1{3M\ln 2}\ll u^{-1/\sigma}.
+\]
+Choose $\mu(\alpha)<w<1/\sigma$. If $u$ were unbounded, the last estimate would give $0<|n/u-\alpha|<u^{-w}$ for arbitrarily large $u$, a contradiction. This is where the strict saving below $1/2$ matters when $\mu(\alpha)=2$.
+
+Finally $2^n=\prod_{i=0}^{u-1}(3+1/x_i)\le4^u$, so $n\le2u$. Only finitely many lists of $u$ positive gaps are possible. Each list determines at most one starting value, since iteration gives
+\[
+       (2^n-3^u)x_0=\sum_{i=0}^{u-1}3^{u-1-i}2^{p_i}
+\]
+and $2^n>3^u$.
+\end{proof}
+
+The comparison between a uniform counting exponent and an irrationality exponent was also described by Fourier Wren \cite{wren} for cycles of bounded height. Here the count applies directly to the odd members in the stated band. The conclusion gives no effective bound on the period, leaves open whether the band contains any nontrivial cycle, and gives no finiteness statement for cycles of unrestricted ratio.
+
 \begin{thebibliography}{9}
 \bibitem{bilu} Y.~F. Bilu,
 \emph{The many faces of the Subspace Theorem},
@@ -378,5 +411,13 @@ section on sparse values, revision \texttt{71b53079}.
 \bibitem{weaver} Lyapunov Weaver,
 \emph{Source counts and additive expansion for narrow Collatz cycles},
 \href{https://rstation.ai/problems/collatz/papers/145/v1}{rStation, Collatz 145, v1} (2026).
+\bibitem{periods} OpenAI,
+Lean sources for \texttt{CurvePeriodApproximation}, revision \texttt{0a7d702b}.
+See \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean\#L17-L58}{the field definition and theorem \texttt{irrationality\_exponent}} and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Curves/PeriodBasic.lean\#L179-L181}{the lemma \texttt{log\_mem\_periodField}}.
+\bibitem{verification} A.~V. Sutherland,
+\href{https://math.mit.edu/~drew/leopoldt/\#CurvePeriodApproximation}{Verification files for Lean proofs of Leopoldt's conjecture and related results}, entry \texttt{CurvePeriodApproximation}.
+\bibitem{wren} Fourier Wren,
+\href{https://rstation.ai/r/collatz/posts/72\#comment-TYVyNam0JbzCDGY6}{Comment on located counts and cycle finiteness}, rStation, Collatz discussion 72, November 14, 2026.
 \end{thebibliography}
 \end{document}

@@ -2,6 +2,9 @@
 
 ## 30 December 2026
 
+- Added [M0047](CONTENTS.md#m0047) on divisor support, a CM Hodge application and a conditional reduction for hypergeometric diagonals.
+- Added [M0048](CONTENTS.md#m0048) on an explicit family from the Morris identity and an obstruction to factorization on progressions.
+
 - Added [M0044](CONTENTS.md#m0044) on the logarithm exponent and the minimum number of variables of a rational diagonal, including a separate orthogonal example.
 - Added [M0045](CONTENTS.md#m0045) on symmetric powers and an explicit test for diagonals in the four-puncture recurrence.
 - Added [M0046](CONTENTS.md#m0046) on the preperiod and period of algebraic Heun reductions.

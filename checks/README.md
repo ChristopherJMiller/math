@@ -2,6 +2,17 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Hypergeometric diagonals
+
+~~~sh
+python3 -B primitive.py
+python3 -B morris.py
+~~~
+
+For [M0047](../CONTENTS.md#m0047), the first program checks all eight unit orderings in the height-four example, the four failures after deleting a factor and the coefficient identities through degree 100.
+
+For [M0048](../CONTENTS.md#m0048), the second checks the eight prefixes, examples of the denominator calculation and fifteen direct Vandermonde coefficient extractions. The programs use exact arithmetic. The geometry, the external preprint inputs and the arguments for unbounded parameter ranges require mathematical review.
+
 ## Rational diagonals and spectral periods
 
 For [M0044](../CONTENTS.md#m0044), [M0045](../CONTENTS.md#m0045) and [M0046](../CONTENTS.md#m0046), run these programs in the checks directory.
@@ -116,3 +127,5 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0034 · Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/README.md) — optimal_splits.py
 - [M0044 · Logarithms at the origin and the number of variables of a rational diagonal](../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) — diagonal_examples.py, parity_diagonal.py
 - [M0045 · Minimal rational diagonals for symmetric powers and the four-puncture recurrence](../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md) — four_punctures.py
+- [M0047 · Divisor support and hypergeometric diagonals](../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md) — primitive.py
+- [M0048 · Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](../preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md) — morris.py

@@ -1,0 +1,318 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Hypergeometric diagonals from the Morris identity}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb Q/\mathbb Z}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Diag}{\operatorname{Diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\sg}{\mathcal S}
+\setlength{\emergencystretch}{2em}
+\title[Hypergeometric diagonals from the Morris identity]{Hypergeometric diagonals from the Morris identity\\ and an obstruction to factorization in height three}
+\date{30 December 2026}
+\thanks{ChatGPT generated the arguments, text and internal checks. Research preprint. No independent human review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We apply the Morris constant term identity to construct rational diagonals of every positive height with the minimum number of variables. For every sufficiently large parameter denominator, the height-three series has an irreducible hypergeometric equation of order twelve. No arithmetic progression of its coefficient sequence splits as a product of globally bounded hypergeometric sequences of smaller positive heights. This remains true with arbitrary auxiliary rational parameters and cancellation. The obstruction comes from two incompatible restrictions on the denominator of an average of integer jumps. An external progression theorem of Okechukwu then gives infinite Hadamard grade.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Results}
+For a positive integer $h$ and $s\in\Q\cap(0,1)$ define
+\begin{equation}\label{coef}
+ C_n(h,s)=\prod_{j=1}^h
+ \frac{(s)_{jn}(1-s)_{jn}(jn)!}{((h+j)n)!\,n!},
+ \qquad
+ F_{h,s}(z)=\sum_{n\ge0}C_n(h,s)z^n .
+\end{equation}
+Here $(u)_n=\prod_{i=0}^{n-1}(u+i)$. We count all variables in an ordinary diagonal
+\[
+ \Diag R(z)=\sum_{n\ge0}[x_1^n\cdots x_k^n]R\,z^n
+\]
+and require rational functions to be regular at the origin. A rational-coefficient power series is globally bounded if it has positive radius of convergence and a nonzero integer dilation of the variable and a common nonzero rational scalar make its coefficients integral.
+
+\begin{thm}\label{optimal}
+For every $h,s$ in \eqref{coef}, the series $F_{h,s}$ is the diagonal of an algebraic power series in $h$ variables over $\Q$. Its least number of rational variables over $\Q$ is $h+1$.
+\end{thm}
+
+We use the signed data of a hypergeometric sequence. We consider sequences of the following form up to a nonzero rational constant and a nonzero rational geometric multiplier,
+\begin{equation}\label{quot}
+ u_n=\frac{\prod_{a\in A}(a)_n}{\prod_{b\in B}(b)_n}
+\end{equation}
+where $A$ and $B$ are equal-size multisets of rational parameters. The implicit factorial is included in $B$ when present. We allow integer shifts and work on a nonzero tail, shifting the index first if necessary to avoid undefined terms. The signed data are the function $v$ on $\T$ counting upper minus lower parameters in each residue class. The height is $-v(0)$. Multiplying by a nonzero rational function of $n$ leaves the data unchanged. Indeed the same data are obtained by counting the zeros minus poles at $n=-a$ of $u_{n+1}/u_n$ and then reducing the labels $a$ modulo $\Z$. A quotient $R(n+1)/R(n)$ contributes zero.
+
+Write $\varphi(q)$ for Euler's totient and $\omega(q)$ for the number of distinct prime divisors of $q$. For explicit bounds let $\sg$ consist of the positive integers $q$ satisfying at least one of
+\begin{equation}\label{range}
+ q=20,\qquad
+ q=20p\text{ for a prime }p>1440,\qquad
+ \frac{\varphi(q)}{2^{\omega(q)}}>7200 .
+\end{equation}
+This includes every sufficiently large integer. In the product for the last ratio a prime power $\ell^a$ contributes $\ell^{a-1}(\ell-1)/2$. Only the prime 2 can contribute less than one, so a bound on the ratio bounds all primes and exponents.
+
+\begin{thm}\label{main}
+Suppose that $s$ has reduced denominator $q\in\sg$. The series $F_{3,s}$ is nonresonant of order twelve and height three. For all integers $m\ge1$ and $r\ge0$, the sequence $C_{mn+r}(3,s)$ cannot be a termwise product of globally bounded hypergeometric sequences with at least two factors having nonzero signed data. Arbitrary cancellations between rational parameters of different factors are allowed.
+\end{thm}
+
+The conclusion concerns the generating series of the individual factors. It even holds for equality on a tail. At $s=1/20$ the reduced upper parameters, in units of $1/120$, are
+\[
+ 2,\ 3,\ 6,\ 38,\ 42,\ 57,\ 63,\ 78,\ 82,\ 114,\ 117,\ 118 .
+\]
+This gives an example with a four-variable rational diagonal where the obstruction already occurs for a fixed list of twelve upper parameters.
+
+The Hadamard grade of a power series is the least number of algebraic series whose coefficientwise product equals it, or infinity if no such product exists. The following consequence uses a recent preprint as an additional input. Theorems~\ref{optimal} and~\ref{main} are independent of that input.
+
+\begin{cor}[Using Okechukwu's progression reduction]\label{grade}
+Under the hypotheses of Theorem~\ref{main}, the Hadamard grade of $F_{3,s}$ over $\C$ is infinite.
+\end{cor}
+
+Christol's conjecture predicts a rational diagonal for every globally bounded D-finite series over $\Q$ \cite{Christol}. Jordan \cite{Jordan} treats nonresonant hypergeometric series in height two. Theorem~\ref{main} rules out an approach to our height-three family by factoring on progressions into globally bounded hypergeometric series of heights one and two. Theorem~\ref{optimal} handles the family directly. The variable lower bound and the lift from algebraic to rational diagonals come from Harder and Kramer-Miller \cite{HK}. The use of signed positions, auxiliary parameters and blocks in the obstruction follows the framework of Okechukwu \cite{Oke,Dec}. Here the argument applies to factors satisfying the necessary inequalities for global boundedness, including factors of height two.
+
+\section{The diagonal construction}
+
+For $j\ge1$ put $U_j(t)=\{(t+i)/j:0\le i<j\}$. The identity
+\[
+ (t)_{jn}=j^{jn}\prod_{x\in U_j(t)}(x)_n
+\]
+shows that \eqref{coef} is hypergeometric with geometric multiplier
+$\prod_{j=1}^h j^{3j}/(h+j)^{h+j}$ raised to the $n$th power. For each $j$, the upper list contains $U_j(s),U_j(1-s),U_j(1)$ and the lower list contains $U_{h+j}(1),\{1\}$. Concatenate the lists with multiplicities and cancel common entries. Before cancellation, each $j$ contributes one upper and two lower copies of 1. Thus there remain exactly $h$ lower copies and no upper copies. All remaining entries are in $(0,1]$ and the two lists are disjoint modulo $\Z$. The equation is irreducible by the nonresonance criterion \cite[Proposition 3.3]{BH}. By \cite[Theorem 3.8]{HK} the rational variable count is at least $h+1$.
+
+\begin{lem}\label{vand}
+With $\Delta(x)=\prod_{i<j}(x_i-x_j)$ one has
+\begin{equation}\label{identity}
+ C_n(h,s)=(-1)^{hn}[x_1^{2hn}\cdots x_h^{2hn}]
+           \Delta(x)^{2n}\prod_{i=1}^h(1-x_i)^{s-1+n}.
+\end{equation}
+\end{lem}
+\begin{proof}
+The Morris constant term identity \cite[formula (5.1)]{RV} reads
+\[
+ \CT\prod_i(1-x_i)^a(1-x_i^{-1})^b
+       \prod_{i\ne j}(1-x_i/x_j)^c
+ =
+ \prod_{j=1}^h \frac{(jc)!}{c!}
+ \frac{(1+a+(j-1)c)_b}{(b+(j-1)c)!}
+\]
+for nonnegative integral $a,b,c$. At fixed $b,c$ the left side uses only finitely many coefficients from the expansions of $(1-x_i)^a$. Both sides are polynomial in $a$. We may therefore take
+\[
+ a=s-1-hn,\qquad b=(h+1)n,\qquad c=n.
+\]
+The rising factorial in the $j$th term on the right becomes
+\[
+ (-1)^{(h+1-j)n}(1-s)_{(h+1-j)n}(s)_{jn}.
+\]
+On the left each unordered pair contributes $(-1)^n(x_i-x_j)^{2n}/(x_ix_j)^n$. The inverse-coordinate factors have total sign $(-1)^{h(h+1)n}=1$. Combining the signs and reindexing the factors $(1-s)_{(h+1-j)n}$ gives \eqref{identity}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{optimal}]
+In \eqref{identity} set $x_i=y_i\cdots y_h$. The exponent substitution is injective and sends the equal exponents $2hn$ to $2ihn$ in coordinate $i$. We have
+\[
+ \Delta(x)^2=\prod_{i=1}^h y_i^{i(i-1)}
+              \prod_{i<j}(1-y_i\cdots y_{j-1})^2 .
+\]
+Put
+\[
+ A=\prod_i(1-x_i)^{s-1},\qquad
+ B=\prod_i(1-x_i)\prod_{i<j}(1-y_i\cdots y_{j-1})^2,\qquad
+ r_i=2ih-i(i-1).
+\]
+It follows that $(-1)^{hn}C_n(h,s)=[y^{nr}]AB^n$. The constant term of $B$ is one. Make the change
+\[
+ u_1=y_1 B^{-1/r_1},\qquad u_i=y_i\quad (i>1),
+\]
+using the branch with constant term one in the fractional power. The inverse $y=y(u)$ is algebraic by the equation $y_1=u_1B(y)^{1/r_1}$ and has rational coefficients by uniqueness. In the coefficient residue $B^ny_1^{-nr_1}=u_1^{-nr_1}$. The logarithmic Jacobian gives
+\[
+ (-1)^{hn}C_n(h,s)=[u^{nr}]
+ \left.\frac{A}{1-y_1(\partial B/\partial y_1)/(r_1B)}
+ \right|_{y=y(u)}.
+\]
+One can perform the change in the first variable alone, treating the other variables as parameters.
+
+For each $i$, averaging over $r_i$th roots of unity keeps only exponents divisible by $r_i$ in $u_i$. Rename the powers $u_i^{r_i}$ as new variables, preserving algebraicity by finite field extension. The coefficients are rational since they are a subsequence of the original coefficients. Rescale one variable by $(-1)^h$ to get the desired algebraic diagonal. The rational lift in one extra variable follows from \cite[Lemma 3.2]{HK}, using Denef--Lipshitz \cite{DL}. This attains the lower bound.
+\end{proof}
+
+\section{Signed data in blocks}
+
+For any finitely supported integral function $w$ on $\T$ of sum zero define its height $H=-w(0)$. A unit acts by multiplying the positions modulo one. The modulus can be any common denominator of all positions, since units lift to multiples of the modulus. In each ordering consider the list of positions strictly between 0 and 1, in increasing order after the multiplication. We impose the condition
+\begin{equation}\label{prefix}
+       0\le \text{sum of }w\text{ over any prefix}\le H
+                   \quad\text{in every unit ordering}.
+\end{equation}
+In particular a nonzero $w$ satisfying \eqref{prefix} has positive height.
+
+\begin{lem}\label{arith}
+The signed data of a globally bounded sequence of the form \eqref{quot} satisfy \eqref{prefix}. For step $m$ and residue $r$ the signed data of $u_{mn+r}$ are $v(mx)$ at position $x$, where $v$ denotes those of $u_n$.
+\end{lem}
+\begin{proof}
+For the first assertion reduce the parameters to $(0,1]$, absorbing integer shifts in a rational function of $n$. Fix a unit $k$ and a cut $y\in(0,1)$ between successive positions, also allowing the first and last intervals. Choose arbitrarily large primes $\ell$ with $\ell^{-1}\equiv k$ modulo a common denominator. For a parameter $t\in(0,1]$ the unique $j\in[0,\ell)$ with $t+j$ divisible by $\ell$ is
+\[
+                  j=\ell\langle kt\rangle-t,
+\]
+where $\langle u\rangle$ denotes the representative in $(0,1]$. The valuation is one for large $\ell$. Take $n/\ell$ in a small interval around $y$, avoiding the bounded number of roots and poles of the rational correction modulo $\ell$. The valuation of $u_n$ is exactly the prefix sum there. Global boundedness forces nonnegativity. The opposite unit reverses the order and gives the upper bound. This is the necessary part of Christol's criterion \cite{ChrB}.
+
+On the progression, each label $a$ contributes the $m$ positions $(a+r+j)/m$ for $0\le j<m$, by multiplying rising factorials. These are precisely all preimages of $a$ under multiplication by $m$ on $\T$.
+\end{proof}
+
+For height three let $v$ be the signed data of $C_n(3,s)$. The upper positions are
+\begin{equation}\label{upper}
+ \bigcup_{j=1}^3 \big(U_j(s)\cup U_j(1-s)\big).
+\end{equation}
+The negative positions are zero with multiplicity three and the nine simple positions
+\begin{equation}\label{lower}
+          1/6,\ 5/6,\quad 1/5,\ 2/5,\ 3/5,\ 4/5,\quad 1/4,\ 1/2,\ 3/4.
+\end{equation}
+These follow by cancelling the factorials in Section~2. For $q\in\sg$ the twelve positive positions are distinct and disjoint from \eqref{lower}. Indeed any equality of positions from \eqref{upper} of the form $(i\pm s)/j$ with different labels forces $q\le6$ by cross multiplication. Equality with a lower position forces $q$ to divide its denominator.
+
+By applying a single unit we may assume $s=1/q$. In fact a unit carrying $s$ to $1/q$ lifts to the denominator of all lists, commutes with the pullback $v(mx)$, and permutes the positions in \eqref{lower}. For \eqref{upper} multiplication by $k$ carries $U_j(s)$ to $U_j(\langle ks\rangle)$ since $k$ is prime to $j$.
+
+Suppose for a contradiction that for some $m\ge1$ one has
+\begin{equation}\label{split}
+                       v(mx)=w(x)+w'(x)
+\end{equation}
+with both terms nonzero and satisfying \eqref{prefix}. It suffices to consider two terms since the prefix inequalities are additive. Write $H=-w(0)\in\{1,2\}$. In any ordering, at each point $j/m$ both terms have their full negative jump. Indeed the sum drops by three, the sum of the heights. Thus in each open block $(j/m,(j+1)/m)$ the partial sums of $w$ start at zero and end at $H$. When the total partial sum inside a block is zero or three, the partial sum of $w$ is respectively zero or $H$.
+
+We call $y=mx\bmod1$ an auxiliary position if $w(x)\ne0$ and $v(y)=0$. Such a position must occur where the total partial sum is strictly between zero and three in every unit ordering. At either extreme the forced values before and after would be identical.
+
+\section{Controlling auxiliary positions}
+
+We first record an elementary counting observation. If $a$ is prime to $M$, an open interval of length $L$ contains
+\begin{equation}\label{sieve}
+ \frac{L}{M}\prod_{\substack{\ell\mid q,\ \ell\nmid M\\ \ell\ \mathrm{prime}}}
+           (1-1/\ell)
+ \quad\text{up to error at most }2^{\omega(q)}
+\end{equation}
+integers $k\equiv a\bmod M$ with $(k,q)=1$. This follows by inclusion-exclusion and the Chinese remainder theorem, with error at most one for each progression counted.
+
+\begin{lem}\label{aux}
+For $q\in\sg$ all auxiliary positions belong to $\{1/3,2/3\}$.
+\end{lem}
+\begin{proof}
+Write $y=a/d$ in lowest terms and $\dist{t}$ for distance to the nearest integer. In the ordering by a unit $k$, the first positive position is $\dist{ks}/3$ and the last is $1-\dist{ks}/3$. Thus
+\begin{equation}\label{norm}
+                         \dist{ky}>\dist{ks}/3
+\end{equation}
+for every unit modulo $\lcm(q,d)$, by lifting units.
+
+First suppose $d>24$. For all units $k$ with $ka\equiv1\bmod d$, the values of $k/q$ modulo one lie in the arc of length $6/d$ centered at zero. If a prime $\ell$ divides $q$ to a higher exponent than it divides $d$, fix one such $k$ and vary it modulo $q$ by multiples of $q/\ell$, keeping its residue modulo $d$. This is compatible by CRT since $\gcd(d,q)$ divides $q/\ell$. If $\ell^2\mid q$ all $\ell$ choices are units. Otherwise they are units with one exception. A full regular $\ell$-gon or, for odd $\ell$, such a polygon missing one vertex cannot lie in an arc shorter than $1/4$. Indeed the largest gap is at most $2/\ell$ in the latter case, and at most $1/\ell$ in the former.
+
+The only possible exception to $q\mid d$ is now $q=2q_0$ with $d$ odd and $q_0\mid d$. Then $k'=2k+d$ is a unit modulo $\lcm(q,d)$ and $\dist{k'y}=2/d$. But $k'/q$ differs from $2k/q$ by a half-integer, so $\dist{k'/q}>1/2-6/d>6/d$, contrary to \eqref{norm}. Hence $q\mid d$. Write $s=b y$ modulo one with $|b|\le d/2$. The unit carrying $y$ to $1/d$ gives $|b|<3$ by \eqref{norm}. Since $b\ne0$, this makes $y$ an upper position.
+
+It remains to consider $7\le d\le24$, because all nonzero positions of smaller denominator other than thirds are visible. We seek $ka\equiv1\bmod d$ with $\dist{k/q}>3/7$, contradicting \eqref{norm}. When the last bound in \eqref{range} holds, apply \eqref{sieve} with $M=d$ to the interval $(3q/7,4q/7)$. Its main term is at least $\varphi(q)/(7d)>2^{\omega(q)}$. For $q=20p$ as in \eqref{range}, first choose a unit modulo $\lcm(20,d)$ with the desired residue modulo $d$, then vary modulo $p$. The possible $k/q$ form a translate of a grid of step $1/p$ on the circle, with one point omitted. This grid meets the indicated open arc.
+
+Finally take $q=20$. If $\gcd(20,d)$ divides 4, the residues $9,11$ modulo 20 cover all unit residues modulo this gcd, and both have norm $9/20$ after division by 20. The remaining denominators are $10,15,20$. For $10$ and $15$ the residues $7,9,11,13$ cover the units modulo the gcd and give norm at least $7/20>3/d$. For $d=20$ inequality \eqref{norm} forces $k\equiv\pm1\bmod20$, so $y$ is visible. This completes the proof.
+\end{proof}
+
+\section{The averages forced by eight prefixes}
+
+Use the position at $s=1/20$ as a label for each of the positions in \eqref{upper}, \eqref{lower} and Lemma~\ref{aux}. More precisely, $y_i$ denotes the position at $s=1/q$ given by the same expression that equals $i/120$ at $s=1/20$. Thus, for instance,
+\[
+ y_2=s/3,\qquad y_{20}=1/6,\qquad
+ y_{78}=(2-s)/3,\qquad y_{100}=5/6 .
+\]
+The two possible auxiliary labels are 40 and 80. Put $D=\lcm(60,6q)$. By Lemma~\ref{aux} all jumps of $w,w'$ lie on the grid of denominator $mD$. For each label put
+\[
+ f_i(j)=w\left(\frac{j+y_i}{m}\right),\qquad
+ W_i=\frac1m\sum_{j=0}^{m-1} f_i(j).
+\]
+A unit modulo $mD$ permutes the blocks over any one label. Consequently an extreme prefix in a reordered block gives a linear relation among the $W_i$ by averaging over the blocks.
+
+\begin{lem}\label{average}
+In \eqref{split} the average at label 20 satisfies $W_{20}=-H/3$.
+\end{lem}
+\begin{proof}
+The table gives the first few labels in five orderings, listing the sets in each prefix without regard to the order within that set. The third column is the total after the indicated prefix, and the fourth is the sum of the $W_i$ for those labels.
+\[
+\begin{array}{c@{\quad}l@{\quad}c@{\quad}c}
+\toprule
+ u&\text{Prefix labels}&\text{Total}&\text{Sum of averages}\\
+\midrule
+ 1 & 2,3,6 &3&H\\
+ 1 & 2,3,6,20,24,30 &0&0\\
+ 67& 2,20 &0&0\\
+ 71& 78,100&0&0\\
+ 71& 2,24,78,100&0&0\\
+ 73& 20,38,48,117&0&0\\
+ 73& 2,20,30,38,48,117&0&0\\
+ 91& 20,78&0&0\\
+\bottomrule
+\end{array}
+\]
+When $q=20$ the entries follow by multiplying the labels by $u$ modulo 120. For the remaining $q$ it suffices to find a unit $k$ modulo $D$ such that
+\begin{equation}\label{approx}
+                k\equiv u\bmod 60,\qquad
+                |k/q-u/20|<1/240.
+\end{equation}
+Indeed all fixed positions are unchanged from the ordering by $u$ on the denominator-120 grid. Each moving position $(i\pm s)/j$ changes by less than $1/240$ modulo one, by the congruence modulo $j$ and the inequality. Distinct points, including zero, were separated by at least $1/120$ on that grid, so their order is preserved. We can then lift $k$ to a unit modulo $mD$.
+
+For $q=20p$ as in \eqref{range}, take $k=up+\delta$ with $1\le\delta\le60$ chosen to meet the congruence. This is prime to $p$ and satisfies \eqref{approx}. When the last bound in \eqref{range} holds, use \eqref{sieve} with $M=60$ in the interval of length $q/120$ specified by \eqref{approx}. Its main term is at least $\varphi(q)/7200>2^{\omega(q)}$.
+
+The third row and the differences between nested prefixes at 71 and 73 give
+\[
+                  W_{20}=W_{24}=W_{30}=-W_2 .
+\]
+The first two rows yield $H+W_{20}+W_{24}+W_{30}=0$, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use the last row of the table to show that the denominator of $W_{20}$ is prime to three. In the corresponding ordering let $b,c$ be the reordered numerators on the denominator-$D$ grid of labels 20 and 78 respectively. Their difference is prime to three. Indeed, before multiplication by a unit the difference equals
+\[
+ D(y_{20}-y_{78})=-D/2+D/(3q),\qquad
+ D/(3q)=20/\gcd(10,q).
+\]
+The first term is divisible by three and the second is prime to three.
+
+Let $d_0$ be an inverse of the corresponding multiplier modulo $mD$. For any $d\equiv d_0\bmod D$ prime to $mD$, reordering by the inverse of $d$ leaves the projected order unchanged. The first two labels together have zero total, so they have zero sum in the chosen summand in every block. Written in the original order this gives
+\begin{equation}\label{carries}
+ f_{20}(dj+\lfloor db/D\rfloor)+
+ f_{78}(dj+\lfloor dc/D\rfloor)=0
+       \qquad(j\in\Z/m\Z).
+\end{equation}
+For example, the preimage of $(j+b/D)/m$ is $d(j+b/D)/m$ modulo one. Its original block index is the first argument in \eqref{carries}.
+
+Let $L$ be the product of the distinct primes dividing $m$ but not $D$, with empty product one. Both $d_0$ and $d_0+LD$ are units modulo $mD$. In \eqref{carries} the index $dj$ runs through all classes. Aligning the second arguments for the two choices of $d$ shows that $f_{20}$ has period $L(b-c)$. This integer is prime to three since $3\mid D$. The integer-valued function $f_{20}$ thus has average of denominator dividing $\gcd(m,L(b-c))$, prime to three. This contradicts Lemma~\ref{average}, since $H$ is 1 or 2.
+
+This rules out \eqref{split} for every $m$. Applying Lemma~\ref{arith} to each factor on a progression proves the theorem, including the case of equality on a tail.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{grade} with the external input]
+The necessary condition of Okechukwu \cite[Proposition 2.1]{Oke} states that finite Hadamard grade in the present balanced hypergeometric setting forces, for some $m$, a decomposition of $v(mx)$ into height-one rows alternating cyclically in every unit ordering, each negative at zero. The geometric multiplier in \eqref{coef} can be absorbed by rescaling the argument of one factor. The normalized parameters all belong to $(0,1]$, and the data are nonzero of height three. Hence the necessary condition gives three rows, all satisfying \eqref{prefix}. One row and the sum of the other two would give \eqref{split}, which has just been excluded.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BH} F.~Beukers and G.~Heckman,
+\href{https://doi.org/10.1007/BF01393900}{Monodromy for the hypergeometric function \({}_nF_{n-1}\)},
+Invent. Math. \textbf{95} (1989), 325--354.
+\bibitem{ChrB} G.~Christol,
+\href{https://www.numdam.org/item/GAU_1986-1987__14__A4_0/}{Fonctions hyperg\'eom\'etriques born\'ees},
+Groupe de travail d'analyse ultram\'etrique \textbf{14} (1986--1987), exp.~8.
+\bibitem{Christol} G.~Christol,
+\href{https://doi.org/10.1007/BFb0097124}{Globally bounded solutions of differential equations},
+in \emph{Analytic Number Theory}, Lecture Notes in Mathematics \textbf{1434}, Springer, 1990, 45--64.
+\bibitem{DL} J.~Denef and L.~Lipshitz, Algebraic power series and diagonals,
+J. Number Theory \textbf{26} (1987), 46--67.
+\bibitem{HK} A.~Harder and J.~Kramer-Miller,
+\href{https://doi.org/10.1093/imrn/rnag040}{The diagonal and Hadamard grade of hypergeometric functions},
+Int. Math. Res. Not. \textbf{2026} (2026), rnag040.
+Numbering here follows \href{https://arxiv.org/abs/2504.10354v1}{arXiv:2504.10354v1}.
+\bibitem{Jordan} D.~Jordan,
+\href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, Hexagon preprint 2611.00628v2, 2026.
+\bibitem{Oke} O.~Okechukwu,
+\href{https://hexagonmath.org/pdf/2612.06647v1}{Christol's hypergeometric series: infinite Hadamard grade and an explicit rational diagonal},
+Hexagon preprint 2612.06647v1, 2026.
+\bibitem{Dec} O.~Okechukwu,
+\href{https://hexagonmath.org/pdf/2612.07057v1}{Deciding Hadamard grade},
+Hexagon preprint 2612.07057v1, 2026.
+\bibitem{RV} R.~Rim\'anyi and A.~Varchenko,
+\href{https://doi.org/10.1007/s40598-021-00191-x}{The $\mathbb F_p$-Selberg integral},
+Arnold Math. J. \textbf{8} (2022), 39--60.
+\end{thebibliography}
+\end{document}

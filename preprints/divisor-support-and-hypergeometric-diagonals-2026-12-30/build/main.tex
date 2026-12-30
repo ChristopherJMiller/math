@@ -1,0 +1,344 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Divisor support and hypergeometric diagonals}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathbb G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\parab}{\mathrm{par}}
+\newcommand{\diag}{\operatorname{Diag}}
+\newcommand{\res}[1]{\langle #1\rangle}
+\setlength{\emergencystretch}{2em}
+\title[Divisor support and hypergeometric diagonals]{Divisor support and hypergeometric diagonals}
+\date{30 December 2026}
+\thanks{ChatGPT generated the arguments, text and internal checks. Research preprint. No independent human review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We propose a diagonal theorem for primitives of Hadamard products of algebraic hypergeometric functions in arbitrary height. Its main external input is the recently announced rational Hodge theorem for CM abelian varieties. A product of curves supplies a cohomology class, support on a divisor realizes the primitive in the cohomology of open fibres, and a maximal monodromy block gives the diagonal. Separately, we give a conditional reduction of the nonresonant hypergeometric case of Christol's conjecture to the generalized Hodge conjecture. We describe exactly what the support step would require for primitive Hodge classes on fourfolds.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Results}
+Write $\res{u}\in(0,1]$ for a residue modulo $\Z$. Let $A,B$ be two multisets of the same positive size $r$ in $(0,1]\cap\Q$, disjoint from each other. Let $h\ge1$ count the copies of $1$ in $B$, including the implicit factorial. Put
+\[
+ u_n=\frac{\prod_{a\in A}(a)_n}{\prod_{b\in B}(b)_n},\qquad
+ H(z)=\sum_{n\ge0}u_nz^n,\qquad
+ G_q(z)=\sum_{n\ge0}\frac{u_n}{n+q}z^n.
+\]
+Here $q\in(0,1)\cap\Q$ is outside $A\cup B$. For a unit $k$ modulo a common denominator define
+\[
+ D_k(y)=\#\{a:\res{ka}<y\}-\#\{b:\res{kb}<y\}\qquad(0<y\le1).
+\]
+Use only points off the jumps when testing the inequalities below.
+Global boundedness means integrality after a rational scalar and an integer dilation, with positive radius of convergence. These series have radius one. A rational diagonal is the full equal-index diagonal of a rational function regular at the origin.
+
+Suppose the two lists can be partitioned into $h$ pairs $(A_i,B_i)$ of equal sizes within each pair, each with one lower $1$, such that after multiplication by \emph{every} unit the two rows of each pair strictly interlace on the circle. Call this the interlacing hypothesis. It includes $B=(1,\ldots,1)$ with arbitrary upper parameters. It makes $H$ a Hadamard product of $h$ algebraic functions by Beukers--Heckman \cite{BH}. We use the same partition for all the units.
+
+\begin{thm}[A primitive, using the CM Hodge theorem]\label{primitive}
+Under the interlacing hypothesis the following are equivalent, taking the rational Hodge theorem for CM abelian varieties \cite{CM,VHS} as an input.
+\begin{enumerate}
+\item $G_q$ is globally bounded.
+\item For every unit $k$,
+\[
+                    1\le D_k(\res{kq})\le h-1.
+\]
+\item $G_q$ is a rational diagonal over $\Q$.
+\end{enumerate}
+When these conditions hold, exactly $h+1$ rational variables suffice and are necessary. An algebraic diagonal presentation in $h$ variables exists as well.
+\end{thm}
+
+Here the primitive adds the upper $q$ and lower $q+1$, up to a constant. The resulting differential equation has a genuine extension even though these parameters cancel modulo integers. The result allows simultaneous finite sums of such primitives by linearity, with the same upper bound. We make no claim for repeated integration at the same parameter.
+
+\begin{thm}[Conditional on generalized Hodge]\label{cond}
+Drop the interlacing hypothesis. Assume the rational generalized Hodge conjecture for smooth projective complex varieties. If $H$ is globally bounded, it is a rational diagonal over $\Q$ in exactly $h+1$ variables. The same assertion holds for $G_q$ if $G_q$ is globally bounded.
+\end{thm}
+
+For $H$ this includes arbitrary integer shifts of the parameters, retaining positive integral lower entries and at least one factorial, with no upper--lower congruences. We explain the shifts below. The conjectural input in Theorem~\ref{cond} is the support assertion that a cohomological sub-Hodge structure with indices at least $c$ on both sides is supported in codimension at least $c$. Theorem~\ref{primitive} needs this assertion only on specified CM summands and derives it from ordinary rational Hodge for CM abelian varieties. We treat the recent proofs of the latter as external preprint inputs.
+
+\subsection{Context}
+Jordan \cite{J} gives the weight-one realization and node calculation for nonresonant height two. The extension at height two, including the arithmetic test and the punctured-curve construction, is due to requirebuzz \cite{R}. That paper covers arbitrary reduced kernels of height two. Our first theorem concerns a subclass of kernels in unbounded height. The step that replaces a divisor class on a surface is a correspondence from a variety of dimension $h-2$ to a product of $h$ curves. The argument for the second theorem constructs a pure geometric realization with a cyclotomic action, then uses a constant CM factor to make the required codimension the same in every embedding. Neither theorem gives the general Hodge conjecture. Section~\ref{four} makes the direction of the support implication precise.
+
+\section{The extension and its arithmetic}
+Set $U=\PP^1\setminus\{0,1,\infty\}$, $j:U\hookrightarrow\PP^1$, $\theta=z\,\dd/\dd z$, $e(t)=\exp(2\pi it)$ and
+\[
+ L=\prod_{b\in B}(\theta+b-1)-z\prod_{a\in A}(\theta+a),\qquad
+ S=\Sol(L),\qquad W=S^\vee\otimes\K_{-q},
+\]
+where $\K_v$ is spanned by branches of $z^v$. By Levelt's theorem \cite{BH}, $S$ is irreducible with eigenvalues $e(-b)$ at zero and $e(a)$ at infinity, one block per eigenvalue, and monodromy differing from the identity by rank one at $1$. Write $d=h-1$. In particular $H$ spans the fixed line at zero and belongs to $\im N^d$, where $N$ is the logarithm after a sufficiently divisible local covering.
+
+If $G_q$ is globally bounded then so is $(\theta+q)G_q=H$. Testing large primes $p$ with $p^{-1}\equiv k$ modulo the common denominator gives $D_k(y)\ge0$ between jumps. Indeed the unique index in $[0,p)$ where $t+j$ is divisible by $p$ is $j=p\res{kt}-t$ and the valuation there is one for large $p$. Take $n/p$ near $y$ and use Dirichlet's theorem. Opposite units give $D_k(y)+D_{-k}(1-y)=h$ off jumps. At $n=p\res{kq}-q$ global boundedness of the primitive requires $D_k(\res{kq})\ge1$, giving the upper bound as well. These arguments follow \cite[\S1]{R}. For integer shifts of the core parameters test away from the jumps and the finitely many roots and poles modulo $p$ of the rational multiplier in $n$. This gives the same bounds on $D_k$. Conversely a rational diagonal is globally bounded by clearing denominators in its Taylor expansion.
+
+\begin{lem}\label{ext}
+The extension
+\[
+ 0\longrightarrow W\longrightarrow E=\Sol(L(\theta+q))^\vee\otimes\K_{-q}
+        \longrightarrow\C\longrightarrow0
+\]
+is nonsplit. Its class $\eta$ belongs to the line
+$H^1_{\parab}(U,W)=H^1(\PP^1,j_*W)$, the image of compactly supported cohomology. In the dual system $z^qG_q$ lies in $\im N^d$ at zero.
+\end{lem}
+\begin{proof}
+We include the argument of \cite[\S3]{R} to indicate that it is independent of height. Dualize the map $\theta+q$ on solutions and twist. At zero and infinity $W$ has no invariant vectors, so the extension splits locally. At $1$ the analytic solutions of $L$ have dimension at least $r-1$. Indeed the leading coefficient has a simple zero, and the coefficient in degree $m\ge0$ solves for the Taylor coefficient of index $m+r-1$ with multiplier $(m+r-1)!/m!$ times an affine function of $m$ with nonzero slope. One exceptional index costs at most one constraint and supplies a free coefficient. Formal solutions converge by regular singularity. These solutions exhaust the invariant space, and all lift analytically through $\theta+q$. Thus the off-diagonal row of the original extension factors through $T_1-I$, giving local splitting. The invariant codimensions $r,1,r$ give parabolic dimension one by Euler characteristic and the vanishing of global invariants and coinvariants.
+
+A splitting would take $H$ to $G_q$ by uniqueness of the invariant lift at zero. Regular singular Riemann--Hilbert and clearing denominators would give
+$Q(z)G_q=\sum_{j\ge0} z^jP_j(\theta)H$ with a finite sum, $Q\ne0$ polynomial and $P_j$ polynomials. Divide the coefficient in large degree $n$ by $u_n$ to get a rational identity in $n$. Each nonzero coefficient $Q_j$ gives an uncancelled pole at $n=j-q$, since the factors $u_{n-i}/u_n$ have zeros and poles only in the parameter residue classes with sign reversed. This proves nonsplitting. At zero the $e(q)$ block of the dual extension maps isomorphically to the corresponding block of $S\otimes\K_q$, proving the last assertion.
+\end{proof}
+
+\section{From support to a period}\label{transfer}
+We use complex local systems unless a rational structure is specified. Shrinking to a nonempty Zariski open $T\subset U$ preserves irreducibility and nonsplitting since $\pi_1(T)\to\pi_1(U)$ is onto.
+
+\begin{prop}\label{support}
+Let $f:X\to T$ be a smooth algebraic family of relative dimension $d\ge1$ with locally constant cohomology. Suppose $W$ embeds in $R^df_*\C$ and the class induced by $\eta$ in $H^1(T,R^df_*\C)$, viewed in $H^{d+1}(X,\C)$ by Leray, vanishes on a dense open subset of $X$. Then $E$ embeds in the degree-$d$ cohomology of a smooth open family after shrinking $T$.
+\end{prop}
+\begin{proof}
+Resolve and compactify over a smaller base so that the enlarged boundary is a relative normal crossings divisor. Write $f^\circ$ for the open family after deleting the indicated closed subset. The kernel of
+$R^df_*\C\to R^df^\circ_*\C$ has Hodge indices in $[1,d-1]$ on both sides. Indeed remove one smooth component at a time. The kernel at a step is an image of cohomology of degree $d-2$ of the open component with a $(-1)$ twist by Gysin. One may first resolve the closed subset by blowups, since pullback on the original smooth fibres by a proper birational map is injective by the trace. Equivalently, stratify the deletion into smooth strata of codimension $b\ge1$ and use degree $d-2b$ twisted by $(-b)$. Strictness gives the assertion on the successive kernels. In degree one the kernel is zero.
+
+The limiting Hodge filtration retains its ranks, and $N$ has type $(-1,-1)$ on the limiting mixed Hodge structure \cite{SZ,Sai}. Thus $N^d$ kills the kernel. Since $W$ is irreducible and $N^dW\ne0$, it still injects. On the affine base the natural Leray injection
+\[
+ H^1(T,R^df^\circ_*\C)\lhook\joinrel\longrightarrow H^{d+1}(X^\circ,\C)
+\]
+holds since only columns zero and one occur for local systems. Hence the image of $\eta$ vanishes there. Applying $\operatorname{Hom}(-,R^df^\circ_*\C)$ to the extension gives a map from $E$ extending the injection of $W$. A nonzero kernel would split $E$.
+\end{proof}
+
+\begin{lem}[Periods at maximal monodromy]\label{period}
+Suppose the dual of a regular singular solution system embeds in $R^df_*\C$ for a smooth algebraic family of relative dimension $d$ on a punctured open curve in the $z$-line. If a solution in $\im N^d$ at zero is $z^\alpha g(z)$, $\alpha\in\Q$, $g\in\Q[[z]]$, then $g$ is the diagonal of an algebraic series in $d+1$ variables over $\C$, and a rational diagonal in $d+2$ variables over $\Q$.
+\end{lem}
+\begin{proof}
+Dualize to obtain a quotient of $H_d$ of the fibres. Lift a preimage under $N^d$ and apply $N^d$ to the lift. By algebraic regular singular Riemann--Hilbert the evaluation functional (the first scalar coordinate) pulls back to an algebraic de Rham section on the generic fibre. Its period on this cycle is the desired solution.
+
+Here are details of the local argument, a maximal-block version of \cite[\S3]{D} and \cite[\S7]{J}. After finite base change $z=s^e$ use a projective semistable model with horizontal boundary, locally
+\[
+ s=x_1\cdots x_a,\qquad y_1\cdots y_l=0\quad\text{for the horizontal boundary}.
+\]
+One uses resolution of the pair followed by semistable reduction over a curve \cite[Theorem 2.60]{KK}. The horizontal coordinate factors are unchanged in the subdivisions of the vertical cones. Choose $e$ also clearing $\alpha$.
+
+Use nearby cycles of the derived direct image from the open part of the punctured family on this proper model. A stalk computes the cohomology of the local open fibre, which retracts onto $(S^1)^{a-1+l}$. Local monodromy is trivial on that cohomology by turning one vertical coordinate. In the nearby-cycle spectral sequence
+$H^i(X_0,R^j\psi)\Rightarrow H^{i+j}_{\rm lim}$
+the kernel of the edge map in degree $d$ to $H^0(X_0,R^d\psi)$ has at most $d$ filtration pieces, all with trivial monodromy. It is killed by $N^d$. The target is supported at the isolated points $a+l=d+1$. Dualizing, the image of $N^d$ in homology is contained in the span of the images of these local tori.
+
+In an affine \'etale chart the restriction of the de Rham class to the open generic fibre is represented by a top form. Inverting $s$ and the horizontal equations makes the logarithmic wedge a basis, so locally the form is
+\[
+ s^{-b} y^{-c} A(x,y)
+ \bigwedge_{i<a}\frac{\dd x_i}{x_i}\wedge
+ \bigwedge_{j\le l}\frac{\dd y_j}{y_j},
+\]
+with $b,c$ nonnegative and $A$ regular, hence with algebraic Taylor expansion in these coordinates. All denominators from the generic base are units times powers of $s$ at zero. Integrate around the horizontal circles to take $[y^c]A$, then substitute $x_a=s/\prod_{i<a}x_i$. The other circles take the full diagonal in the $a$ vertical variables. Constants and a Laurent shift are harmless. Pad by $(1-x)^{-1}$ in extra variables and clear a common Laurent shift. Tails in each variable and extraction of residue classes modulo $e$ preserve algebraicity by specialization, differentiation and roots-of-unity averaging. This gives the assertion for $g$.
+
+For an algebraic input in $m=d+1$ variables, the Denef--Lipshitz rational lift \cite[Theorem 6.2 and Remark 6.3]{DL} records $[X^\beta]$ at $X^\beta w^{|\beta|}$. Keep multiples of $m$ in $w$ and rename $w^m$ to obtain an ordinary rational diagonal \cite{HK}. To descend, normalize the denominator's constant term to one and fix finite numerator and denominator supports. Matching the diagonal gives polynomial equations over $\Q$ in finitely many unknowns. The complex point gives a proper ideal and hence a solution over a number field. Average the resulting rational function over a Galois closure.
+\end{proof}
+
+
+For the lower bound we use \cite{HK}, or the following argument. A rational diagonal in $m\ge2$ variables is a torus period in degree $k=m-1$ of an open subset of the $k$-torus by substituting $z/\prod x_i$ for the last variable and integrating the logarithmic volume form. In degree $k$ the Hodge indices lie in $[1,k]$, since a smooth rational compactification has $H^k(\mathcal O)=0$ and the logarithmic de Rham complex computes the filtration. Therefore $N^k=0$ on the limit and on every solution quotient of the continued cycles. The minimal solution system of $H$ contains a block of length $h$ by irreducibility. This forces $m\ge h+1$ for $H$. A rational $H$ is excluded also for $h=1$, because $S$ has nontrivial monodromy at infinity. Applying $\theta+q$ preserves a rational diagonal in the same variables by differentiating in one input variable with its Euler operator. Thus the same lower bound holds for $G_q$.
+
+\section{A line of parabolic cohomology}\label{line}
+We record a calculation for any of the disjoint lists above. Suppose $S^\vee$ carries an effective complex variation of Hodge structure of weight $h-1$, polarized in the complex sense. For rational $0<t<1$ off the lists, put $W_t=S^\vee\otimes\K_{-t}$ with the twist of type $(0,0)$.
+
+\begin{lem}\label{type}
+The line $H^1_{\parab}(U,W_t)$ has type
+\[
+                          (h-D_1(t),\,D_1(t)).
+\]
+\end{lem}
+\begin{proof}
+The Euler characteristic computation in Lemma~\ref{ext} applies. The line is pure of weight $h$ and effective by the filtered middle extension on a curve. We spell out how to get its single Hodge index without computing the individual local Hodge numbers. Write $\delta^p(t)$ for the degree of the $p$th Hodge graded piece of the Deligne lattice with residues in $[0,1)$. By Dettweiler--Sabbah \cite[Proposition 2.3.3]{DS},
+\[
+ h^p(H^1_{\parab}(U,W_t))=\delta^{p-1}(t)-\delta^p(t)+C^p,
+\]
+where $C^p$ is independent of $t$. Indeed the local contributions at $1$ are fixed, the primitive invariant term at infinity is absent, and at zero the entire nearby space is noninvariant, so its graded ranks are the generic Hodge numbers. The generic Hodge numbers do not change. Effectivity also follows by using the filtered logarithmic complex, whose indices here range from $0$ to $h$.
+
+Multiply by $p$ and sum. The first Hodge index of the line is the degree of the full Deligne lattice plus a constant. This degree is minus the sum of the residue traces. At zero and infinity the residues are $t-b$ and $a-t$ modulo $\Z$, respectively. The slopes cancel. The degree jumps up at $b$ and down at $a$, counting multiplicities. The index is therefore $C-D_1(t)$. Near zero and one $D_1$ has the values $0$ and $h$, respectively. Both indices must lie in $[0,h]$, so $C=h$.
+\end{proof}
+
+\section{The product of curves}\label{product}
+Assume interlacing and condition (2) of Theorem~\ref{primitive}, in particular $h\ge2$. Write $S_i$ for the solution system of the $i$th pair and
+$\LL_i=S_i^\vee\otimes\K_{-q}$. These are finite local systems. On $U^h$ take $\LL=\boxtimes_i\LL_i$ and let $f$ be multiplication of the coordinates. Work over a smaller open $T\subset U$ when necessary. Finite systems are direct summands of pushforwards from finite \'etale covers, so all these constructions can be read on a product of covers with constant coefficients.
+
+\begin{lem}\label{insert}
+There is an embedding $W\hookrightarrow R^df_*\LL$ on $T$.
+\end{lem}
+\begin{proof}
+First omit all twists. The evaluation section of $S_i^\vee$ pairs with a local solution to give that solution as a function. On $x_1\cdots x_h=z$ take the product of the evaluation sections times $\bigwedge_{i<h}\dd x_i/x_i$. Its degree-$d$ class is killed by $L$. In fact $\theta$ may be lifted as any of the commuting Euler fields $\theta_i=x_i\partial_{x_i}$. Apply the lower polynomial of each pair using the corresponding field. The individual equations replace it by $x_i$ times the upper polynomial, and fields on distinct factors commute. The relative logarithmic wedge is invariant under the lifts.
+
+The class is nonzero. For $|z|$ small pair with the analytic germs of the individual series on the torus $|x_i|=|z|^{1/h}$. Termwise integration gives $(2\pi i)^dH(z)$. The equation gives a map from the cyclic connection with horizontal system $S^\vee$, injective by irreducibility. Finally the external product of the Kummer systems is $f^*\K_{-q}$.
+\end{proof}
+
+\begin{lem}\label{abs}
+Under Lemma~\ref{insert} and Leray the image of $\eta$ is, up to sign, the restriction of the external product of $h$ parabolic classes
+\[
+                      \bigotimes_i H^1_{\parab}(U,\LL_i).
+\]
+\end{lem}
+\begin{proof}
+Write $v_i$ for the evaluation section and $w_i=x_i^q v_i$ in the twisted bundle, using the convention that $x_i^q$ pairs with a flat dual vector to give the indicated multivalued function. On a finite cover trivializing the local system these are algebraic functions in a flat basis. The absolute form
+\[
+                        \bigwedge_{i=1}^h w_i\,\dd\log x_i
+\]
+equals, up to sign, $\dd\log z$ wedged with the twisted relative form from Lemma~\ref{insert}. Its Leray class is exactly the pushed out extension. Indeed in the cyclic dual system $E$ the twisted scalar evaluation $e$ pairs with solutions to give $z^qg$ for $L(\theta+q)g=0$. It lifts $1$ and $\nabla_\theta e$ evaluates to $z^q(\theta+q)g$. Thus the connection derivative of this lift is precisely the relative class just constructed times $\dd\log z$. This computes the extension cocycle in de Rham cohomology. The description of the Leray map follows by filtering absolute forms by base degree, with only degrees zero and one on the base.
+
+Each factor has parabolic class. At zero and infinity there are no invariants. At $1$ invariant branches are analytic as in Lemma~\ref{ext}, and all other eigenspaces have zero local cohomology because monodromy is finite. Thus the local restrictions vanish. Equivalently, after passage to the finite curve covers the differentials have zero residues everywhere. The invariant-branch assertion also follows directly from the interlacing excess $\sum_{B_i} b-1-\sum_{A_i}a\in(-1,0)$. This proves the claim without assuming that all of $H^1(U,\LL_i)$ is pure.
+\end{proof}
+
+\begin{prop}\label{CM}
+Assuming the rational Hodge theorem for CM abelian varieties, the class of Lemma~\ref{abs} vanishes off a divisor on the product of the finite covers.
+\end{prop}
+\begin{proof}
+Take connected Galois covers trivializing $\LL_i$, with compactifications $C_i$ and deck groups $\Gamma_i$. For an irreducible representation defining $\LL_i$, its corresponding multiplicity space in $H^1(C_i,\C)$ is the parabolic cohomology of $\LL_i$ (choose the dual representation in the deck action as appropriate). Indeed finite pushforward from the compactification is the middle extension of the regular system, by the invariant stalk description. Every conjugate has multiplicity one by Lemma~\ref{ext}'s dimension computation, valid also in rank one. All embeddings can be indexed simultaneously by units of a sufficiently large cyclotomic field, by the companion-matrix description in \cite{BH} and the finite character. Under each embedding the parameter lists and $q$ transform by multiplication by that unit.
+
+Take the rational isotypic summand for this orbit of deck representations in each $H^1(C_i)$. Its Jacobian factor $J_i$ is CM. In fact the Mumford--Tate group on the summand commutes with the deck action and the complex centralizer in the general linear group is a product of multiplicative groups by multiplicity one. The factor is obtained by the rational central idempotent, using the Jacobian up to isogeny. Under a projected Abel--Jacobi map $C_i\to J_i$ its degree-one cohomology pulls back to the specified summand.
+
+In $H^h(J)$, $J=\prod_i J_i$, retain the external product of the chosen complex isotypic pieces and its \emph{simultaneous} Galois conjugates. This is rational by descent of the sum of the distinct product idempotents. Each piece is of a single Hodge type since the deck action is by Hodge endomorphisms and the multiplicity is one. Lemma~\ref{type} with height one on each factor gives the type of the product as
+\[
+                        (h-D_k(\res{kq}),\,D_k(\res{kq})).
+\]
+Both indices are positive by hypothesis. The full rational summand $P$ therefore has $P(1)$ effective of weight $h-2$.
+
+For $h=2$ the assertion follows immediately on $J$ from Lefschetz $(1,1)$ applied to a rational basis of $P$. For $h>2$, by Abdulali \cite{Ab} this effective CM Hodge structure occurs in $H^{h-2}(A')$ of a CM abelian variety (use a finite product for several summands). Project onto it by semisimplicity, then untwist to obtain a Hodge correspondence
+$H^{h-2}(A')\to H^h(J)(1)$
+with image $P(1)$. By Poincar\'e duality its class on $A'\times J$ has codimension $\dim A'+1$. The CM Hodge theorem makes this correspondence algebraic. Its projection to $J$ has dimension at most $\dim J-1$, so $P$ is supported in positive codimension. Translate the product map $\prod C_i\to J$ so the image is not contained in that support. Translation leaves cohomology unchanged. Pullback proves the assertion, since the classes of Lemma~\ref{abs} on the covers are in the pullback of $P_\C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{primitive}]
+Use the finite covers in Proposition~\ref{CM} and choose the copy of $\LL$ in their regular pushforward. Lemmas~\ref{insert} and \ref{abs} verify the hypotheses of Proposition~\ref{support}. Apply Lemma~\ref{period} to $z^qG_q$ using Lemma~\ref{ext}. The arithmetic necessity and optimality were proved above.
+\end{proof}
+
+\subsection{A height-four test}
+Take $A=(2,6,8,9)/15$, $B=(1,1,1,1)$ and $q=1/3$. Here is the entire check up to negation of the unit. Entries in the middle column are the ordered-by-input residues multiplied by 15, and $\res{kq}=5/15$ throughout the table.
+\[
+\begin{array}{c|rrrr|c}
+ k&\multicolumn{4}{c|}{15\res{kA}}&\text{unique original numerator below the cut}\\\hline
+ 1&2&6&8&9&2\\
+ 13&11&3&14&12&6\\
+ 4&8&9&2&6&8\\
+ 7&14&12&11&3&9
+\end{array}
+\]
+The other four units give $D_k=3$. Thus the class comes from types $(3,1)$ and $(1,3)$, and the primitive has a five-variable rational presentation. Removing any one binomial factor and leaving the primitive on the rest fails the necessary test. For these four binomials one can factor off $(q)_n/n!$ instead, leaving, up to a scalar, the kernel with lower list $(1,1,1,1+q)$. This has height three. Even deleting one original upper and one lower $1$ from that kernel violates a prefix inequality in the corresponding row of the table. Our proof makes no inference of diagonality for the height-three quotient from the diagonality of the product.
+
+\section{A pure realization for arbitrary lists}\label{real}
+We now prepare Theorem~\ref{cond}. Put $m=r-1$. A geometric model with specified multiplicity is useful here, so we give the construction.
+
+\begin{prop}\label{pure}
+Over a nonempty open of $U$, $S^\vee$ is the complex component at one embedding of a cyclotomic-coefficient variation of rank $r$ in degree $m$ of a smooth projective family. The components at the other embeddings correspond to multiplication of the parameter lists by the associated units.
+\end{prop}
+\begin{proof}
+Pair the parameters in any order. On $\prod_{i=1}^r x_i=z$ remove $x_i=1$ and use the rank-one finite coefficient system dual to the branches of
+\[
+              \prod_i x_i^{1-b_i}(1-x_i)^{b_i-a_i}.
+\]
+The fibre $Y_z$ is affine of dimension $m$. The monodromies around $x_i=1$ are nontrivial by disjointness.
+
+Compactify the torus fibre by the fan of coordinate sign chambers in $\sum v_i=0$, subdivided as follows. A chamber with positive indices $I$ and negative indices $J$ is generated by $e_i-e_j$, $i\in I,j\in J$. Its slice $\sum_{i\in I}v_i=1$ is a product of simplices. Use the staircase triangulation induced by fixed orders on the indices. Concretely, match the intervals of lengths $v_i$ in order on $[0,1]$ against the intervals of lengths $-v_j$. The overlap lengths give the coefficients of the rays, on cones determined by the order of the partial sums. These cones agree on common faces. In a maximal simplex the pairs with possible positive overlap form a spanning tree, by following the successive intervals, hence the corresponding rays are a lattice basis by leaf elimination. This gives a smooth complete toric compactification.
+
+The closures of $x_i=1$ meet the toric boundary with normal crossings. On a boundary orbit only indices absent from all the rays of its cone can have $x_i=1$, since each coordinate has constant weak sign there in the fan. These absent indices give independent characters on the orbit, as is seen by compensating their exponents with a single used index. In the interior any proper subset is independent and the full intersection is excluded by $z\ne1$. Along a toric ray $e_i-e_j$ the exponent of the displayed product is $1-b_i+a_j-1=a_j-b_i$, again nonintegral. Thus extension by zero agrees with derived direct image for the coefficient system. Locally the boundary calculation is the cohomology of a product of punctured discs with a nontrivial scalar character.
+
+It follows that ordinary and compactly supported cohomology agree. By affine vanishing and duality only degree $m$ survives. Its dimension is $r$ by Euler characteristic, since in inclusion--exclusion only the $r$ intersections of $r-1$ coordinate conditions contribute, each a point. The argument includes $r=1$ directly. Pass to a finite cyclic cover for the character and a smooth projective compactification after shrinking the base. The indicated eigenspace is pure of weight $m$, as the image of compact supports, and is a quotient of degree $m$ on the compactification. Indeed compact support maps through that cohomology. This quotient splits as variations by polarization. One may resolve equivariantly, or project by the character after restriction to the open family. The construction works over a cyclotomic field, including all conjugates.
+
+To identify the system, take the relative logarithmic volume form times the displayed product. Each one-variable function satisfies
+$(\theta_i+b_i-1)g_i=x_i(\theta_i+a_i-1)g_i$.
+The Euler-field computation of Lemma~\ref{insert} gives $L$ with each upper parameter shifted down by one. This class is nonzero. For $0<z<1$ integrate over the chamber $0<x_i<1$ in the fibre. In coordinates $-\log x_i$ it is a simplex with compact closure. Each exponent at a face is greater than $-1$, and the integral is finite and strictly positive up to orientation. This integral detects the ordinary class. The chamber is a locally finite twisted cycle, and one can regularize it into a compact twisted cycle. Cut off the faces at distance $\epsilon$ and attach the small normal circles divided by their monodromies minus one, with the sign cancelling the cut boundary. On multiple faces take the products of these corrections, whose boundaries cancel by the product rule. The face coordinates are independent at each corner and the collars may be chosen compatibly. Each circle integral costs $O(\epsilon^{1+b_i-a_i})$, tending to zero, and the remaining integrals are bounded by integrability on the other faces. This proves nonvanishing for small $\epsilon$. The zero-dimensional case uses the value at the point.
+
+The shifted operator is irreducible and defines the same local system by Levelt's theorem, which depends on the two characteristic polynomials here. The equality of ranks proves the assertion. Applying the same construction with reduced conjugate parameters gives the stated systems at every embedding.
+\end{proof}
+
+\subsection{Equalizing the Hodge indices}
+Assume $H$ globally bounded. At every embedding the width of the Hodge indices of the variation in Proposition~\ref{pure} is $d$. Here is the count, following Fedorov \cite[Theorem 1]{Fed} and \cite[\S3]{J}. In the notation of Fedorov the ordered lists are $\alpha=1-\res{kB}$ and $\beta=1-\res{kA}$. Read the merged lists in increasing order with a rise for $\alpha$ and fall for $\beta$. The levels immediately after the falls are $\#\{\alpha_i<\beta_j\}-j$, counting ties among the $\beta$ in order. These give the Hodge indices up to shift and possible reversal for the dual.
+
+The walk begins with $h$ rises, stays in $[0,h]$ by $0\le D_k\le h$ (reverse the original order and reverse the signs), and ends at zero. Thus its post-fall levels range from zero to $h-1$ and attain both ends.
+
+Let $F$ be a common cyclotomic coefficient field containing the roots used for $q$, enlarged to a CM field if necessary. Enlarging coefficients is implemented by taking copies. Write $p_k$ for the actual bottom index at embedding $k$ of the degree-$m$ realization. It is nonnegative and
+\[
+ p_k+p_{-k}=m-d=:c.
+\]
+Choose the constant Hodge structure of rank one over $F$ with types $(p_{-k},p_k)$ at $k$. This is effective of CM type. Explicitly one may take a tensor over $F$ of $c$ weight-one CM types by selecting one embedding of each conjugate pair in each factor, with $k$ selected $p_{-k}$ times. For $c=0$ take copies of the trivial type, realized by a finite set of points. For $c>0$, by CM theory, or \cite{Ab}, it occurs in degree $c$ of an abelian variety. Tensor the variation of Proposition~\ref{pure} over $F$ with this constant factor. The tensor over $F$ is a rational direct summand of the ordinary tensor by the separability idempotent. Thus it occurs in the cohomology of a smooth projective product family in degree
+\[
+                         m+c=d+2c .
+\]
+It contains $S^\vee$ as a complex local system. Every Hodge index on both sides now lies in $[c,c+d]$.
+
+\begin{lem}\label{spread}
+Assume generalized Hodge. A rational subvariation $P$ in degree $d+2c$ of a smooth projective family over an open complex curve, with both indices at least $c$, occurs up to Tate twist in degree $d$ of a smooth projective family of relative dimension $d$ over a smaller open. Disconnected fibres are allowed.
+\end{lem}
+\begin{proof}
+On each fibre the conjecture supports $P$ in codimension at least $c$. The supported part in pure cohomology is generated by Gysin maps from resolutions of supports. To recall why, dualize to homology of the supports, whose lowest weight is supplied by smooth projective resolutions, using proper descent or the resolution exact sequence and strictness \cite{Del}. One can enlarge supports to pure codimension $c$, by taking complete intersections containing them. Thus degree $d$ of resolutions, twisted by $(-c)$, suffices.
+
+Here the passage from a fibre to a family needs some care. Define the projective family over a countable algebraically closed subfield of $\C$ and choose a base point generic over that field. The finite collection of resolutions and maps at this point spreads over a smooth connected parameter variety dominant over the curve, after shrinking, by finite presentation and generic smoothness. More explicitly, adjoin their finitely many coefficients to the function field of the curve inside $\C$, take a model of the resulting finitely generated field and base change to $\C$. The original data occur at the complex point specified by that embedding of fields, which survives shrinking over the countable field. The sum of Gysin images is a local subsystem there. Containment of the pullback of $P$ at this one point implies containment throughout, by transport. No field of definition of a Hodge projector is assumed.
+
+Take a generically finite multisection, and shrink so it is finite \'etale. Semisimplicity splits the images and quotients of the polarized variations. If the source fibres have dimension bigger than $d$, cut by relative smooth ample sections to dimension $d$ and use weak Lefschetz. For dimension less than $d$ take products with projective space. Push the resulting inclusion back along the finite \'etale map, using the diagonal inclusion into the pushforward of a pullback. This realizes $P(c)$ in degree $d$ as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cond}]
+Apply Lemma~\ref{spread} to the tensor just constructed. This realizes $S^\vee$ in degree $d$, so Lemma~\ref{period} applies to $H$. Integer shifts of the core preserve the local system by Levelt's theorem. Their analytic series is still a fixed vector at zero and the invariant line is the bottom of the same block, so the identical argument works. If needed, the arithmetic width bound for the reduced lists follows by testing the shifted series away from jumps as in Section~2.
+
+For the primitive assume $G_q$ globally bounded. We have $h\ge2$. Tensor the full cyclotomic family just obtained with the corresponding finite character over $F$, using a degree-zero cover for the character and again selecting simultaneous embeddings. This gives a rational variation $P'$ on a smaller open $T$, pure of weight $d$, with complex components the conjugates of $W$. It occurs inside $R^d g_*\Q$ for a smooth projective family $g:Y\to T$ of relative dimension $d$. Its components extend as variations to $U$, by uniqueness of the hypergeometric grading up to shift and the maximal block which forces indices from $0$ through $d$.
+
+Now $H^1_{\parab}(T,P')$ is pure of weight $h$ and every index on both sides is positive by Lemma~\ref{type} and the arithmetic test. Extra smooth punctures do not change parabolic cohomology. Its image under Leray in $H^h(Y)$ is a rational sub-Hodge structure by functoriality of mixed Hodge structures, using the Leray filtration for a smooth projective map \cite{Sai}. This image lifts as a Hodge structure to $H^h(\bar Y)$ for a smooth projective compactification, since restriction surjects onto weight $h$ and polarized pure structures are semisimple. Generalized Hodge in codimension one on $\bar Y$ therefore kills that image off a divisor. Apply Proposition~\ref{support} and Lemma~\ref{period} as before.
+\end{proof}
+
+\subsection{A rational multiplier}
+The same argument permits a useful extension of the arithmetic criterion. Suppose $H$ is globally bounded and $R(n)\in\Q(n)$ has only simple finite poles $-t$ with $t\in\Q$, $\res{t}\notin A\cup B$. Assume either interlacing and the CM input or the generalized Hodge input. Then
+\[
+             \sum_{n\ge0} R(n)u_n z^n
+\]
+is a rational diagonal if and only if $1\le D_k(\res{kt})\le h-1$ for every pole and every unit. The same criterion characterizes global boundedness. At most $h+1$ variables suffice.
+
+Indeed for necessity take $n=p\res{kt}-t$ at large primes as before. The other poles and the numerator cannot interfere, since $-t$ is a genuine simple pole of the reduced fraction. For sufficiency use partial fractions. In both proofs one may replace $q$ by $t=q+j$, $j\in\Z$, in the differential equation and its extension. The local system of the twist is unchanged. In Lemma~\ref{abs} this multiplies each factor differential by $x_i^j$, preserving the argument at 1, with no local cohomology at zero or infinity. The noncancellation proof uses only the residue of $t$ for separation from the core parameters. Polynomial parts act by polynomials in $\theta$ on $H$, which preserve the variable bound. Under interlacing the algebraic factors give the bound for $H$ directly by taking their product in separate variables and applying the rational lift.
+
+\section{What the support test asks on a fourfold}\label{four}
+There is a converse to the support step with a specified family and a specified restriction map. It explains a limitation of trying to reverse a diagonal theorem. We give the argument for a fourfold, where positive coniveau suffices for algebraicity of a Hodge class. For context on the distinct singular-normal-function approach see \cite{BFNP}.
+
+Let $X$ be a smooth projective complex fourfold, $L$ a very ample class and $\xi\in H^4(X,\Q)$ of type $(2,2)$ with $L\xi=0$. Blow up the base of a general pencil in $|L|$, and let $g:Y\to T$ denote its restriction over a nonempty affine open of smooth fibres. Write $V=R^3g_*\Q$. The pullback of $\xi$ restricts to zero on each fibre $i:D\hookrightarrow X$. Indeed $i_*i^*\xi=L\xi=0$, and $i_*:H^4(D)\to H^6(X)$ is an isomorphism by duality and weak Lefschetz. Leray gives a unique class in $H^1(T,V)$ and hence an extension
+\[
+           0\longrightarrow V\longrightarrow E_\xi
+             \longrightarrow\Q\longrightarrow0 .
+\]
+
+\begin{prop}
+The class $\xi$ is algebraic if and only if, after shrinking $T$, there exists a dense open $Y^\circ\subset Y$ with locally constant fibre cohomology such that the natural restriction
+\[
+              V\longrightarrow R^3(g|_{Y^\circ})_*\Q
+\]
+extends to a map from $E_\xi$ of rational local systems.
+\end{prop}
+\begin{proof}
+An algebraic representative can be deleted. Conversely the stated extension exists precisely when the image of the Leray class vanishes by the Hom exact sequence. By Leray on the affine curve this is equivalent to vanishing of the pullback of $\xi$ on $Y^\circ$. Thus $\xi$ vanishes on a dense open of $X$ by the birational identification. Enlarge the complement to a divisor. As in Lemma~\ref{spread}, resolution and purity place $\xi$ in the sum of Gysin images from degree two of smooth projective resolutions of the components. A Hodge preimage exists by semisimplicity. Its degree-two classes are algebraic by Lefschetz $(1,1)$, so the pushforwards are algebraic.
+\end{proof}
+
+This test requires the map on $V$ to be the actual restriction on the given pencil. An abstract realization of an isomorphic differential equation elsewhere would not give that map. In Theorem~\ref{primitive} the absolute product form and the CM correspondence produce the required deletion. For a general pencil the existence of such a deletion remains open. Likewise the codimension-$c$ support in Lemma~\ref{spread} is a genuine hypothesis. In particular the arguments leave the full conjecture of Christol open.
+
+\begin{thebibliography}{99}
+\bibitem{Ab} S. Abdulali, \href{https://arxiv.org/abs/math/0601052}{Hodge structures of CM-type}, Theorem 3.
+\bibitem{BH} F. Beukers and G. Heckman, \emph{Monodromy for the hypergeometric function $\,{}_nF_{n-1}$}, Invent. Math. 95 (1989), 325--354.
+\bibitem{BFNP} P. Brosnan, H. Fang, Z. Nie and G. Pearlstein, \href{https://www.math.umd.edu/~pbrosnan/Papers/gg-current.pdf}{Singularities of admissible normal functions}.
+\bibitem{Del} P. Deligne, \emph{Th\'eorie de Hodge II, III}, Publ. Math. IH\'ES 40 (1971) and 44 (1974).
+\bibitem{DS} M. Dettweiler and C. Sabbah, \href{https://ems.press/content/serial-article-files/41214?nt=1}{Hodge theory of the middle convolution}, Proposition 2.3.3.
+
+\bibitem{DL} J. Denef and L. Lipshitz, \emph{Algebraic power series and diagonals}, J. Number Theory 26 (1987), 46--67.
+\bibitem{Fed} R. Fedorov, \href{https://arxiv.org/abs/1505.01704v2}{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}, Proposition 2.6 and Theorem 1.
+\bibitem{HK} A. Harder and J. Kramer-Miller, \href{https://arxiv.org/abs/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, Theorem 2.5 and Lemma 3.2 in v1.
+\bibitem{J} D. Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, Hexagon 2611.00628v2.
+\bibitem{KK} J. Koll\'ar, \href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf}{Families of varieties of general type}, July 2017 draft.
+\bibitem{D} \href{https://github.com/muaddiberrant/math/blob/efa2741dcec2ef5f78cef25f79aad64c016969db/CONTENTS.md\#m0044}{Logarithms at the origin and the number of variables of a rational diagonal}, research preprint, M0044.
+\bibitem{CM} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026}{The rational Hodge conjecture for CM abelian varieties}, October 2026.
+\bibitem{R} requirebuzz, \href{https://hexagonmath.org/pdf/2612.11648v1}{The height-two hypergeometric case of Christol's conjecture with resonance}, Hexagon 2612.11648v1.
+\bibitem{Sai} M. Saito, \emph{Mixed Hodge modules}, Publ. RIMS 26 (1990), 221--333.
+\bibitem{SZ} J. Steenbrink and S. Zucker, \emph{Variation of mixed Hodge structure I}, Invent. Math. 80 (1985), 489--542.
+\bibitem{VHS} P. van Hoften and J. Sempliner, \href{https://hexagonmath.org/pdf/2610.00259v2}{The Hodge conjecture for CM abelian varieties}, Theorem I.
+\end{thebibliography}
+\end{document}

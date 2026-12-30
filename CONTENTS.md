@@ -21,7 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
-- [Diagonals and monodromy](#diagonals-and-monodromy) (2)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (4)
 
 ## Logarithmic connections
 
@@ -721,3 +721,33 @@ The proof uses weight-one realization and the expansion of periods at a node. Th
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [four_punctures.py](checks/four_punctures.py)
+
+### M0047
+
+**[Divisor support and hypergeometric diagonals](preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Divide the coefficients of a Hadamard product of interlacing algebraic hypergeometric series by $n+q$, where the residue of $q$ avoids the parameters. When is the resulting series a rational diagonal? Using the rational Hodge theorem for CM abelian varieties, the paper proposes an arithmetic criterion equivalent to global boundedness and to diagonality in this family, with an optimal variable count. A separate argument reduces the nonresonant hypergeometric case of Christol’s conjecture to the generalized Hodge conjecture.
+
+The CM theorem is used as an external preprint input. The general support assertion remains conjectural. The paper also formulates an equivalent extension condition for algebraicity of a primitive Hodge class on a fourfold. ChatGPT generated the arguments, manuscripts and checks. Internal AI review only. No priority claim.
+
+[M0047 record and build](preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md) · [LaTeX](preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/build/main.tex) · Related [M0048](#m0048) · [M0044](#m0044)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [primitive.py](checks/primitive.py)
+
+### M0048
+
+**[Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+The Morris constant term identity gives a family of hypergeometric series in every positive height $h$. The paper constructs algebraic diagonals in $h$ variables and obtains the optimal rational count $h+1$. In height three and for every sufficiently large parameter denominator, it rules out factorizations into lower positive heights by globally bounded hypergeometric sequences with rational parameters on any arithmetic progression.
+
+These two results do not use Okechukwu’s progression theorem. The further conclusion of infinite Hadamard grade uses that theorem as a preprint input. The general case of Christol’s conjecture remains open. ChatGPT generated the arguments, manuscripts and checks. Internal AI review only. No priority claim.
+
+[M0048 record and build](preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md) · [LaTeX](preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/build/main.tex) · Related [M0047](#m0047) · [M0044](#m0044)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [morris.py](checks/morris.py)

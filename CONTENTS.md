@@ -6,8 +6,8 @@ Titles open the published PDF. Each permanent identifier links to a record with 
 
 Lean labels describe the [recorded checks](lean/README.md) for individual statements. Finite calculations cover only the indicated cases. The Agoh–Giuga conjecture remains open.
 
-- [Logarithmic connections](#logarithmic-connections) (1)
-- [Cyclotomic rings and Frobenius](#cyclotomic-rings-and-frobenius) (2)
+- [Logarithmic connections](#logarithmic-connections) (2)
+- [Cyclotomic rings and Frobenius](#cyclotomic-rings-and-frobenius) (3)
 - [Lattices and cyclic symmetry](#lattices-and-cyclic-symmetry) (4)
 - [Prime products and digit permutations](#prime-products-and-digit-permutations) (3)
 - [Counting by reciprocal sums](#counting-by-reciprocal-sums) (2)
@@ -39,6 +39,21 @@ ChatGPT generated the arguments and manuscript. Review was internal.
 [M0001 record and build](preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/README.md) · [LaTeX](preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/build/main.tex) · Related [M0002](#m0002)
 
 - No associated Lean proof.
+
+### M0040
+
+**[Frobenius shifts and dyadic rigidity in an Apéry-like recurrence](preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For the recurrence of Beukers and Zagier at odd primes with simple residue spectrum, deleting the first spectral symbol relates coefficients at $mp^{s+1}$ and $mp^s$ modulo $p^{s+1}$ after Frobenius. This precision is sharp in general. The paper classifies the integral locus in $\mathbb Z_2^3$. Over the ordinary integers it classifies the case of odd $A,B$ and determines the accessory parameter at each of Zagier’s seven fixed sporadic pairs.
+
+The continuous extension outside the spectrum depends on choices. The full global classification and the general rational parameter problem remain open here. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0040 record and build](preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/README.md) · [LaTeX](preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/build/main.tex) · Related [M0001](#m0001)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [dyadic_checks.py](checks/dyadic_checks.py), [recurrence_roots.py](checks/recurrence_roots.py), [shift_checks.py](checks/shift_checks.py), [exp_checks.py](checks/exp_checks.py), [height_check.py](checks/height_check.py)
 
 ## Cyclotomic rings and Frobenius
 
@@ -72,6 +87,21 @@ For two cyclotomic components of independent multiplicities at an odd prime, the
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [unequal_jets.py](checks/unequal_jets.py)
+
+### M0041
+
+**[Smith spectra of ramified jets and the cyclotomic Chinese remainder theorem](preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For each fixed $N>1$, the paper gives the limiting distribution of the positive Smith exponents at each prime dividing $N$ for the integral Chinese remainder map on the cyclotomic factors of $X^N-1$, all raised to the same growing power $n$. The exponents are divided by $n$. At odd primes the law is a mixture of uniform distributions. When $4\mid N$, two components at the prime two interact and contribute a piecewise linear quantile function.
+
+The more general estimate for a single block assumes a fixed positive gap between weights. A counterexample shows why the gap matters. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0041 record and build](preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/README.md) · [LaTeX](preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/build/main.tex) · Related [M0002](#m0002) · [M0003](#m0003)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [ramified_jets.py](checks/ramified_jets.py)
 
 ## Lattices and cyclic symmetry
 

@@ -1,0 +1,258 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Smith spectra of ramified jets and the cyclotomic Chinese remainder theorem}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\U}{\mathsf U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\remm}{\operatorname{rem}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{2em}
+\title[Smith spectra of ramified jets]{Smith spectra of ramified jets and the\\cyclotomic Chinese remainder theorem}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We give a proposed limiting law for the full list of elementary divisors in the integral Chinese remainder map for equally thickened cyclotomic factors of arbitrary order. At odd primes the components give separate uniform distributions. At two the first two components interact, producing a different piecewise linear quantile function. We prove a splitting criterion for more general towers of monic polynomials and use near-minimal minors to control changes of truncation. The dyadic calculation uses the complementary minors of the substitution $x\mapsto x+x^2$.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{The distribution}
+Fix $N>1$. For each positive integer $n$ the map
+\[
+ J_n:\Z[X]/((X^N-1)^n)\longrightarrow
+         \bigoplus_{d\mid N}\Z[X]/(\Phi_d(X)^n)
+\]
+is injective with finite cokernel by the Chinese remainder theorem over $\Q$ and monicity. At a prime $p$ consider the \emph{positive} valuations of its Smith entries, each with multiplicity. Write $\U(a,b)$ for the uniform probability measure on $[a-b,a+b]$, with center $a$ and half-width $b$.
+
+\begin{theorem}\label{law}
+Only primes dividing $N$ occur. Write $p^r\Vert N$, $r\ge1$, and $d_i=\varphi(p^i)$ for $i\ge0$. There are $nN/p$ positive valuations at $p$. On division by $n$ their empirical probability measure converges weakly as follows.
+\begin{enumerate}
+\item For odd $p$ the limit is
+\[
+ \frac{1}{p^{r-1}}\sum_{i=0}^{r-1}d_i\,\U(r-i,d_i/d_{i+1}).
+\]
+\item For $p=2$ and $r=1$ it is $\U(1,1)$. For $p=2$ and $r\ge2$ it is
+\[
+ \frac{1}{2^{r-1}}\left(
+ \sum_{i=2}^{r-1}d_i\,\U(r-i,1/2)
+ +2\int_0^1\delta_{q_r(x)}\,dx\right),
+\qquad
+ q_r(x)=
+ \begin{cases}
+ r-\tfrac32+\tfrac74x & 0\le x\le 2/3,\\
+ r-3+4x &2/3\le x\le1 .
+ \end{cases}
+\]
+Here $\delta_y$ is the unit mass at $y$.
+\end{enumerate}
+\end{theorem}
+
+For $N=4$ the density is $4/7$ on $(1/2,5/3)$ and $1/4$ on $(5/3,3)$. Its mean is $3/2$. Treating the two final components as independent would give the same mean but a different law. For $N=9$ the two uniform bands have centers $1,2$, half-widths $1/3,1/2$ and masses $2/3,1/3$.
+Mahatab and Sampath \cite{MS} give the unthickened case and a determinant formula. Noferini and Williams \cite{NW} study related products. The squarefree-order calculation in \cite{Jets} gives the binomial matrix used below. Here the main issue is the interaction of several thickened components. Our arguments concern the additive groups, with no assertions about rings on the cokernels.
+
+\section{A separation lemma for integral lattices}
+Let $\cO$ be the ring of integers in a finite unramified extension of $\Q_p$. Write $v(p)=1$, $v(0)=+\infty$. A series has weight bound $[s,c]$ if its degree $j$ coefficient has valuation at least $c-sj$ for every $j$. At fixed $s$ the constants add under multiplication. Write $R_f$ for remainder by a monic polynomial $f$ of degree $m$. Assume $f$ has bound $[w,wm]$ with $w>0$.
+
+\begin{lemma}\label{divide}
+For $0\le s<w$, a series $H$ with bound $[s,c]$ admits division
+\[
+ H=fQ+R_f H,\qquad \deg R_fH<m,
+\]
+with bounds $[s,c-sm]$ for $Q$ and $[s,c]$ for the remainder. In particular remainders commute with multiplication followed by reduction for such inputs. For polynomials the bounds also hold when $s=w$.
+\end{lemma}
+\begin{proof}
+In monic division of $t^k$, $k\ge m$, every degree $j$ of its remainder has valuation at least $w(k-j)$, and degree $j$ of its quotient has valuation at least $w(k-m-j)$. Induct on $k$ using $t^k=t^{k-m}f-t^{k-m}(f-t^m)$. Multiply by the coefficients of $H$. The strict gap makes the sums converge coefficientwise for series and makes the omitted remainder tails tend to zero. The product rule follows by the same estimate on the terms of bidegree $(k,l)$, whose reduced coefficients at $j$ have valuation at least $(w-s)(k+l)-wj$ plus the two input constants.
+\end{proof}
+
+Take monic branches $f_i$ of degrees $d_i$, with powers $D_i=f_i^{n_i}$ of degrees $m_i=d_i n_i$. Assume $f_i$ is Eisenstein, allowing the additional initial branch $f_0=t$ of degree one. At a step $i$ write $G_i=\prod_{j>i}D_j$, $N_i=\sum_{j>i}n_j$. All factors above $i$ are Eisenstein with degrees strictly larger than $d_i$ and increasing, and all lower degrees are $\le d_i$. The following criterion concerns an individual step with lower branches present.
+\begin{proposition}\label{split}
+Remove the top branch by ordinary monic division. Subsequently one can split off multiplication by $G_i$ modulo $D_i$ by integral changes of bases whenever $i$ is below the top and
+\[
+       m_l-1\le(1-d_i/d_{i+1})m_i\qquad(l<i).
+\]
+The remaining map is multiplication by $G_iD_i$ followed by reduction to the lower branches, on inputs of degree $<\sum_{l<i}m_l$.
+\end{proposition}
+\begin{proof}
+For the top step write an input as $u+D_{\rm top}v$, $\deg u<m_{\rm top}$. The first output is $u$, so its effects on the lower outputs can be subtracted. At step $i$ write the remaining input as $u+D_i v$ with the analogous degree constraint. The pivot is $A:u\mapsto R_{D_i}(G_i u)$, with lower blocks $C_l:u\mapsto R_{D_l}(G_i u)$. We need $C_l A^{-1}$ integral.
+
+Put $s=1/d_{i+1}$, $w=1/d_i$. Both $H=G_i/p^{N_i}$ and $H^{-1}$ have bound $[s,0]$ since their constant terms are units and each normalized factor satisfies that bound. For integral $z$ of degree $<m_i$ divide
+\[
+ H^{-1}z=u'+D_iQ .
+\]
+By Lemma~\ref{divide}, $A^{-1}z=p^{-N_i}u'$ and $Q$ has bound $[s,-sm_i]$. Thus $G_i A^{-1}z=z-D_iHQ$. The product $D_iHQ$ has bound $[w,(w-s)m_i]$. To reduce at $D_l$ use polynomial division on truncations with weight $w$ and pass to the limit. Convergence follows by using the original weight $s<w$ on $HQ$ and the fact that $D_l$ has at least weight $w$. Every remaining coefficient at $j<m_l$ has valuation at least $(w-s)m_i-wj\ge0$. This gives an integral row shear as required.
+\end{proof}
+\section{The spectrum of one pivot}
+Write $\delta_k(A)$ for the least valuation of a $k$-rowed minor, equivalently the sum of its $k$ smallest Smith exponents. Set $\delta_0=0$. Indices begin at zero, and $\Sigma I$ is the sum of the members of $I$. Degrees of branches and their number are fixed.
+
+\begin{lemma}\label{toeplitz}
+For $b\ge l\ge1$, multiplication by $(p+y)^b$ modulo $y^l$ has
+\[
+ k(b-l+k)\le\delta_k\le k(b-l+k)+O(k\log(2b)).
+\]
+\end{lemma}
+\begin{proof}
+The entry at $(i,j)$ is $p^{b-i+j}\binom b{i-j}$. Use the last $k$ rows and first $k$ columns, minimizing the cost of the powers of $p$. For consecutive rows starting at $a=l-k$ the binomial determinant is
+\[
+ \prod_{j=0}^{k-1}\frac{(b+j)!\,j!}{(a+j)!\,(b-a+j)!}.
+\]
+Indeed multiply row $i$ by $i!(b+k-1-i)!/b!$ to obtain evaluations of the polynomials
+$x^{\underline j}(b+k-1-x)^{\underline{k-1-j}}$, with falling factorials. Their evaluation determinant is a constant times the Vandermonde, independent of the start of the consecutive rows. Compare to start zero. Each factorial valuation differs from its argument divided by $p-1$ by $O(\log(2b))$, and the linear parts cancel.
+\end{proof}
+
+\begin{proposition}\label{pivot}
+Let $D$ be monic of degree $m$ with bound $[w,wm]$. Let $G=g^b\prod_j g_j^{b_j}$ with $g,g_j$ Eisenstein, $d=\deg g$, $\deg g_j>d$, $s=1/d<w$. Put $N=b+\sum b_j$. Fix $w>s$ independently of $n$. Assume $m\le db$ and $m,N=O(n)$, $n\ge2$. For multiplication $A$ by $G$ modulo $D$, uniformly in $0\le k\le m$,
+\[
+ kN-sk(m-k)\le\delta_k(A)
+ \le kN-sk(m-k)+O(n^{3/2}\sqrt{\log(2n)}).
+\]
+\end{proposition}
+\begin{proof}
+Every entry has valuation at least $N-s(i-j)$ by Lemma~\ref{divide}. Taking the extreme possible row and column sums proves the lower bound.
+
+\smallskip\noindent\textit{Nearest factor.}
+First reduce $p^{N-b}g^b$ modulo $t^m$ and call the matrix $T_0$. Write $g=t^d+pU$ with $U(0)$ a unit and $y=t^d/U$. The $t^a y^j$ with $0\le a<d$ and $a+dj<m$ form an integral basis by triangularity. After removing the unit $U^b$, multiplication is the direct sum of the blocks of Lemma~\ref{toeplitz}, times $p^{N-b}$, with lengths $l_a=m/d+O(1)$, all at most $b$. Distribute $k$ among these blocks as evenly as possible, putting extra positions in the longer blocks. Since $k_a=k/d+O(1)$, addition gives
+\[
+              \delta_k(T_0)\le kN-sk(m-k)+O(n\log(2n)).
+\]
+
+\smallskip\noindent\textit{Farther factors.}
+Let $T$ be multiplication by $G$ modulo $t^m$. Then $T_0=LT$, where $L$ is lower triangular with entry valuation at least $-\beta(i-j)$ for $i\ge j$ and some fixed $0\le\beta<s$. Expand the inverse of $\prod(g_j/p)^{b_j}$, taking the largest reciprocal degree, or zero for an empty list. In Cauchy--Binet on a minimizing minor $(I,J)$ of $T_0$, some nonzero term through rows $K$ of $T$ costs at most $\delta_k(T_0)$. Its cost is at least
+\[
+ kN-s(\Sigma I-\Sigma J)+(s-\beta)(\Sigma I-\Sigma K).
+\]
+Here $\Sigma I\ge\Sigma K$ by triangularity. Thus $\Sigma I-\Sigma K=O(n\log(2n))$, and the $T$ minor costs at most $kN-sk(m-k)+O(n\log(2n))$.
+
+\smallskip\noindent\textit{Changing the modulus.}
+Write $A=T+E$. The tail of degree at least $m$ reduced by $D$ gives
+\[
+ v(E_{ij})\ge N-s(i-j)+(w-s)(m-i).
+\]
+Expand a cheap minor of $T=A-E$ first by rows, then by columns on the rows taken from $E$. Some nonzero product of a minor of $A$ and a minor of $E$ costs at most the preceding upper bound. If $h$ rows came from $E$, the extra cost over $kN-sk(m-k)$ is at least $(w-s)h(h+1)/2$. Hence $h=O(\sqrt{n\log(2n)})$. Since $E$ is integral, this bounds $\delta_{k-h}(A)$ from above by the same cost. The largest exponent of $A$ is at most $\lceil N+s(m-1)\rceil$, by applying Lemma~\ref{divide} to $1/G$ on successive monomials. Restoring $h$ exponents finishes the proof.
+\end{proof}
+
+For $m=an$, $N=cn$, the slopes of the interpolated partial sums after scaling the horizontal coordinate by $1/m$ and the vertical coordinate by $1/(mn)$ converge on the open unit interval to $c+sa(2x-1)$. Indeed the polygons are convex and converge uniformly, so fixed secants on the two sides squeeze their slopes. Integration against bounded continuous functions gives $\U(c,sa)$. In particular Propositions~\ref{split} and~\ref{pivot} apply to arbitrary fixed Eisenstein towers satisfying the degree and multiplicity inequalities, with thicknesses proportional to $n$.
+
+\section{The double branch at two}
+We compute a different asymptotic law when the two surviving moduli are $(X-1)^n$ and $(X+1)^n$ and the weight on the input is
+\[
+ G(X)=\prod_{j=2}^r \Phi_{2^j}(X)^n,\qquad r\ge2.
+\]
+Let $u=X^2-1$. Write the input uniquely as $a(u)+Xb(u)$, $\deg a,\deg b<n$. In the two targets put $X=\pm(1+t)$. Then $u=t(t+2)$, and $G=\prod_{j=2}^r \Phi_{2^{j-1}}(1+u)^n=:G_*(u)$. The outputs are obtained from two copies of
+\[
+ B:z(u)\mapsto G_*(t(t+2))z(t(t+2))\pmod {t^n}
+\]
+by multiplying the second by $1+t$ and taking a sum and a difference. The final matrix has integral entries and inverse in $\frac12\operatorname{Mat}_{2n}(\Z_2)$, so the $k$th partial sum for the paired map differs from that for $B\oplus B$ by between zero and $k$ by Cauchy--Binet.
+
+\begin{lemma}\label{central}
+For $b,h\ge0$, $b+h\le n$, the matrix
+\[
+ \left(\binom{b+j}{2j-i}\right)_{0\le i,j<h}
+\]
+has nonzero determinant of $2$-adic valuation $O(n\log(2n))$. Binomial coefficients outside their support are zero.
+\end{lemma}
+\begin{proof}
+The empty case and $b=0$ are triangular. Take the unitriangular matrix for substitution $v=x+x^2$ through degree $2b+h-1$. Keep the first $b+h$ columns and rows $0,\ldots,b-1$ and $2b,\ldots,2b+h-1$. Its determinant equals the one in question, by expanding on the first $b$ rows. By complementary minors it equals up to sign the inverse minor with rows $s=b+h,\ldots,2b+h-1$ and columns $l=b,\ldots,2b-1$. Lagrange inversion for $x=v/(1+x)$ gives entries
+\[
+ (-1)^{s-l}\frac{l}{s}\binom{2s-l-1}{s-1}
+\]
+with zero if $s<l$. Strip the row and column signs. With $l=b+j$, factor $l$ from column $j$ and
+\[
+ \frac{1}{s}\binom{2s-b-1}{s-1}\bigg/\prod_{u=0}^{b-2}(2s-b-1-u)
+\]
+from row $s$. The remaining columns evaluate the polynomials
+\[
+ \prod_{u=0}^{j-1}(s-b-u)\prod_{u=j}^{b-2}(2s-b-1-u).
+\]
+Their evaluation determinant on consecutive arguments is constant as in Lemma~\ref{toeplitz}. At $h=0$ the inverse minor is unitriangular, so the constant is nonzero. The determinant ratio is therefore a product over $i=0,\ldots,b-1$ of the ratios of the row factors at $s=b+h+i$ and $s=b+i$. Binomial valuations and the valuations of the individual $s$ are $O(\log(2n))$. The falling factorials have the same length $b-1$, so the valuation of their ratio is also $O(\log(2n))$. This proves the assertion.
+\end{proof}
+\begin{proposition}\label{pair}
+Uniformly for $0\le k\le n$, with $L=(r-1)n$,
+\[
+ \delta_k(B)=Lk+
+ \begin{cases}
+ -nk/2+7k^2/8& k\le 2n/3,\\
+ 2k^2-2nk+n^2/2& k\ge 2n/3
+ \end{cases}
+ +O_r(n^{3/2}\sqrt{\log(2n)}).
+\]
+\end{proposition}
+\begin{proof}
+Factor $B$ through degrees $0,\ldots,n-1$ in $u$. In zero-based indices
+\[
+ B_{ij}=2^{L+j-i}\left(V\,\diag(2^l)\,U\right)_{ij},
+ \qquad V_{il}=\binom{l}{i-l},\quad
+ U_{lj}=[z^{l-j}]\,2^{-L}G_*(2z).
+\]
+Here $U=U_0H$ with $(U_0)_{lj}=\binom n{l-j}$ and $H$ a lower unitriangular multiplication matrix whose entries in both $H$ and $H^{-1}$ at distance $a$ below the diagonal have valuation at least $a/2$. Indeed each remaining factor is $\Phi_{2^s}(1+2z)/2$ for $s\ge2$, raised to power $n$. Its constant is one, and its degree $a\ge1$ coefficient has valuation at least $a/2$, using evenness of the linear coefficient before substitution. These bounds persist under multiplication and inversion.
+
+\smallskip\noindent\textit{Optimization.}
+In a nonzero Cauchy--Binet term on increasing rows $i_j$ and intermediate indices $l_j$, $0\le j<k$, one must have $i_j\le2l_j$. Otherwise the first $j+1$ selected columns of $V$ have support in at most $j$ selected rows. Also $i_j\le n-k+j$. Thus
+\[
+ \delta_k(B)\ge Lk+\binom k2-\max_{l_0<\cdots<l_{k-1}}
+ \sum_{j=0}^{k-1}\min(l_j,n-k+j-l_j).
+\]
+Writing $l_j=j+a_j$, the $a_j$ are nondecreasing in $[0,n-k]$. This maximization amounts to minimizing $\sum_j|a_j-(n-k-j)/2|$. Pair $j$ with $k-1-j$. For targets $x\ge y$ and choices $u\le v$ the cost is at least $x-y$ and is minimized by any common value in $[y,x]$. If both targets are negative, zero minimizes the pair on the permitted domain. Each pair admits the common median clipped at zero, as does the middle singleton if present.
+
+For the matching upper bound choose
+\[
+ a=\max(0,\lfloor n/2-3k/4\rfloor),\qquad
+ l_j=a+j,\qquad i_j=\min(2l_j,n-k+j).
+\]
+Rounding loses $O(n)$ in total. The sum of $i_j-l_j$ is the integral of $\min(a+x,n-k-a)$ over $0\le x\le k$, up to $O(n)$. Replacing $a$ by $\max(0,n/2-3k/4)$ and splitting at $k/2$ or $n-k$, respectively, gives $nk/2-3k^2/8$ or $k(n-k)-(n-k)^2/2$. These give the asserted two main terms.
+
+\smallskip\noindent\textit{A central block.}
+Write $I=(i_j)$, $J=(l_j)$ for these choices, and $K_0=\{0,\ldots,k-1\}$. Then
+\[
+ v(\det V_{I,J})=O(n\log(2n)).
+\]
+Indeed let $c=n-k-2a\ge0$. The first $\min(c,k)$ rows give unit pivots since $i_j=2l_j$ and earlier columns vanish there. When $c<k$ the remaining determinant is Lemma~\ref{central} with $b=a+c$, $h=k-c$. Also $\det (U_0)_{J,K_0}$ has valuation $O(n\log(2n))$ by the consecutive binomial determinant. Expand $U_0=UH^{-1}$ on this minor. There is a column set $K$ with
+\[
+ \Sigma K-\tbinom k2=O(n\log(2n)),\qquad
+ v(\det U_{J,K})=O(n\log(2n)),
+\]
+since the inverse factor costs at least half that nonnegative displacement.
+
+\smallskip\noindent\textit{Preventing cancellation.}
+In the scaled matrix $V\diag(2^l)U$ on $I,K$ the intermediate columns $l<a$ contribute nothing, since $i_0=2a$ for $k>0$. Columns $l\ge a+k$ contribute entries divisible by $2^{a+k}$. The intervening square product
+\[
+                 W=V_{I,J}\diag(2^l:l\in J)U_{J,K}
+\]
+has determinant valuation $ka+\binom k2+O(n\log(2n))$. Its ordered individual exponents $\sigma_j$ satisfy $\sigma_j\ge a+j$ since the outside factors are integral. Indeed modulo $2^{a+j}$ the diagonal map factors through its first $j$ coordinates. The image after the two maps is generated by at most $j$ elements, by the submodule theorem over a principal ideal ring. The Smith form gives the inequality.
+
+Consequently only $h=O(\sqrt{n\log(2n)})$ exponents can reach $a+k$, since the excess would be at least $h(h+1)/2$. The full scaled submatrix agrees with $W$ modulo $2^{a+k}$, so their exponents below that threshold agree with multiplicities, by reduction of the Smith form. There is a $(k-h)$-minor of the full scaled submatrix costing at most $ka+\binom k2+O(n\log(2n))$. Restoring the row and column scalings changes the cost by $Lk+\Sigma K-\Sigma I+O_r(nh)$. Since $\Sigma J=ka+\binom k2$, we have obtained the desired upper estimate with $h$ positions omitted.
+
+The largest exponent of $B$ is $O_r(n)$. In the factorization displayed at the start, $V,U$ are unitriangular over $\Z_2$ and the three diagonal scalings and their inverses cost at most $L+3n$ in total. Restoring the $h$ positions proves the result. The case $k=0$ is immediate.
+\end{proof}
+
+\section{Assembly}
+\begin{proof}[Proof of Theorem~\ref{law}]
+For $p\nmid N$ the distinct factors remain relatively prime modulo $p$. For $p\mid N$ put $M=N/p^r$ and pass to the unramified extension splitting $X^M-1$. Its roots have distinct reductions, so all branches in the input and outputs separate by the $M$ roots $\xi$. For an order $d$ dividing $M$, the roots of $\Phi_{dp^i}$ are the products of a primitive $d$th root and a primitive $p^i$th root. Substituting $X=\xi(1+t)$ therefore gives $M$ copies of the same map with branches $f_0=t$ and $f_i=\Phi_{p^i}(1+t)$ for $1\le i\le r$, all to power $n$. The latter are Eisenstein, as their reductions are $t^{d_i}$ and their constants equal $p$. Extending scalars has left the elementary divisors unchanged. In each copy the rank modulo $p$ is $nd_r$, since the largest truncation contains all the others. The remaining dimension is $np^{r-1}$.
+
+For odd $p$, split descending from the top. The hypothesis in Proposition~\ref{split} holds for every intermediate $i$, since $d_{i-1}/d_i+d_i/d_{i+1}\le1$. For the last $t$ branch take any $w>1/d_1$ in Proposition~\ref{pivot}. For the others use $w=1/d_i$. Each block contributes $nd_i$ exponents and has the stated limiting law with $N_i=(r-i)n$. The dimension count shows all these exponents are positive.
+
+For $p=2$ the same argument works through $i=2$ since the two ratios there and above are $1/2$. For $r=1$ use the $t$ branch directly. For $r\ge2$ apply Proposition~\ref{pair} to the two remaining branches. Differentiating the rescaled convex limit gives $q_r$, and the error of at most $k$ for the sum-and-difference map disappears on division by $n^2$. This proves the stated mixture.
+\end{proof}
+
+\subsection*{Beyond cyclotomic factors}
+For example, monic Eisenstein polynomials of degrees $3,7,18$ together with $t$, at common thickness $n$, satisfy the separation inequalities at \emph{every} prime. The lower three blocks have centers $3,2,1$ and half-widths $1/3,3/7,7/18$, with relative masses $1,3,7$. The proof needs no relation between the unit coefficients.
+
+A fixed weight gap in Proposition~\ref{pivot} matters. Take $n>1$ a power of $p$, $m=b=n$, $g=t+p$ and $D=(t+p)^n-p^n$. The internal binomial coefficients are divisible by $p$, so $D$ has the required bound even at $w=1+1/(n-1)$. But the multiplier reduces to $p^n I$, with $\delta_k=nk$ instead of the proposed main term $k^2$. At $k=\lfloor n/2\rfloor$ the discrepancy is quadratic. Thus no uniform extension to shrinking gaps follows.
+
+ When separation fails there is no general splitting assertion here. The dyadic calculation uses the special symmetry of $1,-1$.
+
+\begin{thebibliography}{9}
+\bibitem{MS} K. Mahatab and K. Sampath, \href{https://arxiv.org/abs/1401.7696}{Chinese remainder theorem for cyclotomic polynomials in $\Z[X]$}, Theorems 2.6 and A.3.
+\bibitem{NW} V. Noferini and G. Williams, \href{https://arxiv.org/abs/2610.19205}{Invariant factors from products of cyclotomic polynomials, with applications}, Theorem 2.4 and Remark 2.6.
+\bibitem{Jets} \href{https://github.com/muaddiberrant/math/blob/751ff9bbb098aeb6866fcf6d207427de4ccf09f4/CONTENTS.md\#m0002}{Smith forms and Frobenius lifts for cyclotomic jets}, M0002, revision of 29 December 2026.
+\bibitem{bar} R. Barritz, \href{https://hexagonmath.org/pdf/2612.02687v1}{Constant gluing for iterated Eisenstein polynomials}, especially \S8.3 on the distinction between constant and polynomial residues.
+\end{thebibliography}
+\end{document}

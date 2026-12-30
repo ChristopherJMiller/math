@@ -2,6 +2,26 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Apéry-like recurrence
+
+For [M0040](../CONTENTS.md#m0040), run the following commands from this directory.
+
+~~~sh
+python3 -B recurrence_roots.py
+python3 -B dyadic_checks.py
+python3 -B shift_checks.py
+python3 -B exp_checks.py
+python3 -B height_check.py
+~~~
+
+The first script evaluates the polynomial and its derivatives in the prime field for the witnesses in Section 6, including all nonzero residues of B at 37 and 103 in the varying family. It also checks extra primes, perturbations and binary digits. Only the root and simplicity tests used in Section 6 are required for the numerical applications.
+
+The dyadic script compares exact rational coefficients for 4,120 triples, including a box through index 32 and 24 perturbations through index 512. The shift test uses a quadratic unramified extension at three and checks the sharpness example for levels zero through eight. The exponential test uses the 81 words of length four for the indicated split example at three. The height test compares the first failed coefficients for six perturbations in Theorem 5.1.
+
+## Ramified cyclotomic jets
+
+Run `python3 -B ramified_jets.py` for [M0041](../CONTENTS.md#m0041). The program compares the full integral map with the predicted local decompositions in 146 prime comparisons on 100 global matrices. It checks the special pair at two for heights two through five and thicknesses one through 24, and nine other Eisenstein towers. The modular Smith calculation aborts if precision 192 is insufficient. The test at order four and thickness five rejects a separate treatment of the last two branches despite agreement of the determinants. Finite examples do not prove the limiting distributions.
+
 ## Optimal Gaussian splittings
 
 Run `python3 -B optimal_splits.py` for [Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/paper.pdf). The standard-library script tests the Walsh probe for one through five levels and the two-layer version for one through four levels using idealized rates. It also checks a noncommuting two-dimensional trace identity, skew cancellation, the quadratic sign matrices through order 64, and finite identities for the alternating tests and group action. The script does not compute the actual Gaussian rates, optimize the large matrices or verify the limiting arguments.
@@ -56,8 +76,10 @@ These calculations are separate from Lean. The computational reports on size and
 
 ## Manuscript records
 
+- [M0040 · Frobenius shifts and dyadic rigidity in an Apéry-like recurrence](../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/README.md) — dyadic_checks.py, recurrence_roots.py, shift_checks.py, exp_checks.py, height_check.py
 - [M0002 · Smith forms and Frobenius lifts for cyclotomic jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/README.md) — jets.py
 - [M0003 · Frobenius lifting between unequal cyclotomic thickenings](../preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/README.md) — unequal_jets.py
+- [M0041 · Smith spectra of ramified jets and the cyclotomic Chinese remainder theorem](../preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/README.md) — ramified_jets.py
 - [M0010 · Unique pair products of primes and Giuga numbers](../preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/README.md) — giuga.py
 - [M0013 · Independent square classes in shifted sums of prime cofactors](../preprints/independent-square-classes-in-shifted-sums-of-prime-cofactors-2026-12-28/README.md) — parity.py
 - [M0014 · Multiplicative rank of subset sums from the Giuga congruences](../preprints/multiplicative-rank-of-subset-sums-from-the-giuga-congruences-2026-12-28/README.md) — giuga.py

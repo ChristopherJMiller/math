@@ -2,6 +2,9 @@
 
 ## 30 December 2026
 
+- Added [M0040](CONTENTS.md#m0040) on Frobenius shifts in the Beukers–Zagier recurrence and the complete dyadic integrality criterion.
+- Added [M0041](CONTENTS.md#m0041) on the Smith spectrum of cyclotomic jets for arbitrary fixed order, including the interacting pair at two.
+
 - Added [M0038](CONTENTS.md#m0038) on exact projection entropy and largest slices, with three finite Lean checks.
 - Added [M0039](CONTENTS.md#m0039) on a single matrix size for free polynomial inversion.
 

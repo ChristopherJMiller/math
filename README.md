@@ -2,7 +2,7 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 37 preprints and two computational reports on arithmetic, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
+This archive collects 39 preprints and two computational reports on arithmetic, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, free algebra, lattices and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
@@ -12,7 +12,7 @@ This archive collects 37 preprints and two computational reports on arithmetic, 
 | Fractal geometry | [Information loss under smooth maps](CONTENTS.md#m0035) · [Exact projection entropy](CONTENTS.md#m0038) |
 | Free algebra | [A single matrix size for free inversion](CONTENTS.md#m0039) |
 | Harmonic analysis | [Separated translates and Fourier approximation](CONTENTS.md#m0032) · [Gaussian selection and homogeneous kernels](CONTENTS.md#m0033) · [Optimal Gaussian splittings](CONTENTS.md#m0034) · [Sharp coset bounds](CONTENTS.md#m0036) |
-| Local arithmetic | [Curvature and convergence](CONTENTS.md#m0001) · [Smith forms and Frobenius lifting](CONTENTS.md#m0002) · [Unequal multiplicities](CONTENTS.md#m0003) |
+| Local arithmetic | [Curvature and convergence](CONTENTS.md#m0001) · [Frobenius shifts](CONTENTS.md#m0040) · [Ramified jets](CONTENTS.md#m0041) · [Smith forms and Frobenius lifting](CONTENTS.md#m0002) · [Unequal multiplicities](CONTENTS.md#m0003) |
 | Lattices and symmetry | [Cyclic Gram matrices](CONTENTS.md#m0004) · [Reflections in unitary groups](CONTENTS.md#m0005) · [Rigidity of unit vectors](CONTENTS.md#m0006) |
 | Multiplicative structure | [Short product collisions](CONTENTS.md#m0008) · [Uniqueness of pair products](CONTENTS.md#m0010) · [Square classes and rank](CONTENTS.md#square-classes-and-multiplicative-rank) |
 | Counting | [Near-integral reciprocal sums](CONTENTS.md#m0011) · [A four-prime argument](CONTENTS.md#m0012) |

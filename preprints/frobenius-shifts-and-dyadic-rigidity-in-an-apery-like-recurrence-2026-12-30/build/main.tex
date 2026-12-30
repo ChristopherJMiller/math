@@ -1,0 +1,375 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Frobenius shifts and dyadic rigidity in an Apéry-like recurrence}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vv}{v_p}
+\newcommand{\red}{\overline}
+\setlength{\emergencystretch}{2em}
+\title[Frobenius shifts and dyadic rigidity]{Frobenius shifts and dyadic rigidity\\in an Apéry-like recurrence}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We study integrality of the normalized solution of the three-term recurrence of Beukers and Zagier. At odd primes with simple residue spectrum, deleting the first spectral symbol compares two entire coefficient sequences modulo increasing powers of the prime. We count the integral exponential primitives and give a continuous extension in the setting of Beukers's Question 4. At two we classify the integral locus for parameters in $\Z_2^3$, including the repeated-root case. For odd integers $A,B$ the only integral sequences come from the two sporadic families B and D by integral scaling. We also determine the accessory parameter for each of the seven fixed sporadic pairs.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Results}
+For $u_{-1}=0$, $u_0=1$, let
+\begin{equation}\label{rec}
+  (n+1)^2u_{n+1}=(An(n+1)+\lambda)u_n-Bn^2u_{n-1},\qquad n\ge0 .
+\end{equation}
+We use Zagier's convention \cite[(3)]{Z}. Write $u_n(\lambda)$ when $A,B$ are fixed. The generating function solves $(t(1-At+Bt^2)F')'+(Bt-\lambda)F=0$. For $B=-1$ the spectral parameter in Beukers's convention has the opposite sign. Put $V_n=(n!)^2u_n$ and
+\[
+ H_p(A,B,T)=V_p(A,B,T),\qquad
+ V_{j+1}=(Aj(j+1)+T)V_j-Bj^4V_{j-1}.
+\]
+The auxiliary polynomial $H_p$ is monic of degree $p$ in $T$.
+
+For $p$ odd let $\cO$ be the ring of integers of the completed maximal unramified extension of $\Q_p$, with residue field $\overline{\F}_p$ and Frobenius automorphism $\sigma$ lifting $x\mapsto x^p$. Fix $A\in\cO$, $B\in\Z_p^\times$, put $a=\bar A$, $b=\bar B$, and let $\cS$ be the set of $\lambda\in\cO$ for which every $u_n(\lambda)$ belongs to $\cO$.
+\begin{theorem}\label{shift}
+Suppose $H_p(a,b,T)$ has $p$ distinct roots. Label each $\lambda\in\cS$ by the sequence of elements
+\[
+  l_s=\big(\overline{u_{p^s}(\lambda)}\big)^{1/p^s},\qquad s\ge0.
+\]
+These labels identify $\cS$ with the full one-sided shift on those roots. Write $D$ for deletion of the initial symbol, in this identification. For every $\lambda\in\cS$ and all integers $s,m\ge0$,
+\begin{equation}\label{super}
+ u_{mp^{s+1}}(\lambda)\equiv
+ \sigma\!\left(u_{mp^s}(D\lambda)\right)
+                         \pmod {p^{s+1}\cO}.
+\end{equation}
+There is a continuous $p$-to-one map on $\cO$ extending $D$ with $\cS$ completely invariant.
+\end{theorem}
+Beukers \cite[Theorems 2--3, Question 4]{B} already gives symbolic coding under a distinct-root assumption and asks about a continuous $p$-to-one map preserving the spectrum. Our topological extension is a choice of maps on complementary balls. The arithmetic assertion is \eqref{super}, uniform in $m$ with the given shift on the spectrum. No analyticity on the ambient ring is asserted. For $B=-1$ one conjugates by change of sign to use his eigenvalues.
+
+\begin{theorem}\label{two}
+For $A,B,\lambda\in\Z_2$, the solution of \eqref{rec} lies in $\Z_2$ at all indices precisely in the following cases. Write $N=2A\lambda+\lambda^2-B$.
+\[
+\begin{array}{ccl}
+\toprule
+ A&B&\text{condition}\\\midrule
+\text{odd}&\text{odd}&
+ (A,B,\lambda)=(11c,-c^2,3c)\text{ or }(9c,27c^2,3c),\quad c\in\Z_2^\times\\
+\text{even}&\text{odd}&\lambda\text{ odd},\quad A\equiv2\pmod4,\quad B\equiv1\pmod8\\
+\text{odd}&\text{even}&\lambda\text{ even},\quad 8\mid B\\
+\text{even}&\text{even}&16\mid N\\\bottomrule
+\end{array}
+\]
+Outside the first row the tests at indices $2,4,8$ suffice. In the first row we give an explicit first failure formula in Section~\ref{rigid}.
+\end{theorem}
+\begin{corollary}\label{integer}
+For odd integers $A,B$ and rational $\lambda$, all $u_n$ are integers exactly for the two triples in the first row with $c$ an odd integer. For $B=-1$, $A\in\Z$ and $\lambda\ge0$, an integral sequence forces $(A,\lambda)=(11,3)$.
+\end{corollary}
+We do not settle the other integer parity classes in general or the separate question in \cite[\S1]{Z} about integrality of rational parameters. Section~\ref{witnesses} proves uniqueness for all seven fixed sporadic pairs.
+
+\section{Shifted continuants}
+For any prime $p$ work over the corresponding unramified ring, using $\Z_2$ at two and $\vv(p)=1$. On an interval of sites use tilings with single-site weight $Aj(j+1)+\lambda$ at $j$ and pair weight $-Bj^4$ on $\{j-1,j\}$. Summing products of weights on $0,\ldots,n-1$ gives $V_n$ by conditioning on the last tile. Empty intervals have weight one. For the shifted principal and boundary responses compare \cite[Proposition 2.1a]{P}. We include the composition argument to track the powers of $p$.
+
+Let $L=p^s$, $w_s=2\vv(L!)=2(L-1)/(p-1)$. On the segment of length $L$ starting at $Lx$ let $P_s(x)$ be the sum divided by $p^{w_s}$. Omit the last site for $Q_s(x)$ and both endpoints for $R_s(x)$, dividing by $p^{w_s-2s}$ and $p^{w_s-4s}$ respectively. Put $R_0=0$, since a singleton cannot lose two sites. Reflection $j\mapsto -1-j$ preserves weights. The first-site omission is $Q_s(-1-x)$, and $P_s,R_s$ are reflection invariant. Write $\phi_s=P_s(0)$. We have
+\[
+ (P_0,Q_0,R_0)=(\lambda+Ax(x+1),1,0),\quad
+ \phi_s=(L!/p^{w_s/2})^2u_L.
+\]
+The squared unit here is $1$ modulo $p$ by successively removing multiples of $p$ and pairing inverses in $\F_p^\times$.
+
+\subsection{Composition}
+Concatenate $p$ blocks at arguments $y+j$ for $0\le j<p$. Sum over subsets of the interior boundaries. For a selected boundary $1\le j<p$ include the factor $-B(y+j)^4$ and omit its two adjacent sites. For each block use $P_s,Q_s$, the reflected $Q_s$, or $R_s$ as the omissions require. Call the total $G_s(y)$. With the last external endpoint also omitted call it $J_s(y)$, and with both omitted $K_s(y)$. Since $w_{s+1}=pw_s+2$ and the two endpoint costs cancel the $p^{4s}$ of each crossing,
+\begin{equation}\label{block}
+ P_{s+1}(x)=G_s(px)/p^2,\quad Q_{s+1}(x)=J_s(px),\quad
+ R_{s+1}(x)=p^2K_s(px).
+\end{equation}
+All block entries are polynomials. By reflection $G_s(y)=G_s(-p-y)$, so $G_s$ is a polynomial in $y(y+p)$ over the coefficient ring, by subtracting successive leading powers. This assertion also holds for the difference of two $G_s$ after removing any common coefficientwise power of $p$ from that difference. Thus at every integral input state the only possible failure of integrality at the next step is the constant $\phi_{s+1}$. Differences divisible by $p^h$ retain this precision in $Q,R$ and the nonconstant part of $P$, losing at most two digits at the constant.
+
+\subsection{Combining lengths}\label{combine}
+Write $n$ in base $p$ and concatenate the indicated blocks in decreasing order of size, allowing repeats. Each starts at an integer multiple of its length. The sum of the $w_s$ with these multiplicities is $2\vv(n!)$. A crossing from a block of level $a'$ to one of level $b'\le a'$ ends at an index $j$ divisible by $p^{a'}$. Its normalized factor is $-Bj^4/p^{2a'+2b'}$, integral. Multiplying the sum of these products by $(n!/p^{\vv(n!)})^{-2}$ recovers $u_n$. This proves that checking all $p$-powers suffices. It also proves that a first failed power is the first failed index. The prime-power principle has antecedents in \cite{B,Z}.
+\section{Odd primes and the shift}
+Return to $p$ odd, $B\in\Z_p^\times$. The residue calculation will also be used with formal first-order variations, so we give it over a ring of characteristic $p$.
+
+\begin{lemma}\label{cycle}
+In \eqref{block} reduce the input to $P=t+d x(x+1)$, $Q=e$, $R=0$ over a commutative $\F_p$-algebra, with $b$ the reduction of $B$. Then
+\[
+ G(0)=H_p(d,be^2,t),\quad [y^2]G(y)=d^p,\qquad
+ J(0)=eV_{p-1}(d,be^2,t).
+\]
+If $G(0)=0$, then $J(0)^2=b^{p-1}e^{2p}$.
+\end{lemma}
+\begin{proof}
+Adjacent crossings give zero. The surviving sum is a length-$p$ path tiling with site weights $t+d(y+j)(y+j+1)$ and internal pair weights $-be^2(y+j)^4$. With the last site omitted, the terminal block contributes $e$ and cannot use the preceding boundary. This gives the two evaluations at zero.
+
+Close the path by adding the edge of weight $-be^2y^4$. This does not affect degree two. The cycle sum is invariant under translation by one and reflection $y\mapsto-y$. Translation-invariant polynomials are polynomials in $y^p-y$ by subtracting leading powers, since a nonconstant invariant must have degree divisible by $p$. This works over any $\F_p$-algebra. Reflection and the degree bound $2p$ give a constant plus a multiple of $(y^p-y)^2$. The leading coefficient is $d^p$, since every tiling except the all-singleton one occurs in a rotation orbit of size $p$ with equal top coefficient.
+
+Write $D[i,j]$ for the path sum on sites $i$ through $j$ at $y=0$. Expanding at the last site successively yields
+\[
+ D[0,p-2]D[1,p-1]-D[0,p-1]D[1,p-2]=\prod_{j=1}^{p-1}be^2j^4 .
+\]
+The two end deletions agree by reflection. Multiply by $e^2$ and use $((p-1)!)^4=1$ in the residue field to conclude.
+\end{proof}
+
+As long as the tests pass, the reduced state has the form
+\[
+ \bar P_s=t_s+a^{p^s}x(x+1),\qquad \bar Q_s=e_s,\quad e_s^2=1,\qquad\bar R_s=0 .
+\]
+In fact $t_s=\bar\phi_s$. Lemma~\ref{cycle} gives the quadratic coefficient after \eqref{block}, all higher coefficients vanish modulo $p$, and reflection determines the linear term. Moreover $e_{s+1}^2=1$ since $b\in\F_p^\times$. The next test forces $H_p(a^{p^s},b,t_s)=0$. Thus $t_s=l_s^{p^s}$ for a root $l_s$ of the original polynomial.
+
+\begin{lemma}\label{code}
+Any sequence of simple residue roots arises from exactly one integral orbit. The distance between two such parameters first differing at symbol $s$ is $p^{-2s}$.
+\end{lemma}
+\begin{proof}
+A prefix of length $s$ specifies a residue class modulo $p^{2s}$ of parameters passing the tests through level $s$ with that prefix. At $s=0$ there is no constraint. To justify the induction, change a representative by $p^{2s}z$. In passing to level $s$, the change of the constant modulo $p$ is $z$ times the product of the preceding nonzero derivatives
+\[
+ c_i=\partial_T H_p(a^{p^i},b,t_i),\qquad 0\le i<s ,
+\]
+with $z$ reduced modulo $p$. Indeed at precision $h\ge1$, if only the constant changes at leading order, by $p^h z$, the change of $G_i(0)$ modulo $p^{h+1}$ is $p^h z c_i$ by Lemma~\ref{cycle}. The new constant loses two digits and all other differences preserve the old precision by \eqref{block}. This proves the product rule for these successive comparisons, including the empty product.
+
+Thus one next digit sets $t_s$ to the required root. The next test now holds modulo $p$ before division. A change by $p^{2s+1}z$ alters $G_s(0)$ modulo $p^2$ by $pz\prod_{i\le s}c_i$. One more digit makes the numerator divisible by $p^2$. Higher digits leave the new test unchanged. The nested classes give existence and uniqueness by completeness, and the first differing symbol gives the stated distance.
+\end{proof}
+
+\subsection{Synchronized orbits}
+Compare two integral sequences of states evolving by \eqref{block} at fixed $B$ with identical reductions at all future times and simple residue roots. We may change the sign of $Q$ throughout either sequence. A full segment or one with two endpoints omitted uses an even number of $Q$ factors per term, and a single external omission uses an odd number.
+
+\begin{lemma}\label{contract}
+Suppose the two states agree coefficientwise modulo $p$ at every level and the initial difference divided by $p$ reduces to the form
+\begin{equation}\label{affine}
+          (u+v x(x+1),\ c+d(x+1),\ 0).
+\end{equation}
+At level $s$ they agree modulo $p^{s+1}$, and their difference divided by $p^{s+1}$ still reduces to the form \eqref{affine}.
+\end{lemma}
+\begin{proof}
+Call the nonconstant coefficients of $P$ and the complete polynomials $Q,R$ the remaining coordinates. If these agree modulo $p^h$ at one level, so do the constants. Otherwise their difference has valuation $d$ with $1\le d<h$. By the simple derivative calculation of Lemma~\ref{code} its next valuation is $d-2$, while the remaining coordinates keep precision at least $d$. Repeating contradicts agreement modulo $p$ or integrality. Thus agreement to precision $h$ persists at every subsequent level.
+
+Suppose now the difference at a level is divisible by $p^h$ with quotient of shape \eqref{affine} modulo $p$. Write $G(y)=\sum g_i(y(y+p))^i$. Before the substitution, the differences in $g_i,J,K$ are divisible by $p^h$. After it the coefficient differences in $P^+$ at $q^i$, $q=x(x+1)$, for $i\ge1$, are $p^{2i-2}\Delta g_i$. Those of $Q^+$ at $x^i$ are $p^i[y^i]\Delta J$ and $\Delta R^+$ is divisible by $p^{h+2}$. Thus we need just one extra digit for $g_1$ and $J(0)$.
+
+Over the residue field adjoin $\eta$ with $\eta^2=0$. Perturb the common reduced state by $\eta$ times \eqref{affine}. In any integral polynomial expression the coefficient of $\eta$ is the difference divided by $p^h$ modulo $p$, since $2h\ge h+1$. In particular the perturbed $G(0)$ vanishes since $\Delta G(0)=p^2\Delta\phi^+$ is divisible by $p^{h+2}$ by the first paragraph.
+
+Write the perturbed $Q$ as $E+\eta d(x+1)$ with $E=e+\eta c$. At any crossing whose right block starts at argument $z$, the omission factors multiply to
+\[
+   Q(z-1)Q(-1-z)=(E+\eta dz)(E-\eta dz)=E^2 .
+\]
+The external omission in $J(0)$ gives $Q(p-1)=E$. Thus Lemma~\ref{cycle} applies to $G$ and $J(0)$ as though $Q$ were the constant $E$. The $p$th power of the perturbed slope has zero variation. So does $b^{p-1}E^{2p}$, hence so does $J(0)$ since its reduction is a unit and $p$ is odd. Modulo $p$, $[y^2]G$ equals $g_1$, including for the divided difference. Both needed digits follow.
+
+The remaining coordinates therefore agree to precision $h+1$, and the first paragraph gives the constant at that precision. The displayed coefficient rules give precision $h+2$ for degrees at least two in $q$ for $P^+$ and in $x$ for $Q^+$, and throughout $R^+$. This propagates \eqref{affine} and proves the claim by induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shift}]
+The coding follows from Lemma~\ref{code}. Compare the states for $\lambda$ starting at level one with the $\sigma$-images of the states for $D\lambda$ starting at zero. The rules are identical because $\sigma B=B$. Their reduced $P$ and $R$ agree by the label formula. Align the signs of $Q$ initially, and the formula for $J(0)$ shows they remain aligned. The initial difference satisfies \eqref{affine} since $P_1$ has its coefficients in degrees at least two in $q$ divisible by $p^2$, $Q_1$ likewise in $x$, and $p^2$ divides $R_1$. Lemma~\ref{contract} now applies.
+
+Use the block assembly of Section~\ref{combine} for $mp^{s+1}$ and $mp^s$. Corresponding blocks start at identical normalized arguments. The normalized crossing weights agree exactly as multiplication of an index by $p$ adds four to the combined endpoint cost. A simultaneous sign change cancels in full tilings. For the factorial units the ratio is the product of the integers up to $mp^{s+1}$ prime to $p$. Modulo $p^{s+1}$ its square is one by grouping complete periods and pairing inverses. This proves \eqref{super}.
+
+For the ambient extension, read base-$p^2$ digits using fixed representatives in $\cO$. Their alphabet is countably infinite. Write $E$ for the set of $p$ roots. At every finite admissible prefix choose a bijection from the digit alphabet to $E\times\mathbb N_0$ taking the $p$ admissible children to their labels paired with zero. At all other prefixes use any bijection. This gives a homeomorphism with $(E\times\mathbb N_0)^{\mathbb N_0}$ since both directions recover finite prefixes. Now use
+\[
+             ((e_j,n_j))_{j\ge0}\longmapsto ((e_{j+1},n_j))_{j\ge0}.
+\]
+Each fiber has exactly $p$ elements. All the second coordinates vanish exactly on the spectrum, and there the map is deletion. This part alone follows from the rooted tree in \cite{B}.
+\end{proof}
+
+\begin{corollary}\label{rational}
+Let $A,B\in\Z_p$, $B$ a unit and $p$ odd. If $H_p(a,b,T)$ has exactly one root in $\F_p$ and that root is simple, exactly one $\lambda\in\Z_p$ gives an integral orbit over $\Z_p$. At this parameter, for every $m,s\ge0$,
+\[
+              u_{mp^{s+1}}\equiv u_{mp^s}\pmod {p^{s+1}}.
+\]
+\end{corollary}
+\begin{proof}
+Use the constant sequence of that root in Lemma~\ref{code}, performing every lift in $\Z_p$. The contraction uses simplicity only along this sequence. In this case $\sigma$ acts trivially.
+\end{proof}
+
+
+\subsection{An arithmetic characterization of the shift}
+For any $\lambda\in\cO$ consider the formal series over the fraction field
+\[
+       E_\lambda(z)=\exp\!\left(\sum_{n\ge1}u_n(\lambda)z^n/n\right).
+\]
+This uses the coefficients of the solution itself. It does not involve a choice of a second solution of the differential equation.
+
+\begin{corollary}\label{exp}
+Under the hypotheses of Theorem~\ref{shift}, the graph of $D$ on $\cS$ has the following characterization for $\lambda,\mu\in\cS$.
+\[
+ \mu=D\lambda\quad\Longleftrightarrow\quad
+ \frac{E_\lambda(z)^p}{(\sigma E_\mu)(z^p)}\in1+pz\cO[[z]] .
+\]
+Exactly $p$ parameters in $\cO$ give $E_\lambda\in1+z\cO[[z]]$, namely those with constant spectral word.
+\end{corollary}
+\begin{proof}
+For the ratio, membership in $1+pz\cO[[z]]$ is equivalent to membership of its logarithm in $pz\cO[[z]]$, by the factorial and integer denominators in the exponential and logarithm. At $z^{pn}$ the logarithm has coefficient
+\[
+                (u_{pn}(\lambda)-\sigma u_n(\mu))/n.
+\]
+At indices prime to $p$ the divisibility is automatic. The forward implication follows from \eqref{super} with $s=\vv(n)$. Conversely just the indices $n=p^s$ and the congruences modulo $p$ for the numerators identify the whole shifted word.
+
+For the last assertion use the Dieudonn\'e--Dwork criterion, whose short proof we recall. For $E\in1+z\operatorname{Frac}(\cO)[[z]]$ integral, reduction gives $E^p\equiv(\sigma E)(z^p)\bmod p$. Conversely suppose the ratio lies in $1+pz\cO[[z]]$. If all coefficients below degree $n$ are integral, divide $E$ by its truncation below $n$. The ratio condition persists by the forward implication. For the resulting series $1+cz^n+\cdots$, the degree $n$ coefficient of the ratio is $pc$, so $c$ is integral. This proves the criterion inductively. Finally if $E_\lambda$ is integral then $zE'_\lambda/E_\lambda$ is integral, forcing $\lambda\in\cS$. Apply the graph test with $\mu=\lambda$. There is one fixed word per residue root.
+\end{proof}
+
+\section{The dyadic calculation}
+For the rest of the local analysis work over $\Z_2$. Write $q=x(x+1)$, $P_s(x)=F_s(q)$ and $r=(2x+1)^4=(1+4q)^2$. Suppressing subscripts and using $+$ for the next state, \eqref{block} reads
+\begin{align*}
+4P^+(x)&=P(2x)P(2x+1)-BrQ(2x)Q(-2x-2),\\
+Q^+(x)&=P(2x)Q(2x+1)-BrQ(2x)R(2x+1),\\
+R^+(x)&=4\big[Q(-2x-1)Q(2x+1)-BrR(2x)R(2x+1)\big].
+\end{align*}
+In particular
+\begin{equation}\label{const}
+               4\phi^+=F(0)F(2)-B Q(0)Q(-2).
+\end{equation}
+
+For $J\in\Z_2[z]$ express $J(a')J(d')$ in $U=a'+d'$, $T=a'd'$. For the product involving $F$ and that involving $Q$ respectively these variables are
+\[
+ (U,T)=(2+8q,4q+16q^2)\quad\text{and}\quad (-2,-4q).
+\]
+The coefficient of $T$ with no $U$ is $J_1^2-2J_0J_2$, with $J_i=[z^i]J$. All other nonconstant contributions after substitution vanish modulo eight. Thus the nonconstant part of the product is $4qJ_1^2$ modulo eight. The factor $r$ equals one modulo eight. By induction at every integral level reached,
+\begin{equation}\label{state}
+ F_s(z)\equiv\phi_s+Az,\quad Q_s\equiv\kappa_s\pmod2,\qquad
+ R_s\equiv0\pmod4,\quad \kappa_0=1,\quad
+ \kappa_{s+1}\equiv\phi_s\kappa_s\pmod2 .
+\end{equation}
+Here each $\kappa_s$ is constant, since $q(2x)$ vanishes modulo two. For odd $B$ an even $\phi_s$ with $\kappa_s=1$ forces failure at the next step by \eqref{const}. For even $B$ an odd $\phi_s$ forces failure there.
+
+\subsection{The three flexible rows}
+If $4\nmid N$, $u_2$ fails. Otherwise $\lambda\equiv B\bmod2$, and if $N/4$ has the wrong parity then $u_4$ fails. First take $A$ odd, $B$ even. With $\lambda=2t$ we have $N=4t(A+t)-B\equiv-B\bmod8$. Hence $8\mid B$ is necessary. Conversely if it holds and $\lambda$ is even, then for even $\phi_s$, $F_s(2)\equiv\phi_s+2\bmod4$. The two even factors in \eqref{const} give a product divisible by eight and $\phi_{s+1}$ is even. This suffices.
+
+For even $A$ both $F,Q$ reduce to constants modulo two. For any such $J$ the product above is constant modulo sixteen. Indeed write $J=J_0+2K$. The nonconstant part of $K(a')K(d')$ is divisible by four. That of $K(a')+K(d')$ is divisible by eight since the coefficient of $T$ without $U$ is $-2K_2$. Expanding gives the assertion. The variation of $r$ now yields
+\[
+ F_{s+1}(z)-\phi_{s+1}\equiv-2B\kappa_s^2z\pmod4,\qquad
+ Q_{s+1}(x)\equiv Q_{s+1}(0)\pmod4,
+\]
+where the latter follows by substituting $2x,2x+1$ into the second identity.
+
+If $B$ is odd and $\phi_0,\phi_1$ are odd, then $B\equiv1\bmod4$. As long as all constants through $s\ge1$ are odd, $F_s(2)\equiv\phi_s+4\bmod8$ and $Q_s(-2)\equiv Q_s(0)\bmod8$. Hence $4\phi_{s+1}\equiv5-B\bmod8$. For $B\equiv5\bmod8$ the constant at level two is even and level three fails. For $B\equiv1\bmod8$ every constant stays odd, provided $N\equiv4\bmod8$, equivalent here to $A\equiv2\bmod4$ with $\lambda$ odd.
+
+If $A,B$ are even and $4\mid N$, then $\lambda$ is even and $4\mid B$. For $s\ge1$, $Q_s$ is even and $F_s$ constant modulo four. Thus $4\mid\phi_s$ propagates by \eqref{const}. If $\phi_1\equiv2\bmod4$, then $4\phi_2\equiv4\bmod8$, so $\phi_2$ is odd and level three fails. This proves the last row, including necessity of testing through eight, as illustrated by $(0,8,0)$.
+
+\section{A repeated root and the first failure}\label{rigid}
+Let $A,B$ be odd. The two-site polynomial reduces to $(T+1)^2$. The distinct-root hypothesis is unavailable. Write $v=v_2$, $v(0)=\infty$, and $S=\min\{s:v(u_{2^s})<0\}$ with $\min\varnothing=\infty$.
+\begin{theorem}\label{fail}
+If $4\nmid N$, then $S=1$. If $8\mid N$, then $S=2$. Otherwise $N\equiv4\bmod8$, and
+\[
+ (C,D_*)=
+ \begin{cases}
+ (\lambda^2+9B,\ A^2+121B)&B\equiv7\bmod8,\\
+ (3\lambda^2-B,\ A^2-3B)&B\equiv3\bmod8
+ \end{cases}
+ \quad\Longrightarrow\quad
+ S=\min\{2v(C)-2,\,2v(D_*)-3\}.
+\]
+\end{theorem}
+\begin{proof}
+The first two cases follow from \eqref{const}. Otherwise $\lambda$ is odd and $B\equiv3\bmod4$. We use the known integral solutions D and B in \cite[\S\S3--4]{Z} with triples $(11,-1,3)$ and $(9,27,3)$, respectively. Their explicit sums are
+\[
+ \sum_{j=0}^n\binom nj^2\binom{n+j}j,\qquad
+ \sum_{0\le3j\le n}(-1)^j3^{n-3j}\binom n{3j}\binom{3j}j\binom{2j}j.
+\]
+Scaling a triple by $(c,c^2,c)$ multiplies $u_n$ by $c^n$. Choose $c^2=-B$ in the first case of the display in the theorem or $c^2=B/27$ in the second. In each case the right side is $1\bmod8$, so has a square root in $\Z_2$. Choose the sign giving $3c\equiv\lambda\bmod4$. The resulting reference triple $(A_*,B,\lambda_*)$ passes every test. Its constants are odd by \eqref{state} and \eqref{const}. Comparing $N\bmod8$ therefore gives $A\equiv A_*\bmod4$. Factoring the differences of squares yields
+\[
+   a'=v(A-A_*)=v(D_*)-1,\qquad d'=v(\lambda-\lambda_*)=v(C)-1,
+   \qquad a',d'\ge2 .
+\]
+
+Subtract reference from candidate. At level $s$ suppose
+\[
+ (\Delta F,\Delta Q,\Delta R)=2^k(f,g,h),\quad k\ge1,
+\]
+with integral polynomials, $f,g$ constant modulo two with values $f_0,g_0$, and $h\equiv0\bmod2$. Then
+\[
+ 2^{-k}\Delta Q^+\equiv f_0+g_0,\qquad
+ 2^{-k}\Delta R^+\equiv0\pmod2 .
+\]
+The positive-degree coefficients of $\Delta F^+$ are divisible by $2^{k+1}$. Indeed the difference of the two symmetric product expressions divided by $2^k$ has integral coefficients in $U,T$. Its coefficient of $T$ without $U$ is even, by the formula $J_1^2-2J_0J_2$. All other varying contributions after substitution vanish modulo eight. This positive-degree conclusion even permits arbitrary integral $f,g$.
+
+In $4\Delta\phi^+/2^k$ the linear part from \eqref{const} is $2g_0\bmod4$. For the reference, $F(2)\equiv F(0)+2$ and $Q(-2)\equiv Q(0)$ modulo four. Also $f(2)\equiv f(0)$ and $g(-2)\equiv g(0)$ modulo four. The quadratic part equals $2^k(f(0)f(2)-Bg(0)g(-2))$. Consequently the next constant is integral and
+\[
+ 2^{1-k}\Delta\phi^+\equiv
+   \begin{cases}g_0&k\ge2,\\f_0&k=1\end{cases}\pmod2.
+\]
+At precision one the quadratic contribution is essential.
+
+Starting at $(f_0,g_0)=(1,0)$ and $k\ge2$, the next pair is $(*,1)$ at precision $k$, then $(1,0)$ at precision $k-1$. Both constants remain odd. At $k=1$, from $(1,0)$ the next constant is integral and even. The corresponding $\kappa$ is one as long as all earlier constants were odd. Failure then occurs one step later. Thus entry into $(1,0)$ with all constants so far odd at level $s$ and precision $k$ gives exactly $S=s+2k$.
+
+If $d'<a'$, entry is at $s=0$, $k=d'$. If $a'\le d'$ and $a'$ is finite, use
+\[
+ 4\Delta\phi_1=2\lambda_*\Delta A+2(A_*+\lambda_*)\Delta\lambda+
+         2\Delta A\,\Delta\lambda+(\Delta\lambda)^2.
+\]
+Only the first term has valuation $a'+1$. The positive-degree bound and the two other block identities give entry at $s=1$, $k=a'-1$. If both valuations are infinite the candidate is the reference itself. This proves the formula.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{two} and Corollary~\ref{integer}]
+The preceding proof gives the first row of Theorem~\ref{two}. The block assembly proves sufficiency at all indices. For the ordinary integer problem $\lambda=u_1$ gives $c=\lambda/3\in\Q$. In family D, $11c$ and $3c$ are integers, so $c$ is integral. In family B, $u_3=21c^3$ excludes a reduced denominator of three. The converse follows from the displayed sums. If $B=-1$, the $u_2$ test alone forces odd $\lambda$ and odd $A$. Only family D with $c=\pm1$ remains, with $c=1$ for $\lambda\ge0$.
+\end{proof}
+
+\subsection{Denominators after failure}
+Suppose the first failed level in any dyadic case is $S$, put $L=2^S$ and $e=-v(u_L)$. Write $n=mL+\rho$, $0\le\rho<L$. Let $h(\rho)$ count the set bits $j$ of $\rho$ with $u_{2^j}$ even. Then
+\[
+                   v(u_n)\ge-em-2v(m!)+h(\rho)
+\]
+with equality if $h(\rho)=0$. Indeed use $m$ blocks of size $L$ and then the decreasing binary partition of $\rho$. Uncut $L$-blocks have normalized valuation $-e$ since only the constant can fail. Smaller uncut blocks have their prescribed parity by \eqref{state}. A crossing from level $a'$ to $b'\le a'$ supplies at least $2(a'-b')$ extra units of valuation after endpoint costs. If it touches any smaller block the levels are strictly different, so it pays for at most two lost even-block contributions. Each touched $L$-block recovers $e$ since its omitted-end polynomials are integral. With $h=0$ every nonempty crossing pattern thus costs strictly more than the uncut term. Finally $2v(m!)$ is the additional factorial valuation for the repeated $L$-blocks. This proves the assertion and gives the exact binary radius $2^{-(e+2)/L}$ by taking multiples of $L$ and using $v(m!)/m\to1$. Compare \cite[Proposition 1]{B} for those multiples.
+
+For passing triples the same argument without the repeated part gives $v(u_n)=0$ if $B$ is odd, and $v(u_n)\ge s_2(n)$ if $B$ is even, where $s_2$ counts the binary ones. In the latter case any crossing has surplus at least $2+v(B)>2$, taking $v(0)=\infty$. Writing $n=\sum_j e_j2^j$, one obtains
+\[
+       2^{-s_2(n)}u_n\equiv
+       \prod_{j:e_j=1}\big(u_{2^j}/2+A e_{j+1}\big)\pmod2.
+\]
+Indeed only the uncut product contributes, and the shift at level $j$ is $2e_{j+1}\bmod4$.
+
+\section{Sharpness and fixed parameter applications}\label{witnesses}
+The precision in Theorem~\ref{shift} is best possible uniformly, even with fixed $m=2$. Take $p=3$, $A=\lambda=0$ and $B=-1$. The residue polynomial is $T^3-T$. The sequence has zero odd terms and $u_{2M}=16^{-M}\binom{2M}{M}^2$. Its labels vanish so $D\lambda=\lambda$. With $M=3^{s+1}$,
+\[
+ \binom{2M}M\bigg/\binom{2M/3}{M/3}=
+ \prod_{\substack{1\le j\le M\\3\nmid j}}(1+M/j)\equiv1\pmod{M^2}
+\]
+by pairing $j$ with $M-j$. All these binomials are units. But $v_3(16^{2\cdot3^s}-1)=s+1$ by successive cubing. The difference in \eqref{super} therefore has valuation exactly $s+1$.
+
+\subsection{Uniqueness for the sporadic pairs}
+For each pair $A,B$ below, the displayed rational $\lambda$ is the unique value giving every $u_n\in\Z$. The same is true after scaling the triple by $(c,c^2,c)$ for any integer $c$ prime to the listed $p$. Indeed $\lambda=u_1$ must be integral. At the indicated prime $p$, reduction of $H_p$ has just one $\F_p$-root, simple, and $p\nmid B$. Apply Corollary~\ref{rational} and undo the scaling locally. Existence follows from the known integral sequences of \cite{Z}. To see existence in row F directly, start from the Franel numbers $u_j=\sum_i\binom ji^3$ in row A and take $\sum_{j=0}^n\binom nj8^{n-j}(-1)^j u_j$. In the differential equation after \eqref{rec}, substitution of $(1-8t)^{-1}F(-t/(1-8t))$ gives row F.
+\[
+\begin{array}{crrrrr}
+\toprule
+ &A&B&\lambda&p&\partial_T H_p(A,B,\lambda)\bmod p\\
+\midrule
+\mathrm A&7&-8&2&71&11\\
+\mathrm B&9&27&3&7&6\\
+\mathrm C&10&9&3&71&11\\
+\mathrm D&11&-1&3&3&2\\
+\mathrm E&12&32&4&29&24\\
+\mathrm F&17&72&6&71&11\\
+\mathrm G&0&-16&0&29&24\\
+\bottomrule
+\end{array}
+\]
+For reproducibility, this pseudocode gives the complete finite root and derivative test, with simultaneous assignments and all operations in $\F_p$.
+\begin{verbatim}
+roots = []
+for t in 0,...,p-1:
+    x,y,dx,dy = 0,1,0,0
+    for j in 0,...,p-1:
+        c,d = A*j*(j+1)+t, -B*j^4
+        x,y,dx,dy = y,c*y+d*x,dy,y+c*dy+d*dx
+    if y == 0: append (t,dy) to roots
+check roots == [(lambda mod p, displayed derivative)]
+\end{verbatim}
+
+\subsection{One varying family}
+If $A=0$, $B\in\Z$ and at least one of $37,103$ does not divide $B$, then an integral sequence occurs exactly for $\lambda=0$ and $16\mid B$. For each of these two primes, the same loop with $A=0$, $t=1$ and $B=1,\ldots,p-1$ gives no zero. At $B=1$, $t=0$ the derivatives are $23$ and $41$, respectively. Weighted homogeneity gives
+\[
+ H_p(0,b,t)=t^pH_p(0,b/t^2,1)\quad(t\ne0),\qquad
+ \partial_T H_p(0,b,0)=b^{(p-1)/2}\partial_T H_p(0,1,0).
+\]
+For either listed prime with $p\nmid B$, zero is the unique root in $\F_p$, and it is simple. With $\lambda=0$ the odd terms vanish and $u_{2j}=(-B/16)^j\binom{2j}j^2$ by direct iteration. This passes at either odd prime, proving uniqueness at the one where $B$ is a unit. The remaining condition follows from Theorem~\ref{two} and the formula itself.
+
+\subsection*{Scope}
+At two the input parameters were assumed integral. The table of ordinary integer sequences proves uniqueness for fixed pairs, and the two odd families have been classified with both parameters varying. The other simultaneous parameter classes over $\Z$ remain open in this work. The statement about the ambient continuous map addresses the topological formulation of Question 4 in the author manuscript. Its extension off the spectrum depends on choices. The congruence on the spectrum uses no such choices.
+
+\begin{thebibliography}{9}
+\bibitem{B} F. Beukers, \href{https://doi.org/10.1007/s00209-002-0424-8}{On Dwork's accessory parameter problem}. Numbering follows the \href{https://webspace.science.uu.nl/~beuke106/spectra.ps}{author manuscript} of 3 April 2002, in particular pp.\ 5--7, 12--18.
+\bibitem{P} S. Pineda Montoya, \href{https://arxiv.org/abs/2612.16252v1}{Higher Gessel--Lucas congruences and logarithmic columns for the fifteen sporadic Ap\'ery-like sequences}, Proposition 2.1a.
+\bibitem{Z} D. Zagier, \href{https://people.mpim-bonn.mpg.de/zagier/files/tex/AperylikeRecEqs/fulltext.pdf}{Integral solutions of Ap\'ery-like recurrence equations}, especially \S\S1--4.
+\end{thebibliography}
+\end{document}

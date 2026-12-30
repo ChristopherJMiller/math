@@ -8,6 +8,8 @@
 
 [M0001](../preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/README.md) · [A curvature criterion for extremal denominators of logarithmic jets](../preprints/a-curvature-criterion-for-extremal-denominators-of-logarithmic-jets-2026-12-29/paper.pdf)
 
+[M0040](../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/README.md) · [Frobenius shifts and dyadic rigidity in an Apéry-like recurrence](../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/paper.pdf)
+
 <a name="congruences-and-prime-products"></a>
 
 ## Cyclotomic rings and Frobenius
@@ -15,6 +17,8 @@
 [M0002](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/README.md) · [Smith forms and Frobenius lifts for cyclotomic jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf)
 
 [M0003](../preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/README.md) · [Frobenius lifting between unequal cyclotomic thickenings](../preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/paper.pdf)
+
+[M0041](../preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/README.md) · [Smith spectra of ramified jets and the cyclotomic Chinese remainder theorem](../preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/paper.pdf)
 
 <a name="lattices-and-symmetries"></a>
 

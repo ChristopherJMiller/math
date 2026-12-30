@@ -1,0 +1,149 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{00585C}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Four-prime Giuga and Carmichael congruences in characteristic two},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\begin{document}
+\title[Four-prime congruences in characteristic two]{Four-prime Giuga and Carmichael congruences in characteristic two}
+\date{December 29, 2026}
+\keywords{Finite fields, Carlitz module, Giuga congruence, Carmichael polynomials}
+\thanks{ChatGPT generated the arguments and manuscript. Review was internal. There has been no independent human peer review or formal verification. No claim of priority is made.}
+\begin{abstract}
+Let $k$ be a finite field of characteristic two. We classify the products $N$ of four distinct monic irreducibles for which $P^2(P-1)$ divides $N-P$ at each prime factor $P$. They are precisely the polynomials $F^4+F^2+F$ for which all four translates of $F$ by the trace-zero elements of $\F_8$ are irreducible over $k$. In particular the four degrees must coincide and $k$ must contain $\F_8$. We construct infinite families over $\F_8$ of both odd and even factor degrees.
+\end{abstract}
+\maketitle
+
+\section{The two congruences}
+For a squarefree composite integer $n$, the Giuga and Carmichael conditions at a prime $p\mid n$ are $n/p\equiv1\pmod p$ and $n\equiv1\pmod{p-1}$. We study their polynomial counterparts. For a product $N$ of distinct monic irreducibles in $k[T]$, require at each factor $P$ that
+\begin{equation}\label{rows}
+ N/P\equiv1\pmod P,\qquad N\equiv1\pmod{P-1}.
+\end{equation}
+These are equivalent to $P^2(P-1)\mid N-P$. The second condition belongs to the Carlitz setting of Carmichael polynomials \cite{hsu}. We recall the connection in Section~\ref{scope}.
+
+Write $\tau(X)=X^4+X^2+X$. Its roots in an algebraic closure are exactly the elements of $V=\ker(\Tr_{\F_8/\F_2})$.
+\begin{theorem}\label{main}
+Let $k$ be a finite field of characteristic two and $N$ a product of four distinct monic irreducibles in $k[T]$. Then \eqref{rows} holds at every factor if and only if $\F_8\subseteq k$ and the factors are $F+v$ for $v\in V$, for some monic $F\in k[T]$. In that case $N=\tau(F)$ and $\prod_{P\mid N}(P-1)=N-1$.
+\end{theorem}
+The converse follows at once from additivity. For $P=F+v$ we have
+\[
+ N=\prod_{v\in V}(F+v)=\tau(F)=\tau(P),\qquad
+ N-P=P^2(P-1)^2.
+\]
+Replacing $F$ by $F-1$ proves the product identity. Taking $F=T$ gives existence over every such $k$. The issue is to force the four primes to differ by constants.
+
+\newpage
+\section{From the congruences to a product identity}
+Write $P_1,\ldots,P_4$ in order of nondecreasing degree $d_i$, let $n=\deg N$, and denote their elementary symmetric functions by $E_j$. Set $h=E_1$ and $Q_i=P_i+1$. Since $E_3=\sum_i N/P_i$ is 1 modulo each $P_i$ and has degree below $n$, we have
+\begin{equation}\label{basic}
+ E_3=1,\qquad 3d_4\le n .
+\end{equation}
+The inequality follows by divisibility at $P_4$. In the cofactor sum the terms of largest degree cancel, so the least degree has even multiplicity. The second congruence in \eqref{rows} gives
+\[
+ W=\prod_i Q_i-N+1=E_2+h+1,\qquad \lcm_i Q_i\mid W.
+\]
+\begin{lemma}\label{product}
+One has $W=0$.
+\end{lemma}
+\begin{proof}
+Suppose $W\ne0$. Put $G_{ij}=\gcd(Q_i,Q_j)$ for each unordered pair. Modulo $G_{ij}$ we have $P_i=P_j=1$, so for the two remaining indices $k,l$,
+\[
+ P_kP_l=1,\qquad P_k+P_l=1
+\]
+by the second congruence and $E_3=1$, respectively. Neither remaining prime can equal 1 modulo any irreducible divisor of $G_{ij}$. Hence the six gcds are pairwise coprime, and each divides $h+1$. No irreducible divides three shifts, so summing valuations gives
+\[
+ \sum_{i<j}\deg G_{ij}=n-\deg\lcm_i Q_i\ge d_1+d_2
+\]
+because $\deg W\le d_3+d_4$. By \eqref{basic}, $d_4\le d_1+d_2$. Equality forces $d_3=d_4$, cancelling the largest leading terms in $h$. Thus $\deg h<d_1+d_2$ and $h=1$.
+
+Differentiate $\prod_j(X+P_j)$ in $X$ and evaluate at $P_i$. We obtain
+\[
+ \prod_{j\ne i}(P_i+P_j)=hP_i^2+E_3=Q_i^2 .
+\]
+Any irreducible dividing $P_i+P_j$ divides both $Q_i$ and $Q_j$. The six pair sums are therefore pairwise coprime. Each is a square since $k$ is perfect. Write $w_{ij}^2=P_i+P_j$ and put $(a,b,c)=(w_{12},w_{13},w_{14})$. Taking square roots gives
+\[
+ a+b+c=1,\quad (w_{34},w_{24},w_{23})=(a+1,b+1,c+1),\quad
+ Q_i=\prod_{j\ne i}w_{ij}.
+\]
+The polynomials $A=a(a+1)$, $B=b(b+1)$ and $C=c(c+1)=A+B$ are nonzero and pairwise coprime. Modulo $a$, the identities $Q_3=b^2$, $Q_4=(b+1)^2$ and $P_3P_4=1$ give $a\mid(B+1)^2$. Modulo $a+1$ use $Q_1=b^2$, $Q_2=(b+1)^2$ and $P_1P_2=1$. Consequently $A\mid(B+1)^2$ and by symmetry $BC\mid(A+1)^2$.
+\newpage
+Relabel so $\deg A\le\deg B\le\deg C$. If $A\ne1$, degree comparison forces all degrees equal and positive, since the $Q_i$ are nonconstant. Thus $BC$ is a constant times $(A+1)^2$. Coprimality makes $B,C$ and then $A$ squares. Differentiation gives $a'=b'=c'=0$, so each $P_i$ is a square, impossible. If $A=1$, then $a$ is constant and $b,c$ must be nonconstant with the same leading coefficient $\mu$. The leading coefficients of $Q_1,Q_3$ are $a\mu^2,(a+1)\mu^2$, contradicting monicity.
+\end{proof}
+
+\section{Rigidity of the four factors}
+\begin{proof}[Proof of necessity in Theorem~\ref{main}]
+Lemma~\ref{product} gives $E_2=h+1$. Substitution into the quartic $\prod_j(X+P_j)$ at $X=P_i$ now yields
+\begin{equation}\label{quartic}
+ N=P_i+P_i^2(P_i+1)(P_i+1+h).
+\end{equation}
+Taking $i=1$ gives $n\le 3d_1+d_4$, hence $d_1=d_2=d_3$. Even multiplicity of the least degree forces $d_4=d_1=d$ as well.
+
+Suppose $h\ne0$. Put $e=\deg h<d$. Subtract \eqref{quartic} for a pair of primes and divide by $D=P_i+P_j$. The result is
+\begin{equation}\label{difference}
+ D^3+(h+1)D+1=h(P_i^2+P_iD+D^2).
+\end{equation}
+Since $\deg D<d$, the right side has degree $2d+e$, and the last two terms on the left have smaller degrees. Hence every such $D$ has degree $s=(2d+e)/3>e$ and $\lc(D)^3=\lc(h)$.
+
+Now let $a,b,c$ be the three differences from $P_1$. Their pair sums also have degree $s$, so the three leading coefficients are distinct. In suitable order they are $A,\omega A,\omega^2 A$ for a primitive cube root $\omega$. Translating the quartic by $P_1$ gives
+\[
+ a+b+c=h,\quad ab+ac+bc=hP_1+h+1,\quad abc=hP_1^2+1 .
+\]
+Using $1+\omega+\omega^2=0$ we obtain
+\begin{align*}
+ &(ab+\omega ac+\omega^2bc)(ab+\omega^2ac+\omega bc)\\
+ &\hspace{28mm}=(ab+ac+bc)^2+h\,abc=h^2+h+1 .
+\end{align*}
+The second factor has leading coefficient $\omega A^2$ and degree $2s>2e$. The product must vanish. Thus $h^2+h+1=0$ and \eqref{quartic} simplifies to $N=P_i(P_i+h)^3$, contrary to squarefreeness.
+
+We conclude $h=0$. By \eqref{difference}, the three differences from $P_1$ are the distinct roots of $X^3+X+1$. They are constants since a nonconstant polynomial cannot satisfy this equation. The cubic is irreducible over $\F_2$, so these roots generate $\F_8$. Together with zero they form $V$. Take $F=P_1$.
+\end{proof}
+
+\newpage
+\section{Odd and even degrees over the smallest field}
+Use $u^3=u+1$ in $\F_8$, so $V=\{0,u,u^2,u+u^2\}$. Put
+\begin{align*}
+ F_4&=T^4+T+1,\\
+ F_9&=T^9+(u^2+u)T^8+uT^6+(u^2+u)T^3+(u^2+u+1)T+1 .
+\end{align*}
+\begin{corollary}
+For $(d,\ell)=(4,5)$ or $(9,262657)$ and every $j\ge0$, the product $\tau(F_d(T^{\ell^j}))$ satisfies \eqref{rows} and has four prime factors of degree $d\ell^j$.
+\end{corollary}
+\begin{proof}
+For each $P=F_4+v$ one has $T^{64}\equiv T+1\pmod P$. Thus the fourth iterate of eighth powering fixes $T$ and the second does not on any factor. This forces irreducibility. Each $T^{819}\bmod P$ has degree three. For $P=F_9+v$ one has $T^{8^9}\equiv T\pmod P$ and $\gcd(P,T^{8^3}-T)=1$ up to units. Each irreducible factor has degree dividing 9 and not dividing 3, so its degree is 9. The following PARI/GP commands reproduce these finite computations.
+\begin{small}
+\begin{verbatim}
+u=ffgen(Mod(1,2)*(x^3+x+1),'u); V=[0*u,u,u^2,u+u^2];
+F=T^4+T+1;
+for(i=1,4,z=Mod(T+0*u,F+V[i]);print([lift(z^64),lift(z^819)]))
+F=T^9+(u^2+u)*T^8+u*T^6+(u^2+u)*T^3+(u^2+u+1)*T+1;
+for(i=1,4,P=F+V[i];z=Mod(T+0*u,P);print([lift(z^(8^9)),\
+  gcd(P,lift(z^(8^3))-T)]))
+print(factor(8^9-1))
+\end{verbatim}
+\end{small}
+For a root $\alpha$ of $F_d+v$ the order is divisible by $\ell$ exactly once. For $d=4$ use $8^4-1=5\cdot819$ and the cubic residues. For $d=9$ use $8^9-1=(8^3-1)\cdot262657$, where the last factor is prime by trial division through 512. An order dividing $8^3-1$ would put $\alpha$ in the degree-three subfield.
+
+If $\beta^{\ell^j}=\alpha$, then $v_\ell(\ord(\beta))=j+1$. Its degree over $\F_8$ is $dt$ since its field contains $\alpha$. Binomial expansion gives $v_\ell(8^{dt}-1)=1+v_\ell(t)$, so $\ell^j\mid t$. This forces the full degree $d\ell^j$ and proves irreducibility of every translate. Apply Theorem~\ref{main}.
+\end{proof}
+
+\section{Scope of the analogue}\label{scope}
+For $q=|k|$ let $C_T(X)=TX+X^q$ define the Carlitz action. On $k[T]/P$ the characteristic polynomial of $C_T$ is $P(X)-1$. Indeed, over an algebraic closure multiplication by $T$ is diagonal with entries the conjugate roots, while the linear extension of $q$-power Frobenius cyclically permutes the coordinates. Expanding the determinant gives the claim. No nonzero polynomial of degree below $\deg P$ annihilates the module, since the corresponding additive polynomial has degree below $q^{\deg P}$. Thus for squarefree $N$ the second condition in \eqref{rows} says exactly that $C_{N-1}$ annihilates $k[T]/N$.
+
+The cofactor sum here is exactly 1 by degree. Over the positive integers the same congruences give a sum strictly greater than 1, hence $1+mn$ with $m\ge1$. The integer Agoh--Giuga conjecture remains open.
+
+\begin{thebibliography}{1}
+\bibitem{hsu} C.-N. Hsu, \emph{On Carmichael polynomials}, J. Number Theory \textbf{71} (1998), 257--274. \href{https://doi.org/10.1006/jnth.1998.2227}{doi:10.1006/jnth.1998.2227}.
+\end{thebibliography}
+\end{document}

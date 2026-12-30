@@ -2,7 +2,7 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 34 preprints and two computational reports on arithmetic, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, lattices and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
+This archive collects 35 preprints and two computational reports on arithmetic, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, lattices and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
@@ -15,6 +15,7 @@ This archive collects 34 preprints and two computational reports on arithmetic, 
 | Lattices and symmetry | [Cyclic Gram matrices](CONTENTS.md#m0004) · [Reflections in unitary groups](CONTENTS.md#m0005) · [Rigidity of unit vectors](CONTENTS.md#m0006) |
 | Multiplicative structure | [Short product collisions](CONTENTS.md#m0008) · [Uniqueness of pair products](CONTENTS.md#m0010) · [Square classes and rank](CONTENTS.md#square-classes-and-multiplicative-rank) |
 | Counting | [Near-integral reciprocal sums](CONTENTS.md#m0011) · [A four-prime argument](CONTENTS.md#m0012) |
+| Finite fields | [Four-prime congruences in characteristic two](CONTENTS.md#m0037) |
 | Agoh–Giuga | [Contact of orders two and three](CONTENTS.md#m0016) · [The 8,146-factor bound](CONTENTS.md#m0021) · [Conditional constructions](CONTENTS.md#m0025) |
 
 ## Evidence and scope

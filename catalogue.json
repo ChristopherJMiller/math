@@ -12,7 +12,8 @@
     "Computational reports": "The stronger numerical bounds depend on missing interpolation and coverage witnesses.",
     "Collatz dynamics": "Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence. A count of confined trajectories bounds the number of starts in a fixed logarithmic strip.",
     "Harmonic analysis": "Separation between translates imposes a cost on Fourier approximation. Minimizing Gaussian widths can force large cancelling entries in a decomposition.",
-    "Fractal geometry": "Arithmetic relations between digit systems affect the information retained by a smooth map."
+    "Fractal geometry": "Arithmetic relations between digit systems affect the information retained by a smooth map.",
+    "Polynomial congruences over finite fields": "The cofactor and shifted congruences over polynomial rings admit exact classifications in small cases."
   },
   "papers": {
     "M0001": {
@@ -830,6 +831,23 @@
       "related": [
         "M0004",
         "M0032"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
+    },
+    "M0037": {
+      "family": "Polynomial congruences over finite fields",
+      "directory": "four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29",
+      "title": "Four-prime Giuga and Carmichael congruences in characteristic two",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "Over a finite field of characteristic two, a product $N$ of four distinct monic irreducibles satisfies $P^2(P-1)\\mid N-P$ at each factor exactly when the field contains $\\mathbb F_8$ and the factors are translates of a single polynomial by the four elements of trace zero in $\\mathbb F_8$.",
+      "result": "The four degrees coincide. Explicit constructions over $\\mathbb F_8$ give infinitely many odd and even factor degrees. The paper includes PARI/GP commands for the two starting examples.",
+      "note": "The integer Agoh–Giuga conjecture remains open. ChatGPT generated the arguments and manuscript. Review was internal. There is no formal verification or claim of priority.",
+      "related": [
+        "M0016"
       ],
       "lean": [],
       "checks": [],

@@ -19,6 +19,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Collatz dynamics](#collatz-dynamics) (4)
 - [Harmonic analysis](#harmonic-analysis) (4)
 - [Fractal geometry](#fractal-geometry) (1)
+- [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 
 ## Logarithmic connections
 
@@ -558,3 +559,21 @@ Commensurable greedy coordinates in a group of size greater than one require alg
 
 - **Lean** · Selected statements · [Reproduction](lean/README.md)
 - Compiled and replayed · [InformationLoss](lean/STATEMENTS.md#informationloss)
+
+## Polynomial congruences over finite fields
+
+The cofactor and shifted congruences over polynomial rings admit exact classifications in small cases.
+
+### M0037
+
+**[Four-prime Giuga and Carmichael congruences in characteristic two](preprints/four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+Over a finite field of characteristic two, a product $N$ of four distinct monic irreducibles satisfies $P^2(P-1)\mid N-P$ at each factor exactly when the field contains $\mathbb F_8$ and the factors are translates of a single polynomial by the four elements of trace zero in $\mathbb F_8$. The four degrees coincide. Explicit constructions over $\mathbb F_8$ give infinitely many odd and even factor degrees. The paper includes PARI/GP commands for the two starting examples.
+
+The integer Agoh–Giuga conjecture remains open. ChatGPT generated the arguments and manuscript. Review was internal. There is no formal verification or claim of priority.
+
+[M0037 record and build](preprints/four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29/README.md) · [LaTeX](preprints/four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29/build/main.tex) · Related [M0016](#m0016)
+
+- No associated Lean proof.

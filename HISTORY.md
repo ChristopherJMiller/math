@@ -2,6 +2,8 @@
 
 ## 29 December 2026
 
+- Added [M0037](CONTENTS.md#m0037), a classification of the four-prime congruences in characteristic two with two infinite families over $\mathbb F_8$.
+
 - Added [M0036](CONTENTS.md#m0036) on sharp coset bounds at mass two, exact costs on direct powers, and lower bounds on finite vector spaces.
 
 - Added [M0035](CONTENTS.md#m0035) on arithmetic information loss, including a [Lean proof of the lattice optimization](lean/STATEMENTS.md#informationloss). The hypotheses on entropy and the projection estimates are stated separately.

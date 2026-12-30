@@ -777,15 +777,16 @@ The K3 argument uses the invariant lattice classification, a product-of-curves c
 
 **[A Chow-action test without a given parity projector](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf)**
 
-Preprint · December 30, 2026
+Preprint · December 30, 2026 (revision 1, unpublished)
 
-For a smooth complex projective variety, the proposed test asks for a self-transpose correspondence whose associated operator eventually kills each algebraically trivial cycle below the middle dimension on one power. Using the support argument in M0049, the paper relates this condition to Kimura finiteness and recovers a parity projector. A diagram model shows why the listed tensor identities alone do not prove the necessary mixed relation on zero-cycles.
+For a smooth complex projective variety, the proposed test asks for a self-transpose correspondence whose associated operator eventually kills each algebraically trivial cycle below the middle dimension on one power. Using the support argument in M0049, the paper relates this condition to Kimura finiteness and gives an explicit parity projector and a uniform nilpotence bound. A diagram model shows why the listed tensor identities alone do not prove the necessary mixed relation on zero-cycles.
 
-Existence of the required correspondence in general remains open. The model is a formal example outside Chow motives. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+Existence of the required correspondence in general remains open. The model is a formal example outside Chow motives. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
 
 [M0050 record and build](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) · [LaTeX](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex) · Related [M0049](#m0049) · [M0051](#m0051)
 
 - No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [chow_parity.py](checks/chow_parity.py)
 
 ### M0051
 

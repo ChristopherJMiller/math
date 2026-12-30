@@ -21,11 +21,11 @@
 \newcommand{\alg}{\mathrm{alg}}
 \newcommand{\num}{\mathrm{num}}
 \title[A Chow-action test]{A Chow-action test without a given parity projector}
-\date{December 30, 2026}
-\thanks{ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim. The general existence assertion remains open.}
+\date{December 30, 2026 (revision 1, unpublished)}
+\thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. The general existence assertion remains open.}
 \begin{document}
 \begin{abstract}
-For a smooth complex projective variety we give an equivalent condition for Kimura finiteness involving the action of one correspondence on algebraically trivial cycles below the middle dimension. No cohomological requirement on the unknown correspondence is imposed in the mixed case. A diagram example explains why the remaining geometric existence assertion does not follow from tensor identities and individual smash-nilpotence alone.
+For a smooth complex projective variety we give an equivalent condition for Kimura finiteness involving the action of one correspondence on algebraically trivial cycles below the middle dimension. No cohomological requirement on the unknown correspondence is imposed in the mixed case. We bound the nilpotence exponent by the larger parity dimension and give an explicit parity projector. A diagram example explains why the remaining geometric existence assertion does not follow from tensor identities and individual smash-nilpotence alone.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -42,7 +42,12 @@ The motive of $X$ is Kimura finite if and only if there exists a self-transpose 
  \forall\,0\le i<D/2,\quad \forall z\in\CH_i(Y)_\alg,\quad
  \exists k=k(z)\ge1:\quad (B(u)^k)_*z=0.
 \end{equation}
-For $b>0$ every witness satisfies $H(u)|_{H^{\rm odd}}$ nilpotent and $H(1-u)|_{H^{\rm ev}}$ nilpotent. A Chow projector inducing the even projector can be recovered as a polynomial in $u$.
+For $b>0$ every witness satisfies $H(u)|_{H^{\rm odd}}$ nilpotent and $H(1-u)|_{H^{\rm ev}}$ nilpotent. For every witness, with $m=\max(a,b)$ and $N=a+b-1$, one has in Chow
+\[
+ u^b(1-u)^a=0,\qquad B(u)^m=0,\qquad
+ p=\sum_{j=b}^N\binom Nj u^j(1-u)^{N-j}
+\]
+where $p$ is a self-transpose even parity projector satisfying $B(p)=0$.
 \end{thm}
 
 \begin{proof}
@@ -67,13 +72,66 @@ Choose $s$ sufficiently large. The image of $H(u^s)$ is even and that of $H((1-u
  \Sym_n((1-u)^k)^{\otimes n}=0.
 \end{equation}
 
-Put $v=u^k$ in the correspondence algebra. Then $\tr(v^j)=a$ for every $j>0$ since its realization is unipotent on the even part and nilpotent on the odd part. Closing all but the first leg of the first identity in \eqref{split} gives
-\[
- 0=\frac{1}{n}\sum_{j=0}^{n-1}(-1)^j\binom{a}{n-1-j}v^{j+1}
- =\frac{(-1)^{n-1-a}}{n}v^{n-a}(1-v)^a .
-\]
-Indeed a retained cycle of length $j+1$ contributes $(-1)^j v^{j+1}$, and the closed part gives the alternating trace on $n-1-j$ letters of an ordinary $a$-space. Take a polynomial equal to zero modulo $t^{n-a}$ and one modulo $(1-t)^a$. Its value $p$ at $v$ is an idempotent inducing even projection. Since $p$ is divisible by $v$, the first identity in \eqref{split} kills the $n$th exterior power of its image. On $1-p$ the map $u$ is nilpotent, so $1-u$ is invertible. The second identity kills the $n$th symmetric power there.
+For every $r\ge k$ the same identities hold with $r$ in place of $k$.
+Put $v=u^r$, $w=(1-u)^r$. For $j>0$ the traces of $v^j,w^j$
+are $a,-b$ respectively by Betti supertrace, including on Jordan blocks.
+Closing all but the first leg gives
+\begin{align*}
+ 0&=\frac1n\sum_{j=0}^{n-1}(-1)^j\binom a{n-1-j}v^{j+1}
+ =\frac{(-1)^{n-1-a}}n v^{n-a}(1-v)^a,\\
+ 0&=\frac1n\sum_{j=0}^{n-1}(-1)^{n-1-j}\binom b{n-1-j}w^{j+1}
+ =\frac{(-1)^b}n w^{n-b}(1-w)^b .
+\end{align*}
+Indeed the retained cycle of length $j+1$ gives the indicated power
+and, for alternation, sign $(-1)^j$. Its ordered companions can be
+chosen in $(n-1)!/h!$ ways for $h=n-1-j$, leaving a normalized
+closed trace on $h$ letters and the factor $1/n$. Each closed cycle
+contributes its scalar trace by duality. Thus these normalized traces
+are those on an even $a$-space and an odd $b$-space respectively.
+On the latter graded symmetrization is ordinary alternation with
+supertrace sign $(-1)^h$.
+
+Enlarge $k$ to at least $m$. Take monic gcds in $\Q[t]$, which preserve annihilation by B\'ezout.
+For $r=k,k+1$ the first pair gives, up to sign,
+$t^{k(n-a)}(1-t)^a$, since the two root-of-unity sets meet only
+at $1$ and their roots are simple before raising to power $a$.
+Intersecting with the second polynomial at $r=k$ gives
+$t^b(1-t)^a$: $1-(1-t)^k$ has a simple zero at zero and $k(n-b)\ge a$, $k(n-a)\ge b$.
+Alternatively one odd $r\ge\max(k,m)$ suffices for both traces:
+a common root away from $0,1$ would have $|t|=|1-t|=1$,
+hence be a primitive sixth root, impossible for odd $r$.
+For $6\mid r$ and $b>0$ both primitive sixth roots really are common
+zeros of the two polynomials at that exponent.
+
+By the binomial theorem $p$ is divisible by $u^b$ and $q=1-p$
+by $(1-u)^a$ in $\Q[u]$. Thus $pq=0$, $u^bq=(1-u)^ap=0$,
+and these complementary idempotents are self-transpose.
+The Betti nilpotence indices on the respective wrong parities
+are bounded by their dimensions, so $H(p)$ projects onto even cohomology.
+For $b=0$ the formula gives $p=1$.
+On $p$ the map $u$ is invertible by a finite geometric series,
+and likewise $1-u$ on $q$. Restricting \eqref{split} and cancelling
+these units gives $B(p)=0$, proving finiteness. Finally $u^m=u^mp$
+and $(1-u)^m=(1-u)^mq$, giving $B(u)^m=0$ by orthogonality.
 \end{proof}
+
+In particular one may require a single application in \eqref{point}
+by changing the witness to $p$. Moreover $p$ is the unique parity
+projector commuting with this $u$: any other such even projector $e$
+commutes with $p$, so $eq$ and $(1-e)p$ are idempotents with zero
+realization and vanish by \cite[Theorem 14.6.2]{KMP}. This uniqueness
+is relative to $u$. Compare the bounds for numerically trivial
+endomorphisms in \cite[Remark 2.9]{DM}. Here $u$ need not be numerically
+trivial and the bound on the tensor power uses the two separate traces.
+
+The bound $m$ is sharp for the tensor calculation alone. In super
+vector spaces with $a,b>0$ take $u=(1-J_a)\oplus J_b$ on the even
+and odd parts, with $J_i$ a nilpotent Jordan block of size $i$.
+Then $B^m=0$ by dimension. For $1\le r<m$, if $r<a$ the symmetric
+term of $B^r$ survives on a pure tensor power of an even vector
+outside $\ker J_a^r$. If $r<b$ the alternating term survives similarly
+on an odd vector. Orthogonality prevents cancellation. This example
+makes no sharpness assertion for self-transpose Chow correspondences.
 
 The theorem removes the need to supply a cohomologically correct lift in advance. It does not construct a witness of \eqref{point} for arbitrary $X$. In particular, a universal proof of the condition would itself imply algebraicity of the parity projector.
 
@@ -109,6 +167,7 @@ This diagram category is not a category of Chow motives. It has no geometric gen
 
 \begin{thebibliography}{9}
 \bibitem{BV} A. Beauville and C. Voisin, \href{https://arxiv.org/pdf/math/0111146}{On the Chow ring of a K3 surface}, Proposition 2.2 and the small diagonal formula.
+\bibitem{DM} A. Del Padrone and C. Mazza, \href{https://arxiv.org/abs/1010.3929}{Schur-finiteness and endomorphisms universally of trace zero via certain trace relations}.
 \bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}.
 \bibitem{S} M0049, \href{https://github.com/muaddiberrant/math/blob/fcfb2ee510457d516ceb52ab423bc9cf36799b9e/preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf}{Spectral multiplicities and Chow identities for K3 surfaces}, December 30, 2026.
 \bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}, Lemma 1.2 and \S3.

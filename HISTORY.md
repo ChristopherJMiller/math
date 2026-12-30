@@ -1,5 +1,9 @@
 # Revision history
 
+## Unpublished
+
+- [M0050](CONTENTS.md#m0050), revision 1. Theorem 1 now gives the witness annihilator, a uniform power bound and an explicit self-transpose projector unique among parity lifts commuting with the witness. Added finite trace and polynomial checks. The geometric existence question remains open.
+
 ## 30 December 2026
 
 - Added [M0052](CONTENTS.md#m0052) on coniveau, higher Chow lifts and quintic supports for cubic complements.

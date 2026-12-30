@@ -17,7 +17,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Conditional constructions](#conditional-constructions) (1)
 - [Computational reports](#computational-reports) (2)
 - [Collatz dynamics](#collatz-dynamics) (4)
-- [Harmonic analysis](#harmonic-analysis) (3)
+- [Harmonic analysis](#harmonic-analysis) (4)
 - [Fractal geometry](#fractal-geometry) (1)
 
 ## Logarithmic connections
@@ -525,6 +525,20 @@ The proof uses Burkholder’s martingale transform inequality and Gaussian compa
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [optimal_splits.py](checks/optimal_splits.py)
+
+### M0036
+
+**[Sharp coset bounds at mass two and lower bounds for the idempotent theorem](preprints/sharp-coset-bounds-at-mass-two-and-lower-bounds-for-the-idempotent-theorem-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+An integer-valued positive definite function with value two at the identity is a signed sum of at most 116 coset indicators. The sharp bound is 24 on abelian groups and 12 on finite abelian groups of odd order. The lower bounds still hold if the cost is the sum of absolute complex coefficients. On direct powers of the automorphism group of the $E_8$ lattice, the paper computes exact costs for tensor powers and the indicators of their positive sets. For indicators on $\mathbb F_p^k$, any polynomial bound in the Fourier algebra norm uniform in $k$ requires degree at least $(1-o(1))\log p/\log\log p$, even when the multiplicative constant depends on $p$.
+
+Whether a polynomial bound exists for each fixed prime remains open here. The paper gives an explicit general bound for Fourier–Stieltjes norm at most two, with sharp cost ten for signs on abelian groups in this range. ChatGPT generated the arguments and manuscript. Review was internal. There is no formal verification or claim of priority.
+
+[M0036 record and build](preprints/sharp-coset-bounds-at-mass-two-and-lower-bounds-for-the-idempotent-theorem-2026-12-29/README.md) · [LaTeX](preprints/sharp-coset-bounds-at-mass-two-and-lower-bounds-for-the-idempotent-theorem-2026-12-29/build/main.tex) · Related [M0004](#m0004) · [M0032](#m0032)
+
+- No associated Lean proof.
 
 ## Fractal geometry
 

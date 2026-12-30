@@ -817,6 +817,24 @@
       "checks": [],
       "report": false,
       "versions": []
+    },
+    "M0036": {
+      "family": "Harmonic analysis",
+      "directory": "sharp-coset-bounds-at-mass-two-and-lower-bounds-for-the-idempotent-theorem-2026-12-29",
+      "title": "Sharp coset bounds at mass two and lower bounds for the idempotent theorem",
+      "published": "2026-12-29",
+      "edition": "December 29, 2026",
+      "abstract": "An integer-valued positive definite function with value two at the identity is a signed sum of at most 116 coset indicators. The sharp bound is 24 on abelian groups and 12 on finite abelian groups of odd order. The lower bounds still hold if the cost is the sum of absolute complex coefficients.",
+      "result": "On direct powers of the automorphism group of the $E_8$ lattice, the paper computes exact costs for tensor powers and the indicators of their positive sets. For indicators on $\\mathbb F_p^k$, any polynomial bound in the Fourier algebra norm uniform in $k$ requires degree at least $(1-o(1))\\log p/\\log\\log p$, even when the multiplicative constant depends on $p$.",
+      "note": "Whether a polynomial bound exists for each fixed prime remains open here. The paper gives an explicit general bound for Fourier–Stieltjes norm at most two, with sharp cost ten for signs on abelian groups in this range. ChatGPT generated the arguments and manuscript. Review was internal. There is no formal verification or claim of priority.",
+      "related": [
+        "M0004",
+        "M0032"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
     }
   }
 }

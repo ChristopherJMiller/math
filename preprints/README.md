@@ -102,6 +102,8 @@
 
 [M0034](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/README.md) · [Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/paper.pdf)
 
+[M0036](../preprints/sharp-coset-bounds-at-mass-two-and-lower-bounds-for-the-idempotent-theorem-2026-12-29/README.md) · [Sharp coset bounds at mass two and lower bounds for the idempotent theorem](../preprints/sharp-coset-bounds-at-mass-two-and-lower-bounds-for-the-idempotent-theorem-2026-12-29/paper.pdf)
+
 ## Fractal geometry
 
 [M0035](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/README.md) · [An Arithmetic Formula for Information Loss under Smooth Maps](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/paper.pdf)

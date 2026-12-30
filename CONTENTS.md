@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (4)
-- [Chow motives](#chow-motives) (1)
+- [Chow motives](#chow-motives) (2)
 
 ## Logarithmic connections
 
@@ -767,7 +767,21 @@ Given an endomorphism with disjoint even and odd Betti spectra, the paper propos
 
 The K3 argument uses the invariant lattice classification, a product-of-curves construction and Kawabe’s Jacobian theorem. The general Kimura conjecture remains open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
 
-[M0049 record and build](preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [LaTeX](preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/build/main.tex) · Related [M0039](#m0039)
+[M0049 record and build](preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [LaTeX](preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/build/main.tex) · Related [M0039](#m0039) · [M0050](#m0050)
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [chow_spectral.py](checks/chow_spectral.py)
+
+### M0050
+
+**[A Chow-action test without a given parity projector](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+For a smooth complex projective variety, the proposed test asks for a self-transpose correspondence whose associated operator eventually kills each algebraically trivial cycle below the middle dimension on one power. Using the support argument in M0049, the paper relates this condition to Kimura finiteness and recovers a parity projector. A diagram model shows why the listed tensor identities alone do not prove the necessary mixed relation on zero-cycles.
+
+Existence of the required correspondence in general remains open. The model is a formal example outside Chow motives. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
+
+[M0050 record and build](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) · [LaTeX](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex) · Related [M0049](#m0049)
+
+- No associated Lean proof.

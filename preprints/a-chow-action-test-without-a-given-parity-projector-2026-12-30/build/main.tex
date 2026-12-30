@@ -1,0 +1,116 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={A Chow-action test without a given parity projector}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\title[A Chow-action test]{A Chow-action test without a given parity projector}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim. The general existence assertion remains open.}
+\begin{document}
+\begin{abstract}
+For a smooth complex projective variety we give an equivalent condition for Kimura finiteness involving the action of one correspondence on algebraically trivial cycles below the middle dimension. No cohomological requirement on the unknown correspondence is imposed in the mixed case. A diagram example explains why the remaining geometric existence assertion does not follow from tensor identities and individual smash-nilpotence alone.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{A criterion}
+Let $X$ be nonempty smooth projective of pure dimension $d$ over $\C$. Work with rational coefficients and graded Betti realization $H$. Write $a,b$ for the total even and odd Betti dimensions. Choose the least even $n>\max(a,b)$, put $Y=X^n$ and $D=nd$. For $u\in\CH^d(X\times X)$ put
+\[
+ B(u)=\Alt_n\,u^{\otimes n}+\Sym_n\,(1-u)^{\otimes n}\in\CH^D(Y\times Y).
+\]
+Here $1$ is the diagonal and the permutation projectors are normalized. Ordinary powers mean composition. Write $\CH_i(Y)_\alg$ for the subgroup of algebraically trivial classes in the rational Chow group of dimension $i$.
+
+\begin{thm}\label{test}
+The motive of $X$ is Kimura finite if and only if there exists a self-transpose $u$ as above, with $u=1$ prescribed if $b=0$, satisfying
+\begin{equation}\label{point}
+ \forall\,0\le i<D/2,\quad \forall z\in\CH_i(Y)_\alg,\quad
+ \exists k=k(z)\ge1:\quad (B(u)^k)_*z=0.
+\end{equation}
+For $b>0$ every witness satisfies $H(u)|_{H^{\rm odd}}$ nilpotent and $H(1-u)|_{H^{\rm ev}}$ nilpotent. A Chow projector inducing the even projector can be recovered as a polynomial in $u$.
+\end{thm}
+
+\begin{proof}
+If $h(X)$ is finite, a Kimura splitting induces the parity splitting of its realization, because exterior powers never vanish on a nonzero odd subspace and symmetric powers never vanish on a nonzero even subspace. Average the even projector with its transpose to obtain $u$. Poincar\'e duality pairs equal parities, so this averaging does not change its realization. Use $u=1$ for $b=0$. Then $H(B(u))=0$ by the two dimension bounds. Kimura nilpotence on $h(Y)$ gives \eqref{point} \cite[Theorem 14.6.2]{KMP}.
+
+Conversely write $B=B(u)$. It is self-transpose since tensor powers commute with the two permutation projectors. We first use only the support argument of the companion paper \cite[proof of Theorem 3]{S}. In even dimension that step needs no numerical hypothesis. It gives
+\[
+ B^L\in I,\qquad I=\operatorname{span}_{\Q}
+ \{\alpha\times\beta:\dim\alpha+\dim\beta=D\}
+\]
+for some $L\ge1$. For clarity, modulo the exterior-product ideal $I$, raise the codimension of the source support of a power one step at a time. On a component of codimension $i<D/2$, subtract a fixed fiber from the generic fiber of the representing cycle. Over $\C$ the difference is algebraically trivial, using an embedding of its function field from a countable field of definition. Apply \eqref{point}, descend the equality by injectivity of rational Chow groups under field extension and use localization. The fixed fiber contributes only an exterior product. At each stage there are finitely many components, so a common power suffices \cite{Vial}. Reach codimension $D/2$ and transpose for the other side. Composing the two powers leaves a cycle of dimension $D$ on a product of supports of dimension at most $D$ in total. These cycles lie in $I$.
+
+The image of $H(B^L)$ consists of algebraic classes and has only Hodge types $(p,p)$. Each summand of $B^L$ has the same restriction on its image, as is seen by applying $\Alt_n$ or $\Sym_n$ on the left. Suppose $b>0$. If $H(u)$ has a nonzero eigenvalue on odd cohomology, choose an eigenvector $v$ of pure Hodge type $(p,q)$ there. This is possible since correspondences preserve Hodge type. Graded alternation fixes $v^{\otimes n}$. This tensor is in the image of the alternating summand and has type $(np,nq)$ with $p\ne q$, a contradiction. Thus $H(u)$ is nilpotent on the odd part.
+
+Consequently $H(1-u)$ is invertible on that part. If it had a nonzero eigenvalue on the even part, take a corresponding even eigenvector $w$ and an odd eigenvector $v$ of $H(1-u)$ with nonzero eigenvalue. Then
+$\Sym_n(w^{\otimes(n-1)}\otimes v)$
+is nonzero, has odd parity and belongs to the image of the symmetric summand. This contradicts algebraicity. Therefore $H(1-u)$ is nilpotent on the even part. For $b=0$ the prescribed choice already has the required properties.
+
+Choose $s$ sufficiently large. The image of $H(u^s)$ is even and that of $H((1-u)^s)$ is odd. Thus $H(B^s)=0$ since $n>a,b$. As $IJI=0$ for the numerical ideal $J$ by the degree pairing, $B^{2L+s}=0$. Write $k=2L+s$. Orthogonality of the projectors gives
+\begin{equation}\label{split}
+ \Alt_n(u^k)^{\otimes n}=0,\qquad
+ \Sym_n((1-u)^k)^{\otimes n}=0.
+\end{equation}
+
+Put $v=u^k$ in the correspondence algebra. Then $\tr(v^j)=a$ for every $j>0$ since its realization is unipotent on the even part and nilpotent on the odd part. Closing all but the first leg of the first identity in \eqref{split} gives
+\[
+ 0=\frac{1}{n}\sum_{j=0}^{n-1}(-1)^j\binom{a}{n-1-j}v^{j+1}
+ =\frac{(-1)^{n-1-a}}{n}v^{n-a}(1-v)^a .
+\]
+Indeed a retained cycle of length $j+1$ contributes $(-1)^j v^{j+1}$, and the closed part gives the alternating trace on $n-1-j$ letters of an ordinary $a$-space. Take a polynomial equal to zero modulo $t^{n-a}$ and one modulo $(1-t)^a$. Its value $p$ at $v$ is an idempotent inducing even projection. Since $p$ is divisible by $v$, the first identity in \eqref{split} kills the $n$th exterior power of its image. On $1-p$ the map $u$ is nilpotent, so $1-u$ is invertible. The second identity kills the $n$th symmetric power there.
+\end{proof}
+
+The theorem removes the need to supply a cohomologically correct lift in advance. It does not construct a witness of \eqref{point} for arbitrary $X$. In particular, a universal proof of the condition would itself imply algebraicity of the parity projector.
+
+\section{A geometric obstruction already on zero-cycles}
+
+For a complex projective K3 surface $S$, let $o$ be a point representing the Beauville--Voisin class and let $\tau$ be the transcendental projector of \cite[\S4]{S}. Write $r=22-\operatorname{rk}\NS(S)$, $l=r+1$. One can discard the Tate summands and use the self-transpose idempotent $P=\Alt_l\tau^{\otimes l}$. Its realization vanishes. Kimura finiteness is equivalent to $P=0$, by nilpotence in one direction and the exterior-power definition in the other. The support argument above and $IJI=0$ show that it suffices to kill $\CH_i(S^l)_\alg$ for $i<l$.
+
+Already at $i=0$ this asks exactly for
+\begin{equation}\label{mixed}
+ \Alt_l\big( ([x_1]-o)\times\cdots\times([x_l]-o)\big)=0
+ \quad\text{for every }x_1,\ldots,x_l\in S(\C).
+\end{equation}
+Indeed $\tau_*[x]=[x]-o$ and differences from the base tuple span the algebraically trivial zero-cycles. The Beauville--Voisin identity gives $([x]-o)^{\times2}=0$ for each individual point \cite{BV}. Such a pure power does not control \eqref{mixed}. In particular the sum of two point differences need not be a point difference.
+
+\begin{prop}
+There is a rigid rational symmetric tensor model with a symmetric realization to graded vector spaces, the formal K3 multiplication rules, and marked classes whose ideal is tensor-nilpotent, in which the analogue of \eqref{mixed} is nonzero.
+\end{prop}
+\begin{proof}
+Fix $1\le r\le21$ and $l=r+1$. Use objects $V^{\otimes a}L^p$ for $a\ge0$ and $p\in\mathbb Z$, extending by direct sums and splitting idempotents. A basis of morphisms to $V^{\otimes b}L^q$ consists of pairings of the $a+b$ terminals except for exactly $q-p$ singletons. Label the singletons by distinct colors from $1,\ldots,l$. Impossible counts give zero space. Compose by gluing, replacing each circle by $r$, and returning zero if a path joins two colors or a color is repeated. Tensor by juxtaposition with the same repetition rule.
+
+These operations are associative and compatible since connected paths and circles in the total glued diagram determine the answer, and a color is never erased in a nonzero composition. The symmetry permutes terminals, $L$ is invertible and the cup and cap give $V$ its self-duality. The unit has endomorphisms $\Q$. Send $V$ to the ordinary $r$-space with its standard form and $L$ to a degree-two line. Evaluate pairings by contraction and send every marked diagram to zero. The loop value ensures compatibility. The ideal spanned by marked diagrams has vanishing $(l+1)$st tensor power since a color then repeats.
+
+Set
+\[
+ S_0=1\oplus\big((1^{\oplus(22-r)}\oplus V)L\big)\oplus L^2.
+\]
+Multiply two middle inputs by the orthogonal sum form into $L^2$, using any nonsingular symmetric form on the constant part. Use the unit and set positive-degree products with the top summand to zero. This is a commutative Frobenius algebra with trace to $L^2$. Its small-diagonal tensor consists of the unit/top terms and the inverse form with one top leg, as in the Beauville--Voisin identity. The Euler class is $24$ times the top class.
+
+Let $z_i:1\to VL$ be the singleton of color $i$. Each $z_i^{\otimes2}=0$, but $\Alt_l(z_1\otimes\cdots\otimes z_l)$ is a signed sum of $l!$ distinct basis diagrams divided by $l!$. It is nonzero and fixed by the alternating projector, although the latter realizes to zero on $(VL)^{\otimes l}$. Thus even simultaneous tensor nilpotence of the marked ideal gives no such implication at this length.
+\end{proof}
+
+This diagram category is not a category of Chow motives. It has no geometric generic-fiber localization theorem. The example rules out a formal implication from the listed identities and gives no counterexample to Kimura finiteness. The missing geometric assertion is \eqref{point}, or, for the smaller K3 test, \eqref{mixed} together with the corresponding positive-dimensional tests.
+
+\begin{thebibliography}{9}
+\bibitem{BV} A. Beauville and C. Voisin, \href{https://arxiv.org/pdf/math/0111146}{On the Chow ring of a K3 surface}, Proposition 2.2 and the small diagonal formula.
+\bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}.
+\bibitem{S} M0049, \href{https://github.com/muaddiberrant/math/blob/fcfb2ee510457d516ceb52ab423bc9cf36799b9e/preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf}{Spectral multiplicities and Chow identities for K3 surfaces}, December 30, 2026.
+\bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}, Lemma 1.2 and \S3.
+\end{thebibliography}
+\end{document}

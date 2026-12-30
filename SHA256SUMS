@@ -1,10 +1,10 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-4e9895b14d903e4b157984602bff15bfa2ef7c4e678f03abafc7293303eaa95b  CONTENTS.md
+70909462f5fd633f5978df6813fdecaad2a85e5b1e72befca6688ea1e9bccdc0  CONTENTS.md
 601e4b9d5248666c5beba6ba08fdd5c2e712bc5e2f31af0536bbf5a30fdcd47f  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-35d4189e559968c2fa8901c66058d4694fdf00b7eb1fcceaf7e8c9f34c7be465  README.md
-6414be5995ebef21c7b5001c5975bfc08ab05537f886292039e1b619fd6faeaf  catalogue.json
+e1e127ac11c12c244e9a5469fb30971f8080e55f4c8b58d91f55927bbf26cba1  README.md
+23d81718a444d5f46883a3774357f92b8b59988049ecfe2961f1534718cf2792  catalogue.json
 f27d99e608c42c35d1c17e5df38ffea14f750428cfaf2cdb1cf4627c76b6355f  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -88,7 +88,10 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-29381a032c6cf2ce58cbcc57ecc6f4c85ef7a4760012305c968d6b8da9e2275b  preprints/README.md
+1075925cfd12c4b1bcee32f8d77dd39a0180ad77d463cb538e0018a93846cb97  preprints/README.md
+1005a092ce6f8df55e50d497f9835b379fa8e4cc73ccee8334a7ec303e1c0ccc  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
+d7faf83f25571f70556e36a8cc19c9d4ee5f1e6e9f6041260c4342902753c0f5  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
+5e9cac51e02feef7d9af42c658154ad8c2c0186350c9654ca389db3237bc8ca3  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
 e48817c4e1bbe750022ec3de530a6acde8aace177c1296195554378ac7f5365b  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/README.md
 c782e83a15687d14ca44cc1de7fb6cff9ce0f02a5934a82a791d51bf2322ebd3  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/archive/source.typ
 32de280f6a63977dc57d70e4dac2ef2110c54d491875c02b0926311b61f00dcc  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/build/main.tex
@@ -240,7 +243,7 @@ f0b43eaa857050897663cf48b3310fa0ffb8226b80ea88d2ac8adcecfc58933e  preprints/smit
 77e3b11e9b4eacf3022de1c3400fbaac66f63b3cf4931c7ebdfd9ef7e2e058af  preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/README.md
 696d99043b9a3e70940e01c7afe58f0bdfca7f2ed94df0ee5f68633256079d6a  preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/build/main.tex
 c9f7ca2acd78b8939b198608c26596ffaa210a154c9491691b81d19748094c11  preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/paper.pdf
-3669dc9c217a1944b792290d5e94dc40db0ddfc8c96fa927333f90686b9f4ce7  preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md
+a1678409af97acb42a0921ba52252b1fe4fd416dfd248dded87e014839be8254  preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md
 2fc94905de2c2848984031afc4535b29f9bdbe37deded79eeb33c201387a6cc1  preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/build/main.tex
 7a1ed7720fa85231319c908167b1992f1f978cad7f3eb154e77e190836ad38e8  preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf
 489be69828941a85f14e1d2910b22984b38e7b1b6a67b2b442b5fd2b2efacdfa  preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/README.md

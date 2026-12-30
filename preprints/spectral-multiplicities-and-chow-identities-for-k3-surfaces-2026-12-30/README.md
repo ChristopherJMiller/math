@@ -20,6 +20,7 @@ The K3 argument uses the invariant lattice classification, a product-of-curves c
 ## Related work
 
 - [M0039 · A single matrix size for the free Grothendieck theorem](../../preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/README.md)
+- [M0050 · A Chow-action test without a given parity projector](../../preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md)
 
 ## Manuscript files
 

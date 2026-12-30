@@ -2,6 +2,30 @@
 
 For the standalone files, each row links the proposition in `AgohLock`, the proof used to establish it and the final theorem followed by its `#print axioms` command. See the [verification record](README.md#verification-record) for the status of each file.
 
+## Splitting
+
+[M0038](../preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/paper.pdf) · An algebraic prefix and suffix count over number fields, with polynomial growth in the suffix length bound. The identification with scheduled labels in M0035 is in prose.
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`ExactArithmeticSplit`](Splitting.lean#L23) | [`ArithmeticSplitting.exactSplit`](Splitting.lean#L442) | [`locked_ExactArithmeticSplit`](Splitting.lean#L518) |
+
+## TransCarry
+
+[M0038](../preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/paper.pdf) · Finitely many possible prefix differences for a transcendental real base and digits given by rational polynomials. Reduction of arbitrary real vector digits to these digits is in prose.
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`TranscendentalCarry`](TransCarry.lean#L16) | [`TransCarry.finiteCarry`](TransCarry.lean#L177) | [`locked_TranscendentalCarry`](TransCarry.lean#L210) |
+
+## Shift
+
+[M0038](../preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/paper.pdf) · An explicit lower bound in natural logarithms for a conditional grid entropy under a stationary approximate translation. The proof starts with a finite transition kernel. The construction of that kernel and the application to projection entropy are in prose.
+
+| Statement | Proof | Binding |
+|---|---|---|
+| [`StationaryShift`](Shift.lean#L40) | [`ClockShift.stationaryShift`](Shift.lean#L637) | [`locked_StationaryShift`](Shift.lean#L677) |
+
 ## InformationLoss
 
 [M0035, Proposition 10 and (17)](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/paper.pdf#page=11) gives a minimum over arithmetic subspaces. The bound on structure costs, the entropy inequalities and the three alternatives of Proposition 8 are hypotheses. The [specialization to real linear maps](InformationLoss.lean#L214) also checks rank–nullity for the restricted map. The formal proof does not establish the analytical hypotheses or any dimension theorem.

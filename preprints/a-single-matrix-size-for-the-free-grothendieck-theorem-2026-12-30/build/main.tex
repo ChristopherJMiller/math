@@ -1,0 +1,266 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={A single matrix size for the free Grothendieck theorem}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\p}{\partial}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\A}{\mathcal A}
+\title[One matrix size for free inversion]{A single matrix size for the free Grothendieck theorem}
+\date{December 30, 2026}
+\keywords{Free associative algebra, polynomial automorphism, noncommutative Jacobian, polynomial identity, realization}
+\thanks{ChatGPT generated the arguments and manuscript. Internal review only. No claim of priority or human peer review. References to Augat concern arXiv:1712.03929v3 specifically.}
+\begin{document}
+\begin{abstract}
+Let $p$ be a $g$-tuple of free polynomials of degree at most $d$ over an algebraically closed field. We give an explicit sufficient matrix size for injectivity to force a free polynomial inverse. For $d\ge 2$ it suffices to test size $\lfloor g(d-1)/2\rfloor+2$. We prove a corresponding test for polynomial matrices over a tensor product of free algebras. The main ingredients are column reduction over a division ring with a central indeterminate and a cyclic matrix substitution separating low degree words. We also derive an inverse degree bound by counting word residuals. A separate calculation identifies a problem with a degree comparison in the cited preprint version of the original theorem.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Result}
+
+Let $k$ be an algebraically closed field, $g\ge1$ and $A=k\langle x_1,\ldots,x_g\rangle$ the free associative algebra. Write $p_n$ for evaluation of a tuple $p\in A^g$ on $\Mat_n(k)^g$. Degrees are total word degrees, with maxima for tuples and matrices. We write $I$ for the identity of any specified size.
+
+\begin{theorem}\label{main}
+Suppose $\deg p\le d$, $d\ge1$. Put
+\[
+ N(g,d)=
+ \begin{cases}
+ 1& d=1,\\
+ \floor{g(d-1)/2}+2 & d\ge2 .
+ \end{cases}
+\]
+If $p_N$ is injective, then there exists $q\in A^g$ with
+$q\circ p=p\circ q=x$. Conversely such a $q$ gives injectivity at every size.
+With $L=(g-1)(d-1)$ one can take
+\begin{equation}\label{degree}
+   \deg q\le
+   \min_{0\le t\le L+1}\left(\sum_{a=0}^{t-1}g^a+
+                                      g\sum_{b=0}^{L-t}g^b\right)
+\end{equation}
+where $t$ ranges over the integers and empty sums are zero.
+\end{theorem}
+
+For $k=\C$, the implication from injectivity at all sizes to a free polynomial inverse is the free Grothendieck theorem of Augat \cite[Theorem 6.22]{Aug}. The derivative and block matrix viewpoint is already present in Pascoe \cite{Pas}. The bipartite Jacobian is the classical free associative Jacobian of Dicks--Lewin and Schofield \cite{DL,Sch}, as explained in \cite[Section 6]{Aug}. We prove the finite test and the passage to a polynomial inverse below. The proof also works in positive characteristic. Requiring injectivity only on scalars in positive characteristic would miss inseparable maps.
+
+The test at one size is a universal quantification over \emph{all tuples} of that size. We do not assert optimality of $N$. A practical algebraic alternative is to invert a formal matrix only through degree $L$, then check two finite identities. No estimate for the degree of a compositional inverse is needed for that decision.
+
+\section{Polynomial matrices}
+
+\begin{lemma}[Column degrees]\label{col}
+Let $D$ be a division ring and let $z$ commute with $D$. Suppose that $M\in\Mat_r(D[z])$ has a two-sided inverse in the same ring. If $e_i$ is the degree of column $i$ of $M$ then
+\[
+                  \deg (M^{-1})_{ij}\le\sum_{h\ne i}e_h .
+\]
+In particular $\deg M^{-1}\le(r-1)\deg M$.
+\end{lemma}
+
+\begin{proof}
+Use elementary operations on the right. At a stage let $M U$ have column degrees $f_i$ and put $b=\sum_h(e_h-f_h)$. We maintain
+\[
+                          \deg U_{ij}\le f_j+b-e_i.
+\]
+This holds initially with $U=I$, taking the degree of zero to be $-\infty$. If the leading column vectors are right linearly independent over $D$, every nonzero polynomial combination with coefficients $c_i$ has degree $\max_i(f_i+\deg c_i)$. All constant coordinate vectors must be obtainable since $MU$ is invertible. Hence in this case all $f_i$ vanish.
+
+Otherwise choose a dependence and in its support choose a column $j$ of largest degree. Express its leading vector as a right combination of the others with coefficients $a_i$. Subtract from column $j$ their combination with multipliers $a_i z^{f_j-f_i}$, omitting zero coefficients. This operation is invertible. It strictly drops $f_j$ and increases $b$ by the same amount. The displayed invariant persists since the old bound for column $i$ plus $f_j-f_i$ is exactly the old bound for column $j$ in each row. Other columns are unchanged. At termination $MU$ is constant invertible, so $M^{-1}=U(MU)^{-1}$ gives the claim.
+\end{proof}
+
+For example the inverse of $I-z^e S$ for the single nilpotent shift $S$ of size $r$ has degree $(r-1)e$ when $r>1$ and $e>0$. The uniform bound cannot be improved.
+
+\subsection{A finite matrix representation for bounded degrees}
+
+For $s\ge1$ take $s$ disjoint finite alphabets $X^{(1)},\ldots,X^{(s)}$ and put
+\[
+                R=\bigotimes_{\nu=1}^s k\langle X^{(\nu)}\rangle .
+\]
+Letters in different alphabets commute. The words in each alphabet keep their order. A tuple of sizes $a_1,\ldots,a_s\ge1$ defines the usual evaluations on a tensor product of vector spaces, each alphabet acting in its own factor. We use a concrete cyclic representation of the kind related to division algebra proofs in polynomial identity theory. Compare the multipartite setting of \cite{KVV}.
+
+\begin{lemma}\label{cyc}
+For each tuple of sizes $a_\nu$ there is a substitution of these sizes over a commutative field extension $K$ of $k$, taking values in a subring $R'$ of $\Mat_{\prod a_\nu}(K)$ which embeds in a division ring. Under this substitution, any nonzero polynomial of multidegree $(m_1,\ldots,m_s)$, homogeneous in each alphabet, with $m_\nu\le 2a_\nu-1$ remains nonzero. Its coefficient monomials can be distinguished from those of all other multidegrees.
+\end{lemma}
+
+\begin{proof}
+Use a rational function field $F$ over $k$ with independent variables
+$h_{\nu,i,j},e_{\nu,i,j}$, one pair per alphabet, letter and position
+$j\in\Z/a_\nu\Z$. Let $\sigma_\nu$ advance the position in that alphabet alone. Form the ring of finite sums of monomials in commuting symbols $u_\nu$ with coefficients on the left in $F$ and relations
+\[
+                         u_\nu f=\sigma_\nu(f)u_\nu .
+\]
+For clarity, it embeds in the iterated skew Laurent series division ring with the same relations. At each step the new automorphism acts on the old coefficients and fixes the earlier symbols. The automorphisms commute. A nonzero series bounded below in its powers can be inverted by factoring its lowest monomial and summing a geometric series in strictly positive order. This also proves the required division-ring property directly.
+
+Set $K=F(t_1,\ldots,t_s)$ with independent central $t_\nu$. Represent $f$ diagonally on the product of the position sets by the values
+$\sigma_1^{j_1}\cdots\sigma_s^{j_s}(f)$, and represent $u_\nu$ by $t_\nu$ times the cyclic shift whose row $j$ picks column $j+\mathbf e_\nu$. These matrices satisfy the displayed relation. The representation of the polynomial ring just constructed is faithful. In row zero the term with multi-index $\alpha$ has entry $f_\alpha t^\alpha$ in column $\alpha\bmod(a_1,\ldots,a_s)$, and distinct multi-indices have distinct central monomials. Take $R'$ to be its image.
+
+For a letter $X_i^{(\nu)}$ substitute
+\[
+                      h_{\nu,i,0}+e_{\nu,i,0}u_\nu.
+\]
+Its represented matrix acts only on the required factor. In row zero a word of length $m\le2a_\nu-1$ has one term given by alternately staying and advancing, starting with a stay. Suppressing the alphabet index, the factors in its coefficient are
+\[
+             h_{i_1,0}e_{i_2,0}h_{i_3,1}e_{i_4,1}\cdots .
+\]
+There are $\lfloor m/2\rfloor<a_\nu$ advances. In any term with that coefficient there is no wrap. At each visited position the specified stays precede the advance, and here there is at most one stay. Thus the monomial determines the entire word and arises once. The argument also covers $m=0$. The independent variable families allow this recovery simultaneously in every alphabet. The total degree in each family gives the word length there. This proves the lemma.
+\end{proof}
+\begin{theorem}[A finite invertibility test]\label{test}
+Let $M\in\Mat_r(R)$ have total degree at most a nonnegative integer $e$. It has a two-sided inverse in $\Mat_r(R)$ if and only if every evaluation on tensor products with
+\[
+                          \sum_{\nu=1}^s a_\nu
+                                 \le s+\lfloor re/2\rfloor
+\]
+is a nonsingular ordinary matrix over $k$. When the inverse exists its degree is at most $(r-1)e$. The latter bound holds over any field for a matrix with a polynomial inverse.
+\end{theorem}
+
+\begin{proof}
+Necessity is immediate. Setting all variables equal to zero shows $M(0)$ invertible. Write the formal inverse in homogeneous parts as $\sum_{j\ge0}H_j$. This is two-sided by the geometric series. At any tested sizes the determinant of the evaluated $M$ is a polynomial in all the scalar entries. Having no zero over the algebraically closed field, it is a nonzero constant. Thus after the substitution of Lemma~\ref{cyc} and further scaling all letters by a central variable $z$, the resulting ordinary matrix has a polynomial inverse in $z$ over $K$.
+
+Its power series at zero is the substituted $\sum_j z^j H_j$ by uniqueness. All sufficiently late coefficients therefore vanish in the matrix representation and, by faithfulness, in $R'$. Consequently the substituted matrix of size $r$ over $R'[z]$ already has a polynomial inverse there. Now apply Lemma~\ref{col} in the containing division ring, at size $r$ independent of the tensor dimensions. The substituted $H_j$ vanish for every $j>(r-1)e$.
+
+If $(r-1)e<j\le re$ and some entry of $H_j$ is nonzero, take any nonzero multihomogeneous part of multidegree $(m_\nu)$ and choose $a_\nu=1+\lfloor m_\nu/2\rfloor$. These sizes satisfy the test budget. Lemma~\ref{cyc} contradicts vanishing. Thus all the coefficients in that interval vanish identically. The truncation through degree $(r-1)e$ now multiplies $M$ to the identity on both sides, since the degrees of the two products are at most $re$ and every coefficient through that degree is correct. If a polynomial inverse is given in advance, all of this works without the determinant argument over any field.
+\end{proof}
+
+The distinction between an ordinary matrix of size $r\prod a_\nu$ and a matrix of size $r$ over a division ring is essential for this bound. Polynomiality is first deduced in the larger representation and the degree bound is applied at the smaller size.
+
+\section{A triangular test for injectivity}\label{jac}
+
+Identify the ring $A\otimes_k A^{\op}$ with two free alphabets, by reversing the second words. The tensor $u\otimes v^{\op}$ acts on a rectangular matrix $H$ by $u(X)Hv(Y)$ at independent tuples of sizes $a,b$. In matrix coordinates this is a tensor evaluation, using transposes in the second factor. As $Y$ ranges freely so does its transpose.
+
+Define the $g$ by $g$ matrix $J_p$ with entry $(i,j)$ equal to the sum of
+$u\otimes v^{\op}$, with the coefficient of the word, over all marked occurrences $u x_j v$ in $p_i$. This convention gives
+\[
+ p_i\left(\begin{pmatrix}X&H\\0&Y\end{pmatrix}\right)
+ =
+ \begin{pmatrix}p_i(X)&(J_p(X,Y)H)_i\\0&p_i(Y)\end{pmatrix},
+\]
+where the block argument denotes the tuple of block matrices. It also gives
+\begin{equation}\label{divdiff}
+                 p(X)-p(Y)=J_p(X,Y)(X-Y)
+\end{equation}
+at equal sizes, by telescoping the words.
+
+Assume $d\ge2$ in Theorem~\ref{main}. Injectivity at $N$ implies it at every smaller size by padding with the same direct summand. Thus $J_p(X,Y)$ is injective on tuples of rectangular matrices whenever $a+b\le N$, since a nonzero kernel element would give the same output as $H=0$. This linear map is square. Apply Theorem~\ref{test} with $s=2,r=g,e=d-1$. We obtain
+\begin{equation}\label{jacbound}
+                  B=J_p^{-1}\in\Mat_g(A\otimes A^{\op}),
+                    \qquad \deg B\le L.
+\end{equation}
+In particular \eqref{divdiff} proves injectivity at all sizes. Over $\C$ one could invoke \cite[Theorem 6.22]{Aug} at this point for existence. The next section proves existence and the bound \eqref{degree} directly. If $d=1$ the theorem is ordinary affine linear inversion, so we assume $d\ge2$ from now on.
+
+\section{From a finite Jacobian inverse to a polynomial inverse}
+
+We include a word proof to make explicit which degree is estimated at each step. In characteristic zero the qualitative Jacobian implication has classical proofs \cite{DL,Sch}. The use of word residuals is related to the finite-rank criterion for recognizable series \cite{BR}.
+
+Subtract $p(0)$, which does not change $J_p$. Now $p$ has invertible linear term by \eqref{jacbound}. It has a unique two-sided formal inverse $q$, with zero constant term. Indeed one solves successively in each homogeneous degree using the linear term. The left and right solutions then agree by composition. At the end translating the input of $q$ restores the original inverse and cannot increase its degree.
+
+In the completed tensor algebra mark one letter in each word. The substitution rule for marking gives
+$J_{p\circ q}=J_p(q)J_q$, where substitution is in both factors. Hence
+\begin{equation}\label{finite}
+                              J_q=B(q).
+\end{equation}
+For each fixed component $f=q_i$ write $f_w$ for its word coefficients. Marking $x_j$ gives the array
+\begin{equation}\label{marked}
+             (f_{u x_j v})_{u,v}=\sum_{\alpha,\beta} b_{\alpha,\beta}^{ij}
+                          \big(q^\alpha\big)_u\big(q^\beta\big)_v,
+       \qquad |\alpha|+|\beta|\le L,
+\end{equation}
+where $q^\alpha$ denotes the product prescribed by the word $\alpha$, and $b^{ij}_{\alpha,\beta}$ is the coefficient of $\alpha\otimes\beta^{\op}$ in $B_{ij}$. Each split at a specified position contributes once, over any characteristic.
+
+Let $A(q)$ consist of all polynomials in the series $q_j$. For a word $u$ let the left residual $u^{-1}f$ have coefficients $(u^{-1}f)_w=f_{uw}$. Similarly a right residual by $v$ has coefficients $f_{wv}$. All the nonempty left residuals of $f$ belong to the span of $q^\beta$ for $|\beta|\le L$, by splitting just after the last letter of $u$ in \eqref{marked}. The same holds on the right. Thus $A(q)$ is stable under one-letter residuals on either side, by the product rule
+\[
+                x_j^{-1}(ab)=(x_j^{-1}a)b+a_\varnothing x_j^{-1}b
+\]
+and its right-hand version. In particular all series with coefficients $f_{uwv}$ as $w$ varies belong to $A(q)$.
+
+The span $V$ of the left residuals of $f$, including $f$ itself, is finite dimensional. We may suppose $f\ne0$. Choose a basis of residuals $u^{-1}f$ and write elements of $V$ as rows. Let $A_j$ be the matrix of removing one initial $x_j$ in this convention. Thus the row for $f$ multiplied on the right by $A_{i_1}\cdots A_{i_m}$ represents the residual by $x_{i_1}\cdots x_{i_m}$. Form the linear pencil
+\[
+          P(y)=I-\sum_j A_j y_j,\qquad P(y)^{-1}=\sum_w A_w w .
+\]
+All entries of this formal inverse lie in $A(q)$. Indeed coefficient functionals at words $v$ span $V^*$ since they separate $V$. A matrix coefficient of $A_w$ can therefore be read as a fixed linear combination of coefficients $f_{uwv}$, with $u$ a basis prefix. This proves the claim.
+
+On substituting $y=p(x)$, the inverse entries become polynomials in $x$, since $q(p(x))=x$. Thus $P(p(x))$ has a polynomial inverse. At every matrix size the ordinary commutative determinant of $P(p(X))$ in generic matrix entries is a unit, hence constant one. Substitute the formal inverse tuple at this same size to get $\det P(Y)=1$ identically. The substitution is legitimate in the completion at zero, and the resulting determinant is a polynomial. Theorem~\ref{test} in one alphabet now makes $P(y)^{-1}$ polynomial. Reading the initial row for $f$ and the constant-term functional shows $f$ is polynomial.
+
+It remains to bound its degree $n$. Consider the array with rows indexed by $u$ and columns by $(j,v)$ in \eqref{marked}. For a nonzero word coefficient of length $n$, take the $n$ prefix rows at cuts just before its successive letters. These rows are independent. Their last nonzero suffix degrees are respectively $n-1,n-2,\ldots,0$. For each $t$ the part from $|\alpha|<t$ has rank at most $\sum_{a<t}g^a$ by its row-index factors in \eqref{marked}. In the remaining part $|\beta|\le L-t$, giving rank at most $g\sum_{b=0}^{L-t}g^b$ by the column-index factors. This proves \eqref{degree} and Theorem~\ref{main}. \qed
+
+\section{A degree distinction in the cited preprint}\label{degreeissue}
+
+This section addresses the statement in version 3 of \cite{Aug}, independently of the proof of its qualitative Theorem 6.22. For a free polynomial automorphism fixing zero let
+\[
+       F(h,y)=(Dp(y)[h],y),\qquad
+       G(h,y)=((Dp(y))^{-1}[h],y)=(Dq(p(y))[h],y).
+\]
+Here $q=p^{-1}$. The identity for $G$ is just the chain rule. The lower bound $\deg q\le\deg G$ in \cite[Lemma 4.11(iv)]{Aug} fails, since substituting $p(y)$ may create cancellations.
+
+Over $\C$ take
+\[
+ p(x,y,z)=(x+y^2,\ y+z^2,\ z),
+ \qquad q(u,v,w)=(u-(v-w^2)^2,\ v-w^2,\ w).
+\]
+Direct substitution in both orders gives the identity in the free algebra. In particular $\deg q=4$. To solve $Dp(x,y,z)[h]=k$, use
+\[
+ h_3=k_3,\qquad h_2=k_2-zk_3-k_3z,\qquad h_1=k_1-yh_2-h_2 y .
+\]
+The degree in the six variables consisting of the three entries of $k$ and $x,y,z$ is three, attained for example by $yzk_3$. Thus $\deg G=3$.
+
+This also tests the statement of \cite[Theorem 7.5]{Aug}. Immediately before it a polynomial matrix inverse degree bound is any function majorizing the inverse degree of every polynomial matrix having a polynomial inverse. For matrices of size $r$ and degree $e$, Theorem~\ref{test} permits
+$\B(r,e)=\max(1,(r-1)e)$, even over the bipartite algebra. At $r=3,e=1$ the claimed bound $\B(3,1)+1$ would give three for the degree-four inverse above. More generally the tower $p_i=x_i+x_{i+1}^d$ for $i<g$, $p_g=x_g$, has inverse degree $d^{g-1}$ by substitution from the last variable. The degree of its inverse derivative applied to a new vector is at most $1+(g-1)(d-1)$ by solving the triangular linear equations. No fixed multiple of a linear matrix bound recovers the general inverse degree.
+
+The valid matrix conclusion is \eqref{jacbound}. Counting marked-word residuals then proves \eqref{degree}. For an exact symbolic test, once the linear part has been checked, compute the inverse of $J_p$ as a formal series through degree $L$ and check whether multiplying this truncation by $J_p$ on both sides gives $I$. A free inverse necessarily passes by the chain rule and Theorem~\ref{test}. If it passes, Section~4 constructs the polynomial inverse. This is a finite test over a field with exact arithmetic and equality. No running-time claim is intended.
+
+\section{How large must a collapsed fiber be?}
+
+Over $\C$, give a tuple of matrices the maximum of the operator norms of its entries. Put $N=N(g,d)$ from Theorem~\ref{main}.
+
+\begin{cor}\label{large}
+Suppose $d\ge2$. Exactly one of the following occurs.
+\begin{enumerate}
+\item On every ball centered at zero of fixed radius $R$, the restrictions of $p_n$ are bi-Lipschitz with constants independent of $n$.
+\item There are fixed $R<\infty$ and integers $a,b\ge1$ with $a+b\le N$ such that, for every sufficiently large $n$, a fiber in the radius-$R$ ball contains an affine isometric copy of the operator norm unit ball of
+\[
+                 \Mat_{\lfloor n/(2a)\rfloor,\lfloor n/(2b)\rfloor}(\C).
+\]
+\end{enumerate}
+In particular if there is no free inverse, the lower limit of the maximum complex dimension of an affine flat in one fiber, divided by $n^2$, is at least $1/N^2$. For $d=1$ a singular coefficient matrix collapses a copy of the whole $\Mat_n(\C)$.
+\end{cor}
+\begin{proof}
+A free polynomial is uniformly Lipschitz on each such ball by telescoping each word, and its image is uniformly bounded. Apply this also to the free inverse when it exists.
+
+Otherwise by the finite test for $J_p$, failure of free inversion gives $a,b$ as in the statement, fixed tuples $X,Y$ of these sizes and a nonzero tuple $H$ of rectangular matrices with $J_p(X,Y)H=0$. Normalize $\max_i\|H_i\|=1$. Write $k'=\lfloor n/(2a)\rfloor$ and $l=\lfloor n/(2b)\rfloor$. With $U\in\Mat_{k',l}(\C)$ use the tuple
+\[
+            \left(
+               \begin{pmatrix}
+                  X_i\otimes I_{k'} & H_i\otimes U\\
+                  0 &Y_i\otimes I_l
+               \end{pmatrix}
+            \right)_{i=1}^g ,
+\]
+padding to size $n$ by a fixed zero direct summand. The upper-right block of the output is zero since each marked word carries exactly one factor $U$. The other blocks are fixed. The distance for inputs $U,U'$ is exactly $\|U-U'\|$, and unit inputs give uniformly bounded tuples. The full flat has dimension $k'l$. Use $4ab\le(a+b)^2\le N^2$ and let $n\to\infty$.
+\end{proof}
+
+For example, at fixed $n$ put normalized Lebesgue measure on the displayed ball in its real vector space. Its small-grid entropy divided by the log reciprocal mesh tends to $2k'l$. The output has entropy zero. With a free polynomial inverse, the input and output have the same lower and upper information dimensions for every bounded input law at every fixed level, by bounded grid incidence. This is a worst-fiber conclusion. It does not assert that typical fibers suffer a loss.
+
+\begin{thebibliography}{99}
+\bibitem{Aug} M. L. Augat, \href{https://arxiv.org/abs/1712.03929v3}{The free Grothendieck theorem}, arXiv:1712.03929v3, 2018. See also the \href{https://doi.org/10.1112/plms.12200}{journal record}.
+\bibitem{BR} J. Berstel and C. Reutenauer, \textit{Noncommutative Rational Series with Applications}, Cambridge University Press, 2011.
+\bibitem{DL} W. Dicks and J. Lewin, A Jacobian conjecture for free associative algebras, Comm. Algebra \textbf{10} (1982), 1285--1306.
+\bibitem{KVV} I. Klep, V. Vinnikov and J. Vol\v{c}i\v{c}, \href{https://arxiv.org/abs/1509.03316}{Multipartite rational functions}.
+\bibitem{Pas} J. E. Pascoe, \href{https://arxiv.org/abs/1303.6011}{The inverse function theorem and the Jacobian conjecture for free analysis}, Math. Z. \textbf{278} (2014), 987--994.
+\bibitem{Sch} A. H. Schofield, \textit{Representations of Rings over Skew Fields}, Cambridge University Press, 1985.
+\end{thebibliography}
+\end{document}

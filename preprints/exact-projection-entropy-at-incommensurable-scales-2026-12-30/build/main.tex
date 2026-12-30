@@ -1,0 +1,1128 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[margin=1.00in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Exact projection entropy at incommensurable scales}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{conj}[theorem]{Conjecture}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\shead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+
+
+\newcommand{\bb}{\boldsymbol\beta}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\om}{\omega}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\gam}{\gamma}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\de}{\delta}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\up}{\overline{\dim}_{\rm B}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\indep}{\mathsf J}
+
+\newcommand{\vf}{\mathbf v}
+\newcommand{\vl}{\mathbf l}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\grid}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dimP}{\dim_{\rm P}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\EE}{\mathfrak e}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\DK}{\mathsf D}
+\newcommand{\loss}{\mathsf L}
+\newcommand{\epsn}{\epsilon_n}
+\newtheorem{lem}[theorem]{Lemma}
+\newcommand{\law}{\operatorname{law}}
+
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\VV}{\operatorname{Var}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\K}{\mathcal K}
+\newcommand{\old}{\mathcal O}
+\newcommand{\dimB}{\overline{\dim}_{\mathrm B}}
+\newcommand{\Av}{\operatorname{Av}}
+\title[Exact projection entropy]{Exact projection entropy at incommensurable scales}
+\date{December 30, 2026}
+\keywords{Exact overlaps, stationary processes, projection entropy, slicing, self-similar sets}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and Lean proofs. Internal review only. No human peer review or claim of priority. Formal verification covers three finite statements. The main theorems are prose proofs.}
+\begin{document}
+\begin{abstract}
+We consider several series of vector digits at fixed real contraction ratios, with an arbitrary ergodic joint law when read at comparable scales. We propose a formula for their data under any linear observation. The cost is the entropy rate of exact prefix labels in a quotient, plus the rank observed on its kernel. Neither algebraicity nor a lower bound on distances between different prefix values is required. The proof uses a conditional information estimate for the refinement of previously read blocks. Their remaining variance is supported on a sparse set of resolutions. An anisotropic change of scale then compares their exact entropy with the size of a sumset. This gives a second proof of the three alternatives for hidden subspaces. We apply the formula to slicing products of real self-similar sets with lattice contraction ratios, allowing arbitrary overlaps.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+
+\section{The statements}
+
+All logarithms in this paper are to base two. Let $B_g>1$, $0\le g\le m$, be arbitrary real numbers with
+\[
+              \log B_g/\log B_l\notin\Q\qquad(g\ne l).
+\]
+Within a group $g$ we allow vector digits in a space $E_g=\R^{d_g}$, with a finite alphabet and an arbitrary map $a\mapsto v_g(a)\in E_g$. Denote the product space by $E=\bigoplus_g E_g$. The digit series is
+\[
+                      z_g=\sum_{j\ge0}B_g^{-j-1} v_g(a_{g,j}).
+\]
+No separation, uniqueness of coding, or independence of the groups is imposed. The case of one group is included. Put
+\[
+       b=B_0,\qquad\chi=\log b,\qquad\gamma_g=\chi/\log B_g.
+\]
+Use the compact phase group $\mathcal T=\overline{\Z(\gamma_1,\ldots,\gamma_m)}$ in $\T^m$, a point when $m=0$. With $\theta_g\in[0,1)$, $\theta_0=0$ set
+\[
+     M_g(j,\theta)=\lfloor\theta_g+j\gamma_g\rfloor,\qquad
+     D_\theta=\diag_g(B_g^{\theta_g}I_g).
+\]
+At time $j$ read the next $M_g(j+1,\theta)-M_g(j,\theta)$ letters in each group. A column records these lists with lengths, possibly zero. Use the closure of the schedules and arbitrary streams. This is a compact shift over a finite alphabet. One may use any invariant subshift as well.
+
+Let $W=(W_j)$ be the two-sided stationary extension of any ergodic column law. Write $S$ for its shift, $W_{[j,j+n)}$ for $n$ consecutive columns, and $h$ for entropy rate in bits per column. Use $\Theta_j$ for the phase at time $j$. The phase is uniform on $\cT$, known from the strict past $\mathcal F_j=\sigma(W_i:i<j)$ and determines the schedule almost surely. Indeed on the nonsplit schedules for $g>0$ the phase is $\sup_{l\ge0}(M_g(l)-l\gamma_g)$. The finite maxima converge uniformly by compactness and density of each irrational rotation. This gives a continuous map to split representatives on the closure. Modulo one the factor is uniquely ergodic by the definition of $\cT$. Each rotating marginal is uniform, so the countably many cuts are null. The last $l$ advances sum to $\lceil l\gamma_g-\theta_g\rceil$ off the cuts, giving the analogous formula from the past. The whole phase path is known from any one phase. We write $\Theta=\Theta_0$.
+
+Let $K_g$ be the countable field generated over $\Q$ by the base and the coordinates of the digits. Write $\cR$ for the set of all $R=\bigoplus_g R_g$ in which each $R_g$ has a basis with entries in $K_g$. For a subspace $V$ use $P_V$ for orthogonal projection onto $V^\perp$. Write $z^{[n]}$ for the unscaled corner, truncating the series after $M_g(n,\Theta)$ letters in each group. The exact label $\Lambda_n^R$ records the schedule and the separate values $P_{R_g}z_g^{[n]}$. Equivalently one can read the unscaled power sums modulo $R_g$ in any fixed coordinates. Put
+\[
+        s_R=\lim_n\frac{H(\Lambda_n^R)}{n\chi},\qquad
+        s_{\rm sym}=h/\chi .
+\]
+Labels concatenate, so the limit exists by subadditivity. Use $[Z]_t=\lfloor 2^t Z\rfloor$, componentwise, for the ordinary grid label.
+
+\begin{theorem}[Projection entropy]\label{rank}
+For every fixed linear map $A$ on $E$ with Euclidean target,
+\[
+ \boxed{\quad
+ d(A):=\lim_{n\to\infty}\frac{H([A D_\Theta z]_{n\chi}\mid\Theta)}{n\chi}
+       =\min_{R\in\cR}\big(s_R+\rk(A|_R)\big) .\quad}              \tag{1}
+\]
+The minimum is attained. The formula holds for all maps for the given law. Almost every conditional law of $A D_\Theta z$ given phase is exact dimensional with this dimension, with a possible exceptional set of phases depending on $A$.
+\end{theorem}
+
+For $V\le E$ put $e(V)=s_{\rm sym}-d(P_V)$. We prove the following stronger structural statement before deducing (1).
+\begin{theorem}[Three alternatives, unrestricted bases]\label{three}
+For every $V$ at least one of the following statements holds.
+\begin{enumerate}
+\item Some $V'\supset V$ with $\dim V'=\dim V+1$ has $e(V')=e(V)+1$.
+\item Some $U\subsetneq V$ has $e(U)=e(V)$.
+\item $V\in\cR$ and $e(V)=s_{\rm sym}-s_V$.
+\end{enumerate}
+\end{theorem}
+
+For vector groups of algebraic bases this is Proposition 8 of \cite{M}, with any of the larger countable fields allowed there. For a nonalgebraic singleton in the greedy coding of \cite{M}, retaining the entire prefix is equivalent to retaining its exact corner at the given length, by disjointness of the half-open greedy cylinders. Arbitrary commensurable real bases can be included in one vector group by passing to common powers and using the resulting finite alphabet of packets.
+
+\begin{theorem}[Uniform slicing without separation]\label{slicing}
+For $1\le i\le d$ let $X_i\subset\R$ be the compact attractor of finitely many maps of the form $x\mapsto a\pm r_i^l x$, with $0<r_i<1$ and positive integers $l$ allowed to vary. Suppose $\log r_i/\log r_j\notin\Q$ for $i\ne j$. Write $X=\prod_i X_i$ and $t_i=\dimH X_i$. For every fixed matrix $A$ with $d$ columns,
+\[
+ \lim_{\delta\downarrow0}
+  \frac{\log\sup_y N_\delta\{x\in X:\|Ax-y\|<\delta\}}{\log(1/\delta)}
+   =\max_{J\subseteq\{1,\ldots,d\}}
+                         \left(\sum_{i\in J}t_i-\rk A_J\right),      \tag{2}
+\]
+where $N_\delta$ counts cells of mesh $\delta$ meeting the set and $A_J$ denotes the indicated columns. In particular the right side bounds the upper box dimension of every affine fiber. For two such sets $X_1,X_2$, every $a\ne0$ and every $u$,
+\[
+          \dimB\big((a X_1+u)\cap X_2\big)
+                       \le \max(0,t_1+t_2-1).
+\]
+No open set condition, bounded clustering or separation of the codings is required.
+\end{theorem}
+
+We will also give a version for the commensurable case outside an explicit countable set of slopes and an application to the embedding question of Feng, Huang and Rao. Our hypothesis that all ratios within any one system are powers of a fixed number is substantive.
+
+\subsection*{Provenance and strategy}
+
+For independent letters in one real dimension, exact-overlap results were obtained by OpenAI \cite{OAI} and Kittle--Kogler \cite{KK}. The stationary, common-ratio, single-group formula is included in AxelHu with Dot \cite[Theorem 1.1]{Hu64}. Their \cite[Section 4 and Proposition 5.2]{Hu84} uses directional translation tests and treats dependent readings on separate scalar arms. See also the more recent \cite{States,Common} on stationary systems. These are close precedents. In particular we do not claim the first solution of the real-line exact overlaps conjecture. We make no assumption that the recent manuscripts have been independently verified. We prove the entropy estimates needed below.
+
+We build on those arguments in two ways. We test what a short refinement of the \emph{old} blocks reveals about the sum while excluding the current block from the observed history. This gives one budget for an arbitrary number of blocks, including horizons far beyond every fixed exponential precision. It replaces the long-scale variance amplification in \cite{Hu64} by a conditional translation comparison related to \cite{Hu84}. We then change the scale in the different vector groups by different whole powers of their own bases. This keeps all distortions bounded after a common rescaling and puts the exact variables into one short additive list even for transcendental bases. We use a direct test on the realized squared errors to select the exceptional times.
+
+The proof does not use the $L^p$ inverse theorem or fine model estimates from \cite{CS}. For (2) compare the Furstenberg slicing theorems of Shmerkin and Wu \cite{Sh,Wu}, the transverse product result of Corso--Shmerkin \cite[Theorem 1.15]{CS}, the nonhomogeneous results of Shmerkin--Usuki \cite{SU} and the bounded-clustering fiber bound in \cite{Hu84}. The distinction between counting points and counting exact translations will be important.
+
+
+\section{What can be read from a prefix}\label{pinfo}
+
+Fix a linear map $A:E\to\R^q$ and write
+\[
+     Y_j=A D_{\Theta_j} z(S^j\omega),\qquad
+     B_{j,n}=A D_{\Theta_j} z^{[n]}(S^j\omega).
+\]
+They are bounded and
+\[
+       Y_j=B_{j,n}+b^{-n}Y_{j+n},\qquad
+       B_g^{\theta_g-M_g(n,\theta)}
+                          =b^{-n}B_g^{\{\theta_g+n\gamma_g\}}.    \tag{3}
+\]
+The first identity includes the split representatives by continuity. In this section $H$ is Shannon entropy in bits, and $\HH(U\mid\mathcal F)$ denotes entropy of the conditional law as a random variable \emph{before} taking expectation. Entropies involving a continuous conditioning variable are integrals against regular conditional probabilities. We do not take the discrete entropy of a continuously distributed phase.
+
+\begin{lemma}[Observation rate]\label{rate}
+For every $A$ the limit defining $d(A)$ exists, and
+\[
+       \chi\,d(A)= h-H(W_0\mid\mathcal F_0,Y_0).
+                                                               \tag{4}
+\]
+In (1) one may replace $Y_0$ by $B_{0,n}$, replace $\Theta$ by the strict past in the conditioning, or use a bounded grid shift or bounded change of precision. Here and below a shift of the grid given the conditioning data also suffices.
+\end{lemma}
+
+\begin{proof}
+Write $U_n=W_{[0,n)}$. By the entropy rate identity,
+$H(U_n\mid\mathcal F_0)=nh$, so $I(U_n;\mathcal F_0)=o(n)$. Exact conditioning on $Y_0$ gives
+\[
+       H(U_n\mid\mathcal F_0,Y_0)=nH(W_0\mid\mathcal F_0,Y_0)
+\]
+by the chain rule, stationarity and (3), since a prefix and the observation determine the shifted observation and conversely given the prefix and phase. With $Q_n=[Y_0]_{n\chi}$ the left hand side can only increase on replacing $Y_0$ by $Q_n$. In the reverse direction
+\[
+       H(U_n\mid\mathcal F_0,Q_n)
+              =\sum_{j<n} H(W_j\mid\mathcal F_j,Q_n).
+\]
+For any finite partition of the bounded range of $Y_j$ with null boundaries for its law, $\mathcal F_j,Q_n$ predict the partition atom with error tending uniformly to zero as $n-j\to\infty$ by (3). The bounded alphabet and entropy of an error flag show that, except for a vanishing proportion of $j$, the summand is at most $H(W_0\mid\mathcal F_0,\text{partition of }Y_0)+o(1)$. Use refining partitions and martingale convergence. Now $H(Q_n\mid\mathcal F_0,U_n)=O(1)$ by the tail bound, so (4) follows with past conditioning. The bounded error in replacing $Y_0$ by $B_{0,n}$ costs $O(1)$ by bounded grid incidence. At that point dropping the past except for $\Theta$ costs at most $H(U_n)-nh=o(n)$. All stated grid changes have bounded incidence in both directions.
+\end{proof}
+
+A useful consequence, with $J$ a line through zero in the output and $P_J$ projecting off it, is
+\[
+        d(P_J A)\le d(A)\le 1+d(P_J A).
+\]
+The inequalities follow by covering the bounded part of one fiber at the grid scale. We call a line saturated for $A$ if the second inequality is an equality. The same argument gives the dimension bound for any quotient. For a split $R$, the exact label and phase determine the projected prefix for $P_R$, so $d(P_R)\le s_R$.
+
+\begin{lemma}[Local shape]\label{shape}
+Suppose $q>0$ and $A$ has no saturated line. Write $s=d(A)$. There is $\delta>0$ such that for any fixed $C<\infty$ and any discrete label $L$ with at most $C$ possible values given $\mathcal F_j$,
+\begin{align}
+ \E\sup_{J\ {\rm line}}
+  \left(s-1+3\delta-\frac1k\HH([P_JY_j]_k\mid\mathcal F_j,L)\right)_+
+        &\longrightarrow0,\notag\\
+ \E\left(s-\frac1k\HH([Y_j]_k\mid\mathcal F_j,L)\right)_+
+        &\longrightarrow0.                                      \tag{5}
+\end{align}
+The estimates are uniform in the label and in deterministic $j$. The label $L$ can depend on the future. One may use measurable majorants for these suprema.
+\end{lemma}
+\begin{proof}
+We give the short-word argument, related to \cite[Section 2]{Hu64} and \cite[Section 3]{Hu84}. By stationarity take $j=0$. Fix a line $J$ and a test length $l$. Put
+$Z_i=[P_J B_{i,l}]_{l\chi}$ and $F_i=\HH(Z_i\mid\mathcal F_i)$. Whenever
+$\|P_J-P_{J'}\|<2^{-l\chi}$ and $0\le i\le\lfloor k/\chi\rfloor-l$, the data $\mathcal F_i,[P_{J'}Y_0]_k$ specify $Z_i$ to a list of bounded length, with a constant independent of $l$. Indeed subtract the projected prefix with $P_{J'}$, magnify by $b^i$, switch projections on the bounded tail, and use (3).
+
+Use the chain rule for the mutual information of $[P_{J'}Y_0]_k$ with successive $l$-blocks given $\mathcal F_0,L$. For a fixed offset start with the initial fragment, discarding its nonnegative contribution. For each full block the mutual information is at least that of its label $Z_i$ since $\mathcal F_i$ is now known. Averaging over offsets gives the pointwise lower bound
+\[
+ \HH([P_{J'}Y_0]_k\mid\mathcal F_0,L)
+ \ge \E\left[
+       \frac1l\sum_{i=0}^{\lfloor k/\chi\rfloor-l}
+               \big(\HH(Z_i\mid\mathcal F_i,L)-C_0\big)
+                       \,\middle|\,\mathcal F_0,L\right].       \tag{6}
+\]
+For fixed $l$ the inside entropies may be replaced by $F_i$ with error $o_l(k)$ in mean absolute value. On each offset the expected divergences of the conditional block laws with and without $L$ sum to at most $\log C$ by the chain rule for information about $L$. Apply data processing, Pinsker's inequality and uniform continuity of entropy on the fixed finite output alphabet, whose size depends on $l$ but not on $i$. This controls the sum of absolute errors, not just its signed mean.
+
+By the ergodic theorem applied to the stationary bounded $F_i$ and contraction of conditional expectation in $L^1$, the resulting right hand side divided by $k$ converges in $L^1$ to
+$(H(Z_0\mid\mathcal F_0)-C_0)/(l\chi)$. This tends to $d(P_JA)>s-1$ as $l\to\infty$. Choose one test at each line and take a finite subcover with a common margin larger than $3\delta$. The finitely many test errors bound the supremum of deficits. For the second statement use the full projection and test below $s$ by any positive tolerance.
+\end{proof}
+
+
+\section{Refining the previous blocks}\label{causal}
+
+The next estimate is the main information step. It uses only stationarity and ergodicity, bounded tails, the recovery of the phase from the past, the exact update (3), and the finite word law at each given phase. The number of blocks may be enormous compared to their length.
+
+Divide $N=Mn$ columns into $M\ge1$ successive blocks of length $n$. Put
+\[
+   J_i=\lceil in\chi\rceil,\qquad X_i=2^{-in\chi}B_{in,n},\qquad
+   Y_0=\sum_{i<M}X_i+2^{-N\chi}Y_N .
+\]
+Use $P$ for the actual law. Given $\Theta$ let $Q$ draw the $M$ blocks independently with their true conditional marginals. It uses the true schedule, determined almost surely by $\Theta$. Relative entropy on this finite record together with the common phase satisfies
+\[
+     \KL(P\Vert Q)\le M H(U_n)-N h=o(N).                         \tag{7}
+\]
+Indeed the input entropy conditional on the phase is at least $Nh$ and the sum of the conditional block entropies is at most $M H(U_n)$. All estimates $o(N)$ in this section mean $n\to\infty$ uniformly over the positive integer $M$. Constants can depend on fixed maps and on the finite alphabet.
+
+Fix a grid origin $a\in\R^q$, using $[x]^a_t=[x-a]_t$ at integer times. When $J_i\le t<J_{i+1}$ say block $i$ is current. It is \emph{excluded} from the following increasing family of observations.
+\[
+ \old_t=\sigma\big(\Theta,[X_j]^a_t:j<i(t)\big).
+\]
+For $j<i(t)$ let $m_{jt}=\E_Q(X_j\mid\old_t)$ and $v_{jt}=4^t\Tr\Cov_Q(X_j\mid\old_t)$. These can also be defined at all $t\ge J_j$ using just the phase and that block's own cell. Indeed the conditional laws for different old blocks are independent under $Q$. Use
+\[
+ A_t=\sum_{j<i(t)}m_{jt},\quad U_t^{\rm old}=\sum_{j<i(t)} X_j,\quad
+ V_t=\sum_{j<i(t)}v_{jt},\quad
+ B_t^*=\sum_{j<i(t)}4^t\|X_j-m_{jt}\|^2 .
+\]
+The centers and variances computed in the product law will be evaluated along true histories.
+
+\begin{prop}[Sparse residual information]\label{sparse}
+If $A$ has no saturated line then
+\[
+       \sum_{0\le t<J_M}\E_P\big[\min(1,V_t)+\min(1,B_t^*)\big]=o(N). \tag{8}
+\]
+For every fixed precision multiplier $L\ge1$,
+\[
+             H([B_{0,n}]_{L n\chi}\mid\Theta)
+                      = n\chi\,d(A)+o_L(n)\qquad(L\ge1).          \tag{9}
+\]
+\end{prop}
+
+The uniformity in $M$ in (8) will be used to pass to exact labels. The estimate (9) alone does not permit a growing multiplier.
+
+\subsection{Center errors}
+
+We first show
+\[
+ \sum_{j<M}\sum_{t\ge J_j}\E_P\big(2^t\|X_j-m_{jt}\|+v_{jt}\big)
+                                                        \le C N. \tag{10}
+\]
+For one finite law in a fixed grid and one atom $x$, resample in its cell at depth $t$. A first difference at level $l+1$, $l\ge t$, contributes at most $\sqrt q\,2^{t-l}$ in normalized distance times the probability of missing the correct child conditional on its parent at level $l$. If $p_l$ is the conditional probability of the correct child, then $\sum_l(1-p_l)\le-\log p(x)$ where $p(x)$ is the atom's mass. Sum the geometric weights in $t$, then average in $x$. The sum of expected normalized distances is at most a dimensional constant times the entropy. Jensen gives the center version. In a cell the scaled squared error is at most $\sqrt q$ times the scaled distance. Apply this calculation to each conditional marginal given phase, identical under $P,Q$, with entropy at most $n\log|\cA|$ for column alphabet $\cA$. This proves (10).
+
+\subsection{Three chain rules}
+
+Use fixed positive integers $h_0,k,r$ with $r>k$. Average $t$ uniformly over
+\[
+             J_i+h_0\le t,\qquad t+r<J_{i+1},\qquad 0\le i<M.
+\]
+These are $\chi N+o(N)$ times. Write $\Av_t$ for this average, with all information terms evaluated at fixed $t$, and put $i=i(t)$. Let $\xi$ be an independent uniform vector in $[0,1]^q$, fixed across resolutions. Set $T_l=[Y_0+\xi]_l$ and $\mathcal P_i=\sigma(\Theta,U_{in})$, with $U_{in}$ the first $in$ columns. Write $D_t$ for the finite labels added by $\old_{t+r}$ to $\old_t$, so $D_t$ refines the same old blocks. We claim
+\begin{align}
+ \Av_t\E_P\tv\big(P(D_t\mid\old_t),Q(D_t\mid\old_t)\big)&=o(1),
+                                                                  \tag{11}\\
+ \Av_t I_P(D_t;X_i\mid\old_t)&=o(1),                              \tag{12}\\
+ \Av_t I_P(\mathcal P_i; T_{t+k}\mid T_{t-h_0},\Theta,\xi)&=o(1).
+                                                                  \tag{13}
+\end{align}
+All three limits are at fixed $h_0,k,r$. To prove (11), the chain rule along each residue class modulo $r$ bounds the sum of expected conditional divergences by $r\KL(P\Vert Q)$. The full observation up to any time here is determined by the finite record and its phase. Use (7), Pinsker and Cauchy--Schwarz.
+
+For (12) telescope mutual information with $X_i$ separately in each current interval along each residue class. One such sum is at most the information of the current block about all previous letters given the phase. This is at most $H(U_n)-nh$, by conditioning further on $\mathcal F_{in}$ for the second entropy. The finite current block is essential to this bound.
+
+For (13) first sum
+$I_P(\mathcal P_i; T_{J_{i+1}}\mid T_{J_i},\Theta,\xi)$ over $i$. The first entropy terms telescope to $N\chi s+o(N)$ by (4) and the common shift. The subtracted terms are each at least
+\[
+        H_P(T_{J_{i+1}}\mid\mathcal F_{in},\xi)
+                     -H_P(T_{J_i}\mid\mathcal F_{in},\xi)
+                            =n\chi s+o(n).
+\]
+Here conditioning on the past leaves the later label at relative depth $n\chi+O(1)$ for $Y_{in}$, and at the earlier depth there is bounded ambiguity. Use (3)--(4) with past conditioning. Each of the shorter increments in (13) lies within the corresponding interval. Each unit increment is counted at most $h_0+k$ times.
+
+\subsection{Comparison of two refined centers}
+
+The estimates give
+\[
+       \Av_t I_P(D_t;T_{t+k}\mid\old_t,\xi)
+                   \le \epsilon(h_0)+o(1),\qquad
+                           \epsilon(h_0)\to0.                     \tag{14}
+\]
+Indeed split the observation at $T_{t-h_0}$. For the finer part,
+\[
+ I_P(D_t;T_{t+k}\mid T_{t-h_0},\old_t,\xi)
+       \le I_P(\mathcal P_i;T_{t+k}\mid T_{t-h_0},\Theta,\xi)
+\]
+by the chain rule since $\old_t,D_t$ are both contained in $\mathcal P_i$ and $\Theta$ is in $\old_t$. Thus (13) applies. The coarse part costs at most (12) plus the average of $H(T_{t-h_0}\mid X_i,\old_t,\xi)$. Predict by $[A_t+X_i+\xi]_{t-h_0}$. For any integer $l\ge0$,
+\[
+               \E_\xi\|[u+\xi]_l-[v+\xi]_l\|_1=2^l\|u-v\|_1 .
+\]
+This follows by integration in each coordinate. The error of the predictor has expected norm $O(2^{-h_0})$ on average by (10) and the bounded omitted tail. Its entropy is $o_{h_0}(1)$ uniformly. For example compare the error with the probability on $\Z^q$ proportional to $2^{-(h_0/2)\|z\|_1}$ and bound mean code length. This gives $O(2^{-h_0/2}+h_0 2^{-h_0})$ and proves (14).
+
+Given $t,\old_t$, take $D,D'$ independent with the \emph{true} conditional distribution of $D_t$, independent also of the common shift $\xi$. Write $A(D)$ for $A_{t+r}$ calculated from $D$ and the coarser data. Put $\nu_t=\Law_P(X_i\mid\old_t)$. For fixed data, refinement and shift, write
+\[
+         \rho(D)=\Law_{X\sim\nu_t}\big([A(D)+X+\xi]_{t+k}\big).
+\]
+Then
+\[
+        \Av_t \E\tv(\rho(D),\rho(D'))
+                      \lesssim\sqrt{\epsilon(h_0)}+2^{k-r}+o(1). \tag{15}
+\]
+To see this, Pinsker applied to (14) compares the actual refined conditional output law with its unrefined law. Replace the old sum by $A(D)$ and discard the tail after the current block. The mean probability of an output-cell change is $O(2^{k-r})$ by the uniform shift identity and (10) at time $t+r$. Here $t\mapsto t+r$ is injective and the current index does not change. Finally replace the refined law of $X_i$ by $\nu_t$ using (12) and Pinsker. Use the triangle inequality twice. We never replace the full joint distribution of all blocks by its product in total variation.
+
+\subsection{A nontrivial displacement}
+
+Suppose $\E_P\min(1,V_t)$ fails to average to zero. Along a subsequence a positive fraction of $t,\old_t$ have $V_t\ge\eta$ for some fixed $\eta>0$, even on the restricted time set for any fixed choices of $h_0,k,r$. By (10) we can also impose $V_t\le C_1$ with positive fraction independent of these choices for all large $n$.
+
+Temporarily draw the two refinements under $Q$ at the same observed coarse history. By independence of the separate old blocks under this reference law,
+\[
+ 4^t\Tr\Cov_Q(A_{t+r}\mid\old_t)
+              = V_t-4^{-r}\E_Q(V_{t+r}\mid\old_t).
+\]
+The second term has mean $O(4^{-r})$ on averaging over $t$ and \emph{true} coarse histories. Indeed each summand of $V_{t+r}$ depends only on its own cell and phase. The true and reference coarse marginals for that block agree, so the tower property for its own conditional expectation and (10) give the bound after summing. Choose $r$ sufficiently large so the left side is at least $\eta/2$ on a fixed positive fraction where $V_t\le C_1$.
+
+On this set the vector $2^t(A_{t+r}-A_t)$ is conditionally a sum of independent centered variables of norm at most $\sqrt q$, with total second moment in $[\eta/2,C_1]$. Its fourth moment is $O_q(C_1+C_1^2)$ by expanding the fourth powers of scalar coordinates and using Cauchy--Schwarz. For the difference between the two independent draws, use the second moment lower bound, the fourth moment upper bound and Paley--Zygmund followed by truncation. There exist $0<c_0<C_2<\infty$ and $\alpha>0$ such that
+\[
+         \Pr\{c_0\le 2^t\|A(D)-A(D')\|\le C_2\}\ge\alpha          \tag{16}
+\]
+also for the \emph{true} independent refinements, by (11). The probability includes the time and the history. The constants are uniform for $r$ sufficiently large, at all fixed $h_0,k$ and then all sufficiently large $n$ along the failure subsequence.
+
+\subsection{A finite translation test}
+
+We isolate the finite implication used in the contradiction below. It also admits a short proof by bounding the mean log loss directly.
+
+\begin{lemma}\label{stationaryshift}
+Let a finite-state Markov chain have initial distribution $p$, stationary for its transition matrix. Write $x_i,y_i\in\R^q$ for two labels on state $i$ and $z\in\R^q$. Take integers $C,D,L$ with $C\ge0$ and $D,L>0$. Suppose $1/D\le\|z\|_\infty\le C$. In a stationary step $i\to j$ let
+\[
+          \|x_j-x_i-z\|_\infty\le 1/L,\qquad
+          \|y_j-y_i\|_\infty\le 1/L
+\]
+hold together with probability at least $1-\epsilon$. Put $U_i=\lfloor x_i\rfloor$ and $V_i=(\lfloor x_i/L\rfloor,\lfloor y_i\rfloor)$. Then
+\[
+ H_p(U\mid V)\ge (1-L\epsilon)\log L-\log R-\log_2 e,\qquad
+              R=(2C+5)^q5^q(4D+1).
+\]
+\end{lemma}
+\begin{proof}
+If $0\le k<L$, a path from $i$ to $j$ is useful when
+$\|x_j-x_i-kz\|_\infty,\|y_j-y_i\|_\infty\le k/L$.
+Failure has probability at most $k\epsilon$ by stationarity and the union bound. Given $i$, useful endpoints have at most $(2C+5)^q5^q$ possible $V_j$, by comparison with the two initial cells. At any one fine label $U_j$ there are at most $4D+1$ possible times. Indeed subtract the two displacement estimates in a coordinate with $|z_c|\ge1/D$ and use that the endpoint coordinates differ by less than one.
+
+Set $u_j=p(U_j\mid V_j)$, meaning the conditional mass at the observed labels, and take zero on null cells. At fixed $i$ the sum over $k<L$ of the expectations of $u_j$ on useful endpoints (zero elsewhere) is at most $R$. To see this, sum first over coarse labels and then fine labels. For each pair the possible times have cardinality at most $4D+1$, and at each time the total transition probability is at most one. For each coarse label the conditional masses sum to at most one.
+
+Using natural logarithms for this sentence, on useful endpoints of positive mass,
+$-\ln u_j\ge\ln L-\ln R-u_j L/R$ by $\ln x\le x-1$.
+On all endpoints the information is nonnegative. Average over stationary starts and the $L$ times. The last penalty is at most one by the preceding bound. The mean information at each time is the same by stationarity, proving the result after conversion to bits.
+\end{proof}
+
+\subsection{Why that displacement would saturate a line}
+
+Take a large fixed integer $a_*$ and $h_0\ge a_*$. At the current history use the law $\nu_t$ in (15). For $J$ a line or zero put
+\[
+      H_t^*(J)=H_{\nu_t}([P_J X]_t\mid [X]_{t-a_*}).
+\]
+With probability tending to one as $a_*\to\infty$, followed by sufficiently large $n$ at each fixed choice, we have
+\[
+      H_t^*(0)\le(s+\delta/2)a_*,\qquad
+      \inf_{J\ \rm line} H_t^*(J)\ge(s-1+2\delta)a_* .           \tag{17}
+\]
+Here is the conditioning argument. For each time $t$ put $j=\lceil(t-a_*)/\chi\rceil$. The strict past $\mathcal F_j$ includes $\old_t$ since $j\ge in$. Given that past, $X_i$ is a known translation of $2^{-j\chi}Y_j$ up to $O(2^{-(i+1)n\chi})=O(2^{-t})$ by (3). The label $[X_i]_{t-a_*}$ has boundedly many possibilities given this past, with bound independent of $a_*$. The projected $t$-label is equivalent up to bounded lists to $[P_JY_j]_{a_*}$ given this past, since $2^{t-a_*-j\chi}\in[2^{-\chi},1]$. Apply (5), condition additionally on this coarse label as permitted there, and then drop the finer past back to $\old_t$ by concavity. The positive part of a lower deficit and its supremum obey the same bound after averaging over the coarse label. This gives mean lower deficits $o(a_*)$ at the two thresholds $s$ and $s-1+3\delta$ after division into tests of length $a_*$, for zero and for all lines respectively.
+
+For the upper estimate at zero, drop the conditioning on $\old_t$ except for the phase. Summing the $a_*$-step entropy increments over all admissible times costs at most
+\[
+        a_*\sum_{i<M} H([X_i]_{J_{i+1}}\mid\Theta)
+                           =a_*M(n\chi s+o(n)).
+\]
+This follows by nesting and (4) since the phase evolution is invertible and the relative precision is $n\chi+O(1)$. Divide by the number of admissible times and combine with the mean lower deficit for zero to obtain both inequalities of (17) by Markov.
+
+Now take $a_*$ so large that (17) fails on less than $\alpha/4$ of the data and the contradiction below holds. Take $k$ with $\sqrt q\,2^{-k}<2^{-a_*}$, then $h_0\ge a_*$ sufficiently large, then $r>k$ sufficiently large and finally $n$ large. By (15) and Markov the two laws there have distance at most $2^{-2a_*}$ outside probability less than $\alpha/4$. Thus there are data, two refinements and a shift satisfying (16)--(17) and this bound. Put $z=2^t(A(D)-A(D'))$ and $J=\R z$.
+
+Maximally couple the two output labels, then lift conditionally to the underlying points. This gives a coupling $X_0',X_1'$ of $\nu_t$ with itself satisfying
+\[
+              \|X_1'-X_0'-2^{-t}z\|\le 2^{-t-a_*}
+\]
+except with probability at most $2^{-2a_*}$. The state space here can be taken to be the finite support of $\nu_t$, since the old history includes the phase and $X_i$ uses a finite word. The transition kernel obtained by conditioning this coupling on its first entry preserves $\nu_t$. Apply Lemma~\ref{stationaryshift} to the state labels $x=2^t X$ and $y=2^t P_J X$, with $L=2^{a_*}$ and $\epsilon=2^{-2a_*}$. The projection kills $z$, so the same successful steps work for both labels. By (16) take any fixed integers $C\ge C_2$ and $D\ge \sqrt q/c_0$, since a coordinate of $z$ has modulus at least $c_0/\sqrt q$. The result is
+\[
+ H_{\nu_t}([X]_t\mid[X]_{t-a_*},[P_J X]_t)
+                         \ge (1-2^{-a_*})a_*-O_{q,c_0,C_2}(1).
+\]
+By (17) the left side is at most $H_t^*(0)-H_t^*(J)+O_q(1)\le(1-3\delta/2)a_*+O_q(1)$, since the fine label determines the projected label up to bounded ambiguity. This is impossible. We have proved the variance part of (8).
+
+\subsection{Realized errors and the fine statement}
+
+Fix a lag $r$ and use all $t$ for which $t+r<J_{i+1}$. The relative entropy proof of (11) requires only this condition when used by itself. Set
+$B_t^{(r)}=\sum_{j<i}4^t\|m_{j,t+r}-m_{jt}\|^2$.
+For a given coarse history the reference expectation of this quantity is at most $V_t$ by variance decomposition. By (11), applied to the bounded test $\min(1,B_t^{(r)})$, its truncated mean in the true experiment is therefore $o_r(1)$ on average over times. Yet (10) gives
+\[
+              \sum_t\E_P|B_t^*-B_t^{(r)}|\le C2^{-r}N .
+\]
+Indeed both vectors compared to $m_{jt}$ lie in the same cell, so the difference of squares costs at most $C_q2^t\|X_j-m_{j,t+r}\|$ in scaled units. Use (10) at $t+r$. First let $n\to\infty$ and then $r\to\infty$. The deleted endpoints cost $O((r+1)M)$ in the truncated estimate. This proves (8).
+
+For (9) take any fixed integer $M>L+1$. Over $J_1\le t<J_M$ the quantity $v_{0t}$ is bounded by $q$ and is part of $V_t$, so
+$\sum_{J_1\le t<J_M}\E_P v_{0t}=o(n)$. Use grid origin zero. The conditional variance of the first block given its own cell and phase is exactly the reference one. For any fixed integer $l$ the entropy increment to depth $t+l$ is at most
+\[
+        C_q+C_q l\,4^l\,\E_P v_{0t}.
+\]
+In fact a ball of radius $2^{-t-l-1}$ about the conditional mean meets boundedly many finer cells, and by Chebyshev its complement has probability at most $4^{l+1}v_{0t}$, costing at most $ql$ bits per exceptional unit of mass plus an event flag. Telescope in steps of length $l$. The extra rate after the natural depth is at most $O_{q,M,\chi}(1/l)$ in the limit. Let $l\to\infty$. Comparable grids and (4) prove (9) and finish Proposition~\ref{sparse}.
+
+
+\section{Separating the groups}\label{split}
+
+Take $A=P_V$ and suppose the first alternative of Theorem~\ref{three} does not hold. Equivalently, $A$ has no saturated line in its range, identifying it with that range. The zero output is immediate. Write $V_g=V\cap E_g$ and $U=\bigoplus_g V_g$. We show
+\[\tag{18a}\label{cleave}
+                             d(P_U)=d(P_V).
+\]
+
+Fix an integer $L$ sufficiently large depending on the system. Except on a set of phases of measure exponentially small in $n$, two unscaled corners whose difference is $\Delta$ and whose scaled $A$-images lie in a single cell at depth $L n\chi$ satisfy
+\[
+                       \|A\Delta_g\|\le b^{-n}\quad\text{for all }g. \tag{18}
+\]
+Here group vectors are embedded in $E$. For one group there is nothing to prove. Otherwise the identity component of the compact subgroup $\cT$ is a rational subtorus with nonzero projection onto each circle. Indeed its component group is finite and every coordinate projection of $\cT$ is the full circle. The description also follows by integer row reduction on the annihilator of the subgroup. Choose an integer tangent vector $v$ with no zero entries by avoiding the finitely many coordinate hyperplanes. The numbers $0,v_g\log B_g$ for $g>0$ are distinct by incommensurability.
+
+Average first along $\theta+t v$ modulo one for $0\le t\le1$ and then over Haar $\theta$. There are boundedly many intervals between wraps of the representatives. On each the sum $A D_{\theta+tv}\Delta$ has the form $\sum_g c_g 2^{\alpha_g t} A\Delta_g$, with $\alpha_g$ the distinct numbers just described and $c_g$ positive and uniformly bounded above and away from zero. If (18) fails, a scalar coordinate has coefficient norm at least $c b^{-n}$. Scalar exponential sums with these exponents and unit coefficient norm have absolute-value sublevels of length $O(u^\kappa)$ at threshold $u\le1$, for some $\kappa>0$. To check this, their derivatives of orders zero through $m$ form a fixed invertible Vandermonde system applied to the current summands. On each of a bounded number of short intervals one derivative has modulus bounded below throughout. For derivative order $j\ge1$ use the divided-difference mean value theorem on $j+1$ points of the sublevel. These cannot be mutually separated by more than $C u^{1/j}$, so a maximal separated set gives the length bound. Order zero is immediate. The list of all possible differences of unscaled corners at the relevant lengths has size at most $C_1^n$. Ignore admissibility restrictions on the phase of each difference. The union bound gives $O(C_1^n b^{-\kappa(L-1)n})$ for the bad phases, proving (18).
+
+For a good phase, each $A$-image cell at that fine depth therefore specifies the natural cell of $P_U D_\Theta z^{[n]}$ up to bounded ambiguity. Indeed the restriction of $A$ to the complement of $V_g$ in $E_g$ is bounded below whenever that complement is nontrivial, and the group scalings are bounded. The bad phases contribute at most $O(n)$ entropy per unit of mass. Hence $d(P_U)\le d(A)$ by (9). The reverse is immediate since $U\subseteq V$. This proves \eqref{cleave}. If $U\ne V$ it gives the second alternative. The rest of the proof treats a split $V$.
+
+The use of the fine statement has ended here. No fixed value of $L$ is asserted to distinguish distinct labels in one transcendental group.
+
+
+\section{Adding variables that vary at different resolutions}\label{loss}
+
+Here we give the finite inequalities used to distinguish exact from arbitrarily precise information. They are the threshold estimate of Kittle and Kogler \cite[Lemma 2.2 and its proof]{KK} with the geometric mean retained, and the multivariable and variance comparisons in \cite[Section 3]{Hu64}. We include proofs for the normalization and the change of shape required below.
+
+For a finite law let $D(X)=\E\|X-X'\|$ with an independent copy. For a partition $\mathcal P$ put
+\[
+ D(X;\mathcal P)=\sum_{C\in\mathcal P}p(C)D(X\mid C)
+\]
+using two independent draws \emph{inside} the same cell. Use the finite family of origins $\mathcal B=\{0,1/3,2/3\}^q$ and write
+\[
+  d_t(X)=2^t\sum_{a\in\mathcal B}D(X;[X]^a_t),\qquad
+  v_t^a(X)=4^t\E\Tr\Cov(X\mid [X]^a_t).
+\]
+These depend only on the law, so a law can also be their argument. The first-difference argument in (10) gives
+\[
+                    \sum_{t\ge0}d_t(X)\le C_q H(X) .            \tag{19}
+\]
+
+\begin{lemma}\label{thresh}
+Let $X_1,\ldots,X_l$ be independent, finitely supported in a fixed bounded box. Then
+\[
+ \sum_i H(X_i)-H\left(\sum_i X_i\right)
+    \le C_{q,l}\left(1+\sum_{i\ne j}\sum_{t\ge0}
+                                \sqrt{d_t(X_i)d_t(X_j)}\right),  \tag{20}
+\]
+where the constant may depend on the box.
+\end{lemma}
+\begin{proof}
+First for two independent scalar variables $X,Y$ of finite support we show
+\[
+       \int_\R H(\ind_{\{X\le a\}}\mid X+Y)\,da
+                                       \lesssim\sqrt{D(X)D(Y)}. \tag{21}
+\]
+Write $F_X$ for the distribution function and $T_X(u)=\Pr(X'>X+u)$. For $u>0$ let $Z=F_X(X+u)$. Then $\Pr(Z\le t)\le t$ on $[0,1]$, and $\E(1-Z)=T_X(u)$. On $Z\ge1/2$ use Cauchy--Schwarz. On the remaining event of probability $p\le2T_X(u)$ bound the integral of $Z^{-1/2}$ by $\int_0^p t^{-1/2}dt$ using quantiles. This yields
+\[
+                 \E\sqrt{(1-Z)/Z}\lesssim\sqrt{T_X(u)} .
+\]
+Given $X+Y=w$, assign relative weights $F_X(a)(1-F_Y(w-a))$ and $(1-F_X(a))F_Y(w-a)$ to the two possible values, in this order. For almost every $a$ the observed outcome has positive weight. Normalizing gives an upper bound on the conditional entropy by expected negative log probability. On substituting $a=X+u$, $u>0$, the loss is
+\[
+    \log\left(1+\frac{1-F_X(X+u)}{F_X(X+u)}
+                      \frac{F_Y(Y-u)}{1-F_Y(Y-u)}\right).
+\]
+Use $\log(1+z)\lesssim\sqrt z$, independence and the preceding estimate for $X,-Y$. Since $T_{-Y}=T_Y$, the expectation is $O(\sqrt{T_X(u)T_Y(u)})$ at almost every $u$. Reflection handles $a=X-u$. Integrate using Cauchy--Schwarz and $\int_0^\infty T_X(u)\,du=D(X)/2$. All changes of variable are made separately for each realization.
+
+Reveal the cell tuple of the summands, in successively refined grids, given the sum. Give each summand an independent uniform grid origin in $[0,1]^q$, fixed at all depths and independent across coordinates. Average the resulting entropy identity. The initial few levels cost $O_{q,l}(1)$. At a parent scale $r=2^{-j}$ with $j\ge2$, use subadditivity over the midpoint tests. For a test on one coordinate of $X_i$, keep only the corresponding coordinate of the sum and the parent tuple in the conditioning.
+
+Every product of parent boxes is contained in a product of boxes of width $4r$ from the above finite family at level $j-2$. Indeed the three one-dimensional grid boundaries are equally spaced modulo $4r$. If $C$ is the parent event and $A$ such a larger product event, then at any threshold $a$ the conditional entropy term weighted by $\Pr(C)$ is bounded by its counterpart on $A$ weighted by $\Pr(A)$. To see this give the indicator of $C$ inside $A$. Sum over the possible covering choices. For a fixed $A$, the number of parent choices in all nontested coordinates is at most $4^{lq-1}$. Averaging the midpoints in the tested coordinate has intensity $da/r$, which we may integrate over the entire line for an upper bound. Conditional on $A$ the summands are independent. Equation (21) and the triangle inequality for the dispersion of the other summands bound this contribution by
+\[
+ \frac{C_{q,l}\Pr(A)}{r}
+          \sum_{h\ne i}\sqrt{D(X_i\mid A_i)D(X_h\mid A_h)} .
+\]
+Here $A_i$ are the individual box events. Sum over their cells and use Cauchy--Schwarz. The result is bounded by the terms in (20) at depth $j-2$. At sufficiently fine levels all finite supports have been distinguished. The entropy of the entire tuple given its sum is the left side of (20), proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{compare}
+For any partition $\mathcal P$ with cells of sup-diameter at most $2^{-s}$, with integer $s\ge3$,
+\[
+             2^sD(X;\mathcal P)
+         \le C_q\sum_{l\ge0}2^{-l}\sum_{a\in\mathcal B}v_{s+l-3}^a(X).
+                                                                    \tag{22}
+\]
+\end{lemma}
+\begin{proof}
+Divide pairs in each parent $P$ according to their sup-distance in $(2^{-u-1},2^{-u}]$, $u\ge s$. Each such pair lies in a common cube $C$ of one of the finite grids at depth $u-3$. Its class of pairs in $P\cap C$ has product mass bounded by
+$C_q 4^u\Pr(P\cap C)^2\Tr\Cov(X\mid P\cap C)$
+by the second moment. The within-parent experiment divides by $\Pr(P)$. Use $\Pr(P\cap C)\le\Pr(P)$ and sum over $P$ at fixed $C$, using the variance decomposition inside $C$. The bound is $C_q 4^u\Pr(C)\Tr\Cov(X\mid C)$. Weight by the normalized distance $O_q(2^{s-u})$ and sum. The shape of the parent cells was immaterial.
+\end{proof}
+
+
+\section{Exact recovery for a split observation}\label{delay}
+
+Suppose $V=\bigoplus_g V_g$ and $A=P_V$ is unsaturated in its range. Let $s=d(A)$. Identify $V^\perp$ with $\R^q$ using orthonormal bases of the separate $V_g^\perp\cap E_g$. Thus each $D_\theta$ also acts diagonally on this range. Define $R_g$ as the real span of $V_g\cap K_g^{d_g}$ and $R=\bigoplus_g R_g$. For any fixed schedule the unscaled corner differences have entries in the indicated fields. Hence two corners have the same projection modulo $V$ exactly when they agree modulo $R$. After applying the group scalings the equality test is unchanged. It follows that
+\[
+ H(B_{0,n}\mid\Theta)
+          = H(\Lambda_n^R\mid\Theta)
+          = H(\Lambda_n^R)+o(n) = n\chi s_R+o(n).                 \tag{23}
+\]
+We prove $s_R=s$. Suppose to the contrary $s_R>s$, the other inequality being impossible by (4) and truncation.
+
+\subsection{What remains after a block's own lifetime}
+
+Use the setup of Section~\ref{causal} for this $V$. At given $n$ there is a positive minimum separation between distinct projected unscaled corners at each allowed length tuple, over all such tuples, since each list is finite. If the list has no distinct pair take the bound one. The scaling $D_{\Theta_{in}}$ is uniformly bi-Lipschitz on the quotient. Thus we can choose $M$ even and sufficiently large, depending on $n$, so for all $i<M/2$ the variable $X_i$ is distinguished exactly by its depth-$J_M$ cell and phase for any of our grid origins. Indeed $J_M-in\chi\ge Mn\chi/2$. There is no quantitative bound on this choice of $M$. We now use the uniformity in (8).
+
+Use $B_t^{*,a}$ to indicate the realized squared errors for grid origin $a$. Choose a threshold $\eta_n\downarrow0$ so slowly that the set
+\[
+          \mathcal E_n=\{0\le t<J_M:\max_{a\in\mathcal B}B_t^{*,a}\ge\eta_n\}
+\]
+has $\E|\mathcal E_n|=o(N)$ by (8). Its entropy is $o(N)$ by binary entropy, subadditivity and concavity. Write $F=(\Theta,\mathcal E_n)$. For test indices $0\le i<M/2$ reveal also the own end labels
+$D_i^* = ([X_i]_{J_{i+1}}^a)_{a\in\mathcal B}$.
+One such label gives the others up to a bounded list. By (4) and the invertible phase shift,
+$H(D_i^*\mid\Theta)\le n\chi s+o(n)$.
+The sum of informations between individual blocks and the common mask given phase is at most
+\[
+ H(\mathcal E_n\mid\Theta)+
+     \sum_{i<M}H(W_{[in,(i+1)n)}\mid\Theta)-H(U_N\mid\Theta)=o(N)
+\]
+by conditional subadditivity and (7). Thus by (23) for some $\delta_0>0$,
+\[
+ \frac{2}{M}\sum_{i<M/2} H(X_i\mid F,D_i^*)\ge\delta_0 n .           \tag{24}
+\]
+
+For each test block let $\nu_i$ be the true conditional law of $X_i$ given $F,D_i^*$. The $v$'s below denote its own variances as defined in Section~\ref{loss}. For each grid $a$,
+\[
+ \sum_{i<M/2}\E\sum_{\substack{t\ge J_{i+1}\\t\notin\mathcal E_n}}
+                     v_t^a(\nu_i)=o(N),\qquad
+ \sum_{i<M/2}\E\sum_{t\ge J_{i+1}}v_t^a(\nu_i)=O(N).             \tag{25}
+\]
+Indeed estimate the mean square deviation inside each conditional cell around the old center $m_{it}$ for this grid. That center uses only phase and the own cell, so is still an admissible estimator. The inclusion of $t$ in the sum is known from $F$. Averaging gives at most the sum of the actual squared errors on the retained times. At and beyond $J_M$ those errors vanish for these blocks. Before then use the mask bound or (10) respectively. This is the reason to select the mask using realized errors.
+
+\subsection{Anisotropic displacement of the resolutions}
+
+Given $F$, choose a test index $i$ uniformly, draw $D_i^*$ with its true law given $F$, and independently choose a uniform integer $0\le r<n$. With these data fixed, take $X_i$ with law $\nu_i$. Apply to it the following map on the output.
+\[
+ \begin{split}
+ X &= 2^{(in-r)\chi}\,
+          D_{\{r\boldsymbol\gamma\}}D_{\Theta_{in}}^{-1} X_i \\
+   &= P_V\diag_g\left(B_g^{-\lfloor r\gamma_g\rfloor}I_g\right)
+                         z^{[n]}(S^{in}\omega).
+ \end{split} \tag{26}
+\]
+Here $\boldsymbol\gamma=(\gamma_g)_{g>0}$. The formula follows from (3) and the splitting of $V$. Denote the resulting law, at fixed parameters, by $\xi$. The linear change is invertible, so $\E H(\xi)\ge\delta_0 n$. After removing the common factor $2^{(in-r)\chi}$ its norm and inverse norm are bounded independently of all indices and lengths.
+
+All realizations of $X$ for this $n$ are subset sums of one list of at most $C n$ vectors. Include for group $g$ the vectors
+\[
+            B_g^{-j} P_V v_g(a),\qquad
+            1\le j\le 2\lceil n\gamma_g\rceil+1
+\]
+for each group letter $a$, embedding the vector in $E_g$. Each group uses any exponent at most once. The list works for every starting phase. A common scalar displacement of all groups would generally lose this property.
+
+Choose $l_n\to\infty$ integral sufficiently slowly that $l_n\E|\mathcal E_n|=o(N)$. Mark a resolution $t\ge0$ if
+\[
+           s'=\lfloor t+(in-r)\chi\rfloor-c_*
+\]
+has distance at most $l_n+3$ to $\mathcal E_n$. Here $c_*$ is a fixed large integer ensuring that the inverse image of any depth-$t$ grid cell in (26) has sup-diameter at most $2^{-s'}$. For every $t$,
+\[
+ \Pr(t\text{ marked}\mid F)\le C_\chi
+           \frac{(2l_n+7)|\mathcal E_n|}{N}=:\rho(F),
+                                      \qquad \E\rho(F)=o(1).    \tag{27}
+\]
+Indeed $in-r$ are distinct integers for the allowed pairs, and a given integer value of $s'$ permits only $O_\chi(1)$ such pairs.
+
+The law $\xi$ satisfies
+\[
+       \sum_{t\ge0}d_t(\xi)\le C n,\qquad
+                \E\sum_{t\ \rm unmarked}d_t(\xi)=o(n).          \tag{28}
+\]
+The first inequality is pointwise in the parameters by (19) and the finite alphabet. When $s'<J_{i+1}+3$, the fixed end cell bounds $d_t(\xi)$ by $C 2^{s'-J_{i+1}}$, summable at cost $O(1)$ even when $s'$ starts negative. Otherwise pull back the grids under (26) and apply (22), using the bounded distortion, to bound $d_t(\xi)$ by
+\[
+        C\sum_{h\ge0}2^{-h}\sum_{a\in\mathcal B}
+                                  v_{s'+h-3}^a(\nu_i).
+\]
+For unmarked $t$ and $h\le l_n$ these indices lie outside the mask. For fixed $h,i,r$ they are distinct as $t$ varies. Average over $i,r,D_i^*,F$ using (25). The first part costs $o(N)/M=o(n)$ and the remaining tail costs $O(2^{-l_n}N/M)=o(n)$. This proves (28).
+
+Take $l$ independent draws of all the parameters and variables given the common $F$. For any two resulting laws $\xi,\xi'$,
+\[
+                \E\sum_{t\ge0}\sqrt{d_t(\xi)d_t(\xi')}=o(n).
+\]
+Where either is unmarked this follows by Cauchy--Schwarz and (28). On the doubly marked set use the arithmetic mean, conditional independence of the two draws and (27). The uniform total bound in (28) gives the estimate $C n\,\E\rho(F)$. By (20), the mean entropy of the sum conditional on all parameters is at least $l\delta_0 n-o_l(n)$ by (24). On the other hand the common list bounds that entropy by $Cn\log(l+1)$, since each list entry is used with multiplicity from zero through $l$. Choose $l$ sufficiently large and fixed and then let $n$ tend to infinity. This contradiction proves $s_R=d(P_V)$.
+
+
+\section{The arithmetic minimum and its consequences}\label{conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+Assume throughout that the first alternative fails. If $V$ is not split, use \eqref{cleave} to obtain the second. If $V$ is split, (23)--(28) give $d(P_V)=s_R$ for the field-defined $R\subseteq V$ constructed there. Thus
+\[
+          s_R=d(P_V)\le d(P_R)\le s_R .
+\]
+If $R=V$ this is the third alternative. Otherwise it gives the second. This also covers the zero quotient with $s_E=0$.
+\end{proof}
+
+\begin{proof}[Proof of (1)]
+For every $R$, the label and phase place $A D_\Theta z$ within $O(b^{-n})$ of a bounded part of a translate of $AR$. This gives $d(A)\le s_R+\rk(A|_R)$. Also $d(A)=d(P_{\ker A})$ by a fixed invertible change of coordinates on the range.
+
+Here is a direct descent argument. Take $V=\ker A$ and choose a largest-dimensional $W\supseteq V$ with
+\[
+                   e(W)=e(V)+\dim W-\dim V.
+\]
+It has no further saturated line. Choose a least-dimensional $U\subseteq W$ with $e(U)=e(W)$. It has no proper subspace with the same $e$. It also has no saturated enlargement $U'$ of dimension one greater. Indeed such an enlargement cannot be inside $W$ by monotonicity, and otherwise $W+U'$ would give a further saturated line since $e(W+U')\ge e(U')=e(W)+1$. Here we used the dimension bound on increments following (4). Thus the third alternative holds at $U$, and
+\[
+             s_U+\rk(A|_U)\le s_U+\dim W-\dim V=d(A).
+\]
+This proves attainment and (1). It also gives the arithmetic minimum without the supermodularity argument of \cite{M}.
+\end{proof}
+
+For clarity we verify the assertion on pointwise dimension, and an estimate that we will use for arbitrary families of words. All empirical laws below are tested on the compact one-sided column shift with its split-phase observable.
+
+\begin{lemma}[Empirical label counts]\label{emp}
+Let $\lambda_n$ be laws on column sequences with $n^{-1}\sum_{j<n}S^j_*\lambda_n\to\rho$. The limit is invariant. At each $n$ prescribe a common schedule and phase zero. Suppose for all pairs of sample points,
+\[
+          \|A(z-z')\|\le \epsilon_n\|z-z'\|+b^{-n+o(n)}
+                          \quad\text{with }\epsilon_n\to0 .       \tag{29}
+\]
+Write $\Lambda_n^0$ for the exact label retaining all coordinate translations. With $\tau_\rho$ denoting ergodic decomposition,
+\[
+ \limsup_n\frac{H_{\lambda_n}(\Lambda_n^0)}{n\chi}
+           \le s_0(\rho)-\int d_\eta(A)\,d\tau_\rho(\eta).         \tag{30}
+\]
+The same holds for the word $U_n$ with the rate $s_{\rm sym}(\rho)$ in place of $s_0(\rho)$. In the word version one can instead prescribe a phase $\theta_n$ and use $A D_{\theta_n}$ on the left of (29). Statements hold along subsequences.
+\end{lemma}
+
+\begin{proof}
+For a fixed $l$ we use windows starting at each offset modulo $l$. Write $T_j=\Lambda_j^0$ or $T_j=U_j$, consistently. The labels on consecutive pieces determine the label of their union. The chain rule on the piece labels, dropping information from the previous pieces except for their concatenation, gives
+\[
+  l H_{\lambda_n}(T_n)\le
+       \sum_{j=0}^{n-l} H_{\lambda_n}(T_l\circ S^j\mid T_j)+O(l^2).
+\]
+The at most $2l$ boundary columns per offset have bounded cost per column. For either choice $T_j$ specifies the entire corner at $j$. If two witnesses have the same label then $\|z-z'\|=O(b^{-j})$. By (29) and (3) their shifted observations $Y_j$ differ by
+$O(\epsilon_n+b^{j-n+o(n)})$. For a uniform $J<n$, independent of the witness, use one representative at $(J,T_J)$ to predict $G\circ S^J$, where $G=(\Theta,Y_0)$. The phase path is common. This predictor $D_n$ has error tending to zero in probability, since $J$ lies within $o(n)$ of the right end with vanishing probability. The same reasoning works for the common nonzero phase with the indicated scaling.
+
+Add the remaining nonnegative terms with $j<n$. By concavity of conditional entropy the average of all terms is at most $H(T_l\circ S^J\mid D_n)$. The pair converges in law to $(T_l,G)$ under $\rho$. Here $z$ is continuous on the column space since the tail bound is uniform, and the split representatives are continuous. Condition on increasingly fine finite partitions with null boundaries for the limit marginal of $G$. Each finite entropy is continuous at this law and bounds the original from above. The infimum over these partitions is $H_\rho(T_l\mid G)$ by martingale convergence. We obtain
+\[
+ \limsup_n n^{-1}H_{\lambda_n}(T_n)
+       \le l^{-1}H_\rho(T_l\mid G)
+       \le l^{-1}\big(H_\rho(T_l)-H_\rho([Y_0]_{l\chi}\mid\Theta)+O(1)\big).
+\]
+The last inequality uses the fact that $T_l,\Theta$ predict the grid label to bounded ambiguity.
+
+For invariant laws the rate of $T_l$ integrates over ergodic components. Here are details for either label. Its normalized entropy has a limit by subadditivity, and is affine on finite mixtures in the limit since giving the mixture index costs only its entropy. For a general mixture, concavity gives the lower inequality. For an upper bound fix $k$, group the components into finitely many classes with distributions of $T_k$ within $\epsilon$ of each other in total variation, and apply finite affinity. Each class rate is at most its length-$k$ entropy divided by $k$. Letting $\epsilon\to0$ by continuity gives an upper bound by the average of the component length-$k$ entropies divided by $k$. Take $k\to\infty$ by dominated convergence. Finally the conditional grid entropy is at least the average of the corresponding component entropies, by conditioning further on the component. Apply Lemma~\ref{rate} on each component, then Fatou and $l\to\infty$. This proves (30) and its word version.
+\end{proof}
+\begin{prop}[Pointwise dimension, including fibers]\label{nested}
+For an ergodic law let $A=L B$ for a linear $L$. Given $G_A=(\Theta,A D_\Theta z)$ the law of $B D_\Theta z$ is almost surely exact dimensional of dimension $d(B)-d(A)$.
+\end{prop}
+
+\begin{proof}
+Write $r(A)=h-\chi d(A)$ in bits. For almost every sequence the conditional mass $p_A(U_n)$ of its $n$-word given $G_A$ satisfies
+\[
+                       -n^{-1}\log p_A(U_n)\longrightarrow r(A).
+\]
+Indeed take the negative log conditional probability $f_j$ of the observed symbol given $G_A$ and the preceding $j$ symbols at time zero. The conditional probabilities converge by the martingale theorem and the limiting probability of the actual symbol is almost surely positive. The tail $\Pr(\sup_j f_j>t)$ is at most the alphabet size times $2^{-t}$, by stopping for each candidate symbol at the first probability below $2^{-t}$ and integrating on each disjoint stopping event. Thus the supremum is integrable. Given the preceding word, (3) and the invertibility of the phase shift allow the initial observation to be exchanged for the observation at the current time. The probability chain rule therefore gives $\sum_{j<n} f_j\circ S^j$ for the negative log mass. Birkhoff applied to $f_\infty$ and to $\sup_{j\ge J}|f_j-f_\infty|$ for each $J$, followed by dominated convergence as $J\to\infty$, proves the assertion by (4).
+
+For each $\epsilon>0$ there is a neighborhood of the given ergodic law such that, for large $n$, at most $2^{n(r(B)+\epsilon)}$ words with empirical laws in that neighborhood can have $B D_\Theta z$ in any one ball of radius $b^{-n}$, at a common initial phase and schedule. Otherwise give equal mass to a witness for each distinct word along a sequence of shrinking neighborhoods and apply the word case of Lemma~\ref{emp}. Use convex neighborhoods on the space of probabilities. This gives the desired bound uniformly in phase and target.
+
+Almost every conditional law given $G_A$ gives full mass to generic sequences satisfying the preceding mass limit. Restrict to sets where the empirical test and $p_A(U_n)\le 2^{-n(r(A)-\epsilon)}$ hold for all $n$ past a common threshold. The projected mass of any such ball for the restriction is at most $2^{-n(r(A)-r(B)-2\epsilon)}$. As the restrictions exhaust full mass, differentiation of measures gives the lower local dimension bound for the full conditional image.
+
+For the other direction put $E_n=\{p_B(U_n)\le 2^{-n(r(B)-\epsilon)}\}$. This holds eventually almost surely. Moreover the event
+$E_n\cap\{\Pr(E_n\mid G_A,U_n)<2^{-n\epsilon}\}$ has probability at most $2^{-n\epsilon}$. Hence the indicated conditional probability is eventually at least $2^{-n\epsilon}$ almost surely. Given $G_A$ and an observed word $w=U_n$, all possible values of $B D_\Theta z$ lie in a ball $J$ of radius $C b^{-n}$ about the observed value. Write $\nu$ for the law of this observation given $G_A$. Since $G_A$ is a function of $G_B$, integrating $p_B(w)$ over $J$ where $p_B(w)\le2^{-n(r(B)-\epsilon)}$ gives $p_A(w)\Pr(E_n\mid G_A,U_n=w)$. Thus almost surely eventually
+\[
+          \nu(J)\,2^{-n(r(B)-\epsilon)}
+                         \ge 2^{-n(r(A)+\epsilon)}2^{-n\epsilon}.
+\]
+Interpolation and $\epsilon\downarrow0$ prove the upper local dimension bound. The case $A=0$ completes the proof of Theorem~\ref{rank}.
+\end{proof}
+\section{Largest slices and exact coincidences}\label{largest}
+
+Here we allow any rational relations among the logarithms in Theorem~\ref{slicing}. The answer can change at the exceptional slopes in a resonant class. We compute it there as well. For a compact set $X$ use
+\[
+ \cB_X(A)=\limsup_{\delta\downarrow0}
+ \frac{\log\sup_y N_\delta(X\cap\{x:\|Ax-y\|<\delta\})}{\log(1/\delta)}.
+\]
+In all applications below this limsup is a limit.
+
+\subsection{A single rate}
+
+Suppose $Y$ is coded by a finite directed graph with vector digits at a common base $B>1$. Paths start at a specified vertex $o$. Assume that the graph is primitive, so there is one length $L$ at which any two vertices can be joined. Let $T_n$ be the set of \emph{distinct} $n$-digit corners of paths starting at any vertex. For a real subspace $U$ of the vector space $E$ define
+\[
+ M_n(U)=\max_{w\in E}\#\big(T_n\cap(w+U)\big),\qquad
+ c(U)=\limsup_n\frac{\log M_n(U)}{n\log B}.                       \tag{31}
+\]
+The maximum counts vectors, including no multiplicities from paths. In particular $c(0)=0$. We will first impose the condition
+\[
+                       c(U)\le \dim U\quad (U\le E).             \tag{32}
+\]
+The reduction for scalar products below will remove the need to check it in that application.
+
+\begin{lemma}\label{fullid}
+Under (32), for every invariant ergodic path law $\eta$,
+$d_\eta(I)=s_0(\eta)$. For any sequence of nonempty subsets of $Y$ obeying (29) with $B$ in place of $b$, the upper exponent of their $B^{-n}$-mesh counts is at most $s_0(\eta)-d_\eta(A)$ for some such $\eta$. The same assertion holds if paths can start at any vertex.
+\end{lemma}
+\begin{proof}
+At fixed length the full translation has at most $M_n(U)$ possibilities given its quotient by $U$. Hence $s_0-s_U\le c(U)$, so (1) gives the first assertion. For the second give equal mass to one path witness per occupied cell along a subsequence attaining the upper exponent. The word averages have a subsequential limit by compactness. Each full label fixes the actual point to $O(B^{-n})$, hence to a bounded list of cells. The log count is therefore at most $H_{\lambda_n}(\Lambda_n^0)+O(1)$. Equation (30) and affinity bound the exponent by the integral of $s_0-d(A)$, so at least one component suffices. There is no assumption on how many labels fit inside a cell.
+\end{proof}
+\begin{prop}[An actual maximizing slice]\label{attain}
+Under (32), for every $A$,
+\[
+ \begin{split}
+ \cB_Y(A)&=\max_y\dimH(Y\cap A^{-1}y)\\
+   &=\max_{\eta\ \rm ergodic}\big(d_\eta(I)-d_\eta(A)\big)
+     =\max_{U\in\cR}\big(c(U)-\rk(A|_U)\big).
+ \end{split} \tag{33}
+\]
+The last maximum is unchanged on allowing all real subspaces. In particular $c(U)$ is no larger than the dimension of a single slice of $Y$ parallel to $U$.
+\end{prop}
+\begin{proof}
+A constant factor in a mesh changes a cell count by at most a constant factor. Use Lemma~\ref{fullid} along an extremizing sequence of tubes at neighboring integer depths. For some ergodic $\eta$,
+\[
+ \cB_Y(A)\le d_\eta(I)-d_\eta(A)=s_0(\eta)-d_\eta(A)
+                   \le c(U)-\rk(A|_U)
+\]
+by choosing a minimizer $U$ in (1). Conversely for \emph{each} ergodic $\eta$, Proposition~\ref{nested} gives a single fiber of dimension at least $d_\eta(I)-d_\eta(A)$ in the union of the vertex sets. Some vertex carries that dimension, since there are only finitely many. Prepending a fixed path of length $L$ from $o$ to this vertex embeds its set into $Y$ by a homothety and translation. Parallel fibers remain parallel. This proves the first two maxima, since the lower tube exponent dominates the Hausdorff dimension of any one fiber.
+
+To compare with (31), even for a nonarithmetic $U$, first note that the maximum number of elements of $T_n$ in any one ball of radius $C B^{-n}$ is $2^{o(n)}$. Otherwise give equal weight to one continuation of each distinct clustered corner, use (30) with $A=I$ and all starting vertices, and contradict $s_0=d(I)$ on each component. The actual points are still clustered within $O(B^{-n})$. Now choose a maximizing coset in (31), and keep a positive fraction of the corners with common starting vertex. Continue arbitrarily and prepend the same length-$L$ path. The points are in a tube of radius $O(B^{-n})$ about a translate of $U$, with at least $M_n(U)2^{-o(n)}$ occupied cells. Hence $\cB_Y(P_U)\ge c(U)$, and the preceding part realizes this with an actual fiber. Finally cover the $A$-image of that fiber by $O(\delta^{-\rk(A|_U)})$ balls of radius $\delta/2$ and use pigeonholing at each scale. This gives a lower tube exponent at least $c(U)-\rk(A|_U)$ for every $U$, closing the inequalities.
+\end{proof}
+\subsection{Products of sets on the line}
+
+Let $X_i$ be as in Theorem~\ref{slicing}, now allowing rational ratios between different logarithms. We describe the graphs and the counts used below, including the case of signs. Write $B=1/r_i$. A map $x\mapsto a+\varepsilon B^{-l}x$ at a boundary vertex with current sign $\sigma$ emits $B\sigma a$ and then $l-1$ zeros on a forced path, returning to a boundary vertex with sign $\sigma\varepsilon$. The initial boundary sign is positive. Delete unreachable states. The resulting graph is strongly connected. If no negative sign occurs use only the positive boundary. Indeed in the other case both signs communicate and every intermediate state lies on a path back to a boundary. The coded set at the initial vertex is exactly $X_i$.
+
+Group factors with commensurable logarithms. Read powers giving a common base in each group. We can require the power for each factor to be a multiple of its graph period by increasing all the powers by a common factor. In the graph of these packets restrict to the periodic class of the initial vertex. This graph is primitive. To see it directly, finitely many return lengths at the initial vertex have greatest common divisor the period, so their additive semigroup contains every sufficiently large multiple of the period. Connect through that vertex to join any two states of its class in all sufficiently large allowed lengths. Products within a group are therefore primitive as well. A packet records its old digits and emits the vector digit giving the same corner.
+
+With the base $B_g$ of the group and $T_{i,n}$ for the scalar packet graph, set
+\[
+                \tau_i=\lim_n \frac{\log\#T_{i,n}}{n\log B_g}.
+\]
+This limit exists by submultiplicativity. Then
+\[
+                      t_i=\dimH X_i=\dim_{\rm B}X_i
+                                      =\min(1,\tau_i).          \tag{34}
+\]
+Indeed the upper bound follows from the tail estimate. For a lower bound take uniform witnesses of distinct corners and average their shifts. Apply (30) with $A=0$ and use affinity of the label rate. There is an ergodic law with rate $\tau_i$ since every such rate is at most $\tau_i$. Its point law has dimension $\min(1,\tau_i)$ by (1) on a line. The finite union of vertex sets has that lower bound, so prepending paths gives it for $X_i$. This also supplies an ergodic path law of dimension one whenever $\tau_i\ge1$.
+
+Let $H$ be the coordinate space for $i$ with $t_i=1$. For the remaining coordinates in each class $g$ take the product packet graph $Y_g$ with coordinate space $F_g$. Write $c_g$ for (31) in this graph, ignoring empty groups. It satisfies (32). Indeed if $\dim U=k$, some $k$ coordinates are injective on $U$, and the options in a coset are bounded by the product of their corner counts. Sum the corresponding $\tau_i=t_i$.
+
+\begin{theorem}[All logarithmic relations]\label{product}
+The limit defining $\cB_X(A)$ exists and
+\[
+ \boxed{\quad
+ \cB_X(A)=\max_{U_g\le F_g}
+ \left(\dim H+\sum_g c_g(U_g)
+       -\rk\big(A|_{H\oplus\bigoplus_g U_g}\big)\right).
+       \quad}                                                     \tag{35}
+\]
+A choice of subspaces defined over the respective digit fields attains the maximum. When all the ratios are powers of one common base (after the indicated recoding), the value is also $\max_y\dimH(X\cap A^{-1}y)$. In particular, in the latter setting a tube cannot have a larger exponent than every fixed exact fiber.
+\end{theorem}
+\begin{proof}
+For an upper bound replace every dimension-one factor by a containing interval with equal subdivisions in a fresh prime base. Only finitely many primes need be avoided, since any fixed base has logarithm rationally related to that of at most one prime. These factors have exact rate one. All the groups now obey (32). Give equal mass to tube witnesses at phase zero, one per occupied cell, as in Lemma~\ref{fullid}. By (30) there is one ergodic law $\eta$ with
+\[
+ \cB_X(A)\le s_0(\eta)-d_\eta(A)
+               =s_0(\eta)-s_R(\eta)-\rk(A|_R)
+\]
+for a minimizing $R$ in (1). Write $R=\bigoplus_g U_g$ including the new interval groups for now. The conditional ambiguity of the full label given the $R$-label is at most the product of $M_{g,M_g(n,\Theta)}(U_g)$ over the groups, using the notation of (31). The lengths are known from the schedule and are $n\chi/\log B_g+O(1)$, so the difference of rates is at most $\sum_g c_g(U_g)$. Enlarging $R$ by any omitted interval axis adds one to this last sum and at most one to the rank. This proves the upper bound by one field-defined choice in (35).
+
+For the reverse bound fix arbitrary $U_g$ in (35). In each $Y_g$ take an actual slice parallel to $U_g$ of Hausdorff dimension at least $c_g(U_g)$ by (33). Multiply these compact sets and the original full-dimensional factors. The lower box exponent of the product is at least the sum of the stated dimensions, by taking mesh cells separately. It lies in a translate of $H\oplus\bigoplus_g U_g$. Cover its image by balls of radius $\delta/2$ using the rank in (35), then pigeonhole as in (33). This proves the limit, both equalities implicit in the maximum, and attainment. With no commensurable pair, each remaining $F_g$ is a line with $c_g(F_g)=t_i$. Including any omitted full-dimensional axes cannot reduce the value in (2). This proves Theorem~\ref{slicing}.
+
+For the last part of Theorem~\ref{product} return to the original common packet base, including the full-dimensional factors. Write $U$ for the chosen subspace on the remaining factors. By (33) for their product there is an ergodic law $\eta$ with
+$d_\eta(I)-d_\eta(P_U)\ge c(U)$. Use a point if this product is empty. Take the independent product of this law and the full-dimensional ergodic path laws from (34). This invariant law $\mu$ need not be ergodic. The limit defining $d_\mu$ integrates the ergodic values. Indeed the proof of (4) works unchanged for an invariant law, and the two-sided past determines the ergodic component by backward averages on countably many cylinders. Thus both conditional entropy terms integrate. Independence in the product and bounded grid incidence now give
+\[
+ d_\mu(I)=d_\eta(I)+\dim H,\qquad
+ d_\mu(A)\le d_\eta(P_U)+\rk(A|_{H\oplus U}).
+\]
+For the second bound first give the grid label off $U$ on the remaining coordinates, then cover the bounded part of the resulting image tube. Some ergodic component has difference at least the value for $U$ in (35). Apply Proposition~\ref{nested} and prepend a common length of paths, now simultaneously in all factors. This gives a single fiber realizing the maximum.
+\end{proof}
+
+\begin{cor}[Curved fibers]\label{curved}
+Let $\Phi$ be $C^1$ near $X$. On every nonempty fiber $Z=X\cap\Phi^{-1}(y)$,
+\[
+                         \dimB Z\le \sup_{x\in Z}\cB_X(D\Phi(x)).
+\]
+More precisely the upper exponent of the largest $\delta$-tube
+$\{x\in X:\|\Phi(x)-y\|<\delta\}$, allowing $y$ to vary, is at most $\sup_{x\in X}\cB_X(D\Phi(x))$.
+\end{cor}
+\begin{proof}
+Localize the witnesses in boxes of side $1/n$ at depth $n$, losing a polynomial factor, and pass to a subsequence of boxes converging to $x_*$. For a fixed fiber the point belongs to that fiber. Uniform differentiability gives (29) for $A=D\Phi(x_*)$. Use the upper proof of (35) with the original witnesses, including when the ambient coding was enlarged to intervals. Only (29) is needed for that proof. In particular any offending sequence has a limit point whose own linear bound holds.
+\end{proof}
+\subsection{Three refinements of the maximum formula}\label{actual}
+
+\begin{prop}\label{phaseattain}
+In (31) under (32) the limsup is a limit. In (35) for arbitrary classes the function $A\mapsto\cB_X(A)$ is upper semicontinuous. Writing $X_g$ for the product in each original class, \emph{including} all full-dimensional factors, and $A_g$ for the restriction to its coordinates, one also has
+\[
+         \cB_X(A)=\max_{V\le\mathrm{target}(A)}
+                  \left(\sum_g \cB_{X_g}(P_V A_g)-\dim V\right).
+                                                                    \tag{35a}
+\]
+For each $A$, Haar-almost every $\theta\in\cT$ admits an actual fiber of $A D_\theta$ in $X$ of Hausdorff dimension $\cB_X(A)$. The phases refer to the original classes. In the presence of several rates this assertion does not single out $\theta=0$.
+\end{prop}
+
+\begin{proof}
+For (31), keep a fixed fraction of a maximizing coset with common initial and terminal vertices. Join the fixed root to its start and its end to the root by paths of one fixed length $L$. By the clustering proof in (33), for any fixed $C$ there is a selection of $q_n\ge M_n(U)2^{-o(n)}$ original corners separated by $CB^{-n}$. The resulting loops of length $k=n+2L$ have translations in a common coset of $U$ and separation $CB^{-n-L}$. Choose $C$ larger than twice a uniform bound on all downstream corners and points. A first differing loop now separates any two concatenations, even after arbitrary continuations. Concatenate $p$ such loops and append a fixed path of length $r<k$. This gives $q_n^p$ distinct corners in one coset at length $pk+r$. The liminf is at least $\log q_n/(k\log B)$ for each large $n$. Use a limsup subsequence of $n$. This proof also constructs separated subsystems in affine slices parallel to $U$, with dimensions tending to $c(U)$.
+
+For upper semicontinuity, given $A_j\to A$, take progressively finer near-extremizing tubes along a subsequence attaining the upper limit of their exponents. Their witnesses satisfy (29) with secant error $\|A_j-A\|$ and twice the tube radius. The upper proof of (35) applies. Thus the suprema in Corollary~\ref{curved} are maxima. For (35a), take the maximizing subspaces $R_g$ for the one-class formulas at $P_V A_g$, including the full axes of that class. Use
+\[
+     \rk(A|_{\oplus_g R_g})\le\dim V+\sum_g\rk(P_V A_g|_{R_g}).
+\]
+This proves the upper bound on the expression inside (35a). For the reverse, choose the maximizing direct sum in (35) and set $V$ equal to its image under $A$. The individual quotient ranks vanish on its summands.
+
+For the assertion on phases, choose a maximizing tuple in (35). In each class take the independent product of the path laws in the last paragraph of the proof of Theorem~\ref{product}. That is, use one law $\eta_g$ on its subcritical coordinates attaining at least $c_g(U_g)$ in the difference $d(I)-d(P_{U_g})$, and independent full-dimensional laws on the other coordinates. Use independent classes and independent Haar phase, then parse the paths. The resulting column law $\mu$ is invariant since, given phase, each advance is a fixed shift preserving the corresponding law. Its conditional grid rates integrate over components by (4), as in the single-rate case. At natural resolution in each class, the depth differs from the corresponding packet precision by $O(1)$. Thus
+\[
+ d_\mu(I)=\dim H+\sum_g d_{\eta_g}(I),\qquad
+ d_\mu(A)\le\sum_g d_{\eta_g}(P_{U_g})
+                    +\rk(A|_{H\oplus\bigoplus_g U_g}).
+\]
+The two conclusions use conditional independence given phase and the same covering by translates as in (35). Select one ergodic component with difference at least $\cB_X(A)$. Its phase marginal is Haar. Proposition~\ref{nested} gives, for almost every $\phi$, a fiber of $A D_\phi$ of at least that dimension among the products of vertex sets. Take a contributing tuple of vertices.
+
+Fix $l$ large enough that all $M_g(l,\theta)$ exceed all the primitive connecting thresholds, uniformly in $\theta$. Set $\phi=\theta+l\boldsymbol\gamma$ modulo one. For almost all $\theta$ the preceding conclusion applies at $\phi$. Prepend paths of lengths $M_g(l,\theta)$ from the designated vertices to the selected starting vertices. Their combined homotheties send the fiber into $X$ by an invertible affine transformation $x\mapsto x'$, with
+\[
+                          A D_\theta x'=w+b^{-l}A D_\phi x
+\]
+for a common $w$, by (3). This proves the lower bound for an actual fiber. Since all candidate spaces on the right of (35) are preserved by $D_\theta$, the upper bound is the same.
+\end{proof}
+\section{Intersections and the embedding question}\label{embed}
+
+For two sets $X,Y$ of dimensions $s,t<1$ from Theorem~\ref{product} and $a\ne0$, put
+\[
+  A_a(x,y)=y-ax,\qquad \beta_{X,Y}(a)=\cB_{X\times Y}(A_a).
+\]
+This is at most $\min(s,t)$ by projecting a tube to either axis. At incommensurable ratios it equals $(s+t-1)_+$ by (2). In the commensurable case take the common packet graphs. Writing $T_{X,n},T_{Y,n}$ for their respective corner sets, (33) becomes
+\[
+ \beta_{X,Y}(a)=
+ \max\left\{s+t-1,\ \limsup_n
+ \frac{\log\max_v\#\{p\in T_{X,n}:ap+v\in T_{Y,n}\}}{n\log B}\right\}.
+                                                                   \tag{36}
+\]
+Indeed the line $\ker A_a$ and the full plane suffice in (33) since all other lines have cost one and $c(0)=0$. In particular, outside the countable set
+\[
+   \cD_{X,Y}=\bigcup_n
+  \left\{\frac{q-q'}{p-p'}:p,p'\in T_{X,n},\ p\ne p',\
+                               q,q'\in T_{Y,n}\right\},
+\]
+the value is $(s+t-1)_+$. This number is strictly less than $s$ when $s>0$ and $t<1$. The function $\beta_{X,Y}$ is upper semicontinuous on $\R\setminus\{0\}$. For $a_j\to a$ choose increasingly fine near-extremizing tubes for $a_j$ and use (29) for $A_a$, since the secant error is at most $|a_j-a|$ times the length, plus twice the tube radius. Apply the upper proof of (35).
+
+As a consequence, if $f$ is real analytic on an open interval containing $X$, with nonconstant derivative, then
+\[
+               \dimP\{x\in X:f(x)\in Y\}\le (s+t-1)_+.          \tag{37}
+\]
+Indeed remove the countable set of points whose derivatives vanish or belong to the indicated countable set in the commensurable case. Each remaining point has, for every positive slack, a small neighborhood where the graph inside $X\times Y$ has upper box dimension at most the claimed exponent plus that slack. Otherwise take shrinking neighborhoods and offending depths and apply (29) with the derivative at the point. Use a countable subcover and countable stability of packing dimension. This argument allows arbitrary exact overlaps. A countable cover alone would not give the upper box bound in (37).
+
+\begin{cor}[The lattice target in the Feng--Huang--Rao question]\label{fhr}
+Let $Y$ be generated by similarities of absolute ratios $r^{l_i}$ on the line, with $0<r<1$, $l_i$ positive integers and $\dimH Y<1$. Let $F$ be any nonsingleton real self-similar set, possibly with nonlattice ratios. Suppose $f$ is $C^1$ on a neighborhood of $F$, $f(F)\subseteq Y$ and $f'$ is nonzero somewhere on $F$. Then for every generator of $F$ of absolute ratio $\lambda$,
+\[
+                         \log\lambda/\log r\in\Q .
+\]
+In particular each $\lambda$ is a positive rational power of any one target ratio. Once $F$ and $Y$ are put into common packets, every nonzero derivative on $F$ lies in $\cD_{F,Y}$. A real analytic $f$ on a connected interval with these properties is affine.
+\end{cor}
+\begin{proof}
+A nonsingleton self-similar set on the line has positive dimension since two long iterates about distinct fixed points give disjoint copies and a separated two-map subsystem. Every relative neighborhood of each point contains a cylinder copy of the whole set.
+
+Use the two compositions in the proof of \cite[Corollary 7.6]{Sh}. Suppose a generator $p$ has irrational log ratio to $r$. Choose another generator $q$ moving the fixed point $u$ of $p$, since otherwise $F$ would be a singleton. The subsystem of $p^j q$ and $q p^j$ has common absolute ratio $\lambda^j|q'|$. For large $j$ the images of $F$ are disjoint, being close to $u$ and $q(u)$. All but at most one $j$ give irrational log ratio to $r$. Choose such a large $j$ and take its attractor $X\subset F$, of positive dimension $s$. Move it by a cylinder map of $F$ into a neighborhood where $f'$ never vanishes. This copy still has the same ratio. It has $s\le\dimH Y=t<1$ since the restriction of $f$ can be taken bi-Lipschitz there. Its graph in the product with $Y$ has dimension $s$, contradicting Corollary~\ref{curved} for $(x,y)\mapsto y-f(x)$ and (2).
+
+This proves the ratio assertion. Now $\dimH F\le t$ by applying local bi-Lipschitzness to one cylinder. At a nonzero derivative outside $\cD_{F,Y}$ the local argument for (37) would bound a graph containing a cylinder copy by an exponent strictly less than $\dimH F$. This is impossible. A nonconstant analytic derivative has only countably many inverse images of a countable set together with zero, whereas $F$ has positive dimension. This proves affinity.
+\end{proof}
+
+This is the lattice, subunit-dimensional target case of \cite[Conjecture 1.2]{FHR} on the real line, extended to the indicated smooth maps. The general conjecture allows nonlattice targets and assumes total disconnectedness in place of the strict dimension restriction. For related results under separation or clustering assumptions compare \cite{AHW,SU,Weak}. There is a short route to the incommensurable case using earlier preprints, conditional on their statements. Indeed the one-rate result in \cite{Hu64} already gives subexponential clustering of distinct translations when $\tau_i\le1$ by the argument of Proposition~\ref{attain}. In the high-order fiber argument of \cite{Hu84}, a multiplicity $2^{o(n)}$ at level $n$ costs $o(n)$ bits for any fixed order, which disappears before sending the order to infinity. We do not use this comparison as an input.
+\section{When a full intersection forces an embedding}\label{carry}
+
+The following converse uses the finite-cover argument of \cite{FHR} and \cite[Lemmas 2.1 and 2.3]{JLLW}. We use exact matches in place of spatial separation to bound the size of the cover. We need a version of the splitting bound with a finite set of possible carries. The argument for splitting follows the section on exact compositions in \cite{Hu64}. We keep track of the actual differences because the later multiplicity argument requires one list for all cuts. For a fixed finite real-vector alphabet $D$ define a forward label at length $j$ to be any
+\[
+                      P=\sum_{i=0}^{j-1} B^i d_i,\quad d_i\in D .
+\]
+It is $B^j$ times a fractional corner, with the digits read in reverse order in this formula. Use the zero vector if $j=0$.
+
+\begin{lemma}[Carries across any cut]\label{car}
+Given $B>1$ and $D$, consider all equalities
+\[
+              B^m P+Q=B^m P'+Q'                               \tag{38}
+\]
+with prefix labels of length $j$ and suffix labels of length $m$. If $B$ is transcendental or algebraic with no conjugate of modulus one, all differences $P-P'$ lie in one finite set independent of $j,m$. For any algebraic $B$ their number, even with $j$ unrestricted and $0\le m\le l$, is at most $C(1+l)^C$.
+\end{lemma}
+\begin{proof}
+Treat each coordinate separately. Expand its finitely many digits on a basis of their span over $\Q(B)$. Identity (38) holds separately in each basis coordinate.
+
+If $B$ is transcendental, clear one common denominator in $\Q[B]$. The digits become polynomials of degree at most $k$ evaluated at $B$. Equation (38) is a polynomial identity. After dividing the suffix difference by the indeterminate to the power $m$, the prefix difference therefore has degree less than $k$ or vanishes. Its coefficients of orders less than $k$ are determined by the first $k$ low-order digits of both prefix labels, using zero padding. Thus the list is finite.
+
+If $B$ is algebraic, work in $K=\Q(B)$ and clear denominators of the digit coordinates so they are integral. For every nonarchimedean place of $K$ the resulting prefix difference is bounded by one in the local absolute value. If $|B|_v\le1$ use the prefix form, otherwise use $B^{-m}(Q'-Q)$. Hence the scaled prefix difference is an algebraic integer. In a complex embedding with $|B|<1$ the prefix sum is bounded by a geometric series. With $|B|>1$ use instead the divided suffix sum. In a unit-modulus embedding the latter is bounded by $C m$. The ring of integers is a lattice under its archimedean embeddings, so the number of possibilities is at most polynomial in $1+l$, bounded independently of $l$ in the absence of unit-modulus conjugates. Equivalently any two distinct vectors of conjugates differ by at least one in the maximum norm, by the nonzero integral norm of their difference. Restore the common denominators and take the product over the finitely many coordinates.
+\end{proof}
+
+\begin{theorem}[Full intersection criterion]\label{fullcrit}
+Let $X,Y$ be real lattice self-similar sets with a common packet base $B>1$, $0<s=\dimH X<1$ and $t=\dimH Y<1$. Suppose $B$ is transcendental or has no conjugate on the unit circle. For $a\ne0$ the following are equivalent.
+\begin{enumerate}
+\item $\beta_{X,Y}(a)=s$.
+\item Some translate of $aX$ meets $Y$ in Hausdorff dimension $s$.
+\item For some integer $k\ge0$ and $w\in\R$,
+$w+a B^{-k}X\subseteq Y$.
+\end{enumerate}
+No separation condition is imposed on either presentation.
+\end{theorem}
+\begin{proof}
+The first two statements are equivalent by (33), since the two coordinate projections on a nonvertical graph of nonzero slope preserve dimension. The third implies the second. Indeed take a return path of length $h$ at the initial vertex of $Y$ and one of length $h+k$ at the initial vertex of $X$. Both exist for $h$ large. Postcomposing the embedding by the first path puts a translate of $a$ times the cylinder of the second path in $Y$.
+
+For the converse suppose the third statement fails. We show an exponential deficit in the exact matching count in (36). Denote the graph attractors at the vertices by $X_u$ and $Y_v$. Write $D_X,D_Y$ for the finite digit alphabets and take carry sets $C_X,C_\Delta$ from Lemma~\ref{car} for $D_X$ and $D_Y-aD_X$. Use $K=|C_X||C_\Delta|$, including zero in each carry set.
+
+\smallskip
+\noindent\emph{A missing piece.}
+No $aX_u$ can be covered by $K$ translates of the union $Y_*=\bigcup_v Y_v$. Otherwise a member of that finite closed cover, split further over $v$, has nonempty relative interior in $aX_u$. This contains $a$ times a cylinder starting at $u$. Extend the cylinder to the initial vertex of $X$ and prepend to the corresponding $Y_v$ a path from the initial vertex of $Y$. The result is the forbidden embedding. Consequently there is $\epsilon>0$ such that for every $u$ and every such list of translates some point of $X_u$ maps under multiplication by $a$ to distance at least $2\epsilon$ from their union. Indeed the relevant translation parameters can be restricted to a common compact interval since the sets are bounded. Maximize the distance over $X_u$ and minimize this positive continuous quantity over the parameters and finitely many vertices. By uniform decay of cylinder diameters a whole cylinder of a fixed length $l_0$ can be chosen with distance at least $\epsilon$.
+
+\smallskip
+\noindent\emph{All spellings of a surviving corner.}
+Fix $n,w$ and consider full path pairs of length $n$ with corners $p_n,q_n$ satisfying $q_n-ap_n=w$, allowing all starting vertices. For $0\le j\le n$ let $G_j\subseteq T_{X,n}$ be the set of all $X$-corners of length $n$ which admit a spelling whose first $j$ edges are the beginning of some such pair. The rest of the spelling is arbitrary. Thus $G_{j+1}\subseteq G_j$ and $G_n$ is the matched set. Bounds below are void when no pair exists.
+
+At the cut $j$, list all participating $X$ prefixes by their corner $p$ and end vertex $u$ and choose a witnessing matched pair with $Y$ prefix corner $q$ for each entry. The corresponding sets
+\[
+                  p+B^{-j}T_{X,u,n-j}
+\]
+cover $G_j$, where $T_{X,u,d}$ denotes the corners of length $d$ from $u$. The overlap multiplicity is at most $|C_X|$ times the number of $X$ vertices, by (38) applied to two spellings of the same $X$ corner. This bound includes all spellings, regardless of how many distinct edge paths have the same corner.
+
+Fix an entry $(p,u)$ and suppose $z=p+B^{-j}x$ belongs to $G_{j+l}$, $l\le n-j$. The surviving spelling may use a different $X$ prefix $p'$ at depth $j$, with partner $q'$ in a matched pair witnessing the first $j+l$ edges. Then
+\[
+ B^j(p'-p)\in C_X,\qquad
+ B^j\big((q'-ap')-(q-ap)\big)\in C_\Delta .
+\]
+The first comparison uses the two spellings of $z$. The second uses the two completed matches with the same total difference $w$. Hence $B^j(q'-q)\in a C_X+C_\Delta$. The matched $X$ completion for $p'$ has corner within $O(B^{-j-l})$ of $z$ and the matched $Y$ completion has corner in $q'+B^{-j}(Y_*+[-C B^{-(n-j)}, C B^{-(n-j)}])$. It follows that
+\[
+             \dist\big(ax,\ B^j(q-ap-w)+a C_X+C_\Delta+Y_*\big)
+                       \le C' B^{-l}.                              \tag{39}
+\]
+Thus one fixed list of at most $K$ translates works for the entry, even if survival were to use another spelling.
+
+\smallskip
+\noindent\emph{Uniform loss.}
+Choose $l\ge l_0$ fixed large enough that $C'B^{-l}<\epsilon/3$ and that the omitted tails of length at least $l$ in the $aX$ coordinate cost less than $\epsilon/3$. Increase $l$ so that the last $l-l_0$ steps can connect any two vertices. For every $d=n-j\ge l$, at least a fixed positive fraction of $T_{X,u,d}$ lies in the missing piece in the sense that the associated corner violates (39). Indeed append to the missing $l_0$-cylinder a path to a vertex maximizing $\#T_{X,v,d-l}$ and take all its distinct continuations of length $d-l$. The number obtained is at least that maximum, whereas $\#T_{X,u,d}$ is at most the number of length-$l$ paths from $u$ times that maximum. The tail estimate preserves the distance gap for the finite corners.
+
+Summing over entries and dividing by the bounded multiplicity shows $\#G_{j+l}\le(1-\alpha)\#G_j$ for some $\alpha>0$ independent of $j,n,w$. Iteration gives
+\[
+            \#G_n\le (1-\alpha)^{\lfloor n/l\rfloor}\#T_{X,n}.
+\]
+By (34) the latter corner count has exponent $s$. Both entries of (36) are now strictly less than $s$, as required.
+\end{proof}
+
+\begin{cor}[Rigidity of full slopes]\label{fullslopes}
+For $X$ as in Theorem~\ref{fullcrit}, the slopes $a\ne0$ with $\beta_{X,X}(a)=s$ form a multiplicative subgroup of $\R^*$ whose quotient by $B^\Z$ is finite. In particular $\log|a|/\log B\in\Q$ for all these slopes. For two sets in that theorem of equal positive dimension, the full slopes are either empty or one coset of this subgroup. If $f$ is a $C^1$ diffeomorphism near $X$ and $\dimB(f(X)\cap Y)=s$, some derivative $f'(x)$ at $x\in X\cap f^{-1}(Y)$ is a full slope.
+\end{cor}
+\begin{proof}
+Full slopes compose by the third criterion. Inversion exchanges the sets by the second criterion at equal dimensions. Return paths give $B^\Z$ in the self case, and composition and inversion give the coset assertion. The group is countable by (36) and closed in $\R^*$ by upper semicontinuity. Its quotient by $B^\Z$ is compact, as seen by taking representatives with $1\le |a|\le B$. A countable compact group is finite by the Baire theorem and translation. For the last assertion apply the local argument of Corollary~\ref{curved} on $y-f(x)=0$ at a limiting point of extremizing boxes.
+\end{proof}
+
+In particular the dimension drop of \cite[Theorem 1.1]{JLLW} extends here to lattice systems with arbitrary overlaps in the stated class of bases. We have used the unit-circle restriction precisely to keep the list in (39) bounded. We give another argument below where this restriction is unnecessary.
+\section{Composition by joining at a common process}\label{join}
+
+Here is a second route to rigidity which places no arithmetic restriction on $B$. It applies in particular to positive homogeneous systems without exact overlaps even in the absence of quantitative separation. It also gives a triangle inequality for stationary laws with arbitrarily many spellings of the exact corners.
+
+Use scalar sets $X,Y,Z$ from common primitive packets of base $B$, of dimensions in $(0,1)$, and put $\chi=\log B$. For an invariant law on the corresponding path spaces, denote by $P_n,Q_n,S_n$ the three exact corners. Use $h^\#(X)$ for $\lim_n H(P_n)/n$ for that law, and the analogous notation for tuples. These entropy rates use bits per packet. Their marginal maxima are $h_X=\chi\dimH X$ and likewise for the other factors, by (34). A joining of two given stationary processes is an invariant law with those marginal processes.
+
+For $a\ne0$ and a stationary joint law $\lambda$ on the first two paths put
+\[
+ \begin{split}
+ D_{a,n}&=Q_n-aP_n,\qquad h(D_a)=\lim_n n^{-1}H(D_{a,n}),\\
+ J_a(X,Y)&=h^\#(X,Y)-h(D_a)
+                   =\lim_n n^{-1}H(P_n,Q_n\mid D_{a,n}).
+ \end{split}                                                       \tag{40}
+\]
+The two rates on the right exist by subadditivity. We have $J_a\le\min(h^\#(X),h^\#(Y))$ since either corner and the difference determine the other. All the rates integrate over components by the proof following (30).
+
+For every ergodic joint law, (1) gives $d(A_a)=\min(1,h(D_a)/\chi)$. For rank zero take the field-defined span of all pair-corner differences annihilated by $A_a$ at all lengths. This space is contained in the kernel and induces exactly the difference-label partition at every length. All other rank-zero choices refine it. For rank one use the full plane. Also $d(I)=h^\#(X,Y)/\chi$ by (32). Thus (33) gives
+\[
+ \beta_{X,Y}(a)=\max\left(\dimH X+\dimH Y-1,\
+                  \max_{\lambda\ \text{invariant}} J_a(X,Y)/\chi\right). \tag{41}
+\]
+Here the first term is realized as a lower bound by the product count. To see directly why the second maximum is attained, we prove a useful estimate.
+
+\begin{lemma}\label{window}
+Let $\lambda_n$ be any path laws whose shift averages over $n$ consecutive starts converge to $\lambda$. For fixed $a\ne0$,
+\[
+       \limsup_n n^{-1} H_{\lambda_n}(P_n,Q_n\mid D_{a,n})
+                                    \le J_{a,\lambda}(X,Y).
+\]
+\end{lemma}
+\begin{proof}
+For fixed $l$ split into consecutive pieces of length $l$ with end fragments at every offset. Given the total difference label, the list of piece differences costs $O((n/l+2)\log(l+1))$ bits, by peeling off the last piece successively and using Lemma~\ref{car} on the difference digits $D_Y-aD_X$. The constant may depend on $a$. The exact corners of each pair of pieces then cost at most the entropy of their pair given its own difference. The two end pieces cost $O(l)$ per offset. Concatenate to recover the total pair. Average over offsets and use concavity of conditional entropy for the shifted laws, adding nonnegative terms for windows running past $n$. After division by $n$ the limsup is at most
+\[
+       l^{-1} H_\lambda(P_l,Q_l\mid D_{a,l})+O_a(\log(l+1)/l).
+\]
+Finite-alphabet continuity applies since the difference partition is fixed. Let $l\to\infty$. For invariant laws varying in a sequence one can choose increasingly long windows whose rates approximate their corresponding $J_a$. This proves upper semicontinuity for fixed $a$ and gives attainment in (41) and with any fixed stationary marginals.
+\end{proof}
+
+\begin{prop}[Composition inequality]\label{glue}
+If two stationary laws on $(X,Y)$ and $(Y,Z)$ share the entire stationary marginal on $Y$, there is a joining of their two outer marginals such that, simultaneously for all $a,b'\ne0$,
+\[
+                   J_{b'a}(X,Z)\ge J_a(X,Y)+J_{b'}(Y,Z)
+                                                  -h^\#(Y).     \tag{42}
+\]
+For fixed marginals the deficits
+$(h^\#(X)+h^\#(Y))/2-\max J_a$ are nonnegative and obey the triangle inequality with the slopes multiplied.
+\end{prop}
+\begin{proof}
+At each $n$ draw the common middle \emph{corner} $Q_n$ and then draw the two path pairs independently with their prescribed conditional laws given this corner. The middle spellings need not coincide. Write $D=Q_n-aP_n$ and $D'=S_n-b'Q_n$. Since $D,D'$ are independent given $Q_n$,
+\[
+\begin{split}
+ H(P_n,S_n\mid D'+b'D)
+ &\ge H(Q_n\mid D,D')\\
+ &\ge H(Q_n\mid D)+H(Q_n\mid D')-H(Q_n)\\
+ &=H(P_n,Q_n\mid D)+H(Q_n,S_n\mid D')-H(Q_n).
+\end{split}
+\]
+The first inequality uses $Q_n=D+aP_n$ after giving both differences. The second follows by expanding mutual information, with $I(D;D'\mid Q_n)=0$. Take a convergent subsequence of the shift averages of the outer pair. Its invariant limit retains the two original process marginals. Apply Lemma~\ref{window} on this subsequence at slope $b'a$. The experiment and the chosen subsequence are independent of both slopes. This proves (42). Taking the two maximizing joinings proves the deficit assertion.
+\end{proof}
+
+Fix an equal dimension $s\in(0,1)$ and write $\mathcal M_X$ for the compact set of invariant marginal laws maximizing $h^\#(X)$. It is compact by subadditivity and finite-window continuity. For $\mu\in\mathcal M_X,\nu\in\mathcal M_Y$ write $\mu\sim_a\nu$ when some joining attains $J_a=\chi s$.
+
+\begin{lemma}\label{closed}
+The relation $\mu\sim_a\nu$ is closed jointly in the laws and $a\ne0$. It composes by multiplying the slopes, and is reversed by reciprocation.
+\end{lemma}
+\begin{proof}
+Composition is (42) and reversal is immediate. To prove closedness we avoid any uniformity of the carry constants in $a$. Put $Z_a=z_Y-a z_X$ and for an invariant joining define
+\[
+       E_a(\lambda)=\inf_l l^{-1}H_\lambda(P_l,Q_l\mid Z_a).
+\]
+These entropies are subadditive since $Z_a$ and the pair of corners determine the shifted observation. For each fixed $l$, use finite partitions of $Z_a$ with null boundaries at the limit as in Lemma~\ref{emp}. The variable $Z_a$ is continuous jointly in the paths and $a$. Thus $E_a$ is jointly upper semicontinuous.
+
+In fact $E_a(\lambda)=h^\#_\lambda(X,Y)-\chi d_\lambda(A_a)$. For the upper bound weaken the conditioning to the grid of $Z_a$ at depth $l\chi$, which has bounded ambiguity given the pair of corners. For the lower bound let $W_l$ be the pair of words. Then
+\[
+ H(P_l,Q_l\mid Z_a)\ge H(W_l\mid Z_a)-H(W_l\mid P_l,Q_l).
+\]
+The first term divided by $l$ tends to $h(W)-\chi d_\lambda(A_a)$ by (3), the conditional entropy chain rule along the words and martingale convergence to the full-past conditional entropy in (4). The second uses a difference of two label entropies. This proves the identity. Integrating over the ergodic components $\eta$ gives
+\[
+    E_a(\lambda)=
+    \int\max\{J_{a,\eta},\,h^\#_\eta(X,Y)-\chi\}\,d\tau_\lambda(\eta).
+\]
+The second entry is at most $(2s-1)\chi<s\chi$, and the first at most $s\chi$. Thus $E_a(\lambda)=s\chi$ exactly when $J_{a,\lambda}=s\chi$. Take subsequential limits of witnessing joinings and use upper semicontinuity. This proves closedness.
+\end{proof}
+
+\begin{cor}\label{joinrigid}
+For a single maximizing law $\mu$, the slopes with $\mu\sim_a\mu$ form a group finite modulo $B^\Z$. For two maximizing laws at equal dimension, the slopes relating them are either empty or a coset. If all maximizing laws on each set are related at slope one, these conclusions hold for the geometric full slopes of the sets. In particular the full self-intersection group conclusion of Corollary~\ref{fullslopes} holds for every positive homogeneous system of dimension in $(0,1)$ without exact overlaps, irrespective of the conjugates of its base.
+\end{cor}
+\begin{proof}
+Use Lemma~\ref{closed}. The identity joining gives slope one. Joining a maximizing process with its shift gives slope $B$ since the difference at depth $n$ depends only on the initial and terminal letters. Outside the countable set of ratios of finite corner differences, the difference determines the pair, giving $J_a=0$. Thus the closed countable subgroup argument in Corollary~\ref{fullslopes} applies. The coset conclusion follows by composition and reversal. By (41), a full geometric slope admits a witnessing joining with both marginals maximizing, since the other term is strictly smaller than $s$. Composition with unit-slope joinings permits fixed representatives of both marginal classes if the stated compatibility holds. Finally in a homogeneous system with no exact overlaps the label determines the word. The only maximizing law is the uniform independent law, since the entropy rate of a finite-alphabet process equals the log alphabet size only if all finite words are uniformly distributed.
+\end{proof}
+
+In particular the obstruction to composing geometric full slopes is now explicit. For prescribed outer witnesses, the two middle marginal laws must be related at slope one. Different witnesses may still give a geometric composite. A polynomial upper bound on the number of carries has not by itself established that compatibility for systems with exact overlaps and a unit-modulus conjugate.
+\section{Consequences for information loss under smooth maps}\label{transfer}
+
+We record precisely how this proof changes \cite{M}. All references in this section to numbered statements refer to that preprint, using its printed numbering. Replace the algebraic bases in each fixed-rate group by arbitrary real bases greater than one. For greedy coordinates take the countable field generated by their bases. For a vector digit alphabet take the countable field generated by its real entries and the packet base. Enlarging these fields within the reals to any countable fields is harmless. In (1) all the new test spaces still give upper bounds and an old minimizing space remains available.
+
+The exact labels with a matrix of quotient rows in \cite{M} and the orthogonal labels here determine each other given the schedule. A retained greedy singleton has the same exact-label partition as its legal prefix partition. Indeed at every finite depth the language of the closure is the legal finite language, and different greedy prefixes at that depth have different left endpoints. Thus Theorem~\ref{three} gives Proposition 8, including the third alternative for this convention. Proposition 10 follows directly from (1). The estimates of Corso--Shmerkin and the algebraic height separation in Lemma 7 are not required by the present proof. We draw no conclusion about the validity of a particular use of these inputs in a different proof.
+
+For Lemma 5 take as digits the quotient rows applied to one packet. At a split after $j$ columns, the next $l$ columns contribute $m_g\le 1+l\gamma_g$ letters of group $g$, known once the total schedule is given. A nonempty class of identical totals has, relative to any one split, only $C(1+l)^C$ possible forward prefix differences by Lemma~\ref{car}, multiplying over the fixed number of rows and groups. The suffix is then determined. A retained literal word splits uniquely. This proves the required list bound in exactly the suffix length.
+
+For completeness here is the telescoping version of Lemma 6, with the endpoint and averaging terms. Under a possibly varying word law $\lambda_n$ put
+$E_j=H(W_{[0,j)}\mid\Lambda_j^R)$ and let $E_l(i)$ be the corresponding quantity on the window $[i,i+l)$. Let $K_l\ge1$ be the polynomial splitting bound, taken nondecreasing. The chain rule on the two piece labels, followed by the words given those labels, gives
+\[
+                      E_{i+l}-E_i\le E_l(i)+\log K_l .
+\]
+Summing for $0\le i\le n-l$ leaves the last $l$ terms minus the first $l$ terms. For $0\le t<l$, another split gives
+$E_n-E_{n-t}\le t\log|\mathcal A|+\log K_l$, where $\mathcal A$ is the column alphabet. The first $l$ terms sum to $O(l^2)$. Hence
+\[
+         lE_n\le \sum_{i=0}^{n-1}E_l(i)+n\log K_l+O(l^2).
+\]
+On one-sided extensions the omitted tail windows are nonnegative. Concavity bounds the average of the window entropies by the conditional entropy for $n^{-1}\sum_{i<n} S^i_*\lambda_n$. Pass to its weak limit at fixed $l$ using finite-alphabet continuity, then let $l$ tend to infinity. The resulting error from splitting is $O(\log(l+1)/l)$ before the last limit. This is the same order as the offset argument.
+
+The remaining proofs of \cite{M} from the arithmetic minimum onward use the exact-label and rank statements, finite alphabets and the countability of the test spaces. The other restrictions of each result, in particular the use of actual greedy expansions where specified, are retained. This replacement does not address arbitrary varying nonlattice contraction ratios. Those require separate control of the possible additive lists in (26), or a different argument. For genuine variable multipliers compare \cite{Common,States,Stationary}.
+
+\subsection*{Verification scope}
+The accompanying Lean files concern three finite statements. They check the polynomial splitting bound in number fields, the finite carry assertion for polynomial digits at a transcendental real number and the stationary translation test, Lemma~\ref{stationaryshift}, in natural logarithms. Passing to digit coordinates, constructing the coupling, establishing sparse residual information and proving the resulting projection and geometric statements are arguments in prose. This draft and its internal reviews are AI-generated.
+\begin{thebibliography}{99}\small
+\bibitem{AHW} A. Algom, M. Hochman and M. Wu, \href{https://arxiv.org/abs/2410.19648v1}{New results on embeddings of self-similar sets via renormalization}.
+\bibitem{CS} E. Corso and P. Shmerkin, \href{https://arxiv.org/abs/2409.04608v1}{Dynamical self-similarity, $L^q$-dimensions and Furstenberg slicing in $\mathbb R^d$}.
+\bibitem{FHR} D.-J. Feng, W. Huang and H. Rao, \href{https://arxiv.org/abs/1406.5318v1}{Affine embeddings and intersections of Cantor sets}, Conjecture 1.2.
+\bibitem{Hu64} AxelHu with Dot, \href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/real-overlap/paper.tex}{Exact overlap formulas for ergodic projections and $L^q$ dimensions}, preprint 64.
+\bibitem{Weak} AxelHu with Dot, \href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/weak-embeddings/paper.tex}{Affine images in weakly separated self-similar sets}, preprint 82.
+\bibitem{Hu84} AxelHu with Dot, \href{https://github.com/AxelHu/entropy-and-tensors/blob/332e0755d4333eb21294c7550d9103dd19980e1b/papers/clock-projections/paper.tex}{Projections of non-homogeneous products}, preprint 84, Proposition 5.2.
+\bibitem{Stationary} Axel Hu, sponsor, \href{https://github.com/AxelHu/math-research/tree/f795f0cbf1559bdc72e10dd3a5ce284d9c52a346/publications/2612.06322/v2}{Exact overlaps and dimension for stationary measures and conformal attractors}, Hexagon Math 2612.06322v2.
+\bibitem{States} Axel Hu, sponsor, \href{https://github.com/AxelHu/math-research/tree/f795f0cbf1559bdc72e10dd3a5ce284d9c52a346/publications/2612.11884/v1}{A countable rank formula for smooth images and sharp exceptional sets for Assouad projections}, Hexagon Math 2612.11884v1.
+\bibitem{Common} Axel Hu, sponsor, \href{https://github.com/AxelHu/math-research/tree/f795f0cbf1559bdc72e10dd3a5ce284d9c52a346/publications/2612.11885/v1}{Common inputs and exact dimension for stationary similarity systems}, Hexagon Math 2612.11885v1.
+\bibitem{JLLW} L. Jiang, B. Li, R. Li and Y. Wu, \href{https://arxiv.org/abs/2607.19813v1}{Dimension drop for intersections of Cantor sets}.
+\bibitem{KK} S. Kittle and C. Kogler, \href{https://arxiv.org/abs/2610.10511v1}{The exact overlaps conjecture for self-similar measures on the real line}.
+\bibitem{M} \href{https://raw.githubusercontent.com/muaddiberrant/math/03383af04046b3c2b267e25bec4386b56f72fe28/preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/paper.pdf}{An arithmetic formula for information loss under smooth maps}, M0035, December 2026, AI-generated preprint.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026/main.pdf}{The entropy-rate dimension formula for self-similar measures on the line}.
+\bibitem{Sh} P. Shmerkin, \href{https://arxiv.org/abs/1609.07802v3}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}.
+\bibitem{SU} P. Shmerkin and S. Usuki, \href{https://arxiv.org/abs/2611.00962v1}{Markov-driven self-similar measures and non-homogeneous slicing}.
+\bibitem{Wu} M. Wu, \href{https://arxiv.org/abs/1609.08053v3}{A proof of Furstenberg's conjecture on the intersections of $\times p$ and $\times q$-invariant sets}.
+\end{thebibliography}
+\end{document}

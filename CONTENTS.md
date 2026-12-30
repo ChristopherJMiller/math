@@ -18,8 +18,9 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Computational reports](#computational-reports) (2)
 - [Collatz dynamics](#collatz-dynamics) (4)
 - [Harmonic analysis](#harmonic-analysis) (4)
-- [Fractal geometry](#fractal-geometry) (1)
+- [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
+- [Free algebra](#free-algebra) (1)
 
 ## Logarithmic connections
 
@@ -560,6 +561,21 @@ Commensurable greedy coordinates in a group of size greater than one require alg
 - **Lean** · Selected statements · [Reproduction](lean/README.md)
 - Compiled and replayed · [InformationLoss](lean/STATEMENTS.md#informationloss)
 
+### M0038
+
+**[Exact projection entropy at incommensurable scales](preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+At fixed real bases with pairwise incommensurable logarithms across groups, the proposed formula gives projection entropy for any joint ergodic law read at comparable resolutions. Each term consists of an exact quotient entropy and a rank. The paper gives a new proof of the three alternatives in M0035 without an algebraicity assumption on fixed bases. It computes the largest thickened slice exponent for products of lattice self-similar sets on the line. For a common packet base an actual fiber attains that Hausdorff dimension.
+
+ChatGPT generated the mathematics, manuscript and Lean proofs. Internal AI review only. The formal checks cover two arithmetic estimates and a finite stationary translation estimate. The entropy theorem and geometric consequences are written proofs. The treatment of arbitrary bases does not include arbitrary sequences of variable contraction ratios.
+
+[M0038 record and build](preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/README.md) · [LaTeX](preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/build/main.tex) · Related [M0035](#m0035)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled and replayed · [Splitting](lean/STATEMENTS.md#splitting), [TransCarry](lean/STATEMENTS.md#transcarry), [Shift](lean/STATEMENTS.md#shift)
+
 ## Polynomial congruences over finite fields
 
 The cofactor and shifted congruences over polynomial rings admit exact classifications in small cases.
@@ -575,5 +591,23 @@ Over a finite field of characteristic two, a product $N$ of four distinct monic 
 The integer Agoh–Giuga conjecture remains open. ChatGPT generated the arguments and manuscript. Review was internal. There is no formal verification or claim of priority.
 
 [M0037 record and build](preprints/four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29/README.md) · [LaTeX](preprints/four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29/build/main.tex) · Related [M0016](#m0016)
+
+- No associated Lean proof.
+
+## Free algebra
+
+Finite matrix evaluations test when a polynomial map in noncommuting variables has a polynomial inverse.
+
+### M0039
+
+**[A single matrix size for the free Grothendieck theorem](preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+For a tuple of g noncommutative polynomials of degree at most d over an algebraically closed field, the paper proposes a sufficient matrix size for testing injectivity. When d is at least two this size is floor(g(d−1)/2) + 2. The proof uses polynomial matrices over tensor products of free algebras and an estimate for the degree of the compositional inverse. Failure of inversion forces fibers containing affine spaces of quadratically growing dimension.
+
+ChatGPT generated the arguments and manuscript. Internal AI review only. The degree comparison in Section 5 concerns arXiv:1712.03929v3 specifically and leaves the qualitative free Grothendieck theorem intact. There is no claim that the test size is optimal.
+
+[M0039 record and build](preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/README.md) · [LaTeX](preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/build/main.tex) · Related [M0038](#m0038)
 
 - No associated Lean proof.

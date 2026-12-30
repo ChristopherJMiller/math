@@ -1,5 +1,10 @@
 # Revision history
 
+## 30 December 2026
+
+- Added [M0038](CONTENTS.md#m0038) on exact projection entropy and largest slices, with three finite Lean checks.
+- Added [M0039](CONTENTS.md#m0039) on a single matrix size for free polynomial inversion.
+
 ## 29 December 2026
 
 - Added [M0037](CONTENTS.md#m0037), a classification of the four-prime congruences in characteristic two with two infinite families over $\mathbb F_8$.

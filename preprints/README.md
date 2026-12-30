@@ -108,9 +108,15 @@
 
 [M0035](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/README.md) · [An Arithmetic Formula for Information Loss under Smooth Maps](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/paper.pdf)
 
+[M0038](../preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/README.md) · [Exact projection entropy at incommensurable scales](../preprints/exact-projection-entropy-at-incommensurable-scales-2026-12-30/paper.pdf)
+
 ## Polynomial congruences over finite fields
 
 [M0037](../preprints/four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29/README.md) · [Four-prime Giuga and Carmichael congruences in characteristic two](../preprints/four-prime-giuga-and-carmichael-congruences-in-characteristic-two-2026-12-29/paper.pdf)
+
+## Free algebra
+
+[M0039](../preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/README.md) · [A single matrix size for the free Grothendieck theorem](../preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/paper.pdf)
 
 ## Building the preprints
 

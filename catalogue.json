@@ -13,7 +13,8 @@
     "Collatz dynamics": "Edit distance constrains pairs of trajectories. Short intervals give a test for universal convergence. A count of confined trajectories bounds the number of starts in a fixed logarithmic strip.",
     "Harmonic analysis": "Separation between translates imposes a cost on Fourier approximation. Minimizing Gaussian widths can force large cancelling entries in a decomposition.",
     "Fractal geometry": "Arithmetic relations between digit systems affect the information retained by a smooth map.",
-    "Polynomial congruences over finite fields": "The cofactor and shifted congruences over polynomial rings admit exact classifications in small cases."
+    "Polynomial congruences over finite fields": "The cofactor and shifted congruences over polynomial rings admit exact classifications in small cases.",
+    "Free algebra": "Finite matrix evaluations test when a polynomial map in noncommuting variables has a polynomial inverse."
   },
   "papers": {
     "M0001": {
@@ -848,6 +849,44 @@
       "note": "The integer Agoh–Giuga conjecture remains open. ChatGPT generated the arguments and manuscript. Review was internal. There is no formal verification or claim of priority.",
       "related": [
         "M0016"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
+    },
+    "M0038": {
+      "family": "Fractal geometry",
+      "directory": "exact-projection-entropy-at-incommensurable-scales-2026-12-30",
+      "title": "Exact projection entropy at incommensurable scales",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "At fixed real bases with pairwise incommensurable logarithms across groups, the proposed formula gives projection entropy for any joint ergodic law read at comparable resolutions. Each term consists of an exact quotient entropy and a rank.",
+      "result": "The paper gives a new proof of the three alternatives in M0035 without an algebraicity assumption on fixed bases. It computes the largest thickened slice exponent for products of lattice self-similar sets on the line. For a common packet base an actual fiber attains that Hausdorff dimension.",
+      "note": "ChatGPT generated the mathematics, manuscript and Lean proofs. Internal AI review only. The formal checks cover two arithmetic estimates and a finite stationary translation estimate. The entropy theorem and geometric consequences are written proofs. The treatment of arbitrary bases does not include arbitrary sequences of variable contraction ratios.",
+      "related": [
+        "M0035"
+      ],
+      "lean": [
+        "Splitting",
+        "TransCarry",
+        "Shift"
+      ],
+      "checks": [],
+      "report": false,
+      "versions": []
+    },
+    "M0039": {
+      "family": "Free algebra",
+      "directory": "a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30",
+      "title": "A single matrix size for the free Grothendieck theorem",
+      "published": "2026-12-30",
+      "edition": "December 30, 2026",
+      "abstract": "For a tuple of g noncommutative polynomials of degree at most d over an algebraically closed field, the paper proposes a sufficient matrix size for testing injectivity. When d is at least two this size is floor(g(d−1)/2) + 2.",
+      "result": "The proof uses polynomial matrices over tensor products of free algebras and an estimate for the degree of the compositional inverse. Failure of inversion forces fibers containing affine spaces of quadratically growing dimension.",
+      "note": "ChatGPT generated the arguments and manuscript. Internal AI review only. The degree comparison in Section 5 concerns arXiv:1712.03929v3 specifically and leaves the qualitative free Grothendieck theorem intact. There is no claim that the test size is optimal.",
+      "related": [
+        "M0038"
       ],
       "lean": [],
       "checks": [],

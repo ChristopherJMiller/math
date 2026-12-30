@@ -14,6 +14,8 @@
 
 [M0043](../preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/README.md) · [Cartier invariance does not determine the canonical coordinate](../preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/paper.pdf)
 
+[M0046](../preprints/recovering-spectral-periods-from-heun-reductions-2026-12-30/README.md) · [Recovering spectral periods from Heun reductions](../preprints/recovering-spectral-periods-from-heun-reductions-2026-12-30/paper.pdf)
+
 <a name="congruences-and-prime-products"></a>
 
 ## Cyclotomic rings and Frobenius
@@ -125,6 +127,12 @@
 ## Free algebra
 
 [M0039](../preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/README.md) · [A single matrix size for the free Grothendieck theorem](../preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/paper.pdf)
+
+## Diagonals and monodromy
+
+[M0044](../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) · [Logarithms at the origin and the number of variables of a rational diagonal](../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf)
+
+[M0045](../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md) · [Minimal rational diagonals for symmetric powers and the four-puncture recurrence](../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/paper.pdf)
 
 ## Building the preprints
 

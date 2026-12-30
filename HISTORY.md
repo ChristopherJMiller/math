@@ -2,6 +2,10 @@
 
 ## 30 December 2026
 
+- Added [M0044](CONTENTS.md#m0044) on the logarithm exponent and the minimum number of variables of a rational diagonal, including a separate orthogonal example.
+- Added [M0045](CONTENTS.md#m0045) on symmetric powers and an explicit test for diagonals in the four-puncture recurrence.
+- Added [M0046](CONTENTS.md#m0046) on the preperiod and period of algebraic Heun reductions.
+
 - Added [M0042](CONTENTS.md#m0042) on spectral words and bounded Frobenius matrices for a Heun equation.
 - Added [M0043](CONTENTS.md#m0043) on Cartier invariance and integrality of canonical coordinates.
 

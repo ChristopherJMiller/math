@@ -6,7 +6,7 @@ Titles open the published PDF. Each permanent identifier links to a record with 
 
 Lean labels describe the [recorded checks](lean/README.md) for individual statements. Finite calculations cover only the indicated cases. The Agoh–Giuga conjecture remains open.
 
-- [Logarithmic connections](#logarithmic-connections) (4)
+- [Logarithmic connections](#logarithmic-connections) (5)
 - [Cyclotomic rings and Frobenius](#cyclotomic-rings-and-frobenius) (3)
 - [Lattices and cyclic symmetry](#lattices-and-cyclic-symmetry) (4)
 - [Prime products and digit permutations](#prime-products-and-digit-permutations) (3)
@@ -21,6 +21,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Fractal geometry](#fractal-geometry) (2)
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
+- [Diagonals and monodromy](#diagonals-and-monodromy) (2)
 
 ## Logarithmic connections
 
@@ -84,6 +85,21 @@ The comparison uses formal integral Frobenius matrices under Definition 1.2 of t
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [cartier_comparison.py](checks/cartier_comparison.py)
+
+### M0046
+
+**[Recovering spectral periods from Heun reductions](preprints/recovering-spectral-periods-from-heun-reductions-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For the Beukers–Zagier recurrence at an odd prime of good reduction, assume the solution is integral and its reduction is algebraic. Let $H$ and $D$ be the degrees in the variable and the unknown of its irreducible equation. The least preperiod and period of the word of coefficients at prime powers are $\lceil\log_p(H/D)\rceil$ and the multiplicative order of $p$ modulo $D$. The reduction need not have simple accessory roots.
+
+The paper reduces a Galois uniformity conjecture in this family to a condition on residue fields. It does not prove that condition or deduce algebraic reduction from global boundedness. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0046 record and build](preprints/recovering-spectral-periods-from-heun-reductions-2026-12-30/README.md) · [LaTeX](preprints/recovering-spectral-periods-from-heun-reductions-2026-12-30/build/main.tex) · Related [M0042](#m0042) · [M0040](#m0040) · [M0045](#m0045)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [heun_periods.py](checks/heun_periods.py)
 
 ## Cyclotomic rings and Frobenius
 
@@ -671,3 +687,37 @@ ChatGPT generated the arguments and manuscript. Internal AI review only. The deg
 [M0039 record and build](preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/README.md) · [LaTeX](preprints/a-single-matrix-size-for-the-free-grothendieck-theorem-2026-12-30/build/main.tex) · Related [M0038](#m0038)
 
 - No associated Lean proof.
+
+## Diagonals and monodromy
+
+Local monodromy constrains the number of variables needed to represent a power series as a diagonal.
+
+### M0044
+
+**[Logarithms at the origin and the number of variables of a rational diagonal](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For a nonrational complete diagonal of a rational function regular at the origin, let $n$ be the highest logarithm exponent at zero in the minimal homogeneous differential equation. The paper proposes that the minimum is $n+2$ rational variables and $n+1$ algebraic variables. The argument uses two weight filtrations on a degenerating family. It also gives a three-variable example of orthogonal type with irreducible denominator.
+
+The upper bound addresses the ordinary Taylor-diagonal interpretation of the logarithm conjecture of Hassani, Maillard and Zenine. The example concerns their separate parity prediction for the full differential Galois group. The finite-monodromy consequence assumes a rational diagonal presentation. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0044 record and build](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) · [LaTeX](preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/build/main.tex) · Related [M0045](#m0045) · [M0042](#m0042)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [diagonal_examples.py](checks/diagonal_examples.py), [parity_diagonal.py](checks/parity_diagonal.py)
+
+### M0045
+
+**[Minimal rational diagonals for symmetric powers and the four-puncture recurrence](preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+Consider an order-$r$ regular singular equation whose connected algebraic monodromy acts as the $(r-1)$st symmetric power of the standard representation of $\mathrm{SL}_2$, with nonidentity unipotent local monodromy at zero. For a nonzero holomorphic solution with this minimal equation the paper relates geometric origin to rational diagonality and obtains an optimal presentation in $r+1$ variables. It gives an algebraic test and explicit formulas for powers in the nondegenerate four-puncture recurrence.
+
+The proof uses weight-one realization and the expansion of periods at a node. The implication from global boundedness alone to geometric origin remains open here. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0045 record and build](preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md) · [LaTeX](preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/build/main.tex) · Related [M0044](#m0044) · [M0040](#m0040)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [four_punctures.py](checks/four_punctures.py)

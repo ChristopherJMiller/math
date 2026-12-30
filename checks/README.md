@@ -2,6 +2,21 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Rational diagonals and spectral periods
+
+For [M0044](../CONTENTS.md#m0044), [M0045](../CONTENTS.md#m0045) and [M0046](../CONTENTS.md#m0046), run these programs in the checks directory.
+
+~~~sh
+python3 -B diagonal_examples.py
+python3 -B parity_diagonal.py
+python3 -B four_punctures.py
+python3 -B heun_periods.py
+~~~
+
+The first two programs check the explicit examples in M0044. They compare 82 hypergeometric coefficients and the two trivariate presentations through degree 12, with controls that change the coefficient extraction or numerator. These calculations do not certify the weight argument or the symmetry type.
+
+The third program checks 189 constant terms on nine examples and the rational presentations for powers one through three through degree three. The fourth checks 27,930 finite words, 1,821 curvature matrices, 499 pairs of distinct residue roots and 44 prefixes of length 500. They use exact arithmetic and do not certify the general theorems.
+
 ## Frobenius comparisons and canonical coordinates
 
 Run `python3 -B heun_comparison.py` for [M0042](../CONTENTS.md#m0042). The program checks the displaced truncation identities at three through the fourth power of the displacement for all 243 length-five words at two depths and two longer words at two further depths. It also compares the exponentials of the logarithmic quotients through degree 26 for all 81 length-four representatives. An incorrect shift provides a negative control.
@@ -85,6 +100,7 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0040 · Frobenius shifts and dyadic rigidity in an Apéry-like recurrence](../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/README.md) — dyadic_checks.py, recurrence_roots.py, shift_checks.py, exp_checks.py, height_check.py
 - [M0042 · Spectral words and bounded Frobenius matrices for a Heun equation](../preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/README.md) — heun_comparison.py
 - [M0043 · Cartier invariance does not determine the canonical coordinate](../preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/README.md) — cartier_comparison.py
+- [M0046 · Recovering spectral periods from Heun reductions](../preprints/recovering-spectral-periods-from-heun-reductions-2026-12-30/README.md) — heun_periods.py
 - [M0002 · Smith forms and Frobenius lifts for cyclotomic jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/README.md) — jets.py
 - [M0003 · Frobenius lifting between unequal cyclotomic thickenings](../preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/README.md) — unequal_jets.py
 - [M0041 · Smith spectra of ramified jets and the cyclotomic Chinese remainder theorem](../preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/README.md) — ramified_jets.py
@@ -98,3 +114,5 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0032 · Separated translates and the cost of Fourier approximation](../preprints/separated-translates-and-the-cost-of-fourier-approximation-2026-12-29/README.md) — separated_translates.py
 - [M0033 · Gaussian selection and approximation of homogeneous kernels](../preprints/gaussian-selection-and-approximation-of-homogeneous-kernels-2026-12-29/README.md) — gaussian_kernels.py
 - [M0034 · Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/README.md) — optimal_splits.py
+- [M0044 · Logarithms at the origin and the number of variables of a rational diagonal](../preprints/logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30/README.md) — diagonal_examples.py, parity_diagonal.py
+- [M0045 · Minimal rational diagonals for symmetric powers and the four-puncture recurrence](../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md) — four_punctures.py

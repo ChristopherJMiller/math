@@ -1,0 +1,292 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Minimal rational diagonals for symmetric powers and the four-puncture recurrence}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\DD}{\operatorname{Diag}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\setlength{\emergencystretch}{2em}
+\title[Minimal rational diagonals]{Minimal rational diagonals for symmetric powers\\and the four-puncture recurrence}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We propose a sharp variable bound for diagonals whose connected monodromy acts as an irreducible symmetric power of the standard representation of $\SL_2$ and whose origin has nontrivial unipotent monodromy. In order $r$ the predicted minimum is $r+1$ rational variables. The upper bound uses weight-one realization of a rank-two lift, periods at a node and a product rule for two-variable algebraic diagonals. We also give an algebraic test for the diagonal property of a nondegenerate Ap\'ery-like recurrence. The missing converse from global boundedness is identified explicitly.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statements}
+For $R$ regular at the origin in $d$ variables let
+\[
+       \DD R(t)=\sum_{n\ge0}[x_1^n\cdots x_d^n]R\,t^n.
+\]
+Allow coefficients in $\C$ unless indicated. A local system on an algebraic curve will be called geometric if, on a nonempty Zariski open, it is an irreducible constituent of the cohomology of a smooth projective family. Finite sums, duals, Tate twists and tensor products cause no change to this convention for irreducible constituents, by duality and K\"unneth.
+
+\begin{theorem}\label{compression}
+Let $f(t)$ be a nonzero holomorphic germ at zero, satisfying a minimal order $r=m+1\ge2$ scalar equation over $\C(t)$. Assume the equation is regular singular on the projective line, its local monodromy at zero is nonidentity unipotent, and the identity component of the Zariski closure of its monodromy on solutions is conjugate to $\Sym^m(\SL_2)$. Then the following assertions are equivalent.
+\begin{enumerate}
+ \item $f$ is a diagonal of a rational function in some finite number of variables.
+ \item The solution local system is geometric.
+ \item $f$ is a diagonal of an algebraic power series in $r$ variables.
+ \item $f$ is a diagonal of a rational function in $r+1$ variables.
+\end{enumerate}
+When they hold, both variable counts are minimal. If $f$ has rational coefficients, the optimal rational function can be chosen over $\Q$.
+\end{theorem}
+
+In particular, every rational diagonal with absolutely irreducible order-two minimal equation and nontrivial unipotent local monodromy at zero admits a three-variable presentation. Indeed such equations are regular singular by the period construction below. Their determinants have finite image by quasi-unipotence at the punctures and generation by peripheral loops. Two conjugates of the unipotent have distinct invariant lines by irreducibility. Their Zariski closures contain opposite root subgroups in a suitable basis and hence generate $\SL_2$.
+
+Hassani, Maillard and Zenine \cite[(3)]{HMZ} relate the minimum rational variable count to the largest logarithm exponent at zero. For the family above the exponent is $r-1$. Harder and Kramer-Miller \cite[Theorem 2.5]{HK} supply the lower bounds. Our proposed upper bound uses the conversion from periods at nodes to diagonals, developed for hypergeometric equations by Jordan \cite[\S\S6--7]{J}. We work over $\C$ before descending the rational presentation. This proof is independent of the more general variable-count argument in the companion paper on logarithms at the origin. Here we also characterize diagonal membership and give explicit optimal presentations in the four-puncture family.
+
+\subsection{The input from geometry}
+For a rational function in $d$ variables regular at zero, its diagonal is represented near zero by
+\[
+ (2\pi i)^{1-d}\int_{|x_j|=\epsilon}
+ R\left(x_1,\ldots,x_{d-1},\frac{t}{x_1\cdots x_{d-1}}\right)
+                 \prod_{j=1}^{d-1}\frac{dx_j}{x_j}.
+\]
+This follows by power series extraction with $|t|$ sufficiently small. Shrinking to a smooth base, this is a period of the open torus with the polar divisor deleted. Its Gauss--Manin connection is regular singular, and its irreducible complex constituents are geometric. Indeed compactify, resolve the boundary relatively over a smaller open set, and use the residue weight spectral sequence. The terms are cohomologies of smooth proper strata with twists. The cyclic differential module of the period is a subquotient, by applying the period pairing to the span of successive derivatives of the form. Regular singular Riemann--Hilbert identifies irreducibility here with irreducibility on the solution side. The latter also follows in the main theorem directly from the connected monodromy hypothesis.
+
+We use the following classical inputs. An irreducible complex constituent of a geometric local system carries a polarizable complex variation of Hodge structure. So do all its Betti conjugates, since the ambient local system is defined over $\Q$. We use Deligne's semisimplicity and fixed-part theorems \cite{D}, including that the spaces of invariant tensors are Hodge substructures. In a complex isotypic component take a homogeneous line in its constant multiplicity space before applying fixed parts to the tensor constructions. See also \cite[Proposition 7.1 and Lemma 7.2]{LS} on weight-one realization. Every monodromy element on the constituent has algebraic-unit eigenvalues, by the integral ambient lattice. These properties persist after a finite cover and passage to irreducible constituents.
+
+\section{A weight-one lift}\label{weight}
+Suppose $W$ is a geometric local system as in Theorem~\ref{compression}. We prove that after a finite cover it is a symmetric power of a direct summand of $H^1$ of a family of curves. We keep a distinguished puncture over zero throughout.
+
+Restrict to the connected algebraic monodromy group by a finite \'etale cover of the open curve. Its fundamental group is free. Lift the images of free generators to $\SL_2(\C)$, obtaining a rank-two representation $V$ with $W=\Sym^m V$. The kernel of the symmetric power on $\SL_2$ is trivial or central of order two. The lift is Zariski dense. On passing to the power of a peripheral loop if necessary its image contains a nontrivial unipotent. Every further finite-index subgroup still has dense image and contains such an element. Passing to a cover here always means compactifying it at the end, with the corresponding finite ramification index.
+
+\begin{lemma}\label{trace}
+After a further finite cover the representation $V$ is defined over a totally real number field $E$, has integral traces, and preserves a lattice over its ring of integers.
+\end{lemma}
+\begin{proof}
+For every group element the $m$th powers of its two eigenvalues occur in $W$. Thus the eigenvalues in $V$ are algebraic units. Choose two unipotents with distinct fixed lines and use these lines to put them in the form
+\[
+      U=I+E_{12}, \qquad L=I+cE_{21},\qquad c=\tr(UL)-2\ne0.
+\]
+The four matrices $I,U,L,UL$ span the matrix algebra. For each generator $g$, its four pairings by trace with these matrices determine its entries, over the field generated by $c$ and the pairings. Hence the trace field is a number field and this is a model over it.
+
+Consider $S=\operatorname{Ad}V$ on the trace-free matrices. The derivative of the symmetric-power representation embeds $S$ into $\operatorname{End}W$ equivariantly. Therefore $S$ and all its conjugates are geometric. For any embedding of the trace field the corresponding adjoint representation has an invariant nondegenerate Hermitian form and a nondegenerate symmetric form. Thus its complex conjugate is isomorphic to itself. The rank-two representation and its complex conjugate consequently differ, up to isomorphism, by a sign character. To see this, the adjoint intertwiner normalizes the Zariski closure $\mathrm{PGL}_2$ in the adjoint representation, and every algebraic automorphism of this group is inner. The remaining ambiguity lies in the central kernel.
+
+Kill the finitely many sign characters at once. The new trace field $E$ is totally real, since every embedding extends to the old field and the restricted traces are real in each. Repeat the two-unipotent argument on this subgroup. In that model all matrices belong to one fixed fractional lattice, since the four trace pairings are integral and the basis is fixed. The $\mathcal O_E$-span of the translates of $\mathcal O_E^2$ is then a stable lattice.
+\end{proof}
+
+\begin{lemma}\label{abel}
+$V$ occurs in the complex cohomology in degree one of an abelian scheme on a nonempty open of the covering curve.
+\end{lemma}
+\begin{proof}
+Fix one real embedding of $E$. Write $S=\operatorname{Ad}V$ at this embedding. It is irreducible, and the monodromy at our cusp contains a nonidentity unipotent, so the polarized complex variation on $S$ cannot be unitary. Its Hodge indices form a consecutive interval, since a gap would split the variation by transversality and its conjugate. The invariant trace pairing is homogeneous for the Hodge grading. Indeed the space of invariant bilinear forms is one-dimensional by Schur's lemma and is a sub-Hodge structure by the fixed-part theorem. Thus the dimensions are symmetric about the middle index. In rank three the only nonunitary possibility is three lines in consecutive degrees.
+
+The top line is holomorphic and isotropic for the trace form. It gives a holomorphic period map to the conic of nilpotent lines in $\mathfrak{sl}_2(\C)$, which identifies equivariantly with the projective line of $V$ by taking the kernel. The image avoids the real locus. In fact the polarizing Hermitian form is proportional to $\tr(X\overline Y)$ by irreducibility in the real model. Its restriction to the top line is definite, whereas on a real isotropic line it vanishes. Consequently the kernel line and its complex conjugate give a real Hodge structure of type $(1,0)+(0,1)$ at each point. The filtration is holomorphic and transversality in weight one is automatic. The real alternating determinant form polarizes it after one choice of sign, constant by connectedness.
+
+On the underlying rational vector space $E^2$ take the direct sum over real embeddings. By weak approximation choose $b\in E^\times$ with the required signs. The form
+$\operatorname{Tr}_{E/\Q}(b\det(\cdot,\cdot))$
+polarizes the variation and is integral on the lattice of Lemma~\ref{trace} after multiplying by an integer. The equivalence between polarized integral weight-one variations and abelian schemes over a smooth complex algebraic base \cite[Theorem 7.13]{Milne} realizes this variation, taking the dual if using the homological convention. This contains the original representation as claimed.
+\end{proof}
+
+After shrinking the base, take a smooth relative complete-intersection curve in the abelian scheme, or the elliptic scheme itself in dimension one. Such a curve exists by taking general hyperplanes on the generic fibre and spreading out. Weak Lefschetz and semisimplicity give $V$ as a direct summand of the degree-one local system. We can use homology instead by duality and the invariant determinant pairing.
+
+\section{The period at a node}
+Take a finite base change and regular semistable reduction at the distinguished puncture of the family of curves just obtained. We use the regular model with reduced nodal fibre. A local algebraic parameter $s$ may be chosen with $t=s^e$, $e\ge1$, by taking an \'etale root of a unit. The branch of the corresponding local cover is understood. The nontrivial unipotent on $V$ remains nontrivial on taking any positive power.
+
+\begin{lemma}\label{node}
+For the rank-two summand, choose the invariant horizontal section in homology up to scalar near the puncture. Its pairings with any finite set of algebraic de Rham sections can be written as Laurent monomials in $s$ times diagonals of algebraic power series in two variables, allowing complex constants.
+\end{lemma}
+\begin{proof}
+Write $T$ for local monodromy on the homology of the curves. On the rank-two summand the invariant line equals the image of $T-I$. The Picard--Lefschetz formula expresses any vector in this image as a complex linear combination of vanishing cycles at the nodes of the central fibre. Use the same combination for every pairing.
+
+On the generic fibre represent each class by a rational differential whose horizontal poles have closures avoiding every node. Indeed choose a sufficiently ample divisor meeting the central fibre away from the nodes and containing no component, then take the complement. Its generic fibre is affine and algebraic de Rham classes there are represented by regular differentials. A class restricted from the proper curve has zero residues and the same periods on representatives avoiding the divisor. The relative dualizing sheaf is invertible. Multiplying by a sufficiently high power of $s$ clears the vertical poles near every node.
+
+At a node take \'etale coordinates $u,v$ with $uv=s$. The differential after clearing has the form $a(u,v)\,du/u$ on the fibres. Here $a$ is an algebraic power series by the \'etale local model, and converges near zero. On the cycle $|u|=|s|^{1/2}$ its integral divided by $2\pi i$ is
+\[
+          \frac1{2\pi i}\int a(u,s/u)\,\frac{du}{u}
+                        =\sum_{j\ge0}[u^jv^j]a\,s^j .
+\]
+Summing the finitely many contributions proves the lemma. This calculation is the node construction of \cite[Propositions 7.1, 7.3]{J}, used here over $\C$ with a possibly nonrational choice of period vector.
+\end{proof}
+
+\section{Assembly and descent}
+\begin{lemma}\label{multiply}
+A product of $m$ diagonals of bivariate algebraic power series is the diagonal of an algebraic series in $m+1$ variables. One can include any algebraic one-variable multiplier.
+\end{lemma}
+\begin{proof}
+Put $t_*=x_0x_1\cdots x_m$. For factors $\DD a_i$ and multiplier $b$, use
+\[
+                     b(t_*)\prod_{i=1}^m a_i(x_i,t_*/x_i).
+\]
+Each substitution is by two algebraically independent monomials of positive degree. For a term $u^{j_i}v^{k_i}$ in the $i$th series, the excess of the $x_i$ exponent over the $x_0$ exponent in the entire product is exactly $j_i-k_i$. Thus the diagonal imposes every equality $j_i=k_i$, and the common degree is the sum of the $k_i$ and the degree from $b$. This gives ordinary multiplication of series.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{compression}]
+We have proved (1) implies (2). For (2) use the cover and curve summand of Section~\ref{weight}. By the regular singular Riemann--Hilbert correspondence \cite{RH}, the isomorphism of local systems on the cover is algebraic at the level of connections. In particular it identifies the functional extracting the scalar solution in its companion system with a section of the dual symmetric power rational over the function field of the cover. A regular singular comparison here is important. An arbitrary holomorphic change of frame could have essential singularities.
+
+At the distinguished point, the unipotent has one Jordan block on $\Sym^m V$ with invariant line the $m$th power of the invariant line of $V$. This follows by writing the rank-two transformation as a shear on homogeneous polynomials. The single-valued $f(s^e)$ gives a nonzero vector on this line. Express the rational functional as a sum of products of $m$ algebraic de Rham sections evaluated on the same invariant vector of $V$, with meromorphic algebraic coefficients in $s$. Lemmas~\ref{node} and~\ref{multiply} give, for some $k\ge0$,
+\[
+                    s^k f(s^e)=\DD a(s)
+\]
+with $a$ algebraic in $m+1$ variables. Constants from the period pairing are allowed. To remove $s^k$ take the tail from degree $k$ separately in every variable, shifting the corresponding exponents down by $k$. These operations preserve algebraicity by differentiation and specialization at zero of algebraic formal series. For specialization, remove a common power of the variable in the polynomial relation before setting the variable to zero. Finally keep every $e$th term in each variable by averaging over roots of unity, then rename the $e$th powers of the variables. Algebraicity persists by finite field extension. This proves (3).
+
+The equivalence between an algebraic diagonal in $r$ variables and a rational one in $r+1$ is the Denef--Lipshitz conversion \cite[Theorem 6.2(i) and Remark 6.3]{DL}, as in \cite[Lemma 3.2]{HK}. For the forward direction take the full rational lift $R(X,z)$ of the algebraic series $a(X)$ with $[X^\alpha z^{|\alpha|}]R=[X^\alpha]a$. On the full lift set
+\[
+ S(X,z^r)=\frac1r\sum_{\zeta^r=1} R(X,\zeta z).
+\]
+The product of the conjugate denominators is invariant and has unit constant, so $S$ is rational and regular. Its complete diagonal is exactly $\DD a$. Extracting the coefficient hyperplane before this multisection would lose rationality in general. This uses only characteristic zero here. Assertion (4) immediately implies (1).
+
+The Jordan block at zero has size $r$. Thus the nilpotence index lower bound \cite[Theorem 2.5]{HK} requires at least $r$ algebraic or $r+1$ rational variables. The lower bound argument is over complex topology. In the rational case one can also use the torus integral directly. For $d$ variables it is a period in degree $d-1$ of an open subset of a $(d-1)$-torus. In the residue exact sequence the ambient torus gives constant cohomology and every nonconstant irreducible constituent comes from a divisor in degree $d-2$ or from smaller strata. More explicitly, compactify the torus by $(\PP^1)^{d-1}$ and resolve the boundary and poles by smooth blowups. The new projective cohomology comes from centers in degrees at most $d-3$ by the blowup formula. The positive-boundary terms of the weight spectral sequence come from smooth projective strata in degrees at most $d-2$. For each such contribution the monodromy theorem gives Jordan blocks of size at most $d-1$. This bound passes to constituents. For algebraic inputs use the rational conversion first.
+
+For descent of the rational presentation when $f$ has coefficients in a subfield $k\subset\C$, fix finite numerator and denominator supports of a presentation over $\C$ and set the denominator constant term to one. Matching all diagonal coefficients gives polynomial equations over $k$ in finitely many unknowns. The generated ideal is proper by the complex solution and admits a point over an algebraic closure of $k$ by the Nullstellensatz. Average the resulting rational function over a finite Galois field of definition. The diagonal is unchanged and regularity at zero is preserved.
+\end{proof}
+
+\begin{corollary}\label{power}
+Let $g$ be a holomorphic solution of an irreducible regular singular order-two equation over $\C(t)$ with determinant-one monodromy and nontrivial unipotent monodromy at zero. Assume $g\ne0$. For any $m\ge1$, $g^m$ is a rational diagonal if and only if $g$ is. In that case the least rational variable count for $g^m$ is $m+2$.
+\end{corollary}
+\begin{proof}
+The monodromy of the rank-two system is Zariski dense by the two-unipotent argument. Multiplying solutions gives an equivariant map from its $m$th symmetric power to germs. It is injective by irreducibility and nonvanishing. The continuations of $g^m$ thus span $m+1$ dimensions. As a product it satisfies the induced differential system of this rank, so its scalar equation has exactly this order and is regular singular. The forward construction when $g$ is a diagonal follows from Lemma~\ref{multiply}. For the reverse implication use Section~\ref{weight} with the given rank-two representation as the lift. After a finite cover its invariant vector has the node presentation of Lemma~\ref{node}. Applying the proof of Theorem~\ref{compression} to the rank-two scalar functional on that cover gives the desired diagonal of $g$ after extracting the section in $s$. Minimality follows from the theorem applied to $g^m$.
+\end{proof}
+
+\section{An algebraic test on four punctures}
+Consider complex parameters with $B(A^2-4B)\ne0$, and let $F$ be the holomorphic germ
+\begin{equation}\label{rec}
+ (n+1)^2u_{n+1}=(An(n+1)+\lambda)u_n-Bn^2u_{n-1},
+ \qquad u_{-1}=0,\quad u_0=1,\quad F=\sum_{n\ge0}u_nt^n .
+\end{equation}
+Set
+\[
+      L=A-3\lambda,\qquad U=A^2-3B,\qquad V=2A^3-9AB.
+\]
+\begin{theorem}\label{four}
+The series $F$ is a rational diagonal over $\C$ if and only if the parameters satisfy one of the following conditions.
+\begin{align*}
+ &L=0,\qquad UV=0,\\
+ &U=73L^2,\qquad V=1190L^3,\qquad L\ne0,\\
+ &U=31L^2,\qquad 8V=2761L^3,\qquad L\ne0.
+\end{align*}
+The same test holds for every positive power of $F$. Equivalently the solution system of \eqref{rec} is geometric.
+\end{theorem}
+The geometric inputs here are the rank-two Hodge argument of Lam \cite{Lam} and the count of four uniformizing types by Baldi and Lam \cite[Theorem 4.5]{BL}, recovering Beauville's classification. We give the argument identifying the scalar accessory, since the four positions alone cannot determine the diagonal property.
+
+\begin{proof}
+Put $P(t)=t(1-At+Bt^2)$. The equation is
+\[
+                   (PF')'+(Bt-\lambda)F=0.
+\]
+The exponent pairs are $(0,0)$ at the finite singularities and $(1,1)$ at infinity. Each point has a genuine logarithm, as is seen from the Wronskian $1/P$ by reduction of order with the regular solution of exact indicated order. The monodromies are nonidentity unipotents of determinant one. An invariant line would give a single-valued solution regular at all finite points and vanishing at infinity. Hence the solution system is irreducible, with Zariski closure $\SL_2$.
+
+Assume geometric origin. The irreducible local system carries a polarizable complex variation, nonunitary because of the cusp monodromy. Any extra deleted point has trivial monodromy and is removable. Indeed the period line lies in a disk, so the single-valued map to that disk extends across the extra puncture by boundedness and the maximum principle. In rank two the grading has two consecutive lines. In the logarithmic Higgs bundle on the compactified curve let the degrees be $a,-a$. The weights are zero by unipotence. Stability forces $a>0$ and the nonzero Higgs map
+\[
+ \mathcal O(a)\longrightarrow
+ \mathcal O(-a)\otimes\Omega^1_{\PP^1}(\log D)=\mathcal O(2-a)
+\]
+forces $a=1$. The map is therefore an isomorphism. There is a unique such graded stable logarithmic Higgs bundle up to isomorphism, so the local system is unique by tame nonabelian Hodge theory \cite{Sim,Lam}. It is uniformizing. Indeed its disk period map is locally biholomorphic. At a puncture choose the upper half-plane coordinate with parabolic translation by $\pm1$. Exponentiating by $2\pi i$ gives a bounded function extending with winding $\pm1$, hence having a simple zero. This gives the complete cusp metric. The lifted complete local isometry covers the disk.
+
+For a fixed set of punctures, there is also at most one accessory producing this system. In fact suppose two such equations have isomorphic solution local systems. Choose bases $y_1,y_2$ and $w_1,w_2$ giving the same monodromy matrices. The determinant $y_1w_2-y_2w_1$ is single-valued. It grows at most as the square of a logarithm at the finite punctures, and decays at infinity. It therefore vanishes identically by removability. Thus the bases differ by a common scalar function. The Wronskians are constant multiples of $1/P$, so the square of that function is constant. Substituting into the two equations gives equality of the accessories.
+
+It follows from \cite[Theorem 4.5]{BL} that there are at most four unordered complex puncture configurations. To apply the result one can identify the local system with the determinant-one lift having positive unipotents. Alternatively, every Betti conjugate is again geometric and has the same Higgs description, hence the same traces. These are rational algebraic integers, so the two-unipotent argument puts the uniformizing group on an integral lattice. Beauville's count of four underlying curves then applies.
+
+We exhibit four distinct examples by writing the coefficient $u_n$ as the constant term of $W^n$ in the Laurent polynomial in the corresponding row.
+\[
+\begin{array}{cll}
+\toprule
+ \text{type}&(A,B,\lambda)& W(x,y)\\
+\midrule
+ \mathrm A &(7,-8,2)&(1+x)(1+y)(1+1/(xy))\\
+ \mathrm B &(9,27,3)&3-x-y-1/(xy)\\
+ \mathrm D &(11,-1,3)&(1+x)(1+y)(1+x+y)/(xy)\\
+ \mathrm G &(0,-16,0)&(x+x^{-1})(y+y^{-1})\\
+\bottomrule
+\end{array}
+\]
+These are classical sequences \cite[\S\S3--4]{Z}. Expansion gives respectively the Franel sum $\sum_j\binom nj^3$, the sum
+$\sum_{3j\le n}(-1)^j3^{n-3j}n!/(j!^3(n-3j)!)$,
+the Ap\'ery sum $\sum_j\binom nj^2\binom{n+j}j$ and zero at odd indices with $\binom{2j}j^2$ at $n=2j$. In D expand $(1+x+y)^n$ in $y$ first. Each gives $F=\DD(1/(1-zxy W))$. By the period implication these four examples are geometric.
+
+To check distinctness and perform the descent, put $x=1/t$, $Y(x)=F(1/x)/x$, and $Q=x(x^2-Ax+B)$. The equation becomes
+\[
+                  (QY')'+(x-\lambda)Y=0.
+\]
+The punctures are the three roots of $Q$ and infinity. An equivalence of unordered sets can be chosen to fix infinity, since the subgroup of double transpositions on four points is realized by M\"obius maps and acts transitively. Thus it suffices to use affine changes in $x$. A translation $x=y+c$ by a root of $Q$ gives the triple
+\[
+ (A-3c,\ B-2Ac+3c^2,\ \lambda-c)
+\]
+and replaces $W$ by $W-c$, by binomial transformation of $F$. Scaling by $s\ne0$ acts as $(sA,s^2B,s\lambda)$ and replaces $W$ by $sW$.
+
+In centered coordinates the cubic is $y^3-Uy/3-V/27$ and the linear factor is $y+L/3$. Thus $U,V,L$ have scaling weights $2,3,1$ and are invariant under the root translations. The four ratios $V^2/U^3$ are distinct, allowing infinity. The four geometric examples therefore exhaust the possible configurations. The uniqueness of the accessory now gives precisely their affine transforms. Conversely the displayed conditions are complete orbit tests. When $L\ne0$ scale to match $L$ in A or D. When $L=0$ either $U=0$ or $V=0$, with the other invariant nonzero, and a cube or square root matches B or G. After matching the centered cubic, translating back amounts to choosing which root to put at zero. This proves the equivalence. The assertion about powers follows from Corollary~\ref{power}.
+\end{proof}
+
+\section{Descent, explicit optimal presentations and the global gap}
+\begin{corollary}\label{rationals}
+For rational parameters in Theorem~\ref{four} the diagonal triples with $A\ne0$ are exactly the scalings $(sA_0,s^2B_0,s\lambda_0)$, $s\in\Q^\times$, of
+\[
+\begin{array}{c|rrrrrr}
+ &\mathrm A&\mathrm B&\mathrm C&\mathrm D&\mathrm E&\mathrm F\\\hline
+ A_0&7&9&10&11&12&17\\
+ B_0&-8&27&9&-1&32&72\\
+ \lambda_0&2&3&3&3&4&6
+\end{array}
+\]
+For $A=0$ one has precisely $(0,B,0)$ with arbitrary nonzero rational $B$. In the six columns integrality of all coefficients is equivalent to $s\in\Z$. In the last family it is equivalent to $B\in16\Z$.
+\end{corollary}
+\begin{proof}
+For $L\ne0$ put $x=A/L$. The identity $A^3-3UA+V=0$ gives one of
+\[
+   (x-7)(x-10)(x+17)=0,\qquad
+   (x-11/2)(x^2+11x/2-251/4)=0 .
+\]
+The quadratic has discriminant $1125/4$ and has no rational root. Recover $B$ and $\lambda$ from $U,L$. When $L=0$ and $A\ne0$, $U=0$ gives $B=A^2/3$ and $V=0$ gives $B=2A^2/9$. When $A=0$, nondegeneracy forces $L=0$ by Theorem~\ref{four}.
+
+For C and F use $W_{\rm A}+1$ and $8-W_{\rm A}$, and for E use $W_{\rm G}+4$. This proves integrality for integer scalings. Conversely the reduced denominator of $s$ divides $\lambda_0$ and its $n$th power must divide the unscaled $u_n$. In order A through F the pairs
+\[
+              (2,10),(3,21),(2,15),(2,19),(4,676),(2,42)
+\]
+exclude all prime denominators. For $A=0$ take
+\[
+             W=(x-(B/16)x^{-1})(y+y^{-1}).
+\]
+The odd terms vanish and $u_{2n}=(-B/16)^n\binom{2n}n^2$. Any odd prime in the denominator of $B/16$ is excluded by $n=1$. For $n$ a power of two the central binomial coefficient has valuation one at two, excluding any remaining denominator as $n$ grows.
+\end{proof}
+
+\subsection{A rational function attaining the bound}
+For every row the Laurent model has support in $[-1,1]^2$. Write $W=a(x)y+b(x)+c(x)/y$. Put $T=\prod_{j=0}^m x_j$ and
+\[
+   D=\prod_{j=1}^m\big((1-T b(x_j))^2-4T^2 a(x_j)c(x_j)\big),
+   \qquad U_*=1-D.
+\]
+Then $D$ is a polynomial with constant term one and $x_0\mid U_*$. An explicit optimal rational presentation of $F^m$ in $m+2$ variables is
+\[
+ \boxed{\displaystyle
+ R_m(x_0,\ldots,x_m,w)=
+  \left(1-\frac{(1+w)^2}{4w}\,U_*(x_0w,x_1,\ldots,x_m)\right)^{-1}.}
+\]
+Indeed $\CT_y(1-TW)^{-1}=((1-Tb)^2-4T^2ac)^{-1/2}$ by the binomial formula. Taking all $m$ independent copies with the common argument $T$ yields $F^m=\DD D^{-1/2}$ by the same exponent comparison as in Lemma~\ref{multiply}. In the term of order $j$ in the geometric expansion of $R_m$, taking $x_0$ to exponent $n$ already contributes $w^n$. Requiring the same final exponent in $w$ gives the multiplier $4^{-j}\binom{2j}j$. Summing recovers $(1-U_*)^{-1/2}$. The apparent division by $w$ cancels before expansion. Minimality follows from Corollary~\ref{power}.
+
+\subsection{Exactly what remains open}
+A rational series here is globally bounded when replacing $t$ by $Nt$ for some nonzero integer $N$ makes its coefficients integral. The recurrence gives a positive complex radius. Thus for the nondegenerate rational family \eqref{rec}, Christol's assertion that globally bounded solutions are rational diagonals is equivalent to the sporadic classification allowing rational rescaling and the harmonic twists in Corollary~\ref{rationals}. One implication uses Theorem~\ref{four} and the other uses the explicit diagonal models. A nondegenerate integral solution outside the table would disprove Christol's conjecture. This deduction does not turn integrality into geometric origin. Nor does a pointwise calculation of nilpotent $p$-curvature provide that implication.
+
+For illustration, keeping the four punctures of row A while replacing $\lambda=2$ by zero gives a nondiagonal over $\C$ by the invariant test. On the other hand every positive power of the row D generating series has a presentation in exactly two more variables than the power. The decision applies without an initial representation or an a priori bound on its numerator and denominator.
+
+\begin{thebibliography}{99}
+\bibitem{BL} G. Baldi and Y. H. J. Lam, \href{https://arxiv.org/abs/2608.02875v1}{Murphy's law in non-abelian Hodge theory}, \S4.3.
+\bibitem{D} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}{Th\'eorie de Hodge II}, \S\S3--4.
+\bibitem{RH} P. Deligne, \emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers}, Lecture Notes in Mathematics 163, 1970.
+\bibitem{DL} J. Denef and L. Lipshitz, \emph{Algebraic power series and diagonals}, J. Number Theory 26 (1987), 46--67.
+\bibitem{HK} A. Harder and J. Kramer-Miller, \href{https://arxiv.org/abs/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, preprint numbering.
+\bibitem{HMZ} S. Hassani, J.-M. Maillard and N. Zenine, \href{https://arxiv.org/abs/2502.05543v1}{On the diagonals of rational functions: the minimal number of variables}.
+\bibitem{J} D. Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, v2, especially Propositions 7.1 and 7.3.
+\bibitem{Lam} Y. H. J. Lam, \href{https://arxiv.org/abs/2211.06120v1}{Motivic local systems on curves and Maeda's conjecture}, \S2.
+\bibitem{LS} A. Langer and C. Simpson, \href{https://arxiv.org/abs/1604.03252v3}{Rank 3 rigid representations of projective fundamental groups}.
+\bibitem{Milne} J. S. Milne, \href{https://arxiv.org/abs/1105.0887v1}{Shimura varieties and moduli}, Theorem 7.13.
+\bibitem{Sim} C. Simpson, \emph{Harmonic bundles on noncompact curves}, J. Amer. Math. Soc. 3 (1990), 713--770.
+\bibitem{Z} D. Zagier, \href{https://people.mpim-bonn.mpg.de/zagier/files/tex/AperylikeRecEqs/fulltext.pdf}{Integral solutions of Ap\'ery-like recurrence equations}.
+\end{thebibliography}
+\end{document}

@@ -14,7 +14,8 @@
     "Harmonic analysis": "Separation between translates imposes a cost on Fourier approximation. Minimizing Gaussian widths can force large cancelling entries in a decomposition.",
     "Fractal geometry": "Arithmetic relations between digit systems affect the information retained by a smooth map.",
     "Polynomial congruences over finite fields": "The cofactor and shifted congruences over polynomial rings admit exact classifications in small cases.",
-    "Free algebra": "Finite matrix evaluations test when a polynomial map in noncommuting variables has a polynomial inverse."
+    "Free algebra": "Finite matrix evaluations test when a polynomial map in noncommuting variables has a polynomial inverse.",
+    "Diagonals and monodromy": "Local monodromy constrains the number of variables needed to represent a power series as a diagonal."
   },
   "papers": {
     "M0001": {
@@ -972,6 +973,68 @@
       "lean": [],
       "checks": [
         "cartier_comparison.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0044": {
+      "family": "Diagonals and monodromy",
+      "directory": "logarithms-at-the-origin-and-the-number-of-variables-of-a-rational-diagonal-2026-12-30",
+      "title": "Logarithms at the origin and the number of variables of a rational diagonal",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "For a nonrational complete diagonal of a rational function regular at the origin, let $n$ be the highest logarithm exponent at zero in the minimal homogeneous differential equation.",
+      "result": "The paper proposes that the minimum is $n+2$ rational variables and $n+1$ algebraic variables. The argument uses two weight filtrations on a degenerating family. It also gives a three-variable example of orthogonal type with irreducible denominator.",
+      "note": "The upper bound addresses the ordinary Taylor-diagonal interpretation of the logarithm conjecture of Hassani, Maillard and Zenine. The example concerns their separate parity prediction for the full differential Galois group. The finite-monodromy consequence assumes a rational diagonal presentation. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0045",
+        "M0042"
+      ],
+      "lean": [],
+      "checks": [
+        "diagonal_examples.py",
+        "parity_diagonal.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0045": {
+      "family": "Diagonals and monodromy",
+      "directory": "minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30",
+      "title": "Minimal rational diagonals for symmetric powers and the four-puncture recurrence",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "Consider an order-$r$ regular singular equation whose connected algebraic monodromy acts as the $(r-1)$st symmetric power of the standard representation of $\\mathrm{SL}_2$, with nonidentity unipotent local monodromy at zero.",
+      "result": "For a nonzero holomorphic solution with this minimal equation the paper relates geometric origin to rational diagonality and obtains an optimal presentation in $r+1$ variables. It gives an algebraic test and explicit formulas for powers in the nondegenerate four-puncture recurrence.",
+      "note": "The proof uses weight-one realization and the expansion of periods at a node. The implication from global boundedness alone to geometric origin remains open here. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0044",
+        "M0040"
+      ],
+      "lean": [],
+      "checks": [
+        "four_punctures.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0046": {
+      "family": "Logarithmic connections",
+      "directory": "recovering-spectral-periods-from-heun-reductions-2026-12-30",
+      "title": "Recovering spectral periods from Heun reductions",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "For the Beukers–Zagier recurrence at an odd prime of good reduction, assume the solution is integral and its reduction is algebraic. Let $H$ and $D$ be the degrees in the variable and the unknown of its irreducible equation.",
+      "result": "The least preperiod and period of the word of coefficients at prime powers are $\\lceil\\log_p(H/D)\\rceil$ and the multiplicative order of $p$ modulo $D$. The reduction need not have simple accessory roots.",
+      "note": "The paper reduces a Galois uniformity conjecture in this family to a condition on residue fields. It does not prove that condition or deduce algebraic reduction from global boundedness. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0042",
+        "M0040",
+        "M0045"
+      ],
+      "lean": [],
+      "checks": [
+        "heun_periods.py"
       ],
       "report": false,
       "versions": []

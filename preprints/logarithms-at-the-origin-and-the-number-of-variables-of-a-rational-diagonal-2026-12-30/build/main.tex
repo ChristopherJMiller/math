@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Logarithms at the origin and the number of variables of a rational diagonal}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\DD}{\operatorname{Diag}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\setlength{\emergencystretch}{2em}
+\title[Logarithms and rational diagonals]{Logarithms at the origin and the number\\of variables of a rational diagonal}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We propose that for every nonrational diagonal of a rational function over a subfield of $\C$ the minimum number of rational variables equals two plus the largest logarithm exponent at zero. The proposed upper bound passes from a small torus class to a low-dimensional residue using the limit weight grading and the theorem of the fixed part. The argument allows a period quotient that need not be a quotient of variations of mixed Hodge structure. The finite local monodromy case would give algebraicity for rational diagonals. Separately we give a three-variable example of orthogonal type with irreducible denominator and irreducible minimal equation.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement and conventions}
+For a field $K\subset\C$ and $R$ rational over $K$, regular at the origin, write
+\[
+                 \DD R(t)=\sum_{j\ge0}[x_1^j\cdots x_d^j]R\,t^j .
+\]
+Count all $d$ variables, with no allowance for singular expansions. Write $\nu(f)$ for the largest size of a Jordan block of local monodromy at zero in the minimal homogeneous equation of a nonzero rational diagonal $f$, minus one. Equivalently it is the highest logarithm exponent in a local basis of solutions at zero. The equation is regular singular and quasi-unipotent. A finite ramification replaces the local operator by a positive power without changing $\nu(f)$.
+
+\begin{theorem}[Proposed]\label{main}
+If $f\in K[[t]]$ is a nonrational diagonal of a rational function over $\C$, the least rational variable count over $K$ is $\nu(f)+2$. Over $\C$ the least number of variables of an algebraic power series having diagonal $f$ is $\nu(f)+1$.
+\end{theorem}
+
+This addresses the logarithm prediction of Hassani, Maillard and Zenine \cite[formula (3)]{HMZ} in the ordinary complete-diagonal convention. The cited prediction assumes a relation to the adjoint. Section 1.3 of that article also allows extended presentations. Here we work throughout with genuine rational functions regular at zero. The lower bound is due to Harder and Kramer-Miller \cite[Theorem 2.5]{HK}. Rational functions themselves require only one variable, so their exclusion matters. Our proposed proof does not require irreducibility of the minimal equation or a self-duality assumption.
+
+\begin{corollary}\label{finite}
+A rational diagonal is algebraic if its minimal differential equation has finite local monodromy at the expansion point. In that case all its monodromy is finite.
+\end{corollary}
+Indeed the algebraic assertion is the zero-logarithm case. An algebraic germ has finitely many continuations. Their span is the full solution space of its minimal equation by regular singular Riemann--Hilbert and minimality. This concerns the diagonal case of the prediction in \cite[Conjectures 1.3.6 and 5.1.2]{LL}. For example a rational-coefficient diagonal over $\Q$ has coefficients in $\Z[1/D]$ for some integer $D$ by clearing denominators in its input. Finite local monodromy of any Fuchsian annihilator implies the same for the minimal equation by taking a solution subspace. The existence of a rational diagonal presentation of an arbitrary globally bounded $D$-finite series is not assumed or proved.
+
+\section{Two filtrations and one grading}
+Work on a smooth complex algebraic curve with a distinguished puncture. All variations below are graded-polarizable admissible rational variations of mixed Hodge structure of geometric origin with integral lattice modulo torsion, or subquotients thereof. We shrink the open curve and make finite covers when needed. We make local monodromy unipotent and the Zariski closure $G$ of global monodromy connected by finite-index restriction. We write $H$ for the complexified limiting fibre, identified with a nearby fibre using a sector and a choice of parameter. Write $N$ for the logarithm of local monodromy, ignoring the constant $2\pi i$ in its Tate convention.
+
+\subsection{Standard inputs}
+We distinguish the flat weight filtration $W$ from the weight filtration $M$ of the limiting mixed Hodge structure. We use the following properties of admissible variations and nearby cycles \cite{SZ,Sai,Sch,Kas,SS}.
+\begin{enumerate}
+\item $W_j H$ is a sub-mixed Hodge structure of the limit. On $\Gr^W_j H$, $M$ induces the monodromy filtration of $N$ centered at $j$. The map $N$ has type $(-1,-1)$.
+\item After making local monodromy unipotent the limit functor is exact, commutes with tensor constructions, and is compatible with these filtrations. At a puncture, base change of ramification index $e$ multiplies $N$ by $e$ and leaves the relative weight filtration unchanged. Changing the choice of tangent coordinate has no effect on $M$.
+\item The complex Deligne splitting gives a functorial tensor grading of $M$. Let $\tau(z)$ act as $z^{a+b}$ on $I^{a,b}$. It preserves $W$ and satisfies $\tau(z)N\tau(z)^{-1}=z^{-2}N$. No rational splitting is needed.
+\item The pure graded local systems for $W$ are semisimple as global representations \cite{Del}. The relative filtration on them is intrinsic to the nilpotent operator with the indicated center.
+\end{enumerate}
+Tensor compatibility at the limit follows by taking the limits of the untwisted Hodge flags and using the tensor rule for nilpotent strings on each ordinary graded piece, followed by uniqueness of the relative filtration. In particular, maps of variations are strict for $W$ and induce strict maps for $M$ on the limits and on the limits of $W_j$. For example, if $V\to V'$ surjects, every vector in $W_j V'\cap M_i V'$ lifts to $W_j V\cap M_i V$. We will also need to handle maps which are only maps of representations.
+
+\begin{lemma}\label{normal}
+The grading $\tau$ normalizes $G$ on the limiting fibre.
+\end{lemma}
+\begin{proof}
+We use the tensor argument of Andr\'e \cite[\S\S1,5]{Andre} at the level of the fixed part. By Chevalley's theorem choose a finite sum $A$ of rational mixed tensors in the representation and a rational line in $A$ whose stabilizer in the general linear group is $G$. Here we take the connected algebraic monodromy after the finite cover. The line construction can use a subrepresentation of a tensor sum because the general linear group is reductive. Monodromy preserves a lattice in the tensor sum, and hence a lattice in the rational line. Its action there is by signs. By density and connectedness the line is pointwise fixed. Thus $G$ is exactly the pointwise stabilizer of $A^G$.
+
+By the theorem of the fixed part for admissible variations on an algebraic curve \cite{SZ,Andre}, the \emph{whole} invariant space is a constant subvariation. Its limit is a sub-mixed Hodge structure in the tensor space of the limit, which has the induced tensor grading. Therefore $\tau$ preserves $A^G$ and normalizes its pointwise stabilizer. This argument does not require the individual Chevalley line to be a Hodge line.
+\end{proof}
+
+\begin{lemma}[Lowering the ordinary weight]\label{lower}
+Suppose $M_{b-1}H=0$ and $\gamma\in M_bH$. Let $J$ be the span of $G\gamma$, and suppose $\pi:J\to V$ is a quotient representation of monodromy with $N^{n+1}=0$ on $V$, $n\ge0$. Then there is
+\[
+             \gamma'\in J\cap M_bH\cap W_{b+n}H,\qquad
+             \pi\gamma'=\pi\gamma .
+\]
+\end{lemma}
+\begin{proof}
+The operator $N$ belongs to $\Lie G$, since the one-parameter group generated by its exponential belongs to $G$ at integer parameters and thus everywhere. By Lemma~\ref{normal}, $J$ is stable under $\tau$, since $\gamma$ has degree $b$. The kernel of $\pi$ is $G$-stable by density, but need not be stable under $\tau$. Instead take the intermediate quotient
+\[
+         Q=J/\operatorname{span}\{g N^{n+1}v:g\in G,\ v\in J\}.
+\]
+The denominator lies in $\ker\pi$ and is $\tau$-stable since $\tau$ normalizes $G$ and scales $N$. Give $J$ and $Q$ the induced filtrations. The grading splits $M$ on both and commutes with taking the $W$-graded pieces in the sense that the induced $M$ on each subquotient is split by the induced grading.
+
+For each $j$, $\Gr^W_j Q$ is a monodromy subquotient of $\Gr^W_j H$. On this pure graded piece all subquotient operations split as representations, by semisimplicity. In particular they split for $N$. The monodromy filtration centered at a fixed $j$ is additive on direct sums, so the filtration induced by $M$ on $\Gr^W_j Q$ is the monodromy filtration centered at $j$. To justify the order of the two filtrations, at the subspace step use $W$ and $\tau$-stable intersections. At the quotient step take images of $W_j$ separately in each eigenspace of $\tau$. Thus the degree filtration after taking $\Gr^W_j$ is precisely the subquotient filtration from $\Gr^W_jH$.
+
+On $Q$ the power $N^{n+1}$ is zero. Thus the monodromy weights on $\Gr^W_j Q$ belong to $[j-n,j+n]$. For $j>b+n$ there is no degree $b$ part. The image of $\gamma$ in $Q$ therefore belongs to $W_{b+n}Q$. Lift it in that weight and then project to its degree $b$ component by $\tau$. Both operations stay in $J$ and the image in $Q$ is unchanged. This is the required lift.
+\end{proof}
+
+\section{Lowest-weight periods}
+Let $U$ be a smooth algebraic family of relative dimension $k$ over the open curve, obtained by removing a relative simple normal crossings divisor from a smooth projective family $X$. All fibre homology is ordinary singular homology. Denote the limiting fibre of $H_k(U)$ by $H$. The ordinary homology weights are between $-2k$ and $-k$. We will use the lowest possible limit weight $-2k$. The sign matters here. A small positively oriented circle has homology of type $\Q(1)$ of weight $-2$.
+
+\subsection{The local torus}
+Near a deepest crossing at a smooth point of a proper model, suppose the equation is $s=x_0\cdots x_k$ in \'etale coordinates, with no horizontal boundary through the point. The restriction from limiting cohomology of the open fibre to local Milnor cohomology is a morphism of mixed Hodge structures. Indeed, for the inclusion $j$ of the open family, take $Rj_*\Q$, commute nearby cycles with projective direct image and restrict by adjunction to the stalk at the point \cite[Theorem 2.14, \S\S4.3--4.4]{Sai}. This notation uses unshifted topological degrees. For example take the immersion with divisor complement and put $B=Rj_*\Q^H[k+1]$ on the projective model with map $q$ to the curve. The immersion is affine, so $B$ is perverse. In perverse conventions the comparison is
+\[
+ {}^p\psi_s\,{}^p H^0 Rq_*B
+ \simeq H^0 R\Gamma(X_0,{}^p\psi_{s\circ q}B)
+ \longrightarrow H^0 i_o^*{}^p\psi_{s\circ q}B .
+\]
+Here $i_o$ is the point inclusion. The shift by $-1$ for nearby cycles leaves shift $k$, giving precisely degree $k$ on the local fibre.
+
+The local fibre retracts to a real $k$-torus. The logarithmic radii range in a convex simplex and $k$ angles are free. Its degree-$k$ cohomology is $\Q(-k)$. To check this as a Hodge statement, work in the \'etale chart with its $k$ nonzero coordinates on the punctured family. Pull back the constant $H^k(\mathbb G_m^k)$ by these coordinates and then restrict to the local fibre, compactifying the chart away from the point. The composite is an isomorphism by the angular description, hence also on mixed Hodge structures. Nearby cycles at the point are local for the \'etale topology. The same calculation works on the original chart after base change $x_0\cdots x_k=s^e$, with no smoothness assumption on that ramified total space. Dualizing places the torus class in $M_{-2k}H_k(U)$.
+
+\begin{lemma}\label{proper}
+For a smooth projective family of relative dimension $k$, the limit weights of $H_k$ are at least $-2k$, and $M_{-2k}$ is spanned after semistable reduction by the local tori at the $(k+1)$-fold points of the central fibre.
+\end{lemma}
+\begin{proof}
+In the proper semistable case consider the topological nearby-cycle spectral sequence
+\[
+ E_2^{i,j}=H^i(X_0,R^j\psi\Q)\Longrightarrow H^{i+j}_{\rm lim}.
+\]
+At a point with $a$ vertical branches the local fibre retracts to $(S^1)^{a-1}$. Local monodromy acts trivially on its cohomology, as is seen by a turn in one coordinate. Consequently it acts trivially on every nearby cohomology sheaf and hence every $E_2$ term. In total degree $k$ the kernel of the edge map to $H^0(X_0,R^k\psi\Q)$ has a filtration with at most $k$ pieces. Thus $N^k$ kills this kernel. The target is supported at the isolated $(k+1)$-fold points, and the edge map consists of the restrictions to their stalks.
+
+The limit cohomology has Hodge indices in $[0,k]$ and therefore weights in $[0,2k]$. Its monodromy filtration is centered at $k$. In particular $\ker N^k=M_{2k-1}$ because $N^k$ identifies the two extreme graded pieces up to twist. Conversely the edge map kills $M_{2k-1}$ by the local Tate computation. The edge kernel is therefore exactly $M_{2k-1}$. Dualizing proves the lemma, including the case $k=0$ with $N^0=1$.
+\end{proof}
+
+\subsection{Allowing the horizontal boundary}
+We use a projective model, regular with reduced simple normal crossings central fibre, in which the horizontal boundary together with the special fibre has simple normal crossings. Such a model is obtained after finite base change by semistable reduction for pairs over a curve \cite[Theorem 2.60]{KK}. To recall the compatibility required here, first resolve the entire divisor, including the possibly multiple special fibre. Locally the base parameter is a monomial in the vertical coordinates times a unit and the horizontal components use other coordinates. In toroidal semistable reduction over a curve, the base change and subdivision on the vertical cones extend to these charts by leaving the horizontal cone factors unchanged. The subdivisions agree on faces. Thus each horizontal intersection in the regular model itself has a semistable degeneration. We allow shrinking off the puncture throughout.
+
+Call a torus at a point with $a$ vertical and $l$ horizontal components, $a+l=k+1$, a local torus of horizontal codimension $l$. In coordinates with $s=x_1\cdots x_a$ and horizontal equations $y_1,\ldots,y_l$, take the product of the vertical $(a-1)$-torus with the $l$ small circles around the horizontal components. The coordinates may be taken algebraic \'etale locally. The unit in the equation for $s$ can be absorbed into $x_1$.
+
+\begin{proposition}\label{mixed}
+The limit weights on $H_k(U)$ are at least $-2k$. For $0\le n\le k$,
+\[
+           M_{-2k}H_k(U)\ \cap\ W_{-2k+n}H_k(U)
+\]
+is spanned by the local tori of horizontal codimension $l\ge k-n$.
+\end{proposition}
+\begin{proof}
+Such a torus lies in the indicated space. Start on the horizontal intersection with the other boundary components removed. Its vertical torus is of limit weight $-2(k-l)$ by local restriction, and ordinary weight at most $-(k-l)$. The successive tubes have a Tate twist $(l)$ on the source, lowering both bounds by $2l$. The tube maps are dual to the usual cohomological residues, hence are maps of variations with these twists.
+
+Work on this one model, without changing the compactification when restoring divisors. Induct on the dimension and then the number of horizontal components. The proper case follows from Lemma~\ref{proper} and purity of ordinary weight $-k$. If one adds a horizontal component to the boundary of $U'$, let $D^\circ$ be its part in $U'$. The Gysin sequence gives
+\[
+      H_{k-1}(D^\circ)(1)\longrightarrow H_k(U)
+               \longrightarrow H_k(U').
+\]
+It is exact in the middle, also after taking limits. The left map is the tube. The lower bound on weights follows by induction.
+
+Project a vector in the intersection to $U'$. By induction its image is a sum of tori of codimension at least $k-n$. Each of the corresponding points already lies on $k+1$ components of the old divisor, so none lies on the additional component. The very same tori lift to $U$ in the required intersection. After subtracting, lift the difference through the tube map in both filtrations. Indeed the map onto its image is a surjection of variations, first strict on $W_{-2k+n}$, then strict for $M$ on the limit of that subvariation. Untwisting, we obtain a vector in
+\[
+ M_{-2(k-1)}H_{k-1}(D^\circ)\cap
+ W_{-2(k-1)+n}H_{k-1}(D^\circ).
+\]
+If $n=k$ use the entire ordinary weight range here. Induction on dimension gives tori with at least $k-1-n$ horizontal components, and tubing adds one more. The initial case in dimension zero consists of points. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{period}
+Pair a class as in Proposition~\ref{mixed} with an algebraic section of degree-$k$ de Rham cohomology on the generic fibre. After a finite base change at the puncture its period is a Laurent monomial times the diagonal of an algebraic series in at most $n+1$ variables, with complex coefficients.
+\end{lemma}
+\begin{proof}
+By the proposition it suffices to compute one local period in the indicated coordinates. In an affine \'etale chart at that point restrict to the generic fibre and remove the horizontal coordinate divisors. The resulting scheme is affine, so the restricted de Rham class is represented by an algebraic top form. This restriction suffices since the small torus lifts into the chart. After shrinking the chart, the form can be written on the fibre as
+\[
+ s^{-b} y_1^{-c_1}\cdots y_l^{-c_l}
+ A(x_1,\ldots,x_a,y_1,\ldots,y_l)
+ \bigwedge_{i=1}^{a-1}\frac{dx_i}{x_i}
+        \wedge\bigwedge_{j=1}^l\frac{dy_j}{y_j}
+\]
+with nonnegative integers $b,c_j$ and $A$ regular at the point. In fact the logarithmic wedge is a generator there on the complement, and the only possible poles locally are along the displayed components. Indeed the wedge trivializes top forms after inverting $s\prod y_j$ in the chart, and any additional nonzero function inverted on the generic base is locally a unit times a power of $s$. The representative and its identification with the class spread out after shrinking. The Taylor expansion of $A$ is algebraic over the coordinate field by \'etaleness and is convergent.
+
+Put $x_a=s/(x_1\cdots x_{a-1})$. Integrating first in the $y$ circles takes the fixed coefficient $[y^c]A$; this is algebraic by differentiation and specialization. Integration in the other circles selects exactly the equal exponents of the $a$ vertical coordinates. Apart from $(2\pi i)^k$ and orientation the period is therefore $s^{-b}\DD([y^c]A)(s)$, and $a\le n+1$. One may take all vertical radii equal to $|s|^{1/a}$, with small fixed horizontal radii in a common polydisc. This is the higher-dimensional version of the period at a node in \cite[\S7]{Jordan}.
+
+Use extra factors $(1-x_i)^{-1}$ to bring every term to $n+1$ variables. Taking a common Laurent shift amounts to multiplication by powers of the product of all variables. The sum still has algebraic input, as required.
+\end{proof}
+
+\section{The diagonal period}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $f=\DD R$ in $k+1$ variables. The case $k=0$ is excluded. Put $t=x_0\cdots x_k$ and restrict the total space to the open on which a denominator of $R$ with nonzero constant is invertible. The generic fibre is an open subset of a $k$-torus. Over a sufficiently small punctured disk,
+\[
+ f(t)=\frac1{(2\pi i)^k}
+    \int_{\gamma_t} R(x_0,\ldots,x_k)
+                           \bigwedge_{j=1}^k \frac{dx_j}{x_j},
+ \qquad |x_i|=|t|^{1/(k+1)},\qquad \prod x_i=t.
+\]
+Use the orientation of the last $k$ coordinates. Termwise integration proves the formula. These local tori are flat and lie in the interior normal crossings chart of Section~3, since the denominator is a unit at the origin. Thus $\gamma$ has limit weight at most $-2k$, which is the minimum possible. One may compactify and resolve away from that chart before the finite base changes used above. The membership in $M_{-2k}$ persists under these changes.
+
+After shrinking the base, the period pairing identifies the differential span of the germ as a quotient of the cyclic subconnection generated by the integrand in Gauss--Manin cohomology. In particular its minimal equation is regular singular. The analytic continuations span the entire solution system on the original base. Otherwise the smaller invariant span is a sub-local system and gives, by regular singular Riemann--Hilbert, a rational differential equation of smaller order for $f$. Equivalently, restrict the scalar evaluation functional and its successive derivatives to that algebraic subconnection and take the first linear dependence.
+
+We recall the lower bound \cite[Theorem 2.5]{HK}. In degree $k$ the Hodge indices in the first filtration of this open fibre lie in $[1,k]$. Indeed on a smooth projective compactification with normal crossings boundary the logarithmic de Rham complex gives the bound $k$, and the Hodge term in degree zero vanishes because $H^k(X,\mathcal O_X)=0$ on the rational compactification. In the limit the filtration dimensions persist. Since $N$ lowers the first index of the Deligne splitting by one, $N^k=0$. This applies on the dual and all its subquotients. Thus $n=\nu(f)\le k-1$. This argument is valid over $\C$ and for mixed cohomology.
+
+Make the finite covers and semistable choices above, at a chosen point over zero. The span $J$ of the continued torus under the new monodromy is also its span under $G$, by density. Its image under period integration is a monodromy quotient, since continuation of period germs transports the cycles. This image is contained in the pullback of the original solution system, so $N^{n+1}$ kills it. The span on the cover need not still be the whole solution space. Apply Lemma~\ref{lower} at $b=-2k$. We may replace $\gamma$ without altering its period germ by a vector of the same limiting degree and ordinary weight at most $-2k+n$. This is the only step requiring a comparison with a quotient which might not carry a Hodge structure.
+
+Using Proposition~\ref{mixed} and Lemma~\ref{period} gives
+\[
+                     s^b f(s^e)=\DD a(s)
+\]
+for some $b\ge0$, $e\ge1$, and algebraic $a$ in $n+1$ variables. We choose the local parameter with $t=s^e$ by an \'etale root of a unit. To remove $s^b$, take the tail from degree $b$ in each variable separately and shift down by $b$. The operation preserves algebraicity by differentiation and specialization at zero. To undo the ramification, retain exponents divisible by $e$ in every variable by averaging over roots of unity. Renaming the $e$th powers preserves algebraicity by finite field extension. Thus $f$ has an algebraic presentation in $n+1$ variables.
+
+Finally for an algebraic series $a(X)$ in $r$ variables take the rational lift $R_*(X,w)$ regular at zero of Denef--Lipshitz \cite[Theorem 6.2(i) and Remark 6.3]{DL}, with $[X^\alpha w^{|\alpha|}]R_*=[X^\alpha]a$. As in \cite[Lemma 3.2]{HK} set
+\[
+      S(X,w^r)=\frac1r\sum_{\zeta^r=1}R_*(X,\zeta w).
+\]
+The invariant denominator obtained by multiplying the conjugate denominators has unit constant. Thus $S$ is rational and regular and its full diagonal equals $\DD a$. This gives $n+2$ rational variables and also transfers the rational lower bound to the algebraic count. For descent to $K$ match the diagonal coefficients of $f$ with fixed finite numerator and denominator supports, normalizing the constant term of the denominator to one. These are polynomial equations over $K$ in finitely many unknowns. The ideal they generate is proper by the complex solution. A maximal ideal over it gives a solution in a finite field extension of $K$. Average the rational function over the Galois closure to descend, preserving regularity and the diagonal.
+\end{proof}
+
+\section{Consequences and boundaries}
+\subsection{Other punctures}
+The largest logarithm exponent at \emph{any} singular point of the minimal equation is at most $\nu(f)$. Indeed the lower bound argument works at every puncture, with the same filtration bounds on the smooth fibre. Apply it to the presentation supplied by Theorem~\ref{main}. For a rational germ the conclusion holds separately.
+
+\subsection{A shorter argument for finite local monodromy}
+When $n=0$ the lifting lemma alone places the period in $W_{-2k}H_k(U)$. This pure piece has type $(-k,-k)$ and finite monodromy, by the integral lattice and the positive definite polarization after twisting. Thus the connected monodromy fixes the replacement vector. The original period has finitely many branches, and regular singularity makes them meromorphic after finite ramification. This yields algebraicity without the torus spanning argument.
+
+\subsection{An explicit three-variable calculation}
+For $a=2,4$, put
+\[
+ G_a(x,y,z)=\frac{3(1+z)^{5-a}}{(1+z)^3(3+3z+z^2+y)+x},\qquad
+ R_a(x,y,z^2)=\frac{G_a(x,y,z)+G_a(x,y,-z)}2 .
+\]
+The even part defines a rational function regular at zero. These examples concern the variable question in \cite[\S8]{HMZ}. Existence of presentations here also follows from \cite[Proposition D(b)]{Jordan}. Direct expansion and the residue substitution $u=(1+z)^3-1$ give
+\[
+\begin{aligned}
+ [t^m]\DD R_a
+ &=3\binom{2m}m [z^{2m}]\frac{(1+z)^{2-a-3m}}{(3+3z+z^2)^{2m+1}}\\
+ &=\binom{2m}m [u^{2m}](1+u)^{-m-a/3}
+   =\frac{(m+a/3)_{2m}}{m!^2},
+\end{aligned}
+\]
+where the subscript denotes rising factorial. Thus the diagonal is
+\({}_3F_2(a/9,(a+3)/9,(a+6)/9;1,a/3;27t)\).
+
+\subsection{What is required}
+The result is an existence statement and gives no bound on the degrees of the new presentation. It requires an ordinary rational diagonal to start with. A formal integral solution of a differential equation is not known in general to come with the limiting Tate class used in the proof. We obtain no such assertion from the arithmetic of its coefficients alone. The use of both filtrations in Proposition~\ref{mixed} is essential. In particular, a cycle invariant under local monodromy need not belong to the smallest possible limit weight.
+
+\section{Variable count and the symmetry type}\label{parity}
+There is a separate prediction in \cite[formula (4)]{HMZ} that the parity of the smallest variable count distinguishes orthogonal from symplectic type. The following example has a three-variable rational presentation with absolutely irreducible denominator. Its minimal operator has order four, is irreducible and has orthogonal type. We use the full differential Galois group; its identity component on this solution space acts reducibly.
+
+\subsection{A finite factor}
+Take
+\[
+ g_\pm(s)=\big(s(1-s)\big)^{1/4}\sqrt{1\pm\sqrt{1-s}},
+ \qquad h(t)=g_+(3/4+t)/g_+(3/4)
+\]
+with the positive determinations on $0<s<1$. A positive turn about zero acts by $\operatorname{diag}(i,-i)$ in the two branches, since $1-\sqrt{1-s}$ has a simple zero there. A turn about one acts by $i$ times the swap, since the two outer square roots exchange without a sign near one. These loops are taken along the interval from the base point. The branches are independent by their different orders at zero. The two matrices generate the quaternion group of order eight acting irreducibly in $\mathrm{SL}_2$. Write $s=3/4+t$ and $c=64/27$. Then
+\[
+                h^4=c\,s(1-s)(2-s+2\sqrt{1-s}).
+\]
+The chosen square root has constant $1/2$ and $h(0)=1$, so $h\in\Q[[t]]$.
+
+\subsection{The product}
+Let
+\[
+      L(t)=\sum_{j\ge0}\binom{2j}j^2t^j,\qquad f=hL .
+\]
+For $\theta=t\,d/dt$, the equation of $L$ is
+$(1-16t)\theta^2L-16t\theta L-4tL=0$.
+The local exponent pairs at zero, $1/16$ and infinity are $(0,0),(0,0),(1/2,1/2)$. A common invariant line would have peripheral eigenvalues $1,1,-1$ with product one, impossible. The two finite local operators are nonidentity unipotents with distinct fixed lines, so they generate Zariski-dense monodromy in $\mathrm{SL}_2$. Their singular points do not coincide with the finite branch points $-3/4,1/4$ of the other factor.
+
+The joint Zariski closure is $\mathrm{SL}_2\times Q_8$. Indeed killing the finite factor by finite-index restriction leaves the connected closure $\mathrm{SL}_2$, and the finite projection is surjective. The tensor product of the two standard spaces is irreducible for the product group. Multiplication of solutions gives a nonzero equivariant map to analytic germs, hence is injective. The finite factor has a regular singular equation of order two, obtained for instance from the Wronskian of $g_+,g_-$, which are independent and span all branches. The scalar coefficients are single-valued meromorphic functions by algebraicity. Thus the product equation has order at most four by tensoring and at least four by the span of continuations. It is regular singular and irreducible. Regular singular density identifies its differential Galois group with the image of the product group.
+
+The tensor product of the two invariant alternating forms is nondegenerate symmetric. The determinants are one and Schur's lemma excludes an invariant alternating form. Equivalently the differential module over $\C(t)$ is self-dual by regular singular Riemann--Hilbert. The rational Taylor coefficients give the same minimal order over $\Q(t)$ by solving the linear equations for a relation with bounded polynomial degrees. After fixing common denominators, an invariant form in the rational connection likewise descends as a nonzero solution of rational linear equations, and is nondegenerate by irreducibility. This is the orthogonal case. At the origin the two Jordan blocks have size two, so $\nu(f)=1$. In particular $f$ is transcendental, and two rational variables cannot suffice.
+
+\subsection{An irreducible denominator}
+Put $s=3/4+xy$, $D=1-4x(1+y)^2$ and
+\[
+  A(x,y)=h(xy)D^{-1/2},\quad
+  P(x,y,u)=\big((1+u)^4D^2-cs(1-s)(2-s)\big)^2-4c^2s^2(1-s)^3 .
+\]
+Then $\DD A=f$ by binomial expansion, $A(0,y)=1$ and $P(x,y,A-1)=0$. At the origin the indicated root is simple. Moreover $P$ is irreducible over $\C(x,y)$ in $u$. Over the quadratic extension adjoining $\sqrt{1-s}$ the corresponding quartic in $1+u$ is Eisenstein at the valuation above $s=0$ with $\sqrt{1-s}=1$ in the residue field. Indeed one may use $\C(y)(s)$ as the base field, $D$ is a unit there at $s=0$, and the chosen right side has order one. Conversely the fourth power recovers the square root. This gives degree eight. The polynomial is primitive since its leading coefficient is $D^4$ and its value at $u=-1$ is $c^2s^4(1-s)^2$.
+
+A rational presentation is
+\[
+                 R(x,y,w)=1+\frac{w^2P_u(xw,y,w)}{P(xw,y,w)}.
+\]
+Here $P_u$ is differentiated before substitution. The denominator after removing $w$ is a unit at the origin since $P(0,y,0)=0$ and $P_u(0,0,0)\ne0$. It is irreducible because $x\mapsto xw$ is an automorphism after inverting $w$ and no further factor $w$ divides it. This irreducible denominator cannot cancel against the numerator, since $P$ is coprime to $P_u$ over $\C(x,y)$ and the substitution is invertible in the Laurent ring.
+
+For the coefficient calculation, write $P=(u-(A-1))H$ in the power series ring, with $H$ a unit. The contribution $w^2 H_u/H$ after substitution has $w$-degree strictly greater than its $x$-degree. In the other term expand
+\[
+               \frac{w^2}{w-(A(xw,y)-1)}
+               =\sum_{j\ge0} w^{1-j}(A(xw,y)-1)^j .
+\]
+This is regular since $x$ divides $A-1$. Equal $x,w$ degrees select exactly $j=1$. Taking the full diagonal and adding one gives $f$. Thus the minimum three is independent of Theorem~\ref{main}. Allowing algebraic rescalings by functions of the product in two variables cannot represent this transcendental example either when the expansion amounts to algebraic substitution into an ordinary bivariate diagonal.
+
+\subsection{A reciprocal with the same property}
+One may even require the numerator to be one. This gives a different diagonal. Write $b=P_u(0,0,0)=32/9$, $Q=P(xw,y,w)/(bw)$ and $B_*=A-1$. With the factorization above, expand $H^{-1}=\sum_j C_j(x,y)u^j$. Then
+\[
+                   1/Q=b\sum_{k,j\ge0}B_*(xw,y)^k C_j(xw,y)w^{j-k}.
+\]
+The sum is locally finite since $x\mid B_*$. Equal $x,w$ degrees select $j=k$, giving partial diagonal $b/H(x,y,B_*)=b/P_u(x,y,B_*)$. With $r=\sqrt{1-s}$ and $h_\pm=g_\pm(s)/g_+(3/4)$, differentiation gives
+\[
+       P_u(x,y,B_*)=16cs r^3 h_+^3 D^{1/2},\qquad
+       \DD(1/Q)(t)=k_+(3/4+t)L(t),\qquad
+       k_\pm(s)=\frac{3}{32s r^3 h_\pm^3}.
+\]
+Here $k_+(3/4)=1$. A turn about zero acts by $\operatorname{diag}(i,-i)$ on the $k$ pair, and a turn about one by $-i$ times the swap. Changing the sign of the second basis vector identifies this representation with the preceding one. The irreducibility, orthogonal type and minimum of three therefore apply to this reciprocal too.
+
+\subsection{A sufficient multiplicity condition}
+A useful distinction is the multiplicity of the largest block. An invariant nondegenerate alternating form on a unipotent representation forces odd-sized blocks to occur with even multiplicity, and a symmetric one forces this of even-sized blocks. For a largest block size $d$ this follows immediately by taking the form $(x,y)\mapsto B(x,N^{d-1}y)$ on the quotient by $\ker N^{d-1}$, where $N$ is the logarithm of the unipotent and is skew-adjoint for $B$. The induced form is nondegenerate and its symmetry sign is the original sign times $(-1)^{d-1}$. Hence odd multiplicity of the largest block forces the predicted parity. The example has even multiplicity.
+
+\begin{thebibliography}{99}
+\bibitem{Andre} Y. Andr\'e, \href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, especially \S1 and the proof of Theorem 1 in \S5.
+\bibitem{Del} P. Deligne, \href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}{Th\'eorie de Hodge II}, \S\S3--4.
+\bibitem{DL} J. Denef and L. Lipshitz, \emph{Algebraic power series and diagonals}, J. Number Theory 26 (1987), 46--67.
+\bibitem{HK} A. Harder and J. Kramer-Miller, \href{https://arxiv.org/abs/2504.10354v1}{The diagonal and Hadamard grade of hypergeometric functions}, preprint numbering. See also \href{https://doi.org/10.1093/imrn/rnag040}{published Theorem 2.6 and Remark 2.8}.
+\bibitem{HMZ} S. Hassani, J.-M. Maillard and N. Zenine, \href{https://doi.org/10.1088/1751-8121/adde02}{On the diagonals of rational functions: the minimal number of variables}, J. Phys. A 58 (2025), 255202. \href{https://arxiv.org/abs/2502.05543v1}{Unabridged version}.
+\bibitem{Jordan} D. Jordan, \href{https://hexagonmath.org/pdf/2611.00628v2}{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, v2, especially Proposition D(b) and the calculation at a node, Propositions 7.1 and 7.3.
+\bibitem{Kas} M. Kashiwara, \href{https://doi.org/10.2977/prims/1195177264}{A study of variation of mixed Hodge structure}, \S\S4--5.
+\bibitem{KK} J. Koll\'ar, \href{https://web.math.princeton.edu/~kollar/book/modbook20170720.pdf#page=92}{Families of varieties of general type}, 20 July 2017 draft, Theorem 2.60 on semistable reduction with boundary.
+\bibitem{LL} Y. H. J. Lam and D. Litt, \href{https://arxiv.org/abs/2501.13175v1}{Algebraicity and integrality of solutions to differential equations}, Conjectures 1.3.6 and 5.1.2.
+\bibitem{SS} C. Sabbah and C. Schnell, \href{https://arxiv.org/abs/2206.08166v1}{Degenerating complex variations of Hodge structure in dimension one}, \S\S224--228 on the splitting.
+\bibitem{Sai} M. Saito, \href{https://ems.press/journals/prims/articles/3552}{Mixed Hodge Modules}, Publ. RIMS 26 (1990), 221--333. See Theorem 2.14, Proposition 2.4 and \S\S4.3--4.5.
+\bibitem{Sch} W. Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping}, Invent. Math. 22 (1973), 211--319.
+\bibitem{SZ} J. Steenbrink and S. Zucker, \emph{Variation of mixed Hodge structure I}, Invent. Math. 80 (1985), 489--542, especially the theorem of the fixed part.
+\end{thebibliography}
+\end{document}

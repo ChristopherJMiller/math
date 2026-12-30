@@ -1,0 +1,313 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Recovering spectral periods from Heun reductions}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\emergencystretch}{2em}
+\title{Recovering spectral periods from Heun reductions}
+\date{30 December 2026}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+For the integral solution of a rank-two Heun recurrence, the bidegree of the irreducible equation modulo a good prime determines the least preperiod and period of the coefficients at prime powers. The splitting group records the period, and the height detects the preperiod. The positions of equal letters in the cyclic word give the optimal polynomial growth exponent of the degree as the prime varies. This yields a criterion for a uniform bound on the number of spectral tails and a sharp gap above Lucas reductions. We reduce a Galois uniformity conjecture of Caruso, F\"urnsinn and Vargas-Montoya for this family to its residual field condition. The accessory polynomial may have repeated roots.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement}
+For an odd prime $p$, take $A,B,\lambda\in\Z_p$. Suppose $B(A^2-4B)$ is a unit and
+\[
+ u_{-1}=0,\quad u_0=1,\qquad
+ (n+1)^2u_{n+1}=(An(n+1)+\lambda)u_n-Bn^2u_{n-1}
+ \qquad(n\ge0)
+\]
+gives $u_n\in\Z_p$ for all $n$. Put $a=\bar A$, $b=\bar B$,
+$f=\sum_{n\ge0}\bar u_n z^n$, and $t_j=\bar u_{p^j}$.
+We call $(t_j)_{j\ge0}$ the word, and count the word itself among its tails.
+The $p$-kernel consists of the sequences $(\bar u_{p^s n+i})_{n\ge0}$ for $s\ge0$ and $0\le i<p^s$.
+
+\begin{theorem}\label{decode}
+The dimension over $\F_p$ of the span of the $p$-kernel is the number of distinct tails, allowing infinity. This number is finite exactly when $f$ is algebraic over $\F_p(z)$.
+
+In the algebraic case let $D$ and $H$ be the degrees in $Y$ and $z$ of the irreducible equation of $f$ in $\F_p[z,Y]$. Then $p\nmid D$, and the least preperiod $r$ and least eventual period $d$ are
+\[
+ \boxed{\displaystyle
+ r=\left\lceil\log_p(H/D)\right\rceil,\qquad d=\ord_D(p).}
+\]
+The dimension above is $r+d$. The splitting group over $\F_p(z)$ is
+$C_D\rtimes C_d$, with the generator of the second factor acting by the $p$th power. The two degrees satisfy
+\[
+ D\ge p-1,\qquad
+ D=p-1\ \Longleftrightarrow\ d=1,\qquad
+ H=D\ \Longleftrightarrow\ r=0 .
+\]
+Thus $H=p-1$ is equivalent to the Lucas property
+$\bar u_{pn+i}=\bar u_n\bar u_i$ for all $n\ge0$ and $0\le i<p$.
+\end{theorem}
+
+The period also equals the dimension over $\F_p(z)$ of the span of the powers $f^{p^i}$ for $i\ge0$. The distinction between this dimension and the $p$-kernel dimension measures the preperiod. Section~\ref{uniform} gives estimates uniform as $p$ varies.
+
+The approach of \cite[\S2.1.3]{CFV} and \cite{CFVZ} starts with Lucas congruences for particular series. Here we allow arbitrary words arising from integral parameters. We use the block calculation of \cite{M} and supply the details needed for reduction, so we need no simplicity assumption on the accessory spectrum. Under the additional simple-spectrum hypothesis of \cite{S}, the two bidegrees also recover the orders of bounded local self-comparisons and the denominator exponents of the normalized comparisons.
+
+\section{Reduction without simplicity}
+Let $h_t\in\F_p[z]$ be the truncation in degrees $0$ through $p-1$ obtained by the recurrence over $\F_p$ with $\lambda$ replaced by $t$.
+\begin{lemma}\label{digits}
+One has
+\[
+ f=\prod_{j\ge0}h_{t_j}(z)^{p^j}.
+\]
+Every $h=h_{t_j}$ has degree $p-1$ and satisfies
+\begin{equation}\label{ode}
+          (q h')'+(b z-t_j)h=0,\qquad q=z(1-az+bz^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the argument of \cite[\S\S2--3]{M}. Clearing the denominator $(n!)^2$ gives a path tiling sum on sites $0,\ldots,n-1$. Site $i$ has weight $Ai(i+1)+\lambda$ and the pair ending at $i$ has weight $-Bi^4$. On $L=p^s$ sites starting at $Lx$ use the polynomial $P_s(x)$ obtained by dividing the tiling sum by $p^{w_s}$ where $w_s=2v_p(L!)$. Omit the last site for $Q_s$ or both endpoints for $R_s$, subtracting $2s$ per omission from the exponent of the divisor. The first-site omission gives $Q_s(-1-x)$ by reflection. At $s=0$ the triple is $(\lambda+Ax(x+1),1,0)$.
+
+To compose $p$ such blocks at arguments $y+i$, $0\le i<p$, sum over the sets of selected boundaries. A selected boundary before block $i$ omits both adjacent endpoints and has normalized weight $-B(y+i)^4$. Use the indicated full or omitted polynomial at each block. Let $G,J,K$ be the three sums for the full segment, last endpoint omitted, or both external endpoints omitted. Since $w_{s+1}=pw_s+2$, the next triple is
+\[
+           (p^{-2}G(px),\,J(px),\,p^2K(px)).
+\]
+For integral input, reflection makes $G(y)$ an integral polynomial in $y(y+p)$, as follows by subtracting successive leading powers. Thus only $p^{-2}G(0)$ might fail to be integral. But
+$P_{s+1}(0)$ is $u_{p^{s+1}}$ times a squared factorial unit, congruent as a multiplier to one modulo $p$ by stripping multiples of $p$ and pairing inverses. Induction gives integral polynomials at all levels.
+
+We claim their reductions have the form
+\[
+ (t_s+a x(x+1),\,e_s,\,0),\qquad e_s^2=1.
+\]
+Given this form, neighboring selected boundaries have zero contribution. The reduced $G(y)$ is a length-$p$ path with site weights $t_s+a(y+i)(y+i+1)$ and pair weights $-b(y+i)^4$. At $y=0$ its value vanishes by integrality at the next level. For $V_n=(n!)^2u_n$ interpreted by its polynomial tiling formula with parameters $a,b,t_s$, this gives $V_p=0$. Also $J(0)=e_sV_{p-1}$ after reduction. The continuant identity
+\[
+ D[0,p-2]D[1,p-1]-D[0,p-1]D[1,p-2]=\prod_{i=1}^{p-1}bi^4
+\]
+for the path sums at $y=0$ follows by expanding the two final tiles recursively. Reflection and $V_p=0$ now give $V_{p-1}^2=1$.
+
+Closing the path with the edge of weight $-by^4$ preserves its quadratic coefficient. The cycle sum is invariant under translation by one and $y\mapsto-y$. Its degree is at most $2p$, so it is a constant plus a multiple of $(y^p-y)^2$. Indeed translation invariance first gives a polynomial in $y^p-y$ by successive cancellation of the leading term. The multiple is $a^p=a$, since each tiling other than the all-singleton tiling has a rotation orbit of length $p$ with the same top coefficient. Thus $[y^2]G=a$ modulo $p$. Expressing $G$ in $y(y+p)$ and substituting $px$ proves the claimed form at the next level. This finishes the induction. The relations $V_{p-1}^2=1$, $V_p=0$ give the degree and \eqref{ode} coefficientwise, including the final equation at degree $p$.
+
+For general $n$, use its digits to concatenate blocks in decreasing order of length, with repetitions. Their normalizing exponents sum to $2v_p(n!)$. A crossing from level $j$ to level $i<j$ ends at an index divisible by $p^j$ and therefore costs at least $2(j-i)$ powers of $p$ after the endpoint omissions. Within digit $j$ the reduced starting arguments run from zero to the digit minus one, and the signs $e_j$ cancel in pairs. Thus each digit contributes its own continuant at $a,b,t_j$. Finally the squared factorial unit for $n$ reduces to the product of the squared digit factorials, again by stripping multiples of $p$. This proves the product formula.
+\end{proof}
+
+\begin{lemma}\label{common}
+Each occurring $h_t$ is squarefree and relatively prime to $q$. For distinct occurring letters $s,t$, the polynomials have at most $\lfloor(2p-4)/3\rfloor$ common geometric roots.
+\end{lemma}
+\begin{proof}
+At a root of $q$, a zero of $h_t$ of order $m$ would have $1\le m<p$, and the leading term in \eqref{ode} would contain the nonzero factor $m^2 q'$. Elsewhere a multiple zero would give the nonzero factor $m(m-1)q$. This proves the first assertion. Put $W=q(h_s'h_t-h_t'h_s)$. Then $W'=(s-t)h_sh_t$, so $W\ne0$. Its degree is at most $2p-1$ by cancellation of the leading terms. It vanishes at the three roots of $q$ and to order at least three at each common root of $h_s,h_t$. Indeed the common simple zeros give order at least two in the Wronskian, and $W'$ vanishes to order two there. The bound follows.
+\end{proof}
+
+\section{The two dimensions and the bidegree}
+Write $f_s=\prod_{i\ge0}h_{t_{s+i}}^{p^i}$. If $L_s=\prod_{0\le i<s}h_{t_i}^{p^i}$, then $f=L_s f_s^{p^s}$ and $\deg L_s=p^s-1$. The kernel consists of scalar multiples of the $f_s$, each $f_s$ occurring with multiplier one. Any finitely many different tails are linearly independent as series. Indeed the vectors of coefficients of the $h_t$ are independent for distinct letters, since the coefficient of degree $i<p$ is a polynomial in $t$ of exact degree $i$ with leading coefficient $1/(i!)^2$. Use the Vandermonde determinant. Choose a prefix length distinguishing the tails in question. The vectors of coefficients up to that many digits are distinct tensor products of the independent vectors and are therefore independent.
+
+Given a relation $R(z,f)=0$ of bidegree $(H,D)$ with $R\ne0$, write $R(z,L_sY^{p^s})$ as
+\[
+ \sum_{0\le i<p^s} z^i R_i(z,Y)^{p^s}.
+\]
+At least one $R_i$ is nonzero. All vanish at $Y=f_s$ by separating residue classes, and have degrees bounded by $H+D,D$. There are only finitely many such nonzero polynomials over $\F_p$ and each has finitely many roots. Thus only finitely many tails occur. This argument is a direct substitute here for the algebraic-to-automatic direction of Christol's theorem.
+
+Suppose now the word is periodic from $r$ with least period $d$, and let $M=p^d-1$. For each geometric root $\alpha$ occurring in the digit polynomials set
+\[
+ \epsilon_{\alpha,j}=\mathbf1_{\{h_{t_j}(\alpha)=0\}},\qquad
+ E_\alpha=\sum_{j<r}\epsilon_{\alpha,j}p^j
+ -\frac{p^r}{M}\sum_{i<d}\epsilon_{\alpha,r+i}p^i.
+\]
+Here and below sums with only an upper bound start at zero. The identity $f_r^{1-p^d}=\prod_{i<d}h_{t_{r+i}}^{p^i}$ gives
+\[
+ f^M=\prod_\alpha(1-z/\alpha)^{M E_\alpha}.
+\]
+In particular $f$ is algebraic. Let $D_0$ be the least common multiple of the reduced denominators of the $E_\alpha$. The product with exponents $D_0 E_\alpha$ belongs to $\F_p(z)$ by Frobenius invariance, and equals $f^{D_0}$ by taking $(M/D_0)$th powers and matching constants.
+
+Over $\overline{\F}_p(z)$ the extension generated by $f$ is cyclic of order $m\mid D_0$, since all roots of $Y^{D_0}-f^{D_0}$ are constant multiples of $f$ and $p\nmid D_0$. Then $f^m$ belongs to the base field, so its valuations $mE_\alpha$ are integers, forcing $m=D_0$. The same degree holds over $\F_p(z)$, hence $D=D_0$. Since $\sum_\alpha E_\alpha=-1$ by the common degree $p-1$, the primitive equation obtained by clearing denominators in $Y^D-f^D$ has height
+\begin{equation}\label{height}
+                     H=D\left(1+\sum_\alpha\max(0,E_\alpha)\right).
+\end{equation}
+
+For fixed $\alpha$ rotate the $d$ digits of its periodic part and take the resulting integers divided by $M$. All these fractions belong to $[0,1/(p-1)]$, and have denominators dividing $D$. Rotation acts as multiplication by $p$ modulo one in one of the two directions. Consequently $p^k\equiv1\bmod D$ precisely when every pattern is fixed by $k$-step rotation. Indeed the interval has length less than one and binary digits have unique base-$p$ expansions of the prescribed finite length. The joint patterns determine each digit polynomial by its zero set and constant term, hence determine its letter by the linear coefficient. This proves $d=\ord_D(p)$. Some pattern is nonzero, so $D\ge p-1$. For $d=1$, all nonzero periodic patterns give $1/(p-1)$ and $D=p-1$.
+
+The splitting field is obtained by adjoining $f$ and $\F_{p^d}$, the smallest field containing the $D$th roots of unity. Geometric irreducibility just proved gives the full cyclic subgroup of order $D$, and constant Frobenius fixing $f$ supplies the indicated complement. Also $1,f,\ldots,f^{D-1}$ are a basis over $\F_p(z)$, so the distinct exponents $p^i\bmod D$ give the asserted dimension $d$.
+
+For the preperiod take $r$ minimal. The prefix in the formula for $E_\alpha$ has total mass $p^r-1$, hence $H/D\le p^r$ by \eqref{height}. For $r=0$ equality follows. For $r>0$ the letter $t_{r-1}$ differs from $t_{r+d-1}$. At least $m=p-1-\lfloor(2p-4)/3\rfloor$ roots of the first polynomial are absent from the second. At each of these roots, the last digit of the periodic pattern is zero and
+\[
+ E_\alpha\ge p^{r-1}-\frac{p^r(p^{d-1}-1)}{(p-1)(p^d-1)}
+              >p^{r-1}\frac{p-2}{p-1}.
+\]
+Here $m\ge2$ and $m\ge(p+1)/3$. Thus $H/D>p^{r-1}$, and in fact
+\begin{equation}\label{heightbound}
+                  \tfrac16 p^r\le H/D\le p^r .
+\end{equation}
+This proves the ceiling formula. The Lucas identity is equivalent to $f=f_1$ by taking the sections of the product. A word with least preperiod $r$ and least period $d$ has $r+d$ distinct tails, completing Theorem~\ref{decode}.
+
+\section{The degree gap}
+\begin{proposition}\label{gap}
+If $d=2$, then $D=p^2-1$. If $d\ge3$, then
+\[
+                  D\ge (p^3-1)/2 .
+\]
+Equality in the latter bound occurs precisely for $d=3$ when the product of the three cyclic digit polynomials is a square.
+\end{proposition}
+\begin{proof}
+For $d=2$ some binary root pattern is nonconstant, giving denominator $p^2-1$. Suppose $D\le(p^3-1)/2$. Read any rotated pattern as the repeating base-$p$ expansion of its fraction, reversing the order of digits in the integer. Two such fractions with the same first two digits differ by at most $1/(p^2(p-1))<1/D$, hence coincide. Each pattern has period at most four, since its distinct rotations must have different initial pairs. A primitive period four must use each pair once, giving $0011$ up to rotation. The denominator $(p^4-1)/(p+1)$ is too large. A primitive period three has one or two ones. The first possibility gives denominator $p^3-1$ and the second gives $(p^3-1)/2$. If $d\ge3$ at least one pattern must have primitive period three. Then $D=(p^3-1)/2$, which is not divisible by $p-1$ since $p^2+p+1$ is odd. This excludes nonzero patterns of periods one and two. Hence $d=3$ and each cyclic root occurs twice. Conversely a square for $d=3$ forces exactly these multiplicities.
+\end{proof}
+
+This last case is realized over $\Z_5$. At $A=0,B=1$ the letters $0,1,-1$ are simple roots of the accessory polynomial, with derivatives $3,1,1$ respectively modulo five. Hence their repeating word lifts by \cite[Lemma 3.2]{M}. The digit polynomials are the three pairwise products of $1+z+z^2$, $1-z+z^2$, $1-z^2$. Thus $D=H=62$, and the splitting group has order $186$. This is a local example. Rationality of its lifted accessory parameter is not asserted.
+
+\section{Uniform bounds as the prime varies}\label{uniform}
+For each cycle take the binary vectors $(\epsilon_{\alpha,r+i})_{0\le i<d}$ for all $\alpha$ and all their cyclic rotations. Let $c$ be the dimension of their span over $\Q$. In particular $1\le c\le d$.
+
+\begin{theorem}\label{growth}
+For each $1\le k\le c$,
+\[
+             \left(1+\left\lfloor\frac{p-2}{k}\right\rfloor\right)^k
+                \le D\le (p+1)^c .
+\]
+There is a finite set $S$ of positive integers with
+\[
+ 1\in S,\quad c=\sum_{m\in S}\varphi(m),\qquad
+ d=\lcm_{m\in S}m,\qquad D\mid\prod_{m\in S}\Phi_m(p),
+\]
+where $\Phi_m$ denotes the cyclotomic polynomial.
+\end{theorem}
+\begin{proof}
+Encode vectors as polynomials of degree less than $d$ with the first index least significant. Evaluation at $p$ modulo $M$ sends the integral span of the rotations to a subgroup of order $D$, by the denominator formula. Select $k$ independent rotations. All sums with coefficients between zero and $\lfloor(p-2)/k\rfloor$ are distinct vectors, with coordinates between zero and $p-2$. They give distinct residues by base-$p$ expansion. This proves the lower bound, including when $c$ is unbounded.
+
+Over $\Q[X]/(X^d-1)$ the cyclic span is the ideal generated by the vectors. Factoring into cyclotomic fields, let $S$ consist of the factors where this ideal is nonzero. The trivial factor occurs since some pattern is nonzero and all entries are nonnegative. The dimension and the order of rotation give the formulas for $c$ and $d$. Every pattern polynomial is divisible over $\Z[X]$ by the monic product of omitted factors, so evaluation gives the divisibility of $D$. Bounding each factor $p-\zeta$ in absolute value by $p+1$ completes the proof.
+\end{proof}
+
+\subsection*{Reading the exponent from the letters}
+For every letter $s$ in the cycle form the binary vector
+$(\mathbf1_{\{t_{r+i}=s\}})_{0\le i<d}$, and let $c_*$ be the dimension over $\Q$ of the span of these vectors and their cyclic rotations. This quantity depends only on the equality pattern of the letters.
+
+\begin{lemma}\label{letter}
+One has $c\le c_*$. For each fixed bound on the number of distinct letters in the cycle, equality holds at all sufficiently large primes, uniformly in the triple and cycle length.
+\end{lemma}
+\begin{proof}
+The root vectors are combinations of letter vectors by the incidence matrix $I_{\alpha,s}=\mathbf1_{\{h_s(\alpha)=0\}}$. We show that for $m$ letters this matrix has column rank $m$ when $p$ is sufficiently large in terms of $m$. It suffices to work modulo $p$.
+
+Put $\delta=z\,d/dz$ and $P=1-az+bz^2$. For $w=P\delta h_s/h_s$, equation \eqref{ode} gives
+\[
+                     \delta w+w^2/P=sz-bz^2.
+\]
+Thus for $1\le n<m<p$ the coefficient $[z^n]\delta h_s/h_s$ is a polynomial in $s$ of degree at most $n$, with top coefficient obtained by reduction of the rational numbers
+\[
+             C_1=1,\qquad nC_n=-\sum_{i=1}^{n-1} C_i C_{n-i}
+             \quad(n\ge2).
+\]
+Indeed $w(0)=0$, so in $w^2/P$ only products with indices adding to $n$ can contribute to degree $n$ in $s$. Division by $P$ also preserves the leading coefficient of $[z^n]w$. The $C_n$ are nonzero by strict alternation of sign, and remain so away from a finite set depending only on $m$.
+
+The coefficient in question is also $-\sum_\alpha \alpha^{-n} I_{\alpha,s}$. Together with the constant row $\sum_\alpha I_{\alpha,s}=p-1$, these rows give an invertible Vandermonde evaluation up to an invertible triangular change. This proves the rank assertion over $\overline{\F}_p$ and therefore over $\Q$. Inverting on the left recovers all the letter vectors.
+\end{proof}
+
+\begin{corollary}\label{global}
+Fix a nondegenerate rational triple, meaning $B(A^2-4B)\ne0$. Work along an infinite set of good primes with integral solution and algebraic reduction. For fixed $K\ge1$ we have the following equivalences, interpreting the right sides as holding for all sufficiently large primes in the set.
+\[
+ D=O(p^K)\quad\Longleftrightarrow\quad c_*\le K,\qquad
+ H=O(p^K)\quad\Longleftrightarrow\quad r+c_*\le K.
+\]
+In particular polynomial bounds for $D$ are equivalent to bounded eventual period. Polynomial bounds for $H$ are equivalent to uniformly bounded dimension of the span of the $p$-kernel. The condition $H=o(p^2)$ forces Lucas congruences at every sufficiently large prime of the set.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{growth} with $k=\lfloor K\rfloor+1$ to exclude $c>K$ eventually if $D=O(p^K)$. For bounded $c$ use $k=c$ and \eqref{heightbound} to obtain $D\asymp_K p^c$, $H\asymp_K p^{c+r}$. Bounded $c$ bounds $d$ by the cyclotomic formula since only finitely many $m$ have bounded totient. The converse uses $c\le d$. For bounded $d$, Lemma~\ref{letter} gives $c=c_*$ eventually. The reverse bounds use $c\le c_*$ directly. Finally $H=o(p^2)$ forces $r+c=1$ and $d=1$.
+\end{proof}
+
+For example, the repeating cycle $s,s,t,t$ with $s\ne t$ has $d=4$ but $c_*=3$. An exclusive root exists by Lemma~\ref{common}, giving a pattern of denominator $(p^4-1)/(p+1)$. Every other nonzero pattern is a rotation or is constant one, so this is exactly $D$. At $p=3$ this gives $D=20$ for the cycle $0,0,1,1$ with $A=0$, $B=-1$.
+
+One can drop the assumption of algebraicity in the height criterion by asking for a nonzero annihilating polynomial of the stated height at the primes under study. The irreducible equation divides any such polynomial by Gauss's lemma. There is no need to control its degree in $Y$ separately.
+
+\subsection*{An elementary bound for rational diagonals}
+Suppose the series in characteristic zero is the complete diagonal of $P/Q$ in $n$ variables with rational coefficients and $Q(0)\ne0$. Put $m_i=\max(\deg_iP,\deg_iQ)$. At primes allowing reduction and $Q(0)\ne0$ modulo $p$, the span of the $p$-kernel has dimension at most $\prod_i(m_i+1)$. Indeed, for any numerator $R$ in this box, write
+$R/Q=RQ^{p-1}/Q^p$. Extracting the terms whose exponents in all variables are congruent to the same $j\bmod p$ and then subtracting $j$ and dividing by $p$ in each coordinate returns a numerator in the box divided by $Q$. This extraction commutes with taking the diagonal in the corresponding one-variable section. Theorem~\ref{decode} therefore gives $r+d\le\prod_i(m_i+1)$ directly. This estimate uses only the representation. It does not address stronger consequences available from geometric hypotheses.
+
+\section{Uniformizing the Galois groups}
+Caruso, F\"urnsinn and Vargas-Montoya \cite[Conjecture 2.2.6]{CFV} ask for a number field whose residue fields contain the constant fields of the splitting fields, and a fixed finite family of linear groups whose reductions realize the Galois groups after this extension of constants. Only primes of integral and algebraic reduction enter the assertion. Here the first condition suffices.
+
+\begin{theorem}\label{uniformgroups}
+For a nondegenerate rational triple, \cite[Conjecture 2.2.6]{CFV} is equivalent to the following condition. There exists a finite Galois extension $K/\Q$ such that, for almost every prime $p$ of integral and algebraic reduction,
+\[
+                      d_p\mid \ord(\operatorname{Frob}_{\mathfrak p})
+                \qquad(\mathfrak p\mid p\text{ in }K).
+\]
+Here $d_p$ is the least eventual period of the word at $p$. The realizing groups may be chosen inside $K^\times$. If such $K$ is abelian, the equivariant version \cite[Conjecture 2.2.8]{CFV} holds as well.
+\end{theorem}
+\begin{proof}
+Discard the finite set of bad and ramified primes. By Theorem~\ref{decode} the residual splitting field of \cite[Definition 2.2.4]{CFV} is $\F_{p^{d_p}}$. Indeed adjoining these constants gives the splitting field after adjoining $f$, and geometric irreducibility excludes further constants. Passing to the Galois closure of a proposed number field only enlarges the residue fields. This proves necessity.
+
+For sufficiency let $\gamma$ range over $\operatorname{Gal}(K/\Q)$ and put $e=\ord(\gamma)$. For each $d\mid e$ and each subset $\mathcal W$ of the finite set of length-$d$ binary vectors, use the polynomials
+\[
+ U_w(X)=\left(\sum_{i=0}^{d-1}w_i X^i\right)
+                 \frac{X^e-1}{X^d-1}
+          =\sum_{j=0}^{e-1}u_{w,j}X^j .
+\]
+Take the subgroup $G_{\gamma,d,\mathcal W}\subseteq K^\times$ generated by
+$\prod_{j=0}^{e-1}\gamma^j(x)^{u_{w,j}}$ for all $w\in\mathcal W$, $x\in K^\times$. This is a finite family of subgroups independent of $p$. Scalar matrices embed it in every positive rank.
+
+For $\mathfrak p\mid p$, choose $\gamma$ to be arithmetic Frobenius there, $d=d_p$, and $\mathcal W$ the set of periodic root patterns of Section~3. In the residue field $k_{\mathfrak p}=\F_{p^e}$ the image of the local units of this group is precisely the subgroup generated by the $U_w(p)$th powers in $k_{\mathfrak p}^\times$. Indeed $\gamma$ acts by $p$th powers on residues and units lift. For the other inclusion write each $x=p^m x_0$ with $x_0$ a local unit. The powers of $p$ in a product representing a local unit cancel, since $\gamma$ fixes $p$ and stabilizes $\mathfrak p$. Thus allowing arbitrary $x$ introduces no further residues.
+
+The order of this cyclic image is
+\[
+ \frac{p^e-1}{\gcd(p^e-1,\,U_w(p)\ (w\in\mathcal W))}
+ =
+ \frac{p^d-1}{\gcd(p^d-1,\,\sum_i w_i p^i\ (w\in\mathcal W))}
+ =D.
+\]
+The last equality follows from the formula for $E_\alpha$. This is exactly the geometric group required over $k_{\mathfrak p}(z)$. If $K/\Q$ is abelian, every group constructed above is Galois stable, because all automorphisms commute with $\gamma$. The smallest field containing its reduced scalar group is $\F_{p^d}$ by $\ord_D(p)=d$. The split sequence and the $p$th-power action in Theorem~\ref{decode} then give the required equivariance.
+\end{proof}
+
+For $K=\Q$ this says exactly that $d_p=1$ eventually on the indicated set of primes. The group condition imposes no further restriction on the preperiod. Even if all $d_p$ are bounded, the divisibility condition at the primes splitting completely in $K$ still needs proof.
+
+The same argument applies to a rational D-finite series admitting, at each prime under consideration, a product $\prod_{i\ge0} h_i(z)^{p^i}$ with $h_i(0)=1$, $h_i\in\F_p[z]$, $\deg h_i<p$, and root multiplicities bounded by an absolute constant $C$. Indeed the polynomial-splitting argument of Section~3 still makes the set of tails finite, and each tail recovers its leading factor by truncation. In the Kummer calculation the root patterns have entries in $\{0,\ldots,C\}$, with all rotated fractions in $[0,C/(p-1)]$, so the rotation argument works for $p>C+1$. If $D=1$ the cycle consists of ones and $d=1$ by this same bound. The family above now uses vectors from that fixed larger alphabet.
+
+\section{What nilpotence detects}
+At a good prime take any $t\in\F_p$ without assuming an integral lift. Write $V_p(t)$ for the reduced length-$p$ continuant of Lemma~\ref{digits}. Put $P=1-az+bz^2$. For $\delta=z\,d/dz$ the connection from \eqref{ode} on $(h,qh')^{\mathsf T}$ has
+\[
+ \nabla=\delta-N,\qquad N=
+ \begin{pmatrix}0&1/P\\ z(t-bz)&0\end{pmatrix},
+ \qquad \Psi=\nabla^p-\nabla.
+\]
+\begin{proposition}
+The $p$-curvature $\Psi$ has trace zero and
+\[
+ \det\Psi=-V_p(t)\frac{z^p}{P^p}.
+\]
+If $V_p(t)=0$, then for $v=(h_t,qh_t')^{\mathsf T}$ we have
+$\Psi=P^{-p}v(-v_2,v_1)$. Thus $\Psi$ is nilpotent exactly at the accessory roots, where it has rank one.
+\end{proposition}
+\begin{proof}
+The map $\Psi$ is $\F_p(z)$-linear since $\delta^p=\delta$. The Leibniz rule for the $p$th iterate on the exterior product leaves only the two outside terms in characteristic $p$, and the exterior connection is $\delta$, so $\operatorname{tr}\Psi=0$. Also $[\nabla,\Psi]=0$, hence $\delta\Psi=[N,\Psi]$ and $\det\Psi\in\F_p(z^p)$.
+
+At each root of $P$, the first row of $\Psi$ has poles of order at most $p$ and the second at most $p-1$. This follows by iterating on constant columns since only the upper right coefficient of $N$ has a pole. Thus the determinant has pole order at most $2p-1$, necessarily a multiple of $p$, so at most $p$. At zero, $\Psi(0)=N(0)$ since $N(0)^2=0$. At infinity, changing solution coordinates to $(zv_1,z^{-1}v_2)$ replaces $N$ by
+\[
+            \begin{pmatrix}1&z^2/P\\t/z-b&-1\end{pmatrix}.
+\]
+This matrix is regular at infinity with square-zero value there, giving determinant zero for the curvature there as at zero. Thus $\det\Psi=Cz^p/P^p$.
+
+For arbitrary $t$ the truncated vector $v$ satisfies $\nabla v=-V_p(t)z^p e_2$, by the recurrence and $(p-1)!^2=1$ modulo $p$. Consequently
+$\Psi v=V_p(t)z^p(e_2-\nabla^{p-1}e_2)$. The parenthesis has value $e_2$ at zero as $p\ge3$. Taking determinants on the input columns $v,e_2$ gives $C=-V_p(t)$.
+
+When $V_p(t)=0$, horizontality of $v$ and trace zero give $\Psi=\kappa v(-v_2,v_1)$ for some rational $\kappa$. The entries of $v$ have no common finite zero by the proof of Lemma~\ref{common}. Thus $\kappa P^p$ is polynomial. At infinity the changed coordinates above give $\Psi_{12}=O(z^{-2})$ in the original basis. Since $\deg h_t=p-1$, the polynomial $\kappa P^p$ is bounded there, hence constant. Evaluation at zero gives one.
+\end{proof}
+
+For a fixed nondegenerate rational triple with globally bounded solution, all sufficiently large primes are integral primes, so this proves nonzero nilpotent $p$-curvature at every sufficiently large prime directly. The ordinary series is a $G$-function as well. In fact the recurrence gives at most exponential growth in the complex absolute value and the assumed rescaling bounds the common denominators exponentially.
+
+\subsection*{Limits}
+Global boundedness alone is not shown here to give algebraicity of reductions or the stated height bounds. Nilpotence information at the first digit alone cannot distinguish the tails. At $p=3$, $A=0$, $B=-1$ the accessory polynomial is $T^3-T$ modulo three. All words on the three letters lift by \cite{M}. Thus the fixed word $000\ldots$, the word $01000\ldots$ and any word beginning with zero that is not eventually periodic have identical reduced equations. They yield respectively a Lucas reduction, an algebraic reduction with preperiod two and a transcendental reduction. These lifts concern one prime only and do not refute a global assertion about rational triples.
+
+\begin{thebibliography}{9}
+\bibitem{CFV}
+X. Caruso, F. F\"urnsinn and D. Vargas-Montoya,
+\href{https://arxiv.org/abs/2504.09429v2}{Galois groups of reductions modulo $p$ of D-finite series}, arXiv:2504.09429v2 (2025).
+\bibitem{CFVZ}
+X. Caruso, F. F\"urnsinn, D. Vargas-Montoya and W. Zudilin,
+\href{https://doi.org/10.1017/S0004972725100932}{Galois groups of Ap\'ery-like series modulo primes},
+Bull. Aust. Math. Soc. 114 (2026), 65--78.
+\bibitem{M}
+\href{https://github.com/muaddiberrant/math/blob/7d0a8fe26750e9d24f0dc7c9f9282f855b9f9359/preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/paper.pdf}{Frobenius shifts and dyadic rigidity in an Ap\'ery-like recurrence}, M0040, 30 December 2026.
+\bibitem{S} \href{https://github.com/muaddiberrant/math/blob/a4ef03cd6d9dba867af5b65eee5b59fb0e3c76c4/CONTENTS.md\#m0042}{Spectral words and bounded Frobenius matrices for a Heun equation}, M0042, 30 December 2026.
+\end{thebibliography}
+\end{document}

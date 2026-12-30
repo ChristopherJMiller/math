@@ -22,7 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (4)
-- [Chow motives](#chow-motives) (2)
+- [Chow motives](#chow-motives) (3)
 
 ## Logarithmic connections
 
@@ -782,6 +782,21 @@ For a smooth complex projective variety, the proposed test asks for a self-trans
 
 Existence of the required correspondence in general remains open. The model is a formal example outside Chow motives. ChatGPT generated the arguments and manuscript. Internal AI review only. No priority claim.
 
-[M0050 record and build](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) · [LaTeX](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex) · Related [M0049](#m0049)
+[M0050 record and build](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md) · [LaTeX](preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex) · Related [M0049](#m0049) · [M0051](#m0051)
 
 - No associated Lean proof.
+
+### M0051
+
+**[Detecting Kimura finiteness with a single hook Schur functor](preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+For any fixed hook partition, the paper gives an argument that a rational complex Chow motive is Kimura finite if and only if its image under the corresponding Schur functor is Kimura finite. The criterion includes each positive symmetric and exterior power. A second criterion uses containment of low-dimensional cycle classes in images of countably many fixed correspondences. Only finitely many source varieties are then needed if new maps, twists and Tate terms are allowed.
+
+The nonhook counterexample concerns complexes outside Chow motives. The required geometric coverage in general remains open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
+
+[M0051 record and build](preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) · [LaTeX](preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/build/main.tex) · Related [M0050](#m0050) · [M0049](#m0049)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [hook_checks.py](checks/hook_checks.py)

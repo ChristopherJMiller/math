@@ -19,6 +19,7 @@ Existence of the required correspondence in general remains open. The model is a
 ## Related work
 
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md)
+- [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md)
 
 ## Manuscript files
 

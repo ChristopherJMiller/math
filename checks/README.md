@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Hook Schur functors
+
+Run `python3 -B hook_checks.py` for [M0051](../CONTENTS.md#m0051). For the graded space of dimension $1|1$, this standard-library script checks the parity traces and full-cycle characters of all 28 hooks of sizes 1 through 7. It computes 32 positive projector ranks for blocks of sizes and counts $(2,2),(2,3),(2,4),(3,2),(3,3),(4,2)$, testing both block characters. These finite checks do not prove the general representation identities or the assertions about Chow groups.
+
 ## Spectral multiplicities and K3 surfaces
 
 Run `python3 -B chow_spectral.py` for [M0049](../CONTENTS.md#m0049). The standard-library script checks 264 evaluations of the partial trace formula for maximum multiplicities 1 through 5 and powers 1 through 3. It enumerates 37 possible coefficient supports for the order-eleven Weierstrass calculation and compares all 1,331 Fourier coefficients in the sixth-power identity. The script checks finite algebraic identities. It does not establish rational equivalence of cycles.
@@ -134,3 +138,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0047 · Divisor support and hypergeometric diagonals](../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md) — primitive.py
 - [M0048 · Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](../preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md) — morris.py
 - [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py
+- [M0051 · Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) — hook_checks.py

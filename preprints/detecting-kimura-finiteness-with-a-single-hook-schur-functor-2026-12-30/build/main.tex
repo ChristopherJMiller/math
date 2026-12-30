@@ -1,0 +1,202 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{135865}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Detecting Kimura finiteness with a single hook Schur functor}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ptr}{\operatorname{ptr}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\num}{\mathrm{num}}
+\title[Detecting Kimura finiteness]{Detecting Kimura finiteness with a single hook Schur functor}
+\date{December 30, 2026}
+\thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. General Kimura finiteness remains open.}
+\begin{document}
+\begin{abstract}
+A rational complex Chow motive is Kimura finite if the image of any one specified hook Schur functor on it is Kimura finite. This includes each symmetric and exterior power of positive degree. Partial traces recover a parity splitting, and a restriction calculation for symmetric groups gives vanishing on the original summands. A counterexample in complexes explains the hook condition for a purely categorical argument. We also give a criterion using a countable collection of correspondences on one power of a variety.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{One hook suffices}
+
+Work with rational Chow motives over $\C$. Write $H$ for Betti realization with the graded symmetry. Categorical trace realizes as supertrace. A Kimura finite object is a direct sum of an even object killed by some exterior power and an odd object killed by some symmetric power. We use closure under finite sums, summands, tensor products, duals and twists, and nilpotence of numerically trivial endomorphisms on Kimura finite motives \cite{KMP}.
+
+For a partition $\lambda$ of $n\ge1$, take the central idempotent
+\[
+ P_\lambda=\frac{f_\lambda}{n!}\sum_{\sigma\in\mathfrak S_n}
+       \chi_\lambda(\sigma)\sigma \quad\text{in }\Q[\mathfrak S_n],
+\]
+where $\chi_\lambda$ is the irreducible character and $f_\lambda$ its degree. Put $F_\lambda(M)=\operatorname{im}(P_\lambda:M^{\otimes n}\to M^{\otimes n})$. This is a direct sum of $f_\lambda$ copies of the usual Schur object, so either convention gives the same finiteness test. The row and column projectors will also be denoted by $\Sym_n$ and $\Alt_n$.
+
+\begin{thm}\label{power}
+Fix $n\ge1$, $0\le b<n$, and $\lambda=(n-b,1^b)$. For every rational complex Chow motive $M$,
+\[
+ M\text{ is Kimura finite}\quad\Longleftrightarrow\quad
+ F_\lambda(M)\text{ is Kimura finite}.
+\]
+\end{thm}
+
+This asks for Kimura finiteness of the image of one functor. The weaker condition that some Schur functor vanishes is called Schur finiteness. For trace arguments relating Schur functors, hooks and nilpotence see Del Padrone and Mazza \cite{DM}. The proof here first lifts parity from the chosen power and then uses a second hook on a larger tensor power. No algebraicity of the parity projector on $M$ is assumed.
+
+We use the ordinary representation theory of $\mathfrak S_n$ over $\Q$. Write $U_n$ for the sum-zero subspace of the permutation module $\Q^n$. The hook representation of shape $(n-b,1^b)$ is $\bigwedge^b U_n$ \cite{Marin}. In particular $f_\lambda=\binom{n-1}{b}$ and the character on an $n$-cycle is $(-1)^b$, by expanding the determinant of $1+t\sigma$ on $U_n$.
+
+\begin{prop}\label{alg}
+For a hook $\lambda$, an endomorphism $h$ of $M$ is algebraic over $\Q$ if some positive power of $F_\lambda(h)$ factors through a Kimura finite motive. In particular, if $F_\lambda(M)$ is Kimura finite, every endomorphism of $M$ is algebraic.
+\end{prop}
+\begin{proof}
+An endomorphism of a Kimura finite motive is algebraic since its Betti characteristic polynomial gives a numerically trivial, hence nilpotent, value. If $f^s=ba$ factors through a Kimura finite object, $ab$ is algebraic. An annihilator $q$ of $ab$ gives $f^s q(f^s)=0$.
+
+Take a monic relation of degree $c>0$ for $f=F_\lambda(h)$. Extend it by zero to the tensor power, including the constant term as a multiple of $P_\lambda$. Trace out all legs except the first. For the term of degree $i$, the cycle of length $j$ through the first leg contributes $h^{ij}$ and the other cycles contribute scalar traces. This follows by closing the legs successively using the duality identities. The coefficient of $h^{nc}$ in the resulting polynomial is
+\[
+   \frac{f_\lambda}{n!}(n-1)!(-1)^b
+            =\frac{f_\lambda(-1)^b}{n}\ne0,
+\]
+where only full cycles contribute. This proves algebraicity.
+\end{proof}
+
+\begin{prop}\label{sign}
+If $F_\lambda(M)$ is Kimura finite for a hook $\lambda$, then $M$ splits into summands with purely even and purely odd realizations.
+\end{prop}
+\begin{proof}
+Only the mixed case requires proof. Put $V=H(M)$, let $\theta$ act by $+1$ on its even part and by $-1$ on its odd part, and denote the action of $P_\lambda$ on $V^{\otimes n}$ by $P$. We use two elementary observations.
+
+First, $P\ne0$. Fix an even and an odd basis vector. Tensors in these two letters with exactly $b$ odd positions span the signed permutation module $\bigwedge^b\Q^n$, since signs are exactly the signs for reordering the odd positions. This contains $\bigwedge^b U_n$.
+
+Second, $P$ is an orthogonal projector after making a homogeneous basis orthonormal over $\mathbb R$. Signed permutations are orthogonal and the character is invariant under inversion. Its ordinary partial trace $D$ over the last $n-1$ factors is therefore positive semidefinite, with trace $\operatorname{rank} P>0$. It commutes with the product of the two general linear groups on the parity spaces, by equivariance of $P$ and invariance of the ordinary trace under conjugation. Thus $D$ is scalar on each parity space, with rational nonnegative scalars $d_+,d_-$ that are not both zero.
+
+The Kimura splitting of $F_\lambda(M)$ lifts the parity involution of its realization. Indeed an odd vector prevents exterior vanishing and an even vector prevents symmetric vanishing. Extend this involution by zero on the complementary summand in $M^{\otimes n}$ and take its categorical partial trace to the first leg, obtaining $a\in\End(M)$. Its realization is
+\[
+ H(a)=\operatorname{str}_{2,\ldots,n}(P\theta^{\otimes n})
+        = D\theta .
+\]
+Here the parity operators on the closed legs cancel the supertrace signs. The resulting eigenvalues $d_+$ and $-d_-$ are distinct. By Proposition~\ref{alg} the operator $a$ satisfies a rational polynomial in Chow. Chinese remainders on its primary factors give complementary projectors separating the two rational eigenvalues. Any extra factors invisible to realization may be assigned to either projector.
+\end{proof}
+
+\section{Passing from the blocks to the letters}
+
+\begin{prop}\label{hook}
+Divide $nr$ letters into $r\ge2$ blocks of $n$ letters. Let $S$ be the product of the $r$ central hook projectors of shape $(n-b,1^b)$ inside the blocks. Let $Q$ symmetrize or alternate whole blocks. Choose $\delta\in\{0,1\}$ with $b+\delta$ even for symmetrization and odd for alternation. Put
+\[
+       L=br+\delta(r-1),\qquad \mu=(nr-L,1^L).
+\]
+In any action of $\Q[\mathfrak S_{nr}]$, if $SQ$ acts by zero then the entire simple ideal indexed by $\mu$ acts by zero.
+\end{prop}
+\begin{proof}
+The internal permutations together with block permutations preserve the decomposition
+\[
+ U_{nr}=\left(\bigoplus_{i=1}^r U_n^{(i)}\right)\oplus U_r.
+\]
+Here the last part consists of vectors constant within each block and having total sum zero. In $\bigwedge^L U_{nr}$ consider the subspace
+\[
+ \left(\bigotimes_{i=1}^r\bigwedge^b U_n^{(i)}\right)
+                \otimes\bigwedge^{\delta(r-1)}U_r .
+\]
+The projector $S$ acts there as the identity. Take the same nonzero vector in each of the identified internal factors and a generator of the last line. Interchanging two blocks in the exterior product contributes $(-1)^{b^2}$, and the last line contributes $(-1)^\delta$. Thus the resulting tensor is fixed by $Q$. It follows that $SQ$ has nonzero projection onto the matrix block of $\mu$. The kernel of any algebra action is a two-sided ideal, so containing $SQ$ forces it to contain the whole block.
+\end{proof}
+
+\begin{prop}\label{pure}
+If the simple ideal of any hook acts by zero on a tensor power of $W$, some exterior or symmetric power of $W$ is zero.
+\end{prop}
+\begin{proof}
+Choose a tableau of that hook. Its first column $C$ and first row $R$ meet in a single letter $p$ and cover the diagram. By the Young symmetrizer construction the normalized product $\Alt_C\Sym_R$ belongs to the indicated simple ideal, and so its action is zero. Put $d=\tr(1_W)$, an integer. Tracing out one leg of the symmetrizer on $j+1$ letters gives $(d+j)/(j+1)$ times the symmetrizer on $j$ letters. For the alternator the multiplier is $(d-j)/(j+1)$. These follow by inserting the removed letter as a singleton or in one of the $j$ other positions in a cycle.
+
+If $d\ge0$, trace over $R\setminus\{p\}$ to obtain
+\[
+             \left(\prod_{j=1}^{|R|-1}\frac{d+j}{j+1}\right) \Alt_C=0 .
+\]
+If $d\le0$, trace over $C\setminus\{p\}$ to obtain
+\[
+             \left(\prod_{j=1}^{|C|-1}\frac{d-j}{j+1}\right) \Sym_R=0 .
+\]
+In each case the other projector acts entirely on the retained legs and can be pulled outside the trace. The selected scalar never vanishes, including for an empty product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{power}]
+The forward implication follows from closure under tensor powers and direct summands. For the converse apply Proposition~\ref{sign}. For either resulting summand $W$, the object $F_\lambda(W)$ is a summand of $F_\lambda(M)$, hence Kimura finite. Its realization is pure in parity since $H(W)$ is. It is therefore even or odd in the Kimura sense: the opposite summand would have zero realization and hence nilpotent identity. If the whole realization vanishes then the whole object is zero by the same reasoning.
+
+Consequently some block alternator or symmetrizer on $r\ge2$ copies of $F_\lambda(W)$ vanishes. In Proposition~\ref{hook} this says $SQ$ vanishes on $W^{\otimes nr}$, since $S$ commutes with block permutations. Apply Propositions~\ref{hook} and \ref{pure} to conclude that $W$ is Kimura finite. Take the sum of the two summands.
+\end{proof}
+
+\subsection*{Scope of the hook condition}
+The same argument works in rigid idempotent-complete rational symmetric tensor categories with $\End(\mathbf1)=\Q$, a rational symmetric realization in finite-dimensional super vector spaces and the stated Kimura closure and nilpotence properties. For a nonhook there is a simple obstruction to such a formal implication.
+
+Consider bounded complexes of finite-dimensional rational vector spaces with degree-zero chain maps and signed symmetry, before passage to homotopy. Realize by forgetting the differential and keeping parity. In this category Kimura finite objects have zero differential, since a pure summand has only one parity of terms. Conversely objects with zero differential split by parity. These objects have the stated closure properties and nondegenerate endomorphism trace pairing, by the matrix trace on each degree. The complex $\Q\xrightarrow{1}\Q$ in degrees zero and one is not Kimura finite. Yet in its $n$th tensor power the subspace with $j$ odd letters affords $\bigwedge^j\Q^n$, a sum of the hooks $\bigwedge^j U_n$ and $\bigwedge^{j-1}U_n$, omitting out-of-range terms. Thus every nonhook projector vanishes. This is a formal counterexample outside Chow motives.
+
+\section{Replacing zero by factorization}
+For the remainder, finite motives mean Kimura finite motives. Let $u$ be any endomorphism of $M$ and $n\ge2$. Put
+\[
+       B=\Alt_n u^{\otimes n}+\Sym_n(1-u)^{\otimes n}.
+\]
+
+\begin{cor}\label{factor}
+$M$ is finite if and only if some positive power of $B$ factors through a Kimura finite motive. There is no condition on $H(u)$.
+\end{cor}
+\begin{proof}
+If $M$ is finite, use $M^{\otimes n}$ itself. Conversely, orthogonality separates the two terms of $B^s$. By Proposition~\ref{alg} applied to $\bigwedge^n u$, the endomorphism $u$ is algebraic. Split $M=M_0\oplus M_*$ by the zero primary factor and the remaining factors of an annihilator of $u$. On $M_0$ the map $1-u$ is invertible, and on $M_*$ the map $u$ is invertible. Restricting the factorization and composing with inverses makes $\Sym^n M_0$ and $\bigwedge^n M_*$ retracts of finite motives. Apply Theorem~\ref{power}.
+\end{proof}
+
+Let $X$ be a nonempty smooth projective variety of pure dimension $d$. Take any even $n\ge 2$, $Y=X^n$, $D=nd$, and any self-transpose $u\in\CH^d(X\times X)$. Use rational Chow groups indexed by dimension. A list of sources consists of countably many smooth projective pure-dimensional $T_j$ with finite motives, integers $e_j$ and correspondences
+\[
+ \Gamma_j\in\CH_{\dim T_j+e_j}(T_j\times Y),\qquad
+ U_i=\sum_j(\Gamma_j)_*\CH_{i-e_j}(T_j)\subset\CH_i(Y).
+\]
+The sum means finite linear combinations. The sources and maps are fixed before the test cycle is chosen.
+
+\begin{thm}\label{cover}
+The motive $h(X)$ is finite if and only if a list exists such that
+\[
+  \forall\, 0\le i<D/2,\quad\forall z\in\CH_i(Y)_\alg,\quad
+  \exists k=k(z)\ge1:\quad (B^k)_*z\in U_i.
+\]
+Here $\CH_i(Y)_\alg$ denotes algebraically trivial classes. If $h(X)$ is finite and $n$ is larger than both Betti parity dimensions, one can take an empty list for a suitable self-transpose $u$.
+\end{thm}
+
+\begin{proof}
+If $D=0$ the motive is a sum of units and the cycle test is empty. For necessity use the identity of $Y$. For the last assertion take the average of the even Kimura projector with its transpose. Its realization is the even projector by Poincar\'e duality. Then $H(B)=0$, so nilpotence on the finite motive $h(Y)$ applies.
+
+For sufficiency work modulo the two-sided ideal of maps factoring through Kimura finite motives, which is stable under transposition by duality. We give the countable descent step in detail. The support argument otherwise follows \cite{Vial,S}. Start with the diagonal. Suppose a power of $B$ is represented modulo this ideal by a class supported on the source in codimension at least $i$. At each codimension-$i$ component $W$, lift its contribution to $\CH_D(W\times Y)$. Its generic fiber is a dimension-$i$ cycle on $Y$.
+
+Choose a countable algebraically closed subfield $k_0\subset\C$ defining the data, \emph{including the whole list}, and choose a closed $k_0$-point of a smooth flat open of $W$. Embed $F=k_0(W)$ into $\C$ over $k_0$. The generic fiber minus the chosen fiber becomes algebraically trivial. By hypothesis some power of $B$ sends this difference into finitely many of the prescribed images.
+
+Image membership descends to $F$. Indeed spread the finitely many preimages and rational equivalences over an integral scheme of finite type over $F$, shrinking to allow specialization at a closed point. Push down along the resulting finite residue field extension and divide by its degree. The $\Gamma_j$ are already defined over $F$, so the projection formula preserves the equality. For each preimage over $F$ take a closure in $W\times T_j$. Its dimension is
+\[
+                  (D-i)+(i-e_j)=D-e_j.
+\]
+After pushing to $Y\times T_j$ and composing with $\Gamma_j$, the correction thus factors through a twist of $h(T_j)$. The fixed fiber term factors through a Tate motive. Subtract these corrections on $W\times Y$ before pushforward. By localization the remaining contribution has source codimension at least $i+1$. Composition here uses refined pullback on the smooth intermediate factor. A common exponent for the finitely many components is obtained by further left composition, which preserves the factorization ideal even if it does not preserve the list.
+
+Reach codimension $D/2$ and transpose, since $B$ is self-transpose. Composing the two supported representatives gives a dimension-$D$ cycle on a product of supports of dimension at most $D$, hence a sum of exterior products. These factor through Tate motives. A power of $B$ therefore factors through a Kimura finite motive. Corollary~\ref{factor} finishes the proof.
+\end{proof}
+
+\begin{cor}
+Under the coverage hypothesis in Theorem~\ref{cover}, finitely many source varieties from the list suffice if new correspondences, twists and Tate terms are allowed. One exponent works simultaneously in every dimension for these new maps.
+\end{cor}
+\begin{proof}
+In the support argument only finitely many sources occur at each of finitely many stages. Work from the outset in the smaller ideal of maps through finite direct sums of twists of the listed motives and Tate motives. It is stable under transposition since duals of smooth projective motives are twists of the same motives. The argument factors a fixed power of $B$ through such a sum. Its outgoing maps give the assertion on all Chow groups. No invariance of the original images is needed.
+\end{proof}
+
+\subsection*{The unresolved geometric assertion}
+For a dimension induction one could allow all $T_j$ dominated by products of lower-dimensional smooth projective varieties, provided the domination is a morphism giving a motivic retraction (or the retraction is established separately). In particular one can take the sources themselves to be products of varieties of dimension less than $d$. If such lists work in each positive dimension, starting with points, the induction proves general finiteness. Conversely the general conjecture would give empty lists for large $n$ and suitable $u$.
+
+The definition of algebraic equivalence supplies a curve family for each difference individually. It does not give a countable list of maps fixed over a common countable subfield before taking the generic fiber. The argument above does not establish this uniform coverage. Compare the finite-source generation theorem of Vial \cite[Theorem 3.11]{Vial} and the vanishing criterion in \cite{C}.
+
+\begin{thebibliography}{9}
+\bibitem{DM} A. Del Padrone and C. Mazza, \href{https://arxiv.org/abs/1010.3929}{Schur-finiteness and endomorphisms universally of trace zero via certain trace relations}.
+\bibitem{Marin} I. Marin, \href{https://www.lamfa.u-picardie.fr/marin/arts/HOOKSbig.pdf}{Hooks generate the representation ring of the symmetric group}.
+\bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}, Theorem 14.6.2.
+\bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}.
+\bibitem{S} \href{https://github.com/muaddiberrant/math/blob/33e0912c1f4812df90f8694fcb4e92cc296a8612/CONTENTS.md#m0049}{M0049}, Spectral multiplicities and Chow identities for K3 surfaces, Theorem 3.
+\bibitem{C} \href{https://github.com/muaddiberrant/math/blob/33e0912c1f4812df90f8694fcb4e92cc296a8612/CONTENTS.md#m0050}{M0050}, A Chow-action test without a given parity projector, Theorem 1.
+\end{thebibliography}
+\end{document}

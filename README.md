@@ -2,13 +2,14 @@
 
 [Research catalogue](CONTENTS.md) · [Title index](preprints/README.md) · [Revision history](HISTORY.md)
 
-This archive collects 32 preprints and two computational reports on arithmetic, Collatz dynamics, cyclotomic rings, harmonic analysis, lattices and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
+This archive collects 33 preprints and two computational reports on arithmetic, Collatz dynamics, cyclotomic rings, harmonic analysis, fractal geometry, lattices and $p$-adic differential equations. The Agoh–Giuga and Collatz conjectures remain open.
 
 ## Reading paths
 
 | Subject | Starting points |
 |---|---|
 | Collatz dynamics | [Edit distance](CONTENTS.md#m0028) · [Leading digits and the median test](CONTENTS.md#m0029) · [Confined trajectories](CONTENTS.md#m0030) · [Block erasure](CONTENTS.md#m0031) |
+| Fractal geometry | [Information loss under smooth maps](CONTENTS.md#m0035) |
 | Harmonic analysis | [Separated translates and Fourier approximation](CONTENTS.md#m0032) · [Gaussian selection and homogeneous kernels](CONTENTS.md#m0033) · [Optimal Gaussian splittings](CONTENTS.md#m0034) |
 | Local arithmetic | [Curvature and convergence](CONTENTS.md#m0001) · [Smith forms and Frobenius lifting](CONTENTS.md#m0002) · [Unequal multiplicities](CONTENTS.md#m0003) |
 | Lattices and symmetry | [Cyclic Gram matrices](CONTENTS.md#m0004) · [Reflections in unitary groups](CONTENTS.md#m0005) · [Rigidity of unit vectors](CONTENTS.md#m0006) |
@@ -20,7 +21,7 @@ This archive collects 32 preprints and two computational reports on arithmetic, 
 
 The [catalogue](CONTENTS.md) gives hypotheses, results and source links by research family. Each manuscript has a permanent identifier and a record of its editions.
 
-- [Formal statements](lean/STATEMENTS.md) include the [main erasure theorem](lean/Erasure/README.md) and 77 bindings in 37 standalone Lean files. The [verification record](lean/README.md) distinguishes compilation from comparisons with previously compiled sources. Coverage is limited to the listed statements.
+- [Formal statements](lean/STATEMENTS.md) include the [main erasure theorem](lean/Erasure/README.md) and 78 bindings in 38 standalone Lean files. The [verification record](lean/README.md) distinguishes compilation from comparisons with previously compiled sources. Coverage is limited to the listed statements.
 - [Finite calculations](checks/README.md) include exact examples and numerical certificates. The two [computational reports](CONTENTS.md#computational-reports) lack the full witnesses needed for independent reproduction.
 
 ChatGPT generated the Collatz papers and accompanying code. Claude and ChatGPT generated most of the mathematical arguments, manuscripts and code. Individual manuscripts give specific credits. The repository owner maintains the archive under a pseudonym. The manuscripts have not undergone independent human peer review. No claim of priority is made.

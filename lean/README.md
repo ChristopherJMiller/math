@@ -1,6 +1,6 @@
 # Lean proofs
 
-[M0031, Theorem 1](Erasure/README.md) has a separate Lean 4.36.0 project covering both Collatz records. The 37 standalone Lean 4.28.0 files contain 77 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
+[M0031, Theorem 1](Erasure/README.md) has a separate Lean 4.36.0 project covering both Collatz records. The 38 standalone Lean 4.28.0 files contain 78 statement bindings, including auxiliary lemmas and alternative formulations. The [statement index](STATEMENTS.md) links each proposition to its proof and the theorem that checks the proof against the proposition.
 
 ## Reproduction
 
@@ -24,10 +24,13 @@ The files on Frobenius rows, reflection and heights compiled separately with the
 
 The two dimension inequalities for Collatz edit distance compiled against independently written statements. A second internal check replayed the bindings. The combined file here compiled again after changes to line wrapping. Both declarations reported only the three axioms above. The arithmetic estimates and the cited Subspace Theorem remain outside these bindings.
 
+For M0035 the abstract minimization was compiled and replayed against a separately written statement. The specialization to real linear maps uses finite-dimensional rank–nullity. The combined standalone source was compiled again with the same Lean and Mathlib versions. The entropy inequalities, the alternatives and the geometric applications remain hypotheses or written arguments.
+
 The scope of each standalone check is the proposition in `AgohLock`. A definition alone proves nothing. For example, the orbit criterion requires an orbit with the stated properties. Its existence for every candidate composite remains unresolved.
 
 | File and subject | Checked bindings | Release check |
 |---|---|---|
+| [InformationLoss.lean](InformationLoss.lean) · Lattice optimization and specialization in M0035 | [`InformationLossMinimum`](InformationLoss.lean#L12) | Compiled and replayed |
 | [Erasure.lean](Erasure/Erasure.lean) · Both records in Theorem 1 of M0031 | [CollatzStatement.AllWidths](Erasure/ErasureProof.lean#L83) | Compiled in Lean 4.36.0 |
 | [OrbitCuts.lean](OrbitCuts.lean) · Dimension inequalities in Section 2 of the Collatz edit-distance paper | [`DimensionRecovery`](OrbitCuts.lean#L15), [`WeightedInequality`](OrbitCuts.lean#L34) | Compiled and replayed |
 | [Rows.lean](Rows.lean) · Divisibility of the number of exponents moved by multiplication by a prime, as in [Jets, Proposition 7.2](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/paper.pdf#page=9) | [`RowContact`](Rows.lean#L12), [`RowWeak`](Rows.lean#L16) | Compiled and replayed |
@@ -79,3 +82,4 @@ The scope of each standalone check is the proposition in `AgohLock`. A definitio
 - [M0027 · Five large primes in the first remaining case of Agoh–Giuga](../preprints/five-large-primes-in-the-first-remaining-case-of-agoh-giuga-2026-12-28/README.md) — Count8146, Largest, Second, Third, Fourth, Height
 - [M0028 · Edit distance between Collatz trajectories](../preprints/edit-distance-between-collatz-trajectories-2026-12-29/README.md) — OrbitCuts
 - [M0031 · Erasing a block of a bounded Collatz trajectory](../preprints/erasing-a-block-of-a-bounded-collatz-trajectory-2026-12-29/README.md) — Erasure
+- [M0035 · An Arithmetic Formula for Information Loss under Smooth Maps](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/README.md) — InformationLoss

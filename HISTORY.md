@@ -2,6 +2,7 @@
 
 ## 29 December 2026
 
+- Added [M0035](CONTENTS.md#m0035) on arithmetic information loss, including a [Lean proof of the lattice optimization](lean/STATEMENTS.md#informationloss). The hypotheses on entropy and the projection estimates are stated separately.
 - Revised [M0030](CONTENTS.md#m0030) to add [Corollary 8](preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf#page=8). The count together with the [external irrationality theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L53-L59) gives finiteness for cycles with largest-to-smallest odd ratio at most $11/2$. The counting proof and certificate are unchanged from the [first edition](https://github.com/muaddiberrant/math/blob/a35dc9b930d76d6852fa443d115fdf6519d1849f/preprints/a-sub-square-root-counting-theorem-for-confined-collatz-trajectories-2026-12-29/paper.pdf).
 
 - Added [M0034](CONTENTS.md#m0034) on the size of entries in optimal and approximate Gaussian row and column splittings, with [finite checks](checks/README.md#optimal-gaussian-splittings).

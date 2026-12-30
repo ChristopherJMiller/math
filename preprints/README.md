@@ -102,6 +102,10 @@
 
 [M0034](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/README.md) · [Sharp moment growth in optimal Gaussian row and column splittings](../preprints/sharp-moment-growth-in-optimal-gaussian-row-and-column-splittings-2026-12-29/paper.pdf)
 
+## Fractal geometry
+
+[M0035](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/README.md) · [An Arithmetic Formula for Information Loss under Smooth Maps](../preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

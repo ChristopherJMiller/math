@@ -18,6 +18,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Computational reports](#computational-reports) (2)
 - [Collatz dynamics](#collatz-dynamics) (4)
 - [Harmonic analysis](#harmonic-analysis) (3)
+- [Fractal geometry](#fractal-geometry) (1)
 
 ## Logarithmic connections
 
@@ -524,3 +525,22 @@ The proof uses Burkholder’s martingale transform inequality and Gaussian compa
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [optimal_splits.py](checks/optimal_splits.py)
+
+## Fractal geometry
+
+Arithmetic relations between digit systems affect the information retained by a smooth map.
+
+### M0035
+
+**[An Arithmetic Formula for Information Loss under Smooth Maps](preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/paper.pdf)**
+
+Preprint · December 29, 2026
+
+Read digit streams at comparable spatial resolutions under a joint ergodic law. For the arithmetic classes specified in the paper, the information retained by a smooth map is the minimum, over arithmetic subspaces, of the sum of a quotient entropy rate and a derivative rank. For a pair of linear maps the conditional rate equals the maximal growth exponent of distinguishable geometric cells in a shrinking tube. For greedy digit expansions, the analytic image formula also holds for points generic for an invariant mixture. A criterion specifies which families of analytic maps can share one compactly supported probability attaining all image dimensions. In the ergodic case one probability works for all real analytic maps, with the almost-sure set allowed to depend on the map.
+
+Commensurable greedy coordinates in a group of size greater than one require algebraic bases. The paper uses Shmerkin’s inverse theorem, a quantitative Morse–Sard estimate for the finite-regularity result, and classical ergodic theory. ChatGPT generated the arguments, manuscript and Lean source. Review has been internal. Lean checks the lattice optimization and the linear rank identity under explicit premises. The analytic arguments are outside the formal proof.
+
+[M0035 record and build](preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/README.md) · [LaTeX](preprints/an-arithmetic-formula-for-information-loss-under-smooth-maps-2026-12-29/build/main.tex) · Related [M0031](#m0031)
+
+- **Lean** · Selected statements · [Reproduction](lean/README.md)
+- Compiled and replayed · [InformationLoss](lean/STATEMENTS.md#informationloss)

@@ -1,0 +1,1284 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[margin=1.00in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={An Arithmetic Formula for Information Loss under Smooth Maps}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{conj}[theorem]{Conjecture}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\shead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+
+
+\newcommand{\bb}{\boldsymbol\beta}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\om}{\omega}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\gam}{\gamma}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\de}{\delta}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\up}{\overline{\dim}_{\rm B}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\indep}{\mathsf J}
+
+\newcommand{\vf}{\mathbf v}
+\newcommand{\vl}{\mathbf l}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\grid}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dimP}{\dim_{\rm P}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\EE}{\mathfrak e}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\DK}{\mathsf D}
+\newcommand{\loss}{\mathsf L}
+\newcommand{\epsn}{\epsilon_n}
+\newtheorem{lem}[theorem]{Lemma}
+\newcommand{\law}{\operatorname{law}}
+
+\title[Arithmetic information loss under smooth maps]{An Arithmetic Formula for Information Loss\\ under Smooth Maps}
+\date{December 29, 2026}
+\keywords{Projection entropy, digit expansions, Hausdorff dimension, generic points, self-similar measures}
+\thanks{ChatGPT generated the mathematical arguments, manuscript and accompanying Lean proof. Verification was internal. The Lean proof covers the lattice minimization and its specialization to linear maps, subject to the stated hypotheses. There has been no independent human peer review. No priority claim is made.}
+\begin{document}
+\begin{abstract}
+We study digit streams read at comparable spatial resolutions. For ergodic laws the information retained by a smooth observation at a sampled point is the minimum, over arithmetic subspaces, of an exact quotient entropy plus the rank of the differential on that subspace. The result permits algebraic contractions, arbitrary translations and overlaps. For two linear observations the conditional rate equals the exponent of the largest number of distinct geometric cells of one observation compatible with a single cell-scale ball of the other. We also give a sharp finite-regularity bound. For greedy expansions, the dimension of analytic images of generic points admits an arithmetic minimum even for nonergodic laws. As an application we describe a Borel set with different projection dimensions at every rational and every irrational slope. We characterize the families of analytic observations for which one compactly supported probability on generic points realizes every prescribed image dimension. In the ergodic case a single such probability works for all real analytic maps.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Two ways of asking the question}
+
+A sample of a fair binary sequence copied into two coordinates gives a uniform point $(x,x)$ on the diagonal. The map $\Phi(x,y)=x(y-x)$ sends the whole law to a point. Yet changing the first digit of the copy preserves every limiting block frequency. For $0<x<1/2$ this change gives $\Phi(x,x+1/2)=x/2$. Almost every such $x$ is generic, so the image of the set of generic points has dimension one. This elementary distinction matters in stating an information-loss formula.
+
+The arithmetic comes from the directions in which two streams can share exact prefix information. In pairwise multiplicatively independent bases the candidate directions are the coordinate subspaces. When bases repeat, rational relations between digits enter the answer. The proof first expresses the loss in a kernel by conditional entropy. It then shows that either a smaller space explains the same loss, a larger one gains a full dimension, or an exact arithmetic label accounts for the loss. Supermodularity forces an arithmetic minimizer.
+
+For example, consider binary pairs with limiting process half all-zero and half fair independent pairs. We show in Section~\ref{jump} that their projection $y-ax$ has Hausdorff and packing dimensions $1/2$ at every rational slope and one at every irrational slope. Yet for any probability of exact dimension one carried by these generic points in the open square, the projected local dimension oscillates between $1/2$ and one almost surely in a residual set of directions. Section~\ref{universal} gives an exact criterion for one compact set, or equivalently one probability with exact-dimensional images, to attain a family of optimal dimensions. In this example one probability works in every rational direction and every irrational direction of finite irrationality exponent. No probability on that generic set attains the optimal exact dimensions in all directions. For an ergodic process the picture changes. One probability on a compact subset of its greedy generic set attains all the optimal analytic image dimensions at once. See Corollary~\ref{allanalytic}.
+
+\subsection{The class of systems} Choose finitely many real bases $\beta_j>1$ and group the coordinates by rational ratios of their logarithms. In any group with at least two coordinates, require the bases to be algebraic. Singletons can have arbitrary real bases. In each group $g$ choose positive integers $l_j$ with $B_g=\beta_j^{l_j}$, using $l_j=1$ in singletons. Number the groups $0,\ldots,m$, put $b=B_0$ and $\gamma_g=\log b/\log B_g$. At column depth $n$ and initial phase zero one has read $l_j\lfloor n\gamma_g\rfloor$ digits in each coordinate $j$ of group $g$. Digits are the greedy ones obtained by iterating $T_\beta x=\{\beta x\}$ on $[0,1)$.
+
+More generally, each group is one of these two types.
+\begin{enumerate}
+\item A group of greedy coordinates just described.
+\item A finite alphabet with a digit vector $d(a)\in K_g^{d_g}$, where $K_g\subset\R$ is a number field containing $B_g>1$, and with any infinite sequence of letters allowed. The geometric point in the group is
+\[
+                      z_g=\sum_{j\ge0}B_g^{-j-1}d(a_j).
+\]
+\end{enumerate}
+The group bases have pairwise irrational logarithm ratios. In a greedy group of algebraic bases use $K_g=\Q(\beta_j:j\in g)$, and combine the $l_j$ consecutive digits into one digit per coordinate by the usual place values in radix $\beta_j$. Its series has the same form. For a nonalgebraic greedy singleton there are just two subspaces, so no field is needed. Write $E=\bigoplus_g E_g$ for the real coordinate space, $d=\dim E$, $z=(z_g)_g$ and $\cK$ for the compact set of possible $z$, taking the closure of greedy codings. In the purely greedy case $\cK=[0,1]^d$.
+
+Arbitrary real translations in the second type are included by a linear map. Take a basis of the $K_g$-linear span of the finitely many real digit vectors, express each digit in this basis and apply the formula in the lifted coordinate space, composing the desired observation with the real linear map back to the original space. This map can have a kernel. The source is still the original sequence of symbols, even if several symbols spell the same point. A zero-dimensional group of constant digits may be embedded with a single zero coordinate. Switching bases in the lift amounts to an invertible field-linear change and preserves the list of costs.
+
+\subsection{The clock and the law}
+
+The clock space is $H=\overline{\Z(\gamma_g)_{g>0}}\subset\T^m$, with the singleton convention for $m=0$. Use representatives $\theta_g\in[0,1)$, $\theta_0=0$, and put
+\[
+    M_g(n,\theta)=\lfloor\theta_g+n\gamma_g\rfloor,\qquad
+    k_{g,j}=M_g(j+1,\theta)-M_g(j,\theta).
+\]
+Column $j$ records the next $k_{g,j}$ group letters in order, with the length visible even when zero. Take the closure of the schedules and independently the closed allowed streams in every group, then parse. This is a compact finite-alphabet shift $\cX$ with column shift $S$. Use $W_n$ for the first $n$ columns, $\Theta$ for the phase and $L_n=n^{-1}\sum_{j<n}\delta_{S^j\omega}$. Let $\zeta$ be any invariant ergodic law on $\cX$, with $s=h_\zeta(S)/\log b$. We never require independent coordinates or independence from the schedule. All logarithms are natural. The set $G_\zeta$ consists of the points coded at initial phase zero by streams with $L_n\to\zeta$, using actual greedy codings in the greedy groups. The law of $z$ under $\zeta$ instead uses its stationary schedule. We will distinguish these objects.
+
+\subsection{The arithmetic expression}
+
+Write $\cR$ for the countable family of subspaces $R=\bigoplus_g R_g$ where $R_g$ is spanned over $\R$ by vectors in $K_g^{d_g}$, using both subspaces of a nonalgebraic singleton. For each field group choose a full row rank matrix $C_g$ over $K_g$ with kernel $R_g$. Write $U_g(n)$ for the truncated group series multiplied by $B_g^{M_g(n)}$. Define the exact label $\Lambda_n^R$ to record the schedule through column $n-1$ and all $C_g U_g(n)$. In a nonalgebraic singleton retain the whole raw word if $R_g=0$ and no letters otherwise. Put
+\[
+       s_R=\lim_n\frac{\Ent_\zeta(\Lambda_n^R)}{n\log b},\qquad
+       \boxed{\ \DK(A)=\min_{R\in\cR}\{s_R+\rk(A|_R)\}\ }           \tag{1}
+\]
+for a real linear map $A:E\to\R^k$. The limit exists by subadditivity since labels concatenate. The exact partition is unchanged by replacing any row matrix with one of the same kernel. Attainment of the minimum is part of the proof.
+
+For pairwise incommensurable greedy coordinates the choices reduce to subsets $J$ of the coordinates. Each digit stream outside $J$ is retained. Indeed two legal greedy words of the same length have distinct left endpoints. In this case
+\[
+            \DK(A)=\min_J\left\{\rk A_J+
+              \frac{h_\zeta(\text{streams outside }J,\text{ schedule})}{\log b}
+                              \right\}.                          \tag{2}
+\]
+The last rate is joint entropy. Summing individual entropies can give a different answer.
+
+\section{Statements}
+
+Let $\Phi$ be $C^\infty$ on an open neighborhood of $\cK$. Write $Q_n=\lfloor b^n\Phi(z)\rfloor$, componentwise. For a finite variable $X$ use $\Pr(X\mid Y)$ to denote the conditional probability evaluated at the realized value. Take $T$ either constant or equal to the phase $\Theta$.
+
+\begin{theorem}[Information at a sampled point]\label{info}
+For $\zeta$-almost every sample, with $D_x=\DK(D\Phi(x))$,
+\[
+ \begin{split}
+       -\frac{\log\Pr(Q_n\mid T)}{n\log b}&\ \longrightarrow\ D_z,\\
+       -\frac{\log\Pr(W_n\mid Q_n,T)}{n\log b}&\ \longrightarrow\ s-D_z.
+ \end{split}                                                     \tag{3}
+\]
+The same two limits hold for the normalized conditional entropies with the right sides averaged over $\zeta$. The local dimension of the output law, also conditional on phase, is $D_z$ at the sampled image almost surely. A constant value of $D_z$ gives exact dimensionality.
+\end{theorem}
+
+Put $P_n=\lfloor b^n z\rfloor$. The information lost from the \emph{geometric input} instead of the spelling is $\DK(I)-D_z$ at almost every sample. Precisely, this is the second limit in (3) with $P_n$ in place of $W_n$, and the same averaging applies. In the purely greedy case $\DK(I)=s$. With overlapping symbols these two losses can differ. In particular, after a lift followed by a linear map $L$ back to physical coordinates, replace the input identity by $L$ itself. The loss at a sample $z$ under postprocessing $\Phi$ is then $\DK(L)-\DK(D\Phi(Lz)L)$, by applying the grid argument to $L$ and $\Phi\circ L$. Measuring from $\DK(I)$ instead counts the information in the lifted point. All these statements compare input and output at the same spatial resolution. They do not identify conditional entropy given an infinitely precise nonlinear observation.
+
+\begin{theorem}[Images of generic points]\label{smooth}
+More generally let $\Phi:U\to\R^k$ be $C^\infty$ on any open set $U\subset E$ meeting $\cK$. Then
+\[
+ \dimH\Phi(G_\zeta\cap U)=\dimP\Phi(G_\zeta\cap U)
+                        =\sup_{x\in \cK\cap U}\DK(D\Phi(x)).       \tag{4}
+\]
+Here $\dimP$ denotes packing dimension. For greedy groups alone, connected open $U\subset(0,1)^d$ and real analytic $\Phi$, this becomes
+\[
+                   \min_{R\in\cR}\left\{s_R+
+                        \max_{x\in U}\rk(D\Phi(x)|_R)\right\}.   \tag{5}
+\]
+\end{theorem}
+
+In particular the squared distance to any fixed point in the purely greedy case has maximum derivative rank one along every nonzero $R$. Thus the distance set of $G_\zeta\cap U$ from that pin has Hausdorff and packing dimensions $\min(s,1)$, since the square root is bi-Lipschitz on compact intervals away from zero. This holds for every fixed pin. Later sections give the componentwise sampled statement for nonergodic laws, dimension loss on arbitrary subsets and a sharp finite-regularity bound.
+
+\begin{theorem}[Word counts on affine fibers]\label{slice}
+At phase zero let $N_n(A,t,\eps)$ count words of length $n$ having a witness with $\|Az-t\|< b^{-n}$ and $L_n$ within $\eps$ of $\zeta$. For every fixed $A$,
+\[
+        \lim_{\eps\downarrow0}\limsup_n
+         \frac{\log\sup_t N_n(A,t,\eps)}{n\log b}=s-\DK(A),         \tag{6}
+\]
+and the lower limit gives the same value. The upper bound allows $A_n\to A$ and error $b^{-n+o(n)}$. In the purely greedy case equality holds also for exact fibers $Az=t$. The target is common to all words at a given level and may depend on that level.
+\end{theorem}
+
+\subsection{A concrete discontinuity}
+
+Take bases $2,3,5,7$. Draw independent fair bits at binary steps and independent uniform trits at ternary reads. Whenever bases 5 and 7 both read, give both streams the current fair bit. Put zero in them at all other reads. With invariant schedule this is an ergodic law, being a factor of an ergodic rotation times a mixing Bernoulli shift. Let $t$ be the frequency of simultaneous reads in bases 5 and 7. Then $0<t\le\log_7 2<1/2$. Indeed the two reads occur at step $j=2$ strictly between their cuts since $4<5,7<8$, hence on an open part of the orbit closure of positive Haar measure.
+
+For $\Phi_c(x)=(x_1+x_2+x_4,x_3+x_4+cx_1^2)$, $s=2$ and the last two streams together have entropy $t$ in base units. In (2) deleting the first two columns of the data costs one in rank at $c=0$ and leaves precisely $t$ in entropy. All other choices cost at least two, since the other rank-one choices omit one of the first two coordinates. At $c\ne0$ every pair of columns has maximal rank two somewhere on every open box. Formula (5) gives $1+t$ for $c=0$ and two otherwise. Using separate entropies would give the wrong value $1+2t$ at zero.
+
+The same values hold at typical samples in (3). At nonzero $c$ the only possible exceptional first coordinates for the pairs are $0$ and $1/(2c)$, each null for the uniform first coordinate. For the assertion on the whole generic set use (5). The sampled statement here uses the invariant schedule law.
+
+\subsection{Relation to existing work}
+
+Projection entropy and conditional information are central in Feng and Hu \cite{FH}. Our finest-scale input is from Corso and Shmerkin \cite[Propositions 2.12 and 3.8]{CS}. Appendix~\ref{analytic} gives a derivation of these estimates from Shmerkin's inverse theorem \cite[Theorem 1.2]{Inv}. We require no simultaneous exponential separation assumption on different systems.
+
+There are substantial recent precedents. AxelHu with Dot \cite{Hu64} gives a stationary exact-label dimension formula at a common contraction ratio. Their preprint \cite[Proposition 5.2]{Hu84} treats dependent stationary observations under an arithmetic condition on the separate clocks. When each clock contributes one scalar stream the resulting rank principle is particularly close to (2). Dependence by itself is therefore already represented in the literature. Their work on analytic images of products \cite{Hu164} groups independent self-similar factors by commensurability. For an individual self-similar probability, see also \cite{Hu177} on local dimensions under smooth maps, and \cite{Hu265} on projections and finite regularity. L\'opez and Moreira \cite{LM} give a rank criterion for almost every independent rescaling of a product. For the optimization over stationary laws we adapt the compactness argument of \cite{Hu272}, with exact label splitting and physical conditional entropies providing the approximations for our rotation schedule.
+
+Category phenomena in projections have a long history. We compare our example with Orponen's results \cite{Orp} in Section~\ref{jump}. To distinguish the simultaneous conclusion here from universal projection theorems such as \cite{BSS}, the quantifiers in our ergodic case choose one probability for a fixed generic set and then require the optimal image dimension for every analytic map. The almost-sure set of points may depend on the map.
+
+The joint case of interest here permits both dependence across incommensurable clocks and multiple coordinates within one clock. We keep the distinction between points and their spellings, including for two successive observations. Equations (D0) and (D7) connect sampled conditional information to geometric counts. Section~\ref{finite} treats finite regularity. Sections~\ref{mixtures}--\ref{universal} treat generic points for mixtures. The cited online preprints are points of comparison and sources of ideas. We include proofs of the particular splitting and stationary approximation arguments used here.
+
+\setcounter{equation}{6}
+\section{Entropy and the observations determined by prefixes}
+Parsing is invertible and continuous in both directions since cumulative counts differ by at most one from $j\gamma_g$. Use the distance between laws given by the sum over $i\ge1$ of $2^{-i}$ times total variation of the $i$-column laws. Changing a continuation after $n$ changes $L_n$ by $O(1/n)$.
+
+Write $\Theta$ for the phase, distinguishing split endpoints $0$ and $1$ on the closure. It is continuous since $\theta_g=\sup_{j\ge0}(M_g(j)-j\gamma_g)$ on original schedules for $g>0$, with uniform approximation by finite maxima from density of irrational rotations. There are polynomially many $n$-schedules by counting the cuts. Modulo one the phase rotates by $\gamma$, so its invariant law is Haar on $H$. Every nonconstant coordinate marginal is uniform, so almost surely the phase determines the schedule. In the natural extension the strict past determines the phase almost surely, since past counts $\lceil j\gamma_g-\theta_g\rceil$ recover it by the analogous supremum. In particular
+\begin{equation}\label{phaseinfo}
+ I(W_n;\Theta)\le \Ent(W_n)-nh_\zeta=o(n)
+\end{equation}
+by conditioning on the entire past. Write $z$ for the vector of digit series, $z^{[j]}$ for the truncated series through $j$ columns and $D_\theta=\operatorname{diag}_g(B_g^{\theta_g}I_g)$, with $\operatorname{diag}_g$ denoting block diagonal concatenation. Direct summation and continuity give
+\begin{equation}\label{tail}
+           D_\Theta(z-z^{[j]})=b^{-j}D_{\Theta\circ S^j}z(S^j\omega).
+\end{equation}
+
+\subsection*{Three counting facts}
+In a greedy stream a full digit word of length $l$ has cylinder of width $\beta^{-l}$ and admits every greedy continuation. Each word becomes full on decreasing its last nonzero digit by one, with at most $l+1$ preimages. Indeed a cylinder maps to $[0,a)$ with $0<a\le1$, and child $j$ has remaining interval $[0,\min(1,\beta a-j))$ when $j<\beta a$. Every child except possibly the last one is full. Only the last child can be nonfull. An interval of length $u$ meets at most $C_\beta(1+l+u\beta^l)$ closed level-$l$ cylinders. Group by the last full ancestor at level $i\le l$. There are at most $2+u\beta^i$ such ancestors, each with at most one path without a further full prefix. This also proves the total count $O_\beta(\beta^l)$. In a free finite-alphabet group every word is full by convention. Call a column word full if all its greedy coordinates are full.
+
+If $\lambda_n$ are laws on sequences with $\bar\lambda_n=n^{-1}\sum_{j<n}S^j_*\lambda_n\to\zeta$, then
+\begin{equation}\label{typ}
+ \limsup_n \frac{\Ent_{\lambda_n}(W_n)}{n\log b}\le s,\qquad
+ \limsup_n \frac{\Ent_{\lambda_n}(\Lambda_n^R)}{n\log b}\le s_R.
+\end{equation}
+Indeed for each offset modulo $l$ the complete $l$-blocks and two end fragments determine the total word or label by concatenation. Sum the entropy bounds over offsets, use concavity on the windows, and let $n$ then $l$ tend to infinity. Applied to uniform representatives, this bounds the number of words and distinct labels with $L_n$ near $\zeta$ by $b^{n(s+\eps)}$ and $b^{n(s_R+\eps)}$ respectively for a sufficiently small fixed neighborhood and large $n$.
+
+Conversely for every neighborhood and $\eps>0$, uniformly over requested phases in $H$, every sufficiently large $n$ admits at least $b^{n(s-\eps)}$ full words with that schedule whose every continuation meets the neighborhood. Here is the phase detail. Cover $H$ by finitely many relatively open sets of diameter below $\eta$ with positive Haar masses. In each set, by ergodicity and Shannon--McMillan--Breiman, typical words with mass at most $b^{-n(s-\eps/3)}$ and with the finitely many prescribed frequencies close to their limits have total mass bounded below. Keep one most numerous schedule and a common choice of integer offsets $e_g\in\{-1,0,1\}$ between the sampled phase $\phi$ and the requested phase $\theta$ satisfying $|\theta_g-\phi_g-e_g|\le\eta$. This costs at most a polynomial factor. Then $M_g(j,\theta)=M_g(j,\phi)+e_g$ except for at most $2\eta n+o(n)$ indices per rotating group, by uniform interval discrepancy for irrational rotations. Prepend one zero group digit if $e_g=1$ and delete one initial group digit if $e_g=-1$. For greedy coordinates this means $l_i$ digits in each coordinate $i$. In a free group use a fixed arbitrary letter in place of a zero group digit. Adjust the terminal lengths by bounded deletions or extensions by these same letters and make the words full as above. These operations have polynomial multiplicity and affect a fraction $O_l(\eta)+o(1)$ of windows of each fixed length $l$. Choose $\eta$ sufficiently small before taking $n$ large. This proves the assertion.
+
+\subsection*{The entropy function}
+For a subspace $V\le E$ put $P_V=\operatorname{proj}_{V^\perp}$, $Y_V=P_VD_\Theta z$, $Q_n^V=\lfloor b^n Y_V\rfloor$ in ambient coordinates. Define
+\[
+ e(V)=\inf_{l\ge1}\frac{\Ent_\zeta(W_l\mid\Theta,Y_V)}{l\log b}.
+\]
+The conditional entropies are subadditive by \eqref{tail} and stationarity. In particular the infimum is a limit. To compare it to observations at finite precision we use a prediction argument.
+
+\begin{lem}\label{predict}
+Let $\bar\lambda_n\to\zeta$ as in \eqref{typ}, and let $J$ be uniform on $\{0,\ldots,n-1\}$, independent of the joint sample including the side information. Suppose $(\Theta,Y_V)\circ S^J$ has predictors from $(J,W_J,T_n)$ with errors tending to zero in probability for some side information $T_n$. Then
+\[
+ \limsup_n \frac{\Ent_{\lambda_n}(W_n\mid T_n)}{n\log b}\le e(V).
+\]
+\end{lem}
+\begin{proof}
+Let $D_n$ be the predictor. By the chain rule, summing conditional window entropies from all starting positions counts each chain term $l$ times except near the start, and terms beyond $n$ are nonnegative. Thus
+\[
+ l\Ent(W_n\mid T_n)\le n\Ent(W_l\circ S^J\mid D_n)+O(l^2).
+\]
+The joint law on the right converges to that of $(W_l,\Theta,Y_V)$ under $\zeta$. Conditional entropy for a finite first alphabet is upper semicontinuous here. Condition on refining finite partitions of the second variable with null limiting boundaries, pass to the limit on each partition and take the infimum. Now take $l$ to infinity.
+\end{proof}
+
+Take $\lambda_n=\zeta$, $T_n=(\Theta,Q_n^V)$. Subtract the known projected prefix and multiply by $b^J$. The error is $O(b^{J-n})$ by \eqref{tail}. The future phase is known almost surely. Exact conditioning gives the reverse inequality, so \eqref{phaseinfo} and $\Ent(Q_n^V\mid\Theta,W_n)=O(1)$ yield
+\begin{equation}\label{quant}
+ e(V)=\lim_n\frac{\Ent(W_n\mid\Theta,Q_n^V)}{n\log b}
+     =s-\lim_n\frac{\Ent(Q_n^V\mid\Theta)}{n\log b}.
+\end{equation}
+Two consequences of \eqref{quant} are
+\begin{align}
+ 0\le e(W)-e(V)&\le\dim W-\dim V\quad(V\subset W), \label{mono}\\
+ e(V)+e(W)&\le e(V\cap W)+e(V+W).                 \label{super}
+\end{align}
+For the first, quantized finer observations determine coarser ones within a bounded list, and the reverse list has size $O(b^{n(\dim W-\dim V)})$. For the second, the pair of observations gives the quotient by the intersection and conversely up to bounded lists. Each observation gives the quotient by the sum up to a bounded list. Thus the conditional mutual information of the pair given phase is at least the entropy of this common quotient given phase minus $O(1)$, by the chain rule.
+
+We will also use Lemma~\ref{predict} for a family of words at one common phase $\theta_n$, with witnesses for which $P_{V_n}D_{\theta_n}z$ lie in one ball of radius $b^{-n+o(n)}$ and $V_n\to V$. No side information is needed. Fix one actual schedule and starting phase in each family. The phase of each shift and the center are deterministic. Subtract the projected prefix using $P_{V_n}$ and multiply by $b^J$. The error is $O(\|P_{V_n}-P_V\|)+b^{J-n+o(n)}$. Thus if all empirical laws approach $\zeta$, the upper count exponent is at most $e(V)$. This works also with converging matrices of possibly varying rank by predicting the limit matrix observation, then inverting it on the complement of its kernel.
+
+
+
+\section{Splitting an exact arithmetic label}\label{arithmetic}
+
+A field quotient can have distinct exact labels at distances much less than $b^{-n}$. The direction of the following general inequality is important.
+\begin{equation}\label{basisineq}
+                            e(R)\ \ge\ s-s_R \quad (R\in\cR).
+\end{equation}
+Indeed the phase and exact label determine the projected scaled corner, because every group projection has known kernel and every group scaling is scalar. The tail changes this by $O(b^{-n})$, which costs bounded grid entropy. Apply \eqref{quant}. Equality will be proved only at the subspace selected by the rigidity argument.
+
+\begin{lem}[Cost of splitting]\label{split}
+Fix $R\in\cR$. A label of a word of length $n+l$ admits at most $C_R(l+1)^{C_R}$ splittings into the labels of its prefix of length $n$ and suffix of length $l$. The estimate is uniform in $n$.
+\end{lem}
+\begin{proof}
+The schedule fixes the lengths in each group. The retained raw words split exactly. In a field group use $B=B_g$ and let $m'$ be the number of group letters in the suffix. A row of the total label is $B^{m'}P+Q$ with $P,Q$ the two row labels. Relative to one fixed splitting the change $u$ in $P$ has two expressions
+\[
+                   u=\sum_{j=0}^{h-1}B^j a_j
+                    =\sum_{j=1}^{m'}B^{-j}a'_j                 \tag{S}
+\]
+with coefficients from a fixed finite set in $K_g$, where $h$ is the prefix length in group digits. This uses equality of the full row labels. Compare the two-sided expansion in \cite[section on splitting exact compositions]{Hu64}. We include an elementary proof with a bound in the suffix length alone.
+
+A fixed integer $D\ge1$ makes $Du$ an algebraic integer. To see this first observe that $\Z[B]\cap\Z[B^{-1}]$ consists of algebraic integers. If $x=P_1(B)=P_2(B^{-1})$ with integral polynomials of degrees $a,c$, multiplication by $x$ preserves the additive group generated by $1,B,\ldots,B^{a+c}$. On powers of degree at most $c$ use $P_1$ and on larger degrees use $P_2$. This finitely generated torsion-free group is free. The integral characteristic polynomial of the endomorphism annihilates $x$ by applying it to $1$. Now take a basis of $K_g$ over $\Q(B)$ consisting of algebraic integers, by clearing denominators in any basis. Every coordinate of the finite coefficient set in (S) belongs to $\Q[B]=\Q[B^{-1}]$. A common multiplier $D$ puts them in both integer polynomial rings. Applying the intersection observation to the coordinates of $Du$ proves the claim.
+
+At each archimedean embedding use the first sum in (S) if the modulus of the image of $B$ is below one, and the second if it is at least one. All conjugates are $O(1+m')$, including those of modulus one for $B$. Distinct $Du$ differ by nonzero algebraic integers, so some conjugate difference has modulus at least one by the integral norm. Packing in the fixed product of the embedding spaces gives polynomially many possibilities. Since $m'\le l\gamma_g+1$ and the suffix label is forced by the prefix and total, multiplying over rows and groups finishes the proof.
+\end{proof}
+
+\begin{lem}[An exact-label bound for varying word laws]\label{exact}
+Under the hypotheses of \eqref{typ},
+\[
+       \limsup_n\frac{\Ent_{\lambda_n}(W_n\mid\Lambda_n^R)}
+                             {n\log b}\le s-s_R .
+\]
+\end{lem}
+\begin{proof}
+For each offset modulo $l$ divide the word into complete $l$-blocks and at most two shorter end fragments. Given the total label, the list of labels of all pieces costs $(n/l+2)O_R(\log(l+1))$ nats by peeling off the last piece repeatedly with Lemma~\ref{split}. Given this list the remaining entropy is at most the sum of the conditional entropies of the full blocks given their own labels, plus $O(l)$ for the ends. Average over the $l$ offsets. The conditional entropy of the first $l$ columns given their label is concave in the law and continuous on these finite alphabets. Adding the omitted nonnegative end-window terms and passing to the averaged law thus gives
+\[
+  \limsup_n\frac{\Ent_{\lambda_n}(W_n\mid\Lambda_n^R)}{n}
+     \le \frac{\Ent_\zeta(W_l\mid\Lambda_l^R)}l
+                               +O_R\left(\frac{\log(l+1)}l\right).
+\]
+Now let $l\to\infty$. In particular a family whose empirical laws approach $\zeta$ and whose labels agree has at most $b^{n(s-s_R+o(1))}$ words.
+\end{proof}
+
+\begin{lem}[Arithmetic lower bounds]\label{height}
+For each field group, nonzero minors of vectors of corner differences at column depths $N$ and $N+K$, $K\le N$, have modulus at least $b^{-C N}$. The same bound holds for nonzero differences of exact row labels at depth $N$ for any fixed $R\in\cR$, with a constant depending also on $R$.
+\end{lem}
+\begin{proof}
+All entries are sums of $O(N)$ terms made from finitely many fixed field elements and powers of $B_g$ with exponents $O(N)$ in absolute value. A fixed integer to power $O(N)$ clears denominators, and all conjugates are bounded by $b^{O(N)}$. The minors have bounded order. Apply the nonzero integral norm bound to the cleared quantity.
+\end{proof}
+\section{Rigidity of the information lost in a subspace}
+
+\begin{prop}\label{alternative}
+For every real subspace $V$ at least one of the following holds.
+\begin{enumerate}
+\item Some $W\supset V$ has dimension $\dim V+1$ and $e(W)=e(V)+1$.
+\item Some $U\subsetneq V$ has $e(U)=e(V)$.
+\item $V\in\cR$ and $e(V)=s-s_V$.
+\end{enumerate}
+The last case identifies an exact quotient at the geometric information rate.
+\end{prop}
+
+\subsection*{Approximating all words of a block}
+Fix $\eps>0$ tending to zero, $p>1$ tending to infinity, and choose $K$ sufficiently large at each stage. For each phase use the uniform distribution on \emph{all} full $K$-words with its schedule and empirical law within $\eta$ of $\zeta$ for every continuation. Choose $\eta\downarrow0$ using \eqref{typ}, then $K$ large using uniform supply, so each list has cardinality between $b^{K(s-\eps)}$ and $b^{K(s+\eps)}$. Membership depends only on the word, including the visible schedule. A $\zeta$-sampled $K$-word can be made a member of its own list by the one-digit repairs with probability at least $1-\eps^2$ by Birkhoff, since changing boundedly many digits and the continuation costs $O(1/K)$ in the empirical metric. Increase $K$ to make $\log(K+1)/K\le\eps$.
+
+Independently draw the words at phases $\theta+jK\gamma$, $j\ge0$. Their scaled corners $D_{\theta+jK\gamma}z^{[K]}$ are the increments of a model of ratio $\lambda=b^{-K}$ by \eqref{tail}. The partial sum of $n$ increments, with the respective powers of $\lambda$, is exactly the scaled corner at $N=nK$. Every such string has probability between $b^{-N(s+\eps)}$ and $b^{-N(s-\eps)}$. All concatenations have empirical distance at most $\eta$ at $N$ by convexity. This last property is needed when the direction changes with the block length.
+
+Work separately on each coset of $\overline{\mathbb Z K\gamma}$ in $H$. There are at most $K$ cosets, each with Haar probability and uniquely ergodic translation. The increment law is Borel and almost everywhere continuous, since the schedule changes only on finitely many null cuts and the scaling is continuous away from the cuts of phase representatives. The number of atoms and the supports are bounded for fixed $K$. These are pleasant models in the sense of \cite[Definition 1.1]{CS}, also after any linear projection.
+
+\subsection*{External input}
+For a measure $\sigma$ put $U_p(\sigma,\delta)=\sum_{Q}\sigma(Q)^p$ over a grid of mesh $\delta$. Denote the full law by $\nu_\theta$ and the partial law by $\nu_{\theta,n}$. On a fixed coset write $D_p(V)$ for the model dimension after applying $P_V$, identifying its target with $V^\perp$. Unsaturation is tested in that target. By \cite[Proposition 2.12]{CS}, for almost every phase,
+\[
+ \lim_{n}\frac{-\log U_p((P_V)_*\nu_\theta,b^{-N})}{(p-1)N\log b}=D_p(V).
+\]
+If $D_p(V)<D_p(W)+1$ for every $W\supset V$ of dimension $\dim V+1$, then \cite[Proposition 3.8 and Section 3.4]{CS} gives, for every fixed positive integer $L$, almost surely,
+\begin{equation}\label{fine}
+ \lim_{n}\frac{-\log U_p((P_V)_*\nu_{\theta,n},b^{-LN})}{(p-1)N\log b}=D_p(V).
+\end{equation}
+The normalization is still $N$. These are the external analytic inputs. Comparable grids in the target or the ambient space change the logarithmic numerator by a bounded amount by bounded incidences. Exponential separation is not assumed. Always $D_p(V)\le D_p(W)+1$ by the power mean inequality along bounded fibers at grid scale.
+
+\begin{lem}\label{select}
+At each stage there is a coset with
+\[
+ (1-1/p)D_p(V)\le s-e(V)+O(\eps).
+\]
+\end{lem}
+\begin{proof}
+Call a block bad when its repaired word is outside the list. Under $\zeta$ at most $\eps n$ disjoint blocks are bad except on a set of probability at most $\eps$, by stationarity and Markov. Restrict also to phases where the full projected $p$-moment estimate at depth $N$ differs from its limit on that coset by at most $\eps$ in normalized units. This discards $o_n(1)$ mass at fixed $K,p$, by almost sure convergence on finitely many cosets.
+
+By \eqref{quant} there exist one retained phase $\theta$ and one grid cell of $Q_N^V$ with at least $b^{N(e(V)-O(\eps)-o_n(1))}$ distinct retained words. Indeed condition the word entropy also on the retention indicator, at a cost of at most $\log 2$. The discarded part contributes $O((\eps+o_n(1))N)$ because the column alphabet is fixed. The remaining conditional entropies are bounded by the logarithms of their support sizes. Take ordinary phases off all null cuts, and one actual symbolic witness per word.
+
+Repair the good blocks and replace every bad block by a fixed list member chosen once at each bad location for this phase and schedule. Record the edited positions and digits for good blocks, the bad positions and the original bad words. There are at most
+\[
+             2^n(CK)^{dn}|\mathcal A|^{K\eps n}=b^{O(\eps N)}
+\]
+records, where $\mathcal A$ is the column alphabet. Within one record of largest cardinality this map is injective and the change of the scaled truncated corner is fixed, by additivity and fixed lengths. All resulting model words, even after arbitrary model continuation, project to one ball of radius $O(b^{-N})$. Its probability is at least $b^{N(e(V)-s-O(\eps)-o_n(1))}$ by the individual lower bound. Here we sum probabilities of disjoint word events in the sampling space, even if their projections overlap. Its upper bound is $O(1)U_p^{1/p}$ for the full projected law at mesh $b^{-N}$. Let $n$ tend to infinity on a subsequence with a fixed coset. This proves the claim. All constants multiplying $\eps$ are independent of $K,p$.
+\end{proof}
+
+\subsection*{Concentration in an ordinary cell}
+If along infinitely many stages the selected model has $D_p(V)=D_p(W)+1$ for a one-dimensional enlargement $W$, choose such $W$ at each stage. At typical phase and arbitrarily large $N=nK$, some ordinary projected cell for $W$ has mass at least $b^{-N(D_p(W)+\eps)}$, since the largest mass to the power $p-1$ dominates $U_p$. The individual upper probability bound implies at least
+\[
+                 b^{N(s-D_p(W)-2\eps)}
+\]
+distinct concatenations with completions in that cell. Along a subsequence the enlargements tend to $W_\infty\supset V$ of the same dimension. Let the selected $n$ grow at each stage. All empirical laws approach $\zeta$, and the lower exponent tends in lower limit to at least $e(V)+1$ by Lemma~\ref{select}. Prediction and \eqref{mono} give alternative 1.
+
+\subsection*{Concentration in a fine cell}
+We give the geometric argument for the remaining stages. For fixed $V$, fixed $K$ and almost every phase on the chosen coset, a sufficiently large fixed $L$ has the following property. At all large $N=nK$, two possible corners with difference $\Delta$ in the unscaled coordinates which land in the same fine projected cell satisfy
+\begin{equation}\label{separate}
+                \|P_V\Delta_g\|\le b^{-L'N}\qquad\text{for every }g,
+\end{equation}
+where $\Delta_g$ is the coordinate part in $E_g$, and $L'$ is any sufficiently large constant fixed before $L$.
+
+To see this, the connected component of $H$ is a rational subtorus with nontrivial projection to each rotating coordinate, since these marginals are Haar and the component group is finite. The same connected component occurs for $K\gamma$. This follows by integer row reduction of the annihilator lattice. Pick an integer tangent vector $v$ with every rotating entry nonzero by avoiding finitely many proper subspaces. Translate the phase by $tv$, $0\le t\le1$, preserving Haar on the coset for each $t$. Between the boundedly many wraps, a coordinate of $P_V D_{\theta+tv}\Delta$ is a sum of exponentials with exponents $0,v_g\log B_g$ for $g>0$. They are distinct by multiplicative independence across groups. The coefficients are the corresponding components of $P_V\Delta_g$ times uniformly bounded positive factors bounded away from zero.
+
+A scalar sum with coefficient norm one has sublevel length $O(u^\kappa)$ at threshold $u$, for some $\kappa>0$. Indeed the derivatives of orders zero through the number of terms minus one form an invertible Vandermonde system with bounded inverse on $[0,1]$. A bounded subdivision keeps one derivative uniformly large on each piece. For derivative order $j>0$ the divided difference of $j+1$ sublevel points with pairwise separation greater than $C u^{1/j}$ contradicts this lower bound. Order zero is immediate. When \eqref{separate} fails, use a component with coefficient norm $\gtrsim b^{-L'N}$. There are at most $b^{C_1 N}$ possible corner pairs over all lengths, since all alphabets are finite and the lengths are $O(N)$. Ignore length restrictions for each fixed pair. The union bound gives a summable estimate for the bad phases on taking $L$ large, by averaging in $t$ and then in the initial phase. Borel--Cantelli gives \eqref{separate}. With only one group the conclusion is immediate.
+
+First consider $V\in\cR$. For a sufficiently large $L'$ each fine cell has only one exact label at this phase. In a field group the bound \eqref{separate} implies $\|C_g\Delta_g\|\le C_V b^{-L'N}$, since $C_g$ vanishes on $V\cap E_g$. Multiplying by $B_g^{M_g(N)}\asymp b^N$ and applying Lemma~\ref{height} gives equality of the exact labels. In a retained nonalgebraic singleton, the words are full and have a common length. Distinct such corners have separation $\gtrsim b^{-N}$, so their retained words coincide. The schedule is fixed.
+
+Choose almost any phase on this coset for which both separation and \eqref{fine} hold. Some fine cell has partial probability at least $b^{-N(D_p(V)+\eps)}$ at all sufficiently large depths. Its strings are distinct symbolic words even in the presence of exact overlaps because schedule and block boundaries are fixed. Thus at least $b^{N(s-D_p(V)-2\eps)}$ words have the same exact label. As $K,p$ tend to infinity with $\eps\downarrow0$ and $n$ is chosen sufficiently large at each stage, Lemmas~\ref{select} and~\ref{exact} give $e(V)\le s-s_V$. Use \eqref{basisineq} to obtain case 3.
+
+For the rest take $V\notin\cR$. If $V_0'=\bigoplus_g(V\cap E_g)\subsetneq V$, \eqref{separate} puts each fine cell's scaled corners within $O_V(b^{-L'N})$ of an affine translate of $V_0'$. Here the restriction of $P_V$ to the orthogonal complement of $V\cap E_g$ inside $E_g$ is bounded below whenever this complement is nonzero. The scaling within each group is scalar.
+
+Otherwise $V$ splits across the groups. Since $V\notin\cR$, some field group has $V_g=V\cap E_g$ of dimension $a>0$ with no basis in $K_g^{d_g}$. Consider all possible differences in this group at depth $N$ within $O_V(b^{-L'N})$ of $V_g$. Some unbounded subsequence of $N=nK$ has their span of dimension $\le a-1$. Indeed nonzero minors of differences at depths $N,N+K$ have modulus at least $b^{-CN}$ by Lemma~\ref{height}, with $C$ fixed independent of $L'$ for $N\ge K$. Take $L'>C+2$. All $(a+1)$-minors vanish eventually since vectors are bounded and close to $V_g$. If the spans had dimension $a$ eventually, consecutive spans would coincide. By Cramer's rule every unit vector of such a span is a combination with coefficients $O(b^{CN})$, forcing the common field-defined span to equal $V_g$. This is impossible. The same coefficient argument for a basis of the smaller spans shows that their unit vectors approach $V_g$ uniformly. In the other groups use $V\cap E_g$ itself. Hence on this subsequence the scaled corners in each cell are within $O_V(b^{-L'N})$ of a translate of a subspace of dimension strictly smaller than $\dim V$, with every limiting subspace contained in $V$.
+
+Now use \eqref{fine} on the indicated subsequence, at a phase good for both results. A fine cell has partial mass at least $b^{-N(D_p(V)+\eps)}$. At least $b^{N(s-D_p(V)-2\eps)}$ strings lie there. Completion adds $O(b^{-N})$ in the full space. Choose $n$ sufficiently large at each stage so the smaller spaces are within $o(1)$ of being contained in $V$, and extract a subsequence of fixed dimension with limit $U\subsetneq V$. Prediction applied to the coarser ball after quotienting by these smaller spaces gives $e(U)\ge e(V)$ by Lemma~\ref{select}. Equation \eqref{mono} gives equality. This proves Proposition~\ref{alternative}.
+
+
+\section{Finding a quotient that attains the minimum}
+
+\begin{prop}\label{minimum}
+For every $V$ there is an $R\in\cR$ with $e(R)=s-s_R$ such that
+\begin{equation}\label{eqmin}
+ e(V)=e(R)-\dim R+\dim(R\cap V)
+      =\max_{T\in\cR}\{e(T)-\dim T+\dim(T\cap V)\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+By \eqref{mono}, $e(T)-\dim T+\dim(T\cap V)\le e(T\cap V)\le e(V)$ for all $T$. Choose $U\subset V$ of least dimension with $e(U)=e(V)$. Among the spaces $R\supset U$ satisfying
+\[
+                      e(R)=e(U)+\dim R-\dim U,
+\]
+take one of greatest dimension. Both choices exist since the dimensions are integers. Alternative 1 of Proposition~\ref{alternative} is impossible at $R$ by maximality. Suppose $T\subsetneq R$ and $e(T)=e(R)$. Supermodularity gives
+\[
+ e(U)+e(T)\le e(U\cap T)+e(U+T)\le e(U\cap T)+e(R).
+\]
+Thus $e(U\cap T)=e(U)$ and minimality gives $U\subset T$. But then
+$e(T)\le e(U)+\dim T-\dim U<e(R)$, a contradiction. Alternative 2 is also impossible, so case 3 holds at $R$. The value in \eqref{eqmin} for this $R$ is at least $e(U)$ since $R\cap V\supset U$, proving equality.
+\end{proof}
+
+Apply this with $V=\ker A$. Since $\rk(A|_T)=\dim T-\dim(T\cap V)$, \eqref{basisineq} yields $s-e(\ker A)\le s_T+\rk(A|_T)$ for every $T\in\cR$, with equality at the selected $R$. Thus
+\begin{equation}\label{finalrank}
+                         s-e(\ker A)=\DK(A).
+\end{equation}
+In particular $\DK(A D_\theta^{-1})=\DK(A)$ since every candidate $R$ is a direct sum across the groups. This also holds with endpoints of the split representatives included. The choice of $R$ precedes any use of typical quotient labels. This avoids simultaneous typicality over infinitely many field-defined subspaces.
+
+
+\begin{proof}[Proof of Theorem~\ref{slice}]
+The upper bound is the prediction estimate at phase zero using \eqref{finalrank}. For the lower bound take an attaining $R$ and a small frequency neighborhood as in \eqref{typ}. At phase zero choose at least $b^{n(s-\eps)}$ full words by uniform supply. They have at most $b^{n(s_R+\eps)}$ distinct labels by \eqref{typ}. Keep one label of largest multiplicity. The corresponding points lie in the $O(b^{-n})$ neighborhood of a bounded part of a translate of $R$. Indeed a common label fixes the exact quotient of the truncated corner in each field group and fixes each retained real singleton prefix. Hence their images can be covered by $O(b^{n\rk(A|_R)})$ balls of radius $b^{-n}$, allowing a constant factor in the number to use open balls. Pigeonholing proves (6) with a lower limit after shrinking tolerances.
+
+In the purely greedy case each selected word gives an open rectangle inside its cylinder with all widths comparable to $b^{-n}$. In the range of $A$ of dimension $k'$ the images have $k'$-volume at least $c_A b^{-nk'}$. Their union has volume $O(b^{-n(k'-\rk(A|_R))})$ by the same common label. Integrating multiplicity thus supplies a common point in at least $c b^{n(s-s_R-\rk(A|_R)-2\eps)}$ images. The zero map is immediate from supply. This proves the exact-fiber statement.
+\end{proof}
+
+\section{Local counts and smooth maps}\label{local}
+
+\begin{lem}[Local upper bound]\label{graph}
+Fix a linear map $A$, and $\delta>0$. There exist $\eta>0$, a neighborhood $\mathcal N$ of $\zeta$ and a threshold such that the following holds at every larger depth $n$. Consider witnesses of words with $L_n\in\mathcal N$ whose points obey, pairwise,
+\[
+      \|A(x-y)\|\le C b^{-n}+\eta\|x-y\|
+\]
+for a prescribed fixed $C<\infty$. Allow arbitrary initial schedules. The number of distinct words is at most $b^{n(s-\DK(A)+\delta)}$.
+\end{lem}
+\begin{proof}
+If this fails take shrinking tolerances and neighborhoods along a sequence of increasing depths. Pay a polynomial factor to isolate a single schedule prefix, then reassign all witnesses its common realizing phase $\theta_n$, without changing their raw digit streams. This changes their empirical laws by $O(1/n)$. Along a subsequence take $\theta_n\to\theta$ in the closed cube. If two witnesses share a $j$-column prefix, their distance is $O(b^{-j})$. By \eqref{tail} the shifted observations for the matrix $A D_{\theta_n}^{-1}$ vary within $O(b^{j-n})+o(1)$ at that prefix. Thus any reference witness for each prefix predicts the shifted observation for the limiting matrix at a uniform time with vanishing error in probability. Lemma~\ref{predict} bounds the exponent by
+$s-\DK(A D_{\theta}^{-1})=s-\DK(A)$, a contradiction.
+\end{proof}
+
+For $\Phi\in C^1$ and $A=D\Phi(x_*)$, take a small convex box about $x_*$ on which $\|D\Phi-A\|\le\eta$. By the mean value estimate the witnesses hitting any single ball of radius $b^{-n}$ in the image obey Lemma~\ref{graph} with $C=2$. The small box and neighborhood may depend on $x_*$ and the desired slack.
+
+
+\begin{lem}[Covering a smooth rank stratum]\label{stratum}
+Fix $R\in\cR$, $r\ge0$, $\epsilon>0$ and a smooth map $\Phi:U\to\R^k$. The images of the points
+\[
+  z\in U,\qquad L_n\to\zeta\ \text{for some coding of }z,\qquad
+                                 \rk(D\Phi(z)|_R)=r
+\]
+are covered by countably many sets each meeting at most $O(b^{n(s_R+r+\epsilon)})$ grid cells of side $b^{-n}$ at every sufficiently large $n$. Initial phases may vary.
+\end{lem}
+\begin{proof}
+Use linear coordinates $u$ on $R^\perp$ and the remaining coordinates on $R$. At a point of this stratum, $r$ components of $\Phi$ have independent derivatives along $R$. By the inverse function theorem, locally take these as variables $v$, retaining $u$ and completing to smooth coordinates $(u,v,w)$. Write the map as $(v,g(u,v,w))$ after reordering. On the part of the stratum in this patch necessarily $\partial_w g=0$.
+
+We detail a smooth critical-set argument. Work on any subset of such a chart where $\partial_w g=0$. Where all positive-order derivative tensors in the $w$ variables, including mixed entries among them, vanish, keep the chart and the subset of those points. At each other point choose a scalar component and a nonzero partial derivative in the $w$ variables alone of least positive order $j$, necessarily $j\ge2$. Removing one differentiation gives a derivative of order $j-1$ vanishing at that point with one nonzero $w$ partial derivative. Split the subset according to these countably many choices and restrict each part to that zero locus in small neighborhoods. The implicit function theorem expresses one $w$ coordinate in terms of the others and $u,v$. On this new chart the residual function still has zero first derivatives in the remaining $w$ variables at the selected points, by the chain rule. Recurse. Dimension in $w$ drops at every restriction, and countably many charts suffice by second countability. We obtain a countable cover on whose selected subsets all pure $w$ derivatives vanish, or there are no $w$ variables.
+
+Use smaller bounded chart boxes with closure inside these charts. At scale $\delta=b^{-n}$ a single exact label keeps $u$ within $O_R(\delta)$ of one vector since it determines the projected corner and the tail is $O(\delta)$. Subdivide $v$ at scale $\delta$ and the remaining $w$ at scale $\delta^{1/J}$ for an arbitrarily large fixed integer $J$. At two selected points in one product of such boxes with the same label, the output difference is $O_J(\delta)$. Indeed use Taylor expansion in $w$ about the first point on its own $u,v$ slice, then bounded derivatives to change $u,v$. Thus each label costs $O_J(\delta^{-r-d/J})$ output cells.
+
+For a sufficiently small fixed neighborhood of $\zeta$, \eqref{typ} gives at most $b^{n(s_R+\epsilon/2)}$ labels. Split the generic codings according to a threshold after which their empirical laws stay inside the neighborhood, and choose $J$ with $d/J<\epsilon/2$. This yields the asserted countable cover. The same covers bound the upper box dimension of each piece and therefore bound packing dimension of their union.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{smooth}]
+Let $D_*=\sup_{x\in \cK\cap U}\DK(D\Phi(x))$. At every point choose an attaining $R$ in (1), and denote the corresponding rank by $r$. There are only countably many pairs, and $s_R+r\le D_*$. Lemma~\ref{stratum} gives the packing upper bound by letting its slack decrease to zero.
+
+For the lower bound fix $x_*\in\cK\cap U$ and put $A=D\Phi(x_*)$. Choose a small box there as after Lemma~\ref{graph}. There is a probability on generic codes at phase zero, projecting into this box, such that uniformly on its support $L_n\to\zeta$ and
+\begin{equation}\label{mass}
+                 \max_w\Pr(W_n=w)\le b^{-n(s-o(1))}.
+\end{equation}
+To begin, choose a fixed full prefix with its entire geometric image in the box. In a greedy coordinate, points with only finitely many full prefixes are countable since after the last full prefix only one nonfull continuation is possible at each step. Hence every open interval inside the unit interval contains a full cylinder with closure inside it. Extend by zeros to prescribed common column depth. In a free group choose an address of the desired point and take a sufficiently long prefix. This procedure works also at boundary points by taking the greedy intervals just inside the cube.
+
+After the prefix concatenate full words of lengths $j=j_0,j_0+1,\ldots$, independently and uniformly from the supply lists for the actual successive phases. Decrease the tolerances sufficiently slowly using the uniform supply thresholds. After each piece, including the first prefix, insert a fixed number of columns large enough to give at least one ordinary zero digit in each greedy coordinate, using fixed arbitrary letters in free groups. Every greedy prefix through the end of a full piece then has a following tail of value strictly below one, which proves that the infinite coding is greedy. The density of spacers tends to zero and the last incomplete block has negligible length. Convexity of the empirical metric gives uniform genericity. Multiplying the complete block probability bounds gives \eqref{mass} on this compact product of finite choices.
+
+By Lemma~\ref{graph} at most $b^{n(s-\DK(A)+\delta)}$ words in the support hit any one radius-$b^{-n}$ output ball for all large $n$. Together with \eqref{mass} this gives the Hausdorff lower bound $\DK(A)-\delta$ by the mass distribution principle. Let $\delta\downarrow0$ and take the supremum over $x_*$. In the analytic case each rank in (5) attains its maximum on an open dense subset, by the identity theorem for the minors. Countability and Baire give one point attaining all these maxima simultaneously. At that point (1) attains the value of (5), proving the last assertion.
+\end{proof}
+
+
+\section{Information retained by the actual law}\label{sample}
+
+\begin{proof}[Proof of Theorem~\ref{info}]
+For $T$ either constant or the phase, the prefix masses satisfy almost surely
+\begin{equation}\label{smb}
+               -\log\Pr(W_n\mid T)=n(\log b)(s+o(1)).
+\end{equation}
+For the unconditional version this is Shannon--McMillan--Breiman. For the phase version pass to the two-sided extension and let $\mathcal P$ be the strict past. The information given $\mathcal P$ is a sum of translates of the one-symbol information given its strict past, hence has the same limit by Birkhoff. Since the phase is past measurable, the ratios
+\[
+       \frac{\Pr(W_n\mid\Theta)}{\Pr(W_n\mid\mathcal P)},
+           \qquad \frac{\Pr(W_n)}{\Pr(W_n\mid\Theta)}
+\]
+have expectation at most one, by summing over words with nonzero denominator after conditioning on the finer field. Markov and Borel--Cantelli give the two inequalities needed for \eqref{smb}. By disintegration, almost every conditional source law has \eqref{smb} and $L_n\to\zeta$ almost surely. Fix one such law $\lambda$, also allowing $\lambda=\zeta$. Write $\nu$ for its image by $\Phi(z)$.
+
+\shead{Lower local dimension.}
+For a rational $a$ consider points $x$ with $\DK(D\Phi(x))>a$. For each such point choose a positive slack sufficiently small that the graph count in a small box and the mass bound \eqref{smb} give total mass at most $b^{-na}$ in a ball of radius $b^{-n}$, once the tests hold. Concretely, take $2\delta<\DK(D\Phi(x))-a$ and the box of Lemma~\ref{graph} with this slack. Restrict input samples to the box, the required empirical neighborhood and prefix probability at most $b^{-n(s-\delta)}$ for all $n$ beyond a common threshold. Every output ball meets at most $b^{n(s-\DK(D\Phi(x))+\delta)}$ such words. Take a countable subcover of the boxes and all integer thresholds. On each restriction the mass estimate holds, so by differentiation of finite measures on Euclidean space the full output measure has lower local dimension at least $a$ at almost every point of each restricted image law. In detail, the restricted measure on balls divided by the full measure tends to a positive number at almost every point for the restriction. Taking rational levels gives the lower bound $D_z$ for almost every sample.
+
+\shead{Upper local dimension.}
+For each fixed $R$ and $r$, on every set in the countable cover of Lemma~\ref{stratum} the total $\nu$-mass of grid cells meeting that set and having probability below $b^{-n(s_R+r+2\epsilon)}$ is $O(b^{-n\epsilon})$. By summability and genericity we have at almost every sample
+\[
+             \limsup_n\frac{-\log\nu(\grid_n(\Phi(z)))}{n\log b}
+                            \le s_R+\rk(D\Phi(z)|_R)
+\]
+simultaneously for the countable family of $R$, where $\grid_n$ now denotes the grid at mesh $b^{-n}$. We used a sequence of slacks tending to zero. A grid cell lies in a ball of comparable radius about any point in it. Thus the lower local bound already proved gives the reverse inequality for the liminf with $D_z$ on the right. Taking the minimum proves the first limit in (3) and, by interpolation, the local dimension equality.
+
+\shead{The amount lost.}
+For either $W_n$ or $P_n$ given, at most a bounded number of cells of $Q_n$ are possible. Indeed the geometric diameter of a word or cell is $O(b^{-n})$, and $\Phi$ is Lipschitz at these small scales on the compact set. Consequently $-\log\Pr(Q_n\mid W_n,T)=o(n)$ almost surely by summing the exponentially small probabilities among this bounded list. The same holds for $P_n$. Use the identity
+\[
+ -\log\Pr(W_n\mid Q_n,T)
+   =-\log\Pr(W_n\mid T)+\log\Pr(Q_n\mid T)
+                             -\log\Pr(Q_n\mid W_n,T).
+\]
+Equation \eqref{smb} proves the second limit. Applying the first part to the identity map gives the version for $P_n$. In the purely greedy case a spatial grid cell meets only polynomially many column words by the cylinder and schedule estimates. Hence $\Ent(W_n\mid P_n)=O(\log n)$ and $\DK(I)=s$. Finally all the finite variables have at most exponentially many values by compactness and finite alphabets. Thus the normalized informations are uniformly integrable, by summing probabilities below any given threshold over the possible letters, also conditionally. Taking expectations proves the conditional entropy assertions.
+\end{proof}
+
+The order in (4) is intentional. On different open pieces a smooth map may have different maximizing derivatives. No general interchange of the two optimizations is needed. The ergodicity of the source and the stated arithmetic hypotheses enter the proof essentially as written. The formulas do not constitute a classification for all probability laws or all geometric mappings.
+
+
+\subsection*{Observing two functions}
+
+The same result measures how much one observation still reveals once another has been disclosed. Write $Q_n^\Psi=\lfloor b^n\Psi(z)\rfloor$ for a second smooth map on a neighborhood of $\cK$, and $\binom{A}{B}$ for the stacked linear map into a product. The chain rule and Theorem~\ref{info}, applied to the pair and to its first entry, give almost surely
+\[
+ \lim_{n\to\infty}
+   \frac{-\log\Pr(Q_n^\Psi\mid Q_n^\Phi,T)}{n\log b}
+     =\DK\left(\binom{D\Phi(z)}{D\Psi(z)}\right)
+                               -\DK(D\Phi(z)).                   \tag{D0}
+\]
+The same holds for normalized entropies after averaging the right side. This compares two observations with the same input at the same resolution. The underlying statement for the pair uses the actual joint quotient entropies.
+
+
+\subsection*{What survives without ergodicity}
+
+The sampled-point theorem has a componentwise version with no ergodicity assumption. This assertion concerns samples of an invariant law. A deterministic sequence generic for a nonergodic mixture is a different matter.
+
+\begin{cor}[Invariant mixtures]\label{mixture}
+For an arbitrary stationary column law let $\zeta_\omega$ be the ergodic component of the sample. In (3) use $s(\zeta_\omega)$ and $\DK_{\zeta_\omega}(D\Phi(z))$, computed in that component. Then the two almost sure limits, their expectations, and the output local dimension assertion hold for the whole law, also conditional on the phase. The corresponding statement for a physical input $Lz$ and postprocessing $\Phi$ uses
+$\DK_{\zeta_\omega}(L)-\DK_{\zeta_\omega}(D\Phi(Lz)L)$
+for the loss from the physical grid.
+\end{cor}
+\begin{proof}
+Write $C$ for the random ergodic component. By the nonergodic Shannon--McMillan--Breiman theorem and its ergodic version applied in each component, the log prefix probabilities with and without $C$ differ by $o(n)$ almost surely. This remains true given the phase. Indeed the strict past determines the component and the phase, and the conditional version of \eqref{smb} follows by the same probability-ratio squeeze between the whole past and the unconditional law. The information rate given the past is the component entropy by disintegration and Birkhoff. Equivalently squeeze the information given phase between the unconditional one and that given both phase and component.
+
+The same comparison applies to the joint variable $V_n=(W_n,Q_n)$, since $Q_n$ has boundedly many possible values once $W_n$ is fixed. For a coarsening $J_n$ of $V_n$, put $p(v)=\Pr(V_n=v\mid T)$ and $q(v)=\Pr(V_n=v\mid T,C)$ and use the same letters for their marginals. Under $q$,
+\[
+       \E_q\left[\frac{q(J_n)}{p(J_n)}
+                       \frac{p(V_n)}{q(V_n)}\right]\le1,
+       \qquad \E_q\left[\frac{p(J_n)}{q(J_n)}\right]\le1 .
+\]
+These follow by summing first within the fibers. Almost surely no positive conditional atom sampled has zero marginal mass at any fixed depth. By Markov and summability the log ratio for $J_n$ is $o(n)$ whenever the one for $V_n$ is. Use $J_n=Q_n$ and apply Theorem~\ref{info} inside each component. Grid and ball information differ by $o(n)$ almost surely, since the probability that a cell is smaller than $e^{-\epsilon n}$ times its bounded list of neighboring masses is $O(e^{-\epsilon n})$. The entropy limits follow by uniform integrability. For a linear physical input apply the same argument to both grid variables and use bounded output ambiguity at fixed physical resolution.
+\end{proof}
+\section{Loss on arbitrary subsets, with overlaps removed}\label{physical}
+
+Fix any linear map $L:E\to\R^a$ and let $\mathcal G$ consist of all $Lz$ coming from a coding generic for $\zeta$, allowing \emph{any} initial schedule and closed digit streams. In particular $\mathcal G$ contains $LG_\zeta$ and has full measure for the physical law. Write $d_0=\DK(L)$. For a $C^1$ map $\Phi$ on an open $U\subset\R^a$, let
+\[
+                a_\Phi(y)=\DK(D\Phi(y)L),
+                \qquad F_c=\{y\in\mathcal G\cap U:a_\Phi(y)\ge c\}.
+\]
+The notation $a_\Phi$ is independent of any choice of coding. The following statement measures losses in the physical domain even if a point has many spellings.
+
+\begin{theorem}[Dimension loss on subsets]\label{distort}
+For every nonempty $F\subseteq F_c$, $0\le c\le d_0$, and $\dim$ either Hausdorff or packing dimension,
+\[
+                       \dim F\le \dim \Phi(F)+ d_0-c .           \tag{D1}
+\]
+Every fiber within $F_c$ has packing dimension at most $d_0-c$. For any Borel probability $\nu$ carried by $\mathcal G\cap U$,
+\[
+ \underline{\dim}_{\rm loc}(\Phi_*\nu,\Phi(y))
+            \ge \underline{\dim}_{\rm loc}(\nu,y)-d_0+a_\Phi(y)
+                       \qquad\text{for }\nu\text{-almost every }y. \tag{D2}
+\]
+This holds with upper local dimensions as well. If $\Phi$ is $C^\infty$ and $\nu$ is exact dimensional of dimension $d_0$, the output local dimension equals $a_\Phi(y)$ at $\nu$-almost every input. No invariance of $\nu$ is required.
+\end{theorem}
+
+The upper bound for a singleton image in (D1) is an upper bound for every fiber, without a translation exception. We do not assert that every fiber achieves it.
+
+\begin{lem}[Counting physical cells]\label{physicalcount}
+Let $D:\R^a\to\R^k$ be linear, $A=DL$. Fix $\epsilon>0$ and $C<\infty$. For all small enough $\eta>0$, a sufficiently small neighborhood $\mathcal N$ of $\zeta$ and all large $n$, a set of points $y=Lz$ with witnessing codings satisfying $L_n\in\mathcal N$ and pairwise
+\[
+                 \|D(y-y')\|\le C b^{-n}+\eta\|y-y'\|             \tag{D3}
+\]
+meets at most $b^{n(d_0-\DK(A)+\epsilon)}$ cells of mesh $b^{-n}$ in the physical space.
+\end{lem}
+
+\begin{proof}
+Assume failure along $n\to\infty$ with tolerances and neighborhoods shrinking. Isolate one schedule prefix with a polynomial cost and realize it at a common initial phase $\theta_n\to\theta$ on a subsequence, as in Lemma~\ref{graph}. Give uniform mass to one symbolic witness for each retained physical cell. Their averaged laws tend to $\zeta$.
+
+Choose $T\in\cR$ minimizing the cost for $L$ and put
+\[
+ B=LT,\quad t=\dim B,\quad r=\rk(D|_B),\quad
+ D'=P_{DB}D,\quad A'=D'L .
+\]
+Thus $s_T+t=d_0$ and $A'$ vanishes on $T$. Since passing to $P_{DB}$ costs at most $r$ in every rank in (1),
+\[
+                         \DK(A')\ge\DK(A)-r .                    \tag{D4}
+\]
+At depth $j$ record the exact label $\Lambda_j^T$ and also $P_j^B$, the grid cell of the orthogonal projection of $y$ onto $B$ at mesh $b^{-j}$ in fixed orthonormal coordinates. Here $P_j^B$ records coordinates along $B$, whereas $P_{DB}$ removes the subspace $DB$. Together the label and physical record specify $y$ to $O(b^{-j})$. Indeed the label fixes the truncated corner modulo $T$, hence its physical image modulo $B$. In particular the final two records recover the physical cell at bounded cost.
+
+Fix a window length $l$. Split the columns into blocks of length $l$ at one offset with bounded end pieces. For each complete block starting at $j$, let $\mathcal P_j$ be the list of earlier piece labels and the physical records $P_i^B$ at earlier piece endpoints, including $P_j^B$. The earlier labels determine $\Lambda_j^T$. First reveal the next piece label, then $P_{j+l}^B$. Given the past and this label, the cost of the latter is at most
+\[
+                             (t-r)l\log b+O(1).                  \tag{D5}
+\]
+Indeed the label through $j+l$ fixes $y$ modulo $B$ to error $O(b^{-j-l})$, while $P_j^B$ bounds the size in $B$ by $O(b^{-j})$. Subdivide the $B\cap\ker D$ coordinates at mesh $b^{-j-l}$ at the displayed cost. For two witnesses in the same subdivision write their difference as $h+h'$ where $h\in B\ominus(B\cap\ker D)$ and $\|h'\|=O(b^{-j-l})$. On this complement $D$ is bounded below if the complement is nonzero. Hence (D3), with $\eta$ small enough to absorb $\eta\|h\|$, gives $\|h\|=O(b^{-j-l})$. This leaves boundedly many new physical cells, uniformly in $j,l,n$.
+
+It remains to charge for the exact piece labels. Write $M=A'D_\theta^{-1}$, $Z=M D_\Theta z$. Given $\mathcal P_j$, one knows $A'z^{[j]}$ exactly because $A'$ kills $T$. For two witnesses with this history (D3) gives
+\[
+       b^j\|A'(z-z')\|\le C b^{j-n}+O(\eta).
+\]
+By \eqref{tail} this bounds the variation of the shifted observation for $A'D_{\theta_n}^{-1}$. Replacing this matrix by $M$ costs $o(1)$ on the bounded shifted tails. Choose any representative to predict the shifted $Z$ and phase. The prediction error goes to zero in probability over a uniform complete-block start when averaged over offsets.
+
+For clarity, let $H_n$ be the entropy of the selected physical grid cell under the uniform law on witnesses. The two end pieces cost $O(l+1)$ per offset, since each label takes at most exponentially many values in its length and the finer $B$ record is a refinement up to bounded multiplicity. Summing the preceding chain bounds over all offsets gives
+\[
+ \begin{split}
+       lH_n\le &\sum_{j=0}^{n-l}
+        \Ent(\Lambda_l^T\circ S^j\mid\mathcal P_j)\\
+       & + n\big((t-r)l\log b+O(1)\big)+O(l^2).
+ \end{split}
+\]
+The history for each start is the one from its unique offset. Randomize the complete-block start uniformly in $0,\ldots,n-l$, independently of the sample. Condition on the predictor and apply the same upper semicontinuity argument as in Lemma~\ref{predict}, now for the finite variable $\Lambda_l^T$. This yields
+\[
+ \limsup_n\frac{H_n}{n\log b}
+    \le t-r+O(1/l)+\frac{\Ent_\zeta(\Lambda_l^T\mid\Theta,Z)}{l\log b}.
+\]
+Since $D_\theta^{-1}$ and $D_\Theta$ preserve $T$, the label and phase determine $Z$ to $O(b^{-l})$. The last numerator is at most
+\[
+          \Ent_\zeta(\Lambda_l^T)
+            -\Ent_\zeta(\lfloor b^l Z\rfloor\mid\Theta)+O(1).
+\]
+By \eqref{quant}, \eqref{finalrank} and bounded grid equivalence on the range of the fixed linear map $M$, the second term divided by $l\log b$ tends to $\DK(M)=\DK(A')$. Letting $l\to\infty$ gives at most $s_T+t-r-\DK(A')\le d_0-\DK(A)$ by (D4). Since $H_n$ is the logarithm of the number of retained cells, this is the desired contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{distort}]
+At each $y_*$ with $a_\Phi(y_*)\ge c$, take a small convex box where the derivative differs from $D=D\Phi(y_*)$ by at most the tolerance in Lemma~\ref{physicalcount}. Any witnesses hitting a common ball of radius $b^{-n}$ in the image obey (D3) with $C=2$. Split using countably many such boxes, then by the threshold beyond which some witnessing generic coding satisfies the required empirical condition at every level. This yields a countable cover of $F_c$ by pieces on each of which a radius-$b^{-n}$ output ball has preimage meeting at most $b^{n(d_0-c+\epsilon)}$ physical cells at all large depths. The pieces can be taken universally measurable when needed, by projecting Borel sets of codes. For Hausdorff dimension pull back fine covers of $\Phi(F)$ to each piece of $F$, rounding radii to the nearest larger $b$-scale. The estimate multiplies the number of balls of radius $\delta$ by at most a constant times $\delta^{-(d_0-c+\epsilon)}$. For packing dimension start with a countable cover of the image by sets of upper box dimension at most $\dimP\Phi(F)+\epsilon$, pull it back on the same pieces and apply the estimate at every sufficiently fine level. Taking the unions and letting the slack vanish gives (D1).
+
+In fact for $\mu=\Phi_*\nu$ we obtain the following comparison at every sufficiently small scale in the sense of the limsup,
+\[
+ \limsup_{\rho\downarrow0}
+  \frac{\log(\mu(B(\Phi(y),\rho))/\nu(B(y,\rho)))}{\log(1/\rho)}
+                    \le d_0-a_\Phi(y)\quad\text{for }\nu\text{-a.e. }y.  \tag{D6}
+\]
+On one of the preceding pieces let $\Delta=d_0-c+\epsilon$. For an output grid cell $Q$ at mesh $b^{-n}$ let $Q^*$ be a fixed enlargement containing every ball of radius $b^{1-n}$ centered in $Q$. Subdivide physical grid cells by a fixed factor to diameter below $b^{-n}$. Only $O(b^{n\Delta})$ such pieces $P$ meet the selected preimage of $Q$, by covering $Q$ by boundedly many balls. Mark those with $\nu(P)< b^{-n(\Delta+\epsilon)}\mu(Q^*)$. Their union over $Q$ has mass $O(b^{-n\epsilon})$ by bounded overlap of $Q^*$. By summability for almost every point of the piece, for all large $n$ and $b^{-n}\le\rho<b^{1-n}$,
+\[
+        \nu(B(y,\rho))\ge\nu(P)
+              \ge b^{-n(\Delta+\epsilon)}\mu(B(\Phi(y),\rho)).
+\]
+Use the countable pieces and rational $c$ (including zero), and let the slack vanish. This proves (D6), hence both local dimension bounds.
+
+For the smooth upper bound apply Lemma~\ref{stratum} to $\Phi\circ L$ and the sampled points, using the countable covers of all generic codings and the summable small-cell argument, which works for any probability. Together with (D2) for $\nu$ of dimension $d_0$ this proves equality.
+\end{proof}
+
+
+\begin{cor}[Two linear observations at a fixed resolution]\label{two}
+Let $A,B$ be real linear maps on the coding space $E$ and $J=\binom{A}{B}$. Let $N_n^*(\epsilon)$ be the supremum over $t$ of the number of \emph{distinct grid cells for $Bz$} of mesh $b^{-n}$ with a phase-zero witness having $\|Az-t\|<b^{-n}$ and $\dist(L_n,\zeta)<\epsilon$. Then
+\[
+       \lim_{\epsilon\downarrow0}\limsup_n
+         \frac{\log N_n^*(\epsilon)}{n\log b}=\DK(J)-\DK(A).     \tag{D7}
+\]
+The lower limit gives the same formula. Thus the typical information in (D0) and the largest possible count in the tube have the same exponent in this linear, ergodic setting.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{physicalcount} with physical map $J$ and observation the first component. Every distinct $B$-cell needs at least one product cell, giving the upper bound. For the reverse, take an attaining $R$ for $A$. A sufficiently small empirical neighborhood gives at most $b^{n(s_R+\delta)}$ exact labels, each placing $Az$ inside $O(b^{n\rk(A|_R)})$ balls of radius $b^{-n}$ as in Theorem~\ref{slice}. On the other hand take the uniform-genericity probability of \eqref{mass}, constructed at phase zero. For every sufficiently large $n$ it meets at least $b^{n(\DK(J)-2\delta)}$ grid cells of $Jz$. Indeed the symbolic ball upper bound of Lemma~\ref{graph} applied to $J$ and the prefix probability bound yield this estimate directly, with slack $\delta$ in each. All these samples eventually satisfy both the prescribed and the smaller empirical tests. Assign one representative per product cell to a ball in the $A$ cover. Some ball receives at least $b^{n(\DK(J)-\DK(A)-3\delta-o(1))}$ product cells. Only boundedly many $A$-cells intersect it, so this gives the same lower exponent for distinct $B$-cells. Let $\delta$ decrease to zero.
+\end{proof}
+
+
+\section{How the answer changes at finite regularity}\label{finite}
+
+Keep a fixed linear map $L:E\to\R^a$ and regard $Lz$ as the physical input. Taking $L=I$ is allowed. This convention includes the linear realization of a lifted digit alphabet. For a map $\Phi$ of class $C^{k,\alpha}$, $k\ge1$, $0<\alpha\le1$, put
+\[
+        M=k+\alpha,\qquad d_0=\DK(L),\qquad
+        a(x)=\DK\big(D\Phi(Lx)L\big).
+\]
+Here $d_0$ is the dimension of the physical input law. The derivative $D^k\Phi$ is assumed locally $\alpha$-H\"older.
+
+\begin{theorem}[A sharp bound for the information beyond the derivative]\label{holder}
+If $\Phi$ is defined on a neighborhood of $L\cK$, at almost every sample the lower and upper local dimensions of the law of $\Phi(Lz)$ at that point's image both belong to
+\[
+            \boxed{\quad
+             \left[a(z),\ a(z)+\frac{d_0-a(z)}{M}\right].\quad}   \tag{F1}
+\]
+The same holds for the liminf and limsup of normalized grid information, in each case also with phase conditioned on. For the liminf and limsup of normalized entropies the bounds hold with $a(z)$ replaced by its mean.
+
+For an open $U\subset\R^a$ meeting $L\cK$ let $\Phi:U\to\R^p$ have the same regularity and put $A_*=\sup\{a(x):x\in\cK,\ Lx\in U\}$. Then
+\[
+      A_*\le\dimH\Phi(LG_\zeta\cap U)
+         \le\dimP\Phi(LG_\zeta\cap U)
+         \le A_*+\frac{d_0-A_*}{M}.                               \tag{F2}
+\]
+The coefficient $1/M$ cannot be decreased in general.
+\end{theorem}
+
+A bound of this form at finite regularity already appears in \cite{Hu265} for self-similar measures and, with a different interpretation, Hausdorff dimension of their attractors. Here the construction works with general dependent ergodic digit laws across classes. The packing estimate refers to the generic addresses of one fixed law, which may form a proper subset of all addresses of the attractor.
+
+\begin{proof}
+The lower estimates follow from Lemma~\ref{graph}, applied to $\Phi\circ L$ as in the preceding two proofs. We prove the upper bounds by using nested arithmetic labels at two different resolutions.
+
+\shead{Nested minimizers.}
+For $R,T\in\cR$ the joint exact labels of $R,T$ are equivalent to the label of $R\cap T$, and the label of $R+T$ is a common factor. Thus
+\[
+                  s_{R\cap T}+s_{R+T}\le s_R+s_T .
+\]
+Let $A=DL$ for any fixed linear $D$ on physical coordinates. Choose $R$ minimizing (1) for $A$ and $T$ minimizing it for $L$. One has
+\[
+   \rk(A|_{R+T})-\rk(A|_R)
+      \le\dim LT-\dim(LT\cap LR)
+      \le\rk(L|_T)-\rk(L|_{R\cap T}).
+\]
+Adding the two inequalities shows that replacing $T$ by $R\cap T$ and $R$ by $R+T$ cannot increase the sum of the two costs. Neither individual cost can drop by minimality. Thus $R\cap T$ is also minimizing for $L$. Keep the original $R$ and take this smaller $T$, so $T\subseteq R$.
+
+\shead{Coarse balls within a fine label.}
+If $T\subseteq R$, the proof of Lemma~\ref{exact} also gives
+\[
+           \limsup_m \frac{\Ent_{\lambda_m}
+                        (\Lambda_m^T\mid\Lambda_m^R)}{m\log b}
+                                  \le s_T-s_R                    \tag{F3}
+\]
+under the same convergence hypotheses. Indeed split the $R$-labels as before, and bound the remaining entropy by the sum of local conditional $T$-label entropies given the corresponding $R$-labels. The $T$-labels concatenate, and at each length the $R$-label is determined by the $T$-label.
+
+Fix an attaining pair $R,T$ and rank $r=\rk(D\Phi(Lx)|_{LR})$ and restrict to the points with these choices. With $\delta=b^{-n}$, $m=\lfloor n/M\rfloor$ and $\rho=b^{-m}$, impose sufficiently small empirical neighborhoods at both $m$ and $n$, for slack $\epsilon>0$. There are at most $b^{n(s_R+\epsilon)}$ fine $R$-labels by \eqref{typ}. A single such label gives only polynomially many prefix $R$-labels at $m$, by Lemma~\ref{split}. By (F3) each prefix label allows at most $b^{m(s_T-s_R+\epsilon)}$ different prefix $T$-labels, using uniform representatives and a diagonal argument. Each prefix $T$-label puts the physical points in an $O(\rho)$ neighborhood of a bounded part of a translate of $LT$, covered by $O(b^{m\rk(L|_T)})$ balls of radius $\rho$. Consequently for a fixed fine $R$-label there are at most
+\[
+                       b^{m(d_0-s_R+\epsilon)+o(n)}
+\]
+coarse balls required for the physical points. This is the step that replaces the dimension of a possibly redundant address by the dimension of the physical point.
+
+\shead{Inside a coarse ball.}
+Near a point of rank $r$ use coordinates $u=P_{LR}y$ on the orthogonal complement, $v$ given by $r$ independent components of $\Phi$ along $LR$, and additional coordinates $w$. The chart and inverse have class $C^{k,\alpha}$. As in Lemma~\ref{stratum}, $\Phi=(v,g(u,v,w))$ and $\partial_wg=0$ at the selected points. Work on smaller boxes with closure inside the charts. The coarse ball keeps all variables within $O(\rho)$, and the fine $R$-label keeps $u$ within $O(\delta)$. Subdivide $v$ at scale $\delta$, at a cost $O((\rho/\delta)^r)$.
+
+Inside any such piece freeze $u,v$ at one selected value. At every selected $w$ this changes $g$ by $O(\delta)$ and its $w$-derivative by at most $O(\delta^{\min(1,M-1)})=O(\rho^{M-1})$. Taylor polynomials of degree $k$ in $w$ on the $O(\rho)$ ball have errors $O(\rho^M)$ for the value and $O(\rho^{M-1})$ for the derivative. Thus at the selected $w$ each scalar polynomial has gradient $O(\rho^{M-1})$.
+
+Use Yomdin's quantitative Morse--Sard theorem for scalar polynomials, as stated in \cite[Theorem 11.1]{DK}. On a ball of radius $h$ the values where the gradient has norm less than $u_0$ lie in boundedly many intervals of length $hu_0$, with the number depending only on the degree and dimension. Take $h=C\rho$, $u_0=C'\rho^{M-1}$ with the constants large enough. Since $\rho^M\asymp\delta$, the output in each piece is covered by $O(1)$ cells at the fine scale by applying this result separately to the finitely many components. The case with no $w$ variables is immediate.
+
+Multiplying the counts gives the output exponent up to $O(\epsilon)$
+\[
+      s_R+\frac{d_0-s_R}M+\left(1-\frac1M\right)r
+          =a(x)+\frac{d_0-a(x)}M .
+\]
+Take countably many charts, pairs $R,T$, ranks and starting thresholds for the two empirical tests. For (F2) this gives a countable cover with the required upper box bounds on its pieces. For (F1) use the summable small-cell argument in the proof of Theorem~\ref{info} on each piece, also for the phase-conditional probabilities. Let the empirical slack tend to zero and apply uniform integrability for the entropy bounds.
+\end{proof}
+
+\shead{Sharpness.}
+Let $C$ be the middle-thirds Cantor set, with the usual fair measure of dimension $t=\log 2/\log 3$. On each complementary gap $(u,u+h)$ in $[0,1]$ set
+\[
+                 F'(x)=h^{M-1}\psi((x-u)/h)
+\]
+for a fixed nonnegative smooth bump $\psi$ supported inside $(0,1)$ with positive integral. Set $F'=0$ elsewhere and $F(0)=0$. Then $F\in C^{k,\alpha}$. Indeed the candidate $j$-th derivatives for $1\le j\le k$ are $h^{M-j}$ times fixed smooth bumps. They are $O(\dist(x,C)^{M-j})$ in the gaps and extend by zero to $C$, giving the derivatives there by difference quotients. The last derivative is uniformly $\alpha$-H\"older within each gap by scaling and across gaps by comparison with the boundary.
+
+The increments on corresponding gaps within either first-level interval are scaled by $3^{-M}$. Summing gives the same scaling for $F$ on the Cantor set. Thus its image is the two-branch separated set of ratio $3^{-M}$ and the fair measure maps to its fair measure of dimension $t/M$, by elementary cylinder counts. For two independent Cantor addresses in one free vector group take $L=I$ and $\Phi(x,y)=(x,F(y))$. Here $d_0=2t$, $a=t$ everywhere on $C^2$ and the output has exact dimension $t+t/M$, attaining the upper bound. Generic addresses have full input measure, so (F2) is sharp too. In contrast $(x,y)\mapsto(x,0)$ has the same derivative on $C^2$ and attains the lower bound. Finite regularity alone does not allow one to recover the exact answer from first derivatives.
+
+At integral $M\ge2$ the displayed example has class $C^{M-1,1}$. One can also obtain the endpoint in class $C^M$. Multiply each bump on a generation-$n$ gap by $(n+1)^{-1}$. Near a Cantor point the order-$M$ peaks on small gaps tend uniformly to zero and the finitely many large-gap bumps vanish near the point. The order-$(M-1)$ derivative is $o(\dist(x,C))$ along gaps approaching $C$, giving the required derivative there. A level-$n$ Cantor interval now has image diameter comparable to $3^{-Mn}/(n+1)$, by the first internal gap and the geometric sum over its descendants. Distinct level-$n$ images are separated by at least a constant times this size. The fair-cylinder dimension and the sharpness calculation are unchanged.
+\section{Generic points for a nonergodic law}\label{mixtures}
+
+We now take the purely greedy system of Section~1. For an arbitrary invariant law $\rho$ on the column shift let $G_\rho$ consist of points with actual greedy coding at phase zero and $L_n\to\rho$. A sample drawn from a mixture is generally generic for its own component. This section concerns instead the points generic for the mixture itself. Write
+\[
+    s_R(\eta)=\lim_n\frac{\Ent_\eta(\Lambda_n^R)}{n\log b},
+      \qquad s(\eta)=h_\eta(S)/\log b,
+      \qquad D_\eta(A)=\min_{R\in\cR}
+                       (s_R(\eta)+\rk(A|_R))
+\]
+for ergodic $\eta$. The rates $s_R,s$ make sense for all invariant laws. They are upper semicontinuous as infima of normalized finite entropies by concatenation.
+
+For a linear map $A$ define
+\[
+ D_\rho^+(A)=\lim_{\epsilon\downarrow0}
+       \sup_{\substack{\eta\ {\rm ergodic}\\\operatorname{dist}(\eta,\rho)<\epsilon}}
+                    D_\eta(A).
+                                                               \tag{M1}
+\]
+Nearby ergodic laws exist by Lemma~\ref{approx}. For every fixed $A$,
+\[
+        D_\rho^+(A)\le\inf_{R\in\cR}(s_R(\rho)+\rk(A|_R)).         \tag{M2}
+\]
+Indeed each individual rank cost gives this upper bound in the limit.
+
+\begin{theorem}[Analytic images of generic points]\label{mixtureanalytic}
+Let $\Phi:U\to\R^p$ be real analytic on a nonempty connected open $U\subset(0,1)^d$. Choose $x_*\in U$ simultaneously maximizing the ranks of $D\Phi(x)|_R$ over $U$ for every $R\in\cR$, and put $A_*=D\Phi(x_*)$. Then
+\[
+       \boxed{\dimH\Phi(G_\rho\cap U)=\dimP\Phi(G_\rho\cap U)
+                                      =D_\rho^+(A_*).}            \tag{M3}
+\]
+This includes every linear map. The right side is independent of the maximizing point.
+\end{theorem}
+
+The point $x_*$ exists by Baire and analyticity of the minors. The simultaneous approximation argument below evaluates (M3) explicitly for \emph{every} invariant $\rho$ as
+\[
+                \min_{R\in\cR}
+                   \left\{s_R(\rho)+\max_{x\in U}\rk(D\Phi(x)|_R)\right\}.
+                                                               \tag{M3a}
+\]
+The passage to this expression requires more than pointwise approximation of each fixed entropy rate.
+
+\begin{theorem}[A finite answer]\label{mixturefinite}
+For pairwise multiplicatively independent real bases, for every invariant $\rho$ and every $C^\infty$ map on a nonempty open $U\subset(0,1)^d$,
+\[
+  \dimH\Phi(G_\rho\cap U)=\dimP\Phi(G_\rho\cap U)
+     =\sup_{x\in U}\min_{J\subseteq\{1,\ldots,d\}}
+           \left\{s_{E_J}(\rho)+\rk D_J\Phi(x)\right\}.           \tag{M4}
+\]
+Here $E_J$ is the span of the indicated coordinate axes, and $s_{E_J}$ is the joint entropy of the other streams with the schedule, divided by $\log b$. For analytic $\Phi$ on connected $U$ use the maximal rank of each submatrix in the displayed minimum.
+\end{theorem}
+
+For scalar output in (M3a) only $R=E$ and the largest member of $\cR$ contained in $\ker A_*$ are needed. The latter exists since $\cR$ is closed under sums. These formulas concern dimensions of images. The maximum number of words on one geometric fiber is a different problem for mixtures.
+
+\subsection*{Inputs from the ergodic case}
+
+We recall the inputs needed from the ergodic argument.
+\begin{enumerate}
+\item Given an ergodic law $\eta$, any small frequency neighborhood and positive slack, at every sufficiently large length $n$ and every ordinary starting phase in $H$ there are at least $b^{n(s(\eta)-\text{slack})}$ full words in this neighborhood with all continuations allowed. Full means each digit cylinder maps onto the unit interval. Every legal digit word can be made full by decreasing its last nonzero digit by one, leaving the all-zero word alone.
+\item Fix $\eta$, a matrix $A$, $C<\infty$ and $\epsilon>0$. At large $n$, if all $L_n$ of the witnesses lie in a sufficiently small neighborhood of $\eta$, and
+\[
+             \|A(x-x')\|\le C b^{-n}+\tau\|x-x'\|                \tag{M5}
+\]
+for all pairs, then there are at most $b^{n(s(\eta)-D_\eta(A)+\epsilon)}$ distinct words for a sufficiently small fixed $\tau>0$. This is Lemma~\ref{graph}. One can allow arbitrary common starting phases. Also $D_\eta(A D_\theta)=D_\eta(A)$ for the scaling $D_\theta=\diag_g(B_g^{\theta_g}I_g)$, even with split endpoints, since all $R$ are sums across the groups.
+\item At a fixed $R$ a label of $n+l$ columns has only $O_R((l+1)^{C_R})$ splittings into labels of those two lengths, uniformly in $n$. Further, the upper estimate \eqref{typ} for counts of labels near a prescribed law uses only invariance. Thus at most $b^{n(s_R(\rho)+\epsilon)}$ labels occur near $\rho$ with sufficiently small fixed tolerance at every large $n$.
+\end{enumerate}
+
+
+\subsection{Approximation without losing fixed label rates}
+
+\begin{lemma}\label{approx}
+For every invariant $\rho$ there are ergodic $\eta_K\to\rho$ with $s(\eta_K)\to s(\rho)$ and
+\[
+                  s_R(\eta_K)\to s_R(\rho)
+                               \quad\text{for each fixed }R\in\cR.
+                                                               \tag{M6}
+\]
+\end{lemma}
+\begin{proof}
+Take $K\to\infty$ relatively prime to the size of the component group of $H$. Then translation by $K\gamma$ is ergodic on $H$. Indeed $H$ is a finite union of cosets of its connected subtorus, multiplication by $K$ is onto on both the connected part and the component group, and $K\Z\gamma$ is dense in $KH$. At starting phase $\theta$ choose a nearby phase $\phi$ by adding an independent Haar element restricted to a small neighborhood of zero of diameter $\delta_K\to0$. Given $\phi$ draw an old $K$-word from the regular conditional law of $\rho$ at phase $\phi$. Unconditionally over Haar $\theta$ this is the original word distribution. The old word is conditionally independent of $\theta$ given $\phi$.
+
+Reparse the word to $\theta$, retaining as much of each raw stream as possible. For $g>0$ choose $e_g\in\{-1,0,1\}$ with $|\theta_g-\phi_g-e_g|\le\delta_K$. Prepend a zero group digit for $e_g=1$, drop an initial group digit for $e_g=-1$, then adjust the terminal length by a bounded number of deletions or appended zeros. A group digit consists of $l_i$ ordinary digits for each $i$ in that group. Finally make every word full. Except for $O(\delta_K K)+o(K)$ times per group the cumulative counts agree after the offset. Indeed any disagreement requires the rotation to be within $\delta_K$ of the cut, and each irrational coordinate has uniform interval discrepancy $o(K)$ by a finite mesh argument. Consequently the change in every fixed-window frequency is $o(1)$, including the bounded edits. For a fixed $R$ the old label is recovered from the new one with only polynomially many possibilities in $K$. The old schedule has polynomially many choices. Record the edited positions and digit values, and the bounded beginning and end modifications. Within each group the resulting scaling of a row and its additive corrections are known, including the single-digit repairs. The same statement holds for the word itself.
+
+Draw these full blocks independently at successive phases under rotation by $K\gamma$. This gives a law ergodic for $S^K$, since it is a factor of the product of this ergodic rotation with the Bernoulli shift of independent innovations used for the finite choices. The average of its first $K$ shifts is $S$-ergodic, by testing invariant sets. Use this law for $\eta_K$. By the uniform frequency comparison, stationarity of the original $\rho$ and negligible windows crossing joins, $\eta_K\to\rho$.
+
+The mutual information between the old word and the requested phase is at most $I_\rho(W_K;\Theta)=o(K)$. This follows by data processing and the fact that the strict past determines the original phase, so $I_\rho(W_K;\Theta)\le\Ent_\rho(W_K)-Kh_\rho$, also for nonergodic $\rho$. Hence the conditional entropy of a new label given the requested phase, averaged over that phase, is at least
+\[
+                   \Ent_\rho(\Lambda_K^R)-o(K)-O_R(\log(K+1)).
+\]
+For $n$ concatenated blocks, conditional entropy of the list of block labels given the initial phase is $n$ times this one-block conditional entropy by conditional independence and invariance of Haar measure. The single total label loses at most $n O_R(\log(K+1))$ by splitting from the right. Changing the starting offset by less than $K$ costs at most $O(K)$ in the lower bound, since two end fragments and the interior label determine the extended total. Average the offsets using concavity, take $n\to\infty$ and then $K\to\infty$. This proves the lower inequality of (M6), with upper semicontinuity giving the other one. The same argument for words gives the entropy assertion.
+\end{proof}
+
+
+
+\section{Preserving all the linear tests}\label{strong}
+
+The step from individual label rates to an optimized rate needs care. The optimizing subspace of an approximating law can change with the law. Here we adapt the countable-pattern and finite-mixture argument of AxelHu with Codex \cite[Sections 3--4]{Hu272}. In the present system the conditional entropy formula \eqref{finalrank} supplies the compactness needed to pass from mixtures back to ergodic laws.
+
+\begin{prop}[Simultaneous approximation]\label{all}
+For every invariant $\rho$ there exists a sequence of ergodic laws $\eta_j\to\rho$ with $s(\eta_j)\to s(\rho)$ and, for every $R\in\cR$ and every real matrix $A$,
+\[
+   s_R(\eta_j)\to s_R(\rho),\qquad
+   D_{\eta_j}(A)\to \min_{R\in\cR}
+                 \big(s_R(\rho)+\rk(A|_R)\big)=D_\rho^+(A).       \tag{M7}
+\]
+The convergence is pointwise in the tests.
+\end{prop}
+\begin{proof}
+First the infimum in (M2) is attained. The cost $f(R)=s_R+\rk(A|_R)$ is submodular on $\cR$. Indeed for $R,T$ the joint label is that of $R\cap T$ and the label of $R+T$ is a common factor. Also $A(R\cap T)\subset AR\cap AT$. Write $\alpha$ for the infimum and choose the smallest dimension with infimum $\alpha$. If the infimum were unattained, pairs of distinct subspaces of that dimension with costs tending to $\alpha$ would have intersections of smaller dimension and costs tending to $\alpha$ by submodularity. Restricting to a fixed intersection dimension gives a contradiction.
+
+For a subspace $V$ let $V^-$ be the largest member of $\cR$ contained in $V$, the sum of all such members, which is already a finite sum. The family $\cR$ is closed under sums and intersections. For invariant $\sigma$ put
+\[
+    L_V(\sigma)=\dim V+s_{V^-}(\sigma),\qquad
+    G_V(\sigma)=\inf_{R\in\cR}\big(\dim(V+R)+s_R(\sigma)\big).
+\]
+Thus the right side of (M2) equals $G_{\ker A}(\rho)-\dim\ker A$. Labels decrease in entropy as the kernel grows. It follows that
+\[
+    G_V=\inf_{W\supseteq V}L_W
+        =\min\{L_V,\inf_{W\supsetneq V}G_W\}.                    \tag{M8}
+\]
+For the first equality take $W=V+R$ in one direction and $R=W^-$ in the other. For the second use transitivity of inclusion, with empty infimum $+\infty$. Also $0\le G_V\le d$ and $G_V\le G_W$ for $V\subseteq W$.
+
+Use the disjoint union of the real Grassmannians as compact parameter space. Write $\pi_V$ for projection onto $V^\perp$, and put
+\[
+  e_\sigma(V)=\inf_l\frac{\Ent_\sigma(W_l\mid\Theta,\pi_V D_\Theta z)}
+                                   {l\log b},\qquad
+  J_V(\sigma)=\dim V+s(\sigma)-e_\sigma(V).
+\]
+Here $z$ is the point of a digit stream and $\Theta$ the split phase of its schedule. By the tail identity \eqref{tail}, the normalized conditional entropies tend to their infimum for every invariant law by subadditivity. As a function of $(V,\sigma)$ the infimum is upper semicontinuous. At a fixed length use refining finite observation partitions with null limiting boundaries and continuity of the split-phase coding. Consequently
+\[
+  V_j\to V,\quad \sigma_j\to\sigma,\quad s(\sigma_j)\to s(\sigma)
+          \ \Longrightarrow\ \liminf_j J_{V_j}(\sigma_j)\ge J_V(\sigma).
+                                                                   \tag{M9}
+\]
+For ergodic $\eta$ \eqref{finalrank} gives $J_V(\eta)=G_V(\eta)$. For finite mixtures $J_V$ is affine in the law. Revealing the component index changes the length-$l$ entropies by at most the entropy of that index. This proves affinity on dividing by length, also for $s$ and $s_R$. We do not assert $J_V(\rho)=G_V(\rho)$ for a mixture.
+
+The list $(\dim(V+R))_{R\in\cR}$ has only countably many possible values as a list. To see this, adjoin a fixed basis of each $R$ as columns to the matrix of projection onto $V$. The ranks are determined by a countable collection of polynomial vanishing tests of bounded degree in finitely many matrix entries. The polynomials in this collection vanishing at the matrix span a finite-dimensional space. A finite basis from the collection determines the pattern, since a tested polynomial vanishes there exactly when in that span. The resulting countably many classes are Borel, and $G_V(\sigma)$ is constant on each for every $\sigma$.
+
+We prove by induction the following finite test assertion. Given finite lists of $R$ and $V$, and $\epsilon>0$, find an ergodic $\eta$ within $\epsilon$ of $\rho$ both in weak distance and in $s$, with
+\[
+        s_R(\eta)>s_R(\rho)-\epsilon,\qquad
+        G_V(\eta)>G_V(\rho)-\epsilon                             \tag{M10}
+\]
+on the respective lists. Induct on the largest codimension on the second list. For the empty list or codimension zero, use Lemma~\ref{approx} and $G_E=d$.
+
+For every test $V$ of largest codimension add $V^-$ to the label list. By (M8) the other tests now needed in its place are $G_W$ for every $W\supsetneq V$, all with target $G_V(\rho)$. These are compact families, by the closed incidence conditions in the finitely many strictly larger dimensions. Take their compact disjoint union $X$ and include the other, smaller-codimension tests as isolated points. At $x\in X$ write $W_x$ for its subspace and $t_x\le G_{W_x}(\rho)$ for its target, constant on each piece.
+
+For any probability $\alpha$ on $X$, choose finitely many pattern classes in each piece missing total mass below $\epsilon/(8(d+1))$. Apply the induction hypothesis with accuracy $\epsilon/8$ to one representative of each, keeping the enlarged label list and the two basic requirements. The resulting ergodic $\eta$ satisfies
+\[
+                     \int (G_{W_x}(\eta)-t_x)\,d\alpha(x)>-\epsilon/4.
+\]
+For this fixed $\eta$ the integrand is lower semicontinuous by (M9) and ergodicity. The strict integral inequality is open in $\alpha$ by Portmanteau. Compactness of the probability space gives finitely many such laws $\eta_1,\ldots,\eta_h$ between them satisfying the integral test for every $\alpha$.
+
+There are weights $\lambda_i$ of sum one, nonnegative, such that
+\[
+                    \sum_i\lambda_i G_{W_x}(\eta_i)>t_x-\epsilon/2
+                                    \quad (x\in X).              \tag{M11}
+\]
+Indeed every point of the closed convex hull of the vectors
+$(G_{W_x}(\eta_i)-t_x)_{i=1}^h$ has a coordinate at least $-\epsilon/4$, by first using finitely supported $\alpha$. That compact convex hull is disjoint from the closed lower box with all coordinates at most $-\epsilon/2$. Strict separation gives the weights after normalization, since the unbounded directions of the lower box force nonnegativity.
+
+Set $\sigma=\sum_i\lambda_i\eta_i$. By affinity, (M11) implies $J_{W_x}(\sigma)>t_x-\epsilon/2$ for all $x\in X$. The other requirements still hold to accuracy $\epsilon/8$. Apply Lemma~\ref{approx} to this finite mixture. For all sufficiently late ergodic approximants $\sigma_j$ we have
+\[
+                    G_{W_x}(\sigma_j)>t_x-3\epsilon/4
+                                  \quad\text{for all }x\in X.
+\]
+Otherwise take a converging subsequence of offending parameters in a fixed piece and use (M9) and $G=J$ for the approximants. The added label test controls $L_V$ in (M8), and the strict inequalities above give the non-strict bound with slack $3\epsilon/4$ after the infimum. This is sufficient for the requested strict tests with slack $\epsilon$. This completes the induction.
+
+Exhaust the label list and one representative of each pattern class, decreasing the tolerances to zero. This gives the simultaneous lower limits. The upper limits follow by the upper semicontinuity of each $s_R$ in the law and the infimum defining $G_V$. This proves the proposition.
+\end{proof}
+
+
+\subsection{Upper bounds for images}
+
+For (M3a) choose a minimizing $R$ at $A_*$ using Proposition~\ref{all}. In each stratum of rank $r$ along $R$, Lemma~\ref{stratum} bounds packing dimension by $s_R(\rho)+r$. Indeed its only source-dependent premise is the fixed-label upper bound already recorded here. Take the maximum of these ranks to get the desired upper bound. For (M4) split by a minimizing subset and the rank there, using exactly the same covering argument. There are only finitely many choices.
+
+
+\section{Building the measure for the lower bound}\label{lower}
+
+For (M3) choose $0<a<a'<D_\rho^+(A_*)$ and ergodic $\eta_j\to\rho$ with $D_{\eta_j}(A_*)>a'$. On the set of points where all the analytic ranks are maximal, $D_{\eta_j}(D\Phi(x))>a'$ for every $j$. This set contains the complement of a countable union of proper analytic zero sets in $U$. Each such zero set is covered by countably many regular $C^1$ hypersurface patches. Indeed at a zero choose a derivative of least order with nonzero value, then remove one differentiation and use the implicit function theorem on the resulting derivative's regular zero locus. Connectedness rules out a zero of infinite order.
+
+For (M4) take $a<a'$ strictly below the right side and positive, and choose a point where the finite minimum exceeds $a'$. All the finitely many ranks are at least their values there throughout some open box by continuity of the nonzero minors. Lemma~\ref{approx} supplies ergodic laws tending to $\rho$ with $D_{\eta_j}(D\Phi(x))>a'$ throughout this same box, after discarding finitely many $j$. Thus the following construction applies in both cases. Use a nonempty open box $\Omega\subset U$ and a countable union $\mathcal E$ of regular $C^1$ hypersurface patches, possibly empty, with
+\[
+       D_{\eta_j}(D\Phi(x))>a'\qquad
+                     (j\ge1,\ x\in\Omega\setminus\mathcal E).    \tag{M12}
+\]
+
+\subsection{Counts within a parent}
+
+Fix a small slack $\epsilon>0$ with $a'-3\epsilon>a$. For each $j$ and each point $x_0$ of (M12) choose a small convex box around $x_0$ on which the following assertion holds. From any full prefix of length $l$ with closed cylinder in this box, read $n$ more columns at the phase $\theta$ reached. Among words typical for $\eta_j$ to sufficiently small fixed tolerance the number that can be continued to hit any one ball of radius $b^{-l-n}$ under $\Phi$ is at most
+\[
+                             b^{n(s(\eta_j)-a'+\epsilon)}          \tag{M13}
+\]
+for every sufficiently large $n$. The threshold and tolerance are uniform over prefixes in this box.
+
+Indeed the prefix parametrization in suffix coordinates is $x=z_0+b^{-l}D_\theta z'$. Use (M5) for the suffixes with matrix $D\Phi(x_0) D_\theta$, where the prime on $z'$ denotes the varying suffix point. The variation of the derivative from $D\Phi(x_0)$ can be made as small as necessary by shrinking the box. Uniformity in $\theta$ follows by compactness of the closed cube of phase representatives. Each limiting matrix has the same dimension value by group scaling, and a small perturbation is absorbed by the tolerance in (M5). Take a finite cover, with the least tolerance and the largest threshold.
+
+\subsection{Blocks that avoid the exceptional patches}
+
+We will pass between stages using typical continuations of the previous stage. For this it is useful to give every block a fixed short beginning. Choose $d+1$ small boxes about affinely independent points of the open unit cube. They can be taken so small that, for every $\theta$ and every affine hyperplane, at least one of their images under $D_\theta$ has distance at least a fixed $c>0$ from that hyperplane. Indeed the centers form a nondegenerate simplex, the scalings have singular values in a compact positive interval and the minimum slab width is positive. For some fixed number $h$ of columns, at every starting phase each of these boxes contains the closure of a full $h$-word rectangle. To see this choose sufficiently long full coordinate cylinders inside the intervals, then extend by zeros, using that every coordinate advances uniformly to infinity.
+
+Begin each block by selecting one of these $d+1$ words with equal probability. Follow this by a uniform full typical word of length $n$ for the stage law $\eta_j$, at the resulting phase. Use the list from the supply assertion of size at least $b^{n(s(\eta_j)-\epsilon)}$, chosen with tolerance as in (M13) and at most $1/j$. End with a fixed number $h_0$ of all-zero columns large enough to advance every coordinate. The zero run makes every infinite concatenation a greedy point, since after each full segment the next digit in each coordinate is zero and the remaining numerical tail is strictly below one.
+
+Fix a full parent cylinder as above. If we continue forever in this stage, independently drawing at successive block boundaries, the resulting law gives each regular hypersurface patch mass zero. For a path landing on a patch, its long parent rectangles have diameter $O(b^{-l})$ at depth $l$. Within them the patch lies at distance $o(b^{-l})$ from its tangent plane at that point, by differentiability in a local graph chart. One of the next $d+1$ options misses that neighborhood by construction. The conditional probability of the patch is thus at most $1-1/(d+1)$ at all sufficiently late block boundaries on the event. Martingale convergence to the indicator of the event proves the assertion. Use countably many charts if needed.
+
+By (M13), before any conditioning on the switch to the next stage, the fraction of completions of a block that can still hit a fixed output ball of radius at most $b^{-(l+h+n+h_0)}$ is at most $b^{-n(a'-2\epsilon)}$. Here $l$ is its starting depth and we condition first on the short beginning. This estimate concerns the probability of those block choices for which \emph{some} continuation can hit. It is therefore valid for the subsequent tree construction. Take $n$ large so this bound is at most $b^{-a(n+h+h_0)}$.
+
+\subsection{Switching stages without long gaps}
+
+Start in a full cylinder compactly contained in a good box for stage one. At each stage the finite family of starting cylinders is contained, one cylinder at a time, in boxes with (M13) for that stage. Use a common length $L_j=h+n_j+h_0$ large enough for these finitely many tests, with $L_j\ge j$, decreasing the frequency tolerance if necessary. We describe precisely how to choose the next length \emph{before} stopping the present stage.
+
+From each current stage root consider the law of continuing stage $j$ forever. It gives full probability to the union of good open boxes for stage $j+1$ by the preceding avoidance argument. Choose finitely many of these boxes whose union has probability above $3/4$ for each of the finitely many roots. Choose $L_{j+1}$ large enough to meet all their requirements. Repeat stage $j$ a sufficiently large common number of blocks that, from each root, the probability that the final closed cylinder lies inside one of these boxes is above $1/2$. Such a choice is possible since cylinder diameters tend to zero. Increase the number of repetitions to ensure that the total depth at the switch is at least $(j+1)L_{j+1}$. Condition \emph{once} within each stage root on the selected safe endpoints, at loss at most a factor of two in probability. Use those endpoints as the next roots. This inductively defines a probability on infinite paths.
+
+The last incomplete block takes a vanishing fraction of elapsed time by the switch-depth condition. The short beginnings and zero spacers have density zero. Complete typical parts have empirical laws tending uniformly to $\rho$ since $\eta_j\to\rho$ and tolerances decrease. Thus every path codes a point in $G_\rho$. For a ball of radius $b^{-N}$, multiply the block probability bounds over the complete blocks before $N$. At each stage its one restriction costs at most two, also for a final incomplete stage since the bound holds on all events of the unrestricted stage. More explicitly, conditional on a stage root, the probability of success through the complete blocks of that stage is bounded by twice the product of their bounds, by successively requiring existence of a continuation in the ball. This works also when future stages further restrict possible continuations. Since the number of stages before $N$ is $o(N)$, the total ball mass is at most $b^{-aN+o(N)}$. The mass distribution bound proves the lower dimension at least $a$.
+
+Let $a$ increase to the target value. If that value is zero, nonemptiness follows simply by concatenating the full words of nearby ergodic laws with slowly increasing lengths and inserting zero runs. This proves (M3), (M3a) and (M4).
+
+
+\subsection{One input probability for many observations}\label{simul}
+
+\begin{theorem}\label{simult}
+Given any countable family $(\Phi_l)_{l\ge1}$ of real analytic maps on the same connected open $U\subset(0,1)^d$, and any open box $\Omega$ with closure in $U$, a single probability supported on a compact subset of $G_\rho\cap\Omega$ has exact dimensional image under each map, of its value in (M3a). It can itself be required to have exact dimension $s(\rho)$.
+\end{theorem}
+\begin{proof}
+Include the identity among the tests. In the greedy system its value in (M3a) is $s(\rho)$. Indeed a given schedule and exact $R$-label place corners within a bounded part of a translate of $R$. Covering this part with $O_R(b^{n\dim R})$ balls and using the polynomial local cylinder bound in Section~3 gives $s(\rho)\le s_R(\rho)+\dim R$. At $R=0$ the label determines the word, so equality in the minimum follows.
+
+Let $t_l$ denote the answer for $\Phi_l$. Outside countably many regular hypersurface patches, all ranks in (M3a) are maximal simultaneously for all the maps. Fix $\epsilon_j\downarrow0$. By (M7) choose $\eta_j\to\rho$ with the optimized values for the first $j$ maps at simultaneous maximal ranks greater than $t_l-\epsilon_j$. Run the preceding construction imposing all the first $j$ local counts within each good box of stage $j$. Only a finite intersection of neighborhoods and a finite maximum of thresholds are required at each point. Use supply and count slacks $\epsilon_j$ and choose the lengths so that the fixed short beginning and end cost at most $\epsilon_j$ in normalized information. The same exceptional patches may be excluded at every switch. The choice of a box inside the first simultaneous good set means a box of stable count estimates about a good point, as in (M13). It need not avoid all exceptional patches.
+
+For each fixed $l$, all stages from $l$ onward give a ball bound with exponent at least $t_l-4\epsilon_j$ per full block. The total length-weighted slack divided by elapsed time tends to zero. The preceding finite stages and the last unfinished block cost $o(N)$, as does the accumulated conditioning loss. The image law thus has lower local dimension at least $t_l$ almost surely. The rank stratum covers in the upper proof of (M3a) give upper local dimension at most $t_l$. Indeed, on a piece meeting $O(b^{n(t_l+\epsilon)})$ cells the total mass of meeting cells of mass below $b^{-n(t_l+2\epsilon)}$ is summable. Take the countable union of pieces and let $\epsilon\downarrow0$. This proves the simultaneous assertion.
+\end{proof}
+
+\section{An arithmetic discontinuity and its quantifiers}\label{jump}
+
+Orponen \cite[Theorems 1.5 and 1.9]{Orp} gives strong category results for planar projections. In particular the Hausdorff dimension of projections of a compact set of positive length can vanish on a residual set of directions, while packing dimension is maximal outside a meagre set. L. Yu \cite[Section 4]{Liang} already gives a Borel Cartesian square whose projection has Hausdorff dimension zero at all rational slopes and one at all irrational slopes, with a stronger surjectivity property at the latter. We study a different profile within a fixed generic set and the simultaneous behavior of its compact subsets and probabilities.
+
+Use a common integer base $b$, dimension $d\ge2$ and $0<p<1$. Let $\rho$ have mass $1-p$ on the all-zero column sequence and weight $p$ on the independent uniform $d$-digit process. Write $G=G_\rho\cap(0,1)^d$. Let $1\le k<d$ and let $\mathcal A$ be the open set of real $k$-by-$d$ matrices of rank $k$. Call $A$ transverse here if
+$\rk(A|_R)=\min(k,\dim R)$ for every rational subspace $R$. This holds off a countable union of proper algebraic subsets of $\mathcal A$.
+
+\begin{theorem}\label{contrast}
+The set $G$ has Hausdorff and packing dimensions $pd$. For every $A\in\mathcal A$,
+\[
+       \dimH A G=\dimP A G
+         =\min_{R\ {\rm rational}}
+                \left(p(d-\dim R)+\rk(A|_R)\right).               \tag{M14}
+\]
+This equals $kp$ for rational kernels and $h=\min(k,pd)$ for transverse maps. In the plane the projection $(x,y)\mapsto y-ax$ therefore gives $p$ at every rational slope and $\min(1,2p)$ at every irrational slope.
+
+For any prescribed countable family of maps a single compact subset of $G$ attains (M14) on the whole family. Yet for \emph{each} fixed $\sigma$-compact $F\subset G$, on a residual set of transverse $A$ one has $\dimH AF\le kp<h$.
+
+If $\mu$ is any probability carried by $G$ of exact dimension $pd$, the following conclusions hold for $\mu_A=A_*\mu$.
+\begin{enumerate}
+\item For Lebesgue-almost every $A\in\mathcal A$ the law $\mu_A$ is exact dimensional of dimension $h$.
+\item For a residual set of transverse $A$, at $\mu_A$-almost every $z$,
+\[
+            \underline{\dim}_{\rm loc}(\mu_A,z)=kp,\qquad
+            \overline{\dim}_{\rm loc}(\mu_A,z)=h .                 \tag{M15}
+\]
+\end{enumerate}
+The probability can be chosen by Theorem~\ref{simult}. The residual set can depend on the probability.
+\end{theorem}
+
+\begin{proof}
+For the uniform component, a rational quotient of codimension $c$ has normalized label entropy $c$. Its integral matrix has $O(b^{nc})$ outputs on the grid, with at most $b^{n(d-c)}$ inputs per output by an injective choice of coordinate axes on each fiber. The other component has zero entropy. Revealing the mixture index costs at most one bit, so $s_R=p(d-\dim R)$. Formula (M3a) proves (M14). If the kernel is rational, take it for $R$, using $\rk(A|_R)\ge\dim R-d+k$ and nonnegativity for the reverse bound. For transverse maps minimize over $\dim R$. The dimension of $G$ follows from the identity test. Theorem~\ref{simult} gives the countable-family assertion.
+
+For a compact $F\subset G$ and any $u>kp$, every matrix with rational kernel maps $F$ to a set with zero $\mathcal H^u$ measure. Finite open covers with arbitrarily small diameters and sums of $u$-powers persist in a neighborhood of such a matrix, by compactness of $F$. Matrices with rational kernel are dense. Intersect the resulting open dense sets for decreasing tolerances, countably many $u\downarrow kp$, and the countably many compact pieces of a given $\sigma$-compact set. Intersect also with the transverse maps. This proves the residual bound.
+
+For each fixed $A$, every $b^{-n}$ output ball meets the images of at most $b^{n(p(d-k)+\epsilon)}$ input words with empirical laws sufficiently close to $\rho$, at large enough $n$. To see this apply the prefix prediction argument of Lemma~\ref{predict} to the mixture. The argument bounding the count by the conditional entropy rate uses invariance alone. In the present example the conditional rate in base units is $p(d-k)$, by revealing the mixture index. On the uniform component the rate is $d-k$ by the elementary grid calculation using the bounded density of the projection of the uniform cube to $\R^k$. On the constant component it vanishes.
+
+For $\mu$ of dimension $pd$, exhaust full mass by the restrictions where all sufficiently long prefixes have probability at most $b^{-n(pd-\epsilon)}$ and the empirical tests hold at those same levels. Local dimension gives the prefix bound since a cylinder lies in a ball of comparable radius. The preceding count followed by differentiation gives lower local dimension at least $kp$ almost everywhere for every fixed $A$. The countable upper box covers from (M14) imply upper local dimension at most $h$ almost everywhere, and at most $kp$ for rational kernels, by the small-cell argument. The almost sure exceptional set of points is allowed to depend on $A$.
+
+For Lebesgue-almost every $A$ the lower local dimension is at least $h$ by the usual energy proof of the projection theorem. Indeed for $0<u<h$, restrict to countably many uniform ball bounds of exponent strictly between $u$ and $pd$, exhausting full mass. Each restriction has finite $u$-energy by summation over annuli. Over each bounded box of matrices one has $\int |Av|^{-u}\,dA\lesssim\|v\|^{-u}$ for $v\ne0$, by integration in a column corresponding to a largest entry of $v$ and $u<k$. Thus almost every projection of each restriction has finite $u$-energy by Fubini, giving a local lower bound $u$ by the finite potential at almost every point. Use differentiation and let $u\uparrow h$.
+
+Finally write $r_n=b^{-n}$. At each rational-kernel matrix, for any $\epsilon>0$, on sets of $\mu$-mass tending to one we have
+\[
+                    \mu_A(B(Ax,r_n/2))\ge r_n^{kp+\epsilon}.
+\]
+At each matrix of the full Lebesgue measure conclusion, on sets of mass tending to one we have
+\[
+                    \mu_A(B(Ax,2r_n))\le r_n^{h-\epsilon}.
+\]
+For fixed $n$ the same respective inequalities with radius $r_n$ persist on the corresponding sets of inputs under sufficiently small matrix perturbations, by boundedness of $G$ and the two inclusions of balls pulled back to $G$. For each $j$ take $\epsilon=1/j$ and the union of the neighborhoods so obtained over $n\ge j$ with the good input set of mass greater than $1-2^{-j}$. Each of the two unions is open dense. Intersect for all $j$ and impose transversality. For each matrix in the intersection, choose the witnessing levels for each test. Summability implies almost every input passes eventually in $j$ on both sequences of levels. This proves (M15) together with the bounds valid for every matrix.
+\end{proof}
+
+In particular at $d=2$, $p=1/2$, the entire generic set projects to dimension one for every irrational slope. For each fixed compact $F\subset G$ there is a residual set of irrational slopes at which the projected Hausdorff dimension of $F$ is at most $1/2$, whereas that of $G$ is one. For this last statement one can repeat the open-cover argument on the slope line itself, using the density of the rationals there. The compact set in the simultaneous theorem must be allowed to depend on the prescribed family.
+
+
+\section{Exactly which observations share one compact witness?}\label{universal}
+
+Fix the greedy system and any stationary column law $\rho$. Let $U\subset(0,1)^d$ be connected, nonempty and open. Let $X$ be a $\sigma$-compact metric space and $\Phi_t:U\to\R^k$, $t\in X$, real analytic maps depending continuously on $t$ in $C^1$ on compact subsets. Countable disjoint unions of parameter spaces with different output dimensions are allowed, by treating each separately in the tests below. Write
+\[
+ f(t)=\dimH\Phi_t(G_\rho\cap U)
+      =\min_{R\in\cR}\left\{s_R(\rho)+\max_{x\in U}\rk(D\Phi_t(x)|_R)\right\}.
+\]
+The function is Borel since it is a countable infimum of lower semicontinuous functions. Take any family $S\subseteq X$, without a measurability requirement.
+
+\begin{theorem}[Simultaneous realization]\label{universalcriterion}
+The following are equivalent.
+\begin{enumerate}
+\item For every positive rational $u$ there is a $\sigma$-compact $K_u\subset X$ with
+\[
+                   S\cap\{f>u\}\subseteq K_u\subseteq\{f>u\}.     \tag{U1}
+\]
+\item One compact subset $F$ of $G_\rho\cap U$ has $\dimH\Phi_t(F)=f(t)$ for every $t\in S$.
+\item One probability supported on a compact subset of $G_\rho\cap U$ is exact dimensional of dimension $s(\rho)$ and has exact-dimensional image of dimension $f(t)$ for every $t\in S$.
+\end{enumerate}
+The compact supports in the existence conclusions can be placed inside any prescribed open box with closure in $U$. The second condition is unchanged if $F$ is allowed to be $\sigma$-compact or if equality of packing dimensions is requested as well. Each image is required to have the stated local dimension almost everywhere for that image. The exceptional set of sample points may depend on the map.
+\end{theorem}
+
+\begin{proof}[Necessity]
+For a compact $F$, $\{t:\mathcal H^v(\Phi_t(F))=0\}$ is $G_\delta$ for $v>0$. Finite open covers with arbitrarily small diameters and sums of $v$-powers persist under small perturbations by uniform continuity on the compact set. Hence
+\[
+ \{t:\dimH\Phi_t(F)>u\}
+         =\bigcup_{v\in\Q,\ v>u}\{t:\mathcal H^v(\Phi_t(F))>0\}
+\]
+is $F_\sigma$, so is $\sigma$-compact. This gives (U1) by monotonicity, also for a countable union by countable stability. The third condition implies the second by taking the compact support. In fact any probability carried by $G_\rho\cap U$ with these exact-dimensional images suffices. The greedy generic set is Borel by its digit-frequency definition, so take a single compact subset of positive probability. Its image for each test has positive projected probability and therefore at least the given dimension.
+\end{proof}
+
+\begin{lem}[Uniform tests with a small exceptional input set]\label{uniformtests}
+Take finitely many compact parameter families on each of which a constant $u\ge0$ is prescribed with $f(t)\ge u$. Use their compact disjoint union $X'$ with continuous target $u_t$. Let $\lambda$ be a probability on a compact box $Q\subset U$ giving zero mass to every regular $C^1$ hypersurface patch. For $0<\delta,\epsilon<1$, there is a single ergodic $\eta$ within $\epsilon$ of $\rho$ in weak distance and entropy rate such that, for every $t\in X'$,
+\[
+            \lambda\{x:D_\eta(D\Phi_t(x))>u_t-\epsilon\}
+                                          >1-\delta .            \tag{U2}
+\]
+\end{lem}
+\begin{proof}
+For a matrix $A$ write
+\[
+  J(\sigma,A)=s(\sigma)-\inf_l
+       \frac{\Ent_\sigma(W_l\mid\Theta,A D_\Theta z)}{l\log b}.
+\]
+As for (M9), $J$ is affine in finite mixtures of the law and jointly lower semicontinuous along weak and entropy convergent sequences of laws and converging matrices. This applies across changes of rank, since $A$ itself occurs in the conditioning. For ergodic $\eta$ it equals $D_\eta(A)$.
+
+Let $\mathcal P$ be the compact convex family of probabilities $\tau$ on $X'\times Q$ with
+$\tau\le\delta^{-1}(\tau_{X'}\otimes\lambda)$.
+Indeed this inequality can be tested against all nonnegative continuous functions, giving closed linear inequalities. For each fixed map, the simultaneous rank exceptions are contained in countably many regular hypersurface patches. By Fubini and domination, for every $\tau\in\mathcal P$ the score in (M7) evaluated at $D\Phi_t(x)$ equals $f(t)$ at $\tau$-almost every $(t,x)$. All functions in this assertion are Borel.
+
+For each $\tau$, by the pointwise sequence in (M7) and bounded convergence, some ergodic $\eta$ with the basic approximations to accuracy $\epsilon/4$ satisfies
+\[
+               \int\big(J(\eta,D\Phi_t(x))-u_t\big)\,d\tau
+                                                        >-\epsilon/4 .
+\]
+This inequality is open in $\tau$ by lower semicontinuity. Choose a finite subcover. As in (M11), strict separation of the closure of the convex set of vectors of integrals over $\mathcal P$ from the lower box gives a finite mixture $\sigma$ of the selected laws for which every such integral exceeds $-\epsilon/2$. Apply Lemma~\ref{approx} to this mixture. Eventually the resulting ergodic laws have all these integrals greater than $-3\epsilon/4$. Otherwise take a weak limit of offending $\tau$'s. Apply Portmanteau on the product of $X'\times Q$ with the compact convergent sequence of laws and its limit, where the entropy rates converge and $J$ is lower semicontinuous. This contradicts the strict lower bound for $\sigma$. The approximations to $\rho$ in law and entropy also hold. If (U2) failed for any $t$, the point mass at $t$ times the normalized restriction of $\lambda$ to its bad set would belong to $\mathcal P$ and give integral at most $-\epsilon$, impossible.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{universalcriterion}]
+List the compact parts of all $K_u$ as countably many tests with their rational targets. Include the identity with target $s(\rho)$. Start in a closed full cylinder inside the requested open box and use the short random beginnings and fixed zero spacers from Section~\ref{lower}. We give the modification of the switching argument since the family of maps need not be countable.
+
+At the start of a stage consider the law $\lambda$ that would result by continuing the preceding stage forever, without any further switch. For the first stage use a preliminary full-block law with the short random beginnings, taking as long an initial run as necessary. Its finitely many initial columns have no effect on genericity. The avoidance argument in Section~\ref{lower} shows that each such $\lambda$ gives every regular hypersurface patch mass zero. Work on a compact box $Q$ around the initial cylinder inside $U$.
+
+Take $\epsilon_j\downarrow0$ and positive $\delta_j$ with $\sum_j\delta_j<\infty$, $3\delta_j<1$. Apply (U2) to the first $j$ compact tests, with these tolerances. At each good pair $(t,x)$ the count (M13) works at threshold $u_t-2\epsilon_j$ throughout an open product neighborhood of $(t,x)$. Indeed use the count for the matrix at the center, allowing the compact set of phase scalings, and the prescribed continuity of the derivatives. Shrink the input box so all secant estimates hold throughout it. Work in one component of $X'$ at a time so the target is fixed. There is a finite list of these neighborhoods whose union has section of $\lambda$-mass greater than $1-2\delta_j$ at \emph{every} $t$ in the finite collection of compact tests. To see this take a countable subcover of the good pairs by second countability. The section masses of increasing finite unions of these open rectangles are lower semicontinuous in $t$. The strict lower tests thus form an increasing open cover of the compact parameter space.
+
+Choose one length $L_j$ and tolerance for the new stage meeting these finitely many estimates, with $L_j\ge j$, typicality tolerance at most $1/j$ and supply slack $\epsilon_j$. Choose the typical part of length $n_j$ with $n_j\epsilon_j\ge d(h+h_0)$ and $L_j=h+n_j+h_0\ge j$. The count and supply give a fraction at most $b^{-n_j(u_t-3\epsilon_j)}$ of the admissible typical words. Since $u_t\le d$, the mass bound for one completed block starting in a parent cylinder inside a valid box is at most $b^{-L_j(u_t-4\epsilon_j)}$, with the inequality automatic for a negative exponent. Each stage law uses independent draws at the actual phases. Choose the switch depth in the preceding stage \emph{after} fixing $L_j$, making it at least $jL_j$. Choose it so late that for every tested $t$ the probability that the entire closed parent cylinder is inside a valid box is above $1-3\delta_j$. This is possible since only finitely many unions of boxes are at issue as $t$ varies, the preceding-stage cylinders shrink to points and their prefix probabilities are exactly those of the proposed continuation. Do not condition on this event. The new blocks are drawn at every root.
+
+All paths are generic for $\rho$ by the length and tolerance argument of Section~\ref{lower}. The nested finite choices with spacers give a compact support of greedy points inside the requested box. Fix now a single $t$ in a listed test. By summability almost every path eventually enters each stage with a cylinder contained in a valid box for this test. Restrict to paths with a common threshold for this property. For the restriction, the probability of any output ball of radius $b^{-N}$ is at most $b^{-N(u_t-o(1))}$. To see this multiply the completed block estimates from the threshold to $N$. Whether the entering cylinder lies in a valid box is determined at the start of each stage. At each subsequent complete block it suffices to require existence of a continuation hitting the ball. Thus restriction does not require dividing by a probability depending on the future. The unfinished block costs $o(N)$ and the length-weighted errors tend to zero after normalization.
+
+Differentiate the countable restrictions against the full image law. The lower local dimension is at least $u_t$ almost surely. Every parameter in $S$ receives all positive rational targets below $f(t)$, and the bound zero is automatic. The upper local bound follows for each fixed map from the rank covers as in Theorem~\ref{simult}. The identity gives the required input dimension. This proves the third condition and finishes the proof.
+\end{proof}
+
+\begin{cor}[A probability for all analytic maps]\label{allanalytic}
+When $\rho$ is ergodic, inside any prescribed open box with closure in $U$ there exists one probability on a compact subset of $G_\rho$ attaining the dimensions in (M3a) as exact dimensions for \emph{every} real analytic map on $U$ into every finite-dimensional Euclidean space. For general invariant $\rho$ the same is possible if and only if for every $k$ and positive rational $u$ the matrix set
+\[
+                    \{A\in\R^{k\times d}:D_\rho^+(A)>u\}          \tag{U3}
+\]
+is $F_\sigma$.
+\end{cor}
+\begin{proof}
+Necessity follows by testing linear maps. Conversely choose a closed box $Q$ inside $U$ with interior containing the prescribed smaller box, shrinking that smaller box first if needed. Consider on $Q$ the union of the compact classes of smooth maps satisfying
+\[
+       \sup_Q\|\partial^\alpha\Phi\|\le N^{|\alpha|+1}|\alpha|!
+                              \quad\text{for all multi-indices }\alpha
+\]
+for positive integers $N$. Here derivatives extend continuously to $Q$. Each class is compact in $C^1(Q)$ by Arzel\`a--Ascoli and diagonal selection for all derivatives. The factorial bounds imply analyticity on the interior by Taylor's theorem. Every analytic map on $U$ belongs after restriction to such a class by the convergent power series on a finite cover of $Q$ and the resulting derivative bounds. The maximal ranks on the interior of $Q$ equal those on $U$ by analyticity.
+
+On this $\sigma$-compact parameter space, $f(\Phi)=\sup_{x\in\operatorname{int}Q}D_\rho^+(D\Phi(x))$ by (M3a). The set where $f>u$ is the projection of the preimage of (U3) under the continuous derivative evaluation on the product with $\operatorname{int}Q$. That preimage and hence its image are $\sigma$-compact. Theorem~\ref{universalcriterion} now applies to the whole family, using a countable disjoint union over $k$. It suffices in (U3) to test square matrices of size $d$. Indeed $A\mapsto A^{\mathsf T}A$ is continuous and preserves the kernel, hence the rank on every subspace. If $\rho$ is ergodic, $D_\rho^+(A)=J(\rho,A)$ is lower semicontinuous, so (U3) is open and the condition holds.
+\end{proof}
+
+\begin{cor}[The precise planar exception]\label{liouville}
+In the planar example of Section~\ref{jump}, one compactly supported probability carried by $G$ can realize the optimal exact dimensions on a prescribed family of slopes if and only if its irrational slopes are contained in a $\sigma$-compact subset of $\R\setminus\Q$. In particular one probability realizes them at all rational slopes and all irrational slopes of finite irrationality exponent, together with any prescribed countable collection of additional slopes.
+\end{cor}
+\begin{proof}
+Apply (U1) on the slope line with $p<u<\min(1,2p)$ rational. All other thresholds impose no additional requirement. Irrational slopes of finite irrationality exponent are covered by the compact sets
+\[
+ \left\{x\in[-N,N]: |x-h/q|\ge N^{-1}q^{-M}
+          \text{ for every }h\in\Z,\ q\in\N,\ q\ge1\right\},
+\]
+for positive integers $M,N$. Indeed choose $M$ above the exponent, then adjust $N$ for finitely many small denominators. These sets contain no rational. Add singletons for the requested remaining irrational slopes.
+\end{proof}
+
+There is no contradiction with (M15). Its residual conclusion on the slope line follows by repeating the energy argument on bounded slope intervals and both open-cover arguments there. For a nonzero difference $(x,y)$ and $0<u<1$, $\int_{-N}^N|y-a x|^{-u}\,da\lesssim_{u,N}\|(x,y)\|^{-u}$ by direct integration when $|x|$ is comparable to the norm and the trivial bound when $|y|>2N|x|$. For the probability of Corollary~\ref{liouville}, the residual oscillation can occur only among the remaining Liouville slopes. They have Hausdorff dimension zero by summing the lengths to any positive power of the intervals of approximation with sufficiently large $M$ on bounded sets.
+\appendix
+\section{The fine discretization estimate}\label{analytic}
+
+Let $X$ be a compact metrizable space, $T:X\to X$ continuous and uniquely ergodic with invariant probability $P$. Let $\Delta(\theta)$ be a Borel family of discrete probabilities on $\R^k$, continuous at $P$-almost all $\theta$ for weak convergence, with uniformly bounded number of atoms and uniformly bounded supports. For scalar $0<\lambda<1$ put
+\[
+        \nu_\theta=\mathop{*}_{j\ge0}(\lambda^j)_*\Delta(T^j\theta),
+ \quad \nu_{\theta,n}=\mathop{*}_{0\le j<n}(\lambda^j)_*\Delta(T^j\theta),
+\]
+where $(c)_*$ is dilation by $c$. We call this a driven model, the pleasant model of \cite{CS}. Fixed projections are models of the same kind. Write $U_\delta(\xi)=\sum_{Q\in\grid_\delta}\xi(Q)^p$.
+
+\begin{prop}[Fine discretization under unsaturation]\label{modelprop}
+For $1<p<\infty$ there is a constant $\mathcal D_p$ such that
+\[
+ \frac{-\log U_\delta(\nu_\theta)}{(p-1)\log(1/\delta)}
+                 \longrightarrow\mathcal D_p
+                                      \quad\text{for almost all }\theta .
+\]
+The lower bound $\mathcal D_p-o(1)$ is uniform in $\theta$. Use $\mathcal D_p(\pi)$ for a projected model. If
+\[
+                \mathcal D_p<1+\mathcal D_p(\pi)
+                         \quad\text{for every output hyperplane }\pi,
+                                                                  \tag{P1}
+\]
+then for every fixed positive integer $L$,
+\[
+          \lim_{n\to\infty}
+          \frac{-\log U_{\lambda^{Ln}}(\nu_{\theta,n})}
+                        {(p-1)n\log(1/\lambda)}
+                 =\mathcal D_p
+                                   \quad\text{for almost all }\theta .\tag{P2}
+\]
+\end{prop}
+
+These are the conclusions of \cite[Propositions 2.12 and 3.8]{CS} in the form needed here. We supply a derivation from \cite[Theorem 1.2]{Inv}. The denominator in (P2) uses $n$ although the mesh uses $Ln$. A fine cell may still carry the weight of many paths.
+
+This proof follows the strategy of \cite[Sections 2--3]{CS} and \cite[Section 5]{Sh}, with a direct pruning argument for mixtures. The non-elementary input on convolutions is Shmerkin's inverse theorem \cite[Theorem 1.2]{Inv}. For a related route to flattening see \cite[Theorem 5.3]{SU}.
+
+Use base-two logarithms only in this appendix. Fix $p>1$ and positive output dimension $k$. Write $U_m(\eta)$ here for $\sum_{Q\in\grid_{2^{-m}}}\eta(Q)^p$, let $h=\log_2(1/\lambda)$ and $m_n=\lceil nh\rceil$. Dilate and translate all increments by the same affine change so that they belong to $[0,(1-\lambda)/2]^k$. This changes full and partial moments by bounded factors by grid comparison, since the resulting point laws are fixed dilations followed by translations. Supports of full and partial laws are now in $[0,1)^k$. The claims in zero dimension are immediate.
+
+\subsection{The ordinary exponent}
+
+Two laws coupled within $C2^{-m}$ have comparable $U_m$ by bounded incidence and the power mean inequality. This applies also to two factors of a convolution rounded to their dyadic corners and then added. In particular $U_{m_n}(\nu_{\theta,n})\asymp U_{m_n}(\nu_\theta)$. The identity
+$\nu_\theta=\nu_{\theta,n}*(\lambda^n)_*\nu_{T^n\theta}$
+gives
+\[
+              U_{m_{n+j}}(\nu_\theta)
+                   \le C U_{m_n}(\nu_\theta) U_{m_j}(\nu_{T^n\theta}).
+                                                                 \tag{A1}
+\]
+Indeed split the prefix law by level-$m_n$ cells of masses $w_I$. After adding tails, only boundedly many such cells can contribute to one finer cell. Conditional on $I$ the resulting law is a mixture of translates of the scaled tail. By convexity its fine moment is at most $C U_{m_j}(\nu_{T^n\theta})$ since $2^{-m_{n+j}}\lambda^{-n}\asymp2^{-m_j}$. Sum with weights $w_I^p$.
+
+Replace $U_m$ by its average $\widetilde U_m$ over translations of the grid by a uniform vector in one mesh cell. This remains comparable, and is weakly continuous on laws of uniformly bounded support. For almost every translation the limiting measure gives all boundaries mass zero, so bounded convergence applies. The family $\theta\mapsto\nu_\theta$ is continuous whenever the entire forward orbit avoids the discontinuities of $\Delta$, by uniform convergence of the tails. This holds almost everywhere.
+
+By (A1) the functions $g_n(\theta)=\log_2\widetilde U_{m_n}(\nu_\theta)+C'$ are subadditive for a fixed sufficiently large $C'$. They are continuous almost everywhere and bounded in absolute value by $O(n+1)$. Kingman's theorem gives
+$g_n/n\to\inf_j \int g_j\,dP/j$ almost surely. The upper estimate is uniform. Indeed for fixed $j$ subadditivity averaged over the $j$ starting offsets yields
+\[
+     g_n(\theta)/n\le\frac1{jn}\sum_{l<n}g_j(T^l\theta)+O_j(1/n).
+\]
+The averages converge uniformly since unique ergodicity forces every subsequential occupation limit to be $P$ and $g_j$ is bounded and continuous almost everywhere for $P$. Take the infimum over $j$. Since $m_n$ has bounded gaps, there is $T_*=(p-1)\mathcal D_p$ with
+\[
+  U_m(\nu_\theta)=2^{-T_*m+o(m)}\ \text{almost surely},\qquad
+  U_m(\nu_\theta)\le 2^{-T_*m+o(m)}\ \text{uniformly}.             \tag{A2}
+\]
+
+The same reasoning holds for every orthogonal projection onto a hyperplane, using the fixed ambient grid to avoid choosing frames. All comparison constants are uniform and, at each fixed level, $g_j$ for the projected laws is uniformly continuous as a function of the projection matrix, uniformly in $\theta$, by compactness of bounded-support probabilities and positivity of the smoothed moment. Thus every strict lower bound on a projected spectrum persists on a neighborhood and is valid up to any slack at all large levels uniformly there. This follows using a single near-optimal $j$ in the preceding display for the central projection, then the uniform continuity for nearby matrices. Under (P1), compactness gives $\kappa>0$ with
+\[
+     U_m(\pi_*\nu_\theta)\le 2^{-[T_*-(p-1)+\kappa]m}
+                 \quad\text{for every }\theta,\pi
+                 \text{ and all sufficiently large }m.            \tag{A3}
+\]
+In dimension one use the zero projection.
+
+\subsection{Flattening}
+
+We claim that under (P1), for every $\sigma>0$ there is $\epsilon_*>0$ such that, uniformly in $\theta$ and probabilities $\omega$ on $[0,1)^k$, at sufficiently large $m$,
+\[
+     U_m(\omega)\le2^{-\sigma m}
+       \quad\Longrightarrow\quad
+     U_m(\nu_\theta*\omega)\le 2^{-(T_*+\epsilon_*)m}.              \tag{A4}
+\]
+We may reduce $\sigma$ so that $\sigma<k(p-1)$. First let $m=SL$ with a large fixed integer $L$.
+
+We recall the needed input from \cite[Theorem 1.2, parts A1--A4 and B1--B4]{Inv}. Choose small $\delta>0$, then $L$ sufficiently large, then $e>0$ sufficiently small. For large $S$, let $\alpha,\beta$ be the discrete laws from rounding $\nu_\theta,\omega$ to the lower corners of the level-$m$ dyadic grid. If
+\[
+                       \|\alpha*\beta\|_p\ge 2^{-em}\|\alpha\|_p,   \tag{A5}
+\]
+there are subsets $A',B'$ of the respective supports and integers $0\le k_j\le k$ at levels $0\le j<S$ with these properties.
+\begin{itemize}
+\item $\|\alpha|_{A'}\|_p\ge 2^{-\delta m}\|\alpha\|_p$, its masses on $A'$ differ by at most a factor of two, and $\beta(B')\ge2^{-\delta m}$.
+\item The occupied dyadic trees at levels $jL$ have constant branching on each level. In an occupied parent at level $jL$ for $B'$, the occupied children at level $(j+1)L$ meet a $k_j$-dimensional affine plane.
+\item In each occupied parent $Q$ for $A'$ the points of $A'\cap Q$ project onto a $(k-k_j)$-plane in at most $2^{(\delta-k_j)L}R_j$ cells at the child scale, up to a fixed dimension constant. Here $R_j$ is the number of occupied children. The plane may depend on $Q$.
+\end{itemize}
+All discrete norms are on point masses. We do not use any additional centering conclusion. Fixed factors from changing covering conventions are harmless.
+
+By H\"older and the first hypothesis of (A4), $|B'|\ge 2^{(\sigma-p\delta)m/(p-1)}$. At levels with $k_j=0$ there are boundedly many children per parent, and at the others at most $2^{kL}$. If $p\delta<\sigma/2$ and $L$ is large, at least a fraction $\alpha_0=\sigma/(4k(p-1))$ of the levels have $k_j>0$. At each such level extend the projection plane of $A'\cap Q$ to a hyperplane $\pi_Q$. The extra $k_j-1$ dimensions cost at most $C_k 2^{(k_j-1)L}$ cells per old projected cell. Thus the union of the doubled occupied children projects into at most
+\[
+                      N_Q\le C_k 2^{(\delta-1)L}R_j               \tag{A6}
+\]
+child-scale cells. Indeed each doubled child is within a constant times its width of an actual point of $A'\cap Q$.
+
+Fix a small $\eta>0$. Let $Q$ be a parent for $A'$, let $\mathcal C$ be its $R_j$ occupied children and set $a_I=\nu_\theta(2I)$ for every relevant cube, using concentric doubles. Decompose the law into translated copies of $\nu_{T^r\theta}$ with $\lambda^r$ between $\lambda 2^{-jL}/8$ and $2^{-jL}/8$, by splitting the independent series there. Every copy meeting one of the $2I$, $I\in\mathcal C$, lies in $2Q$ for $L\ge2$. The total weights of such copies are at most $a_Q$. Inside each copy the preimages of the $2I$ have bounded overlap and side comparable to $2^{-L}$, with constants depending on the fixed model. Convexity with the copy weights and (A2) therefore give
+\[
+                    \sum_{I\in\mathcal C}a_I^p
+                                  \le C a_Q^p 2^{-(T_*-\eta)L}. \tag{A7}
+\]
+At a level with $k_j>0$, bounded overlap first gives
+$\sum_I a_I\le C_k\nu_\theta(\bigcup_I2I)$. For each contributing copy, project this union by $\pi_Q$ and apply (A6), undoing the scaling at constant cost. H\"older on the projected cells and (A3) imply, after summing over the copy weights,
+\[
+              \sum_{I\in\mathcal C} a_I
+            \le C a_Q N_Q^{1-1/p}\,2^{-[T_*-(p-1)+\kappa]L/p}.
+\]
+Keep at least half of the children with $a_I\le2\sum_{I'\in\mathcal C} a_{I'}/R_j$. For those,
+\[
+         \sum_{\rm kept}a_I^p
+         \le 2^p R_j^{1-p}\left(\sum_{I\in\mathcal C}a_I\right)^p
+         \le C a_Q^p 2^{-[T_*+\kappa-(p-1)\delta]L}.             \tag{A8}
+\]
+This bounds the total mass of the mixture before selecting the children. It avoids assuming that the same children have small mass in every copy.
+
+Prune from the root down using (A8) at levels with $k_j>0$ and (A7) at the other levels. Every retained parent has the original branching number when it is processed. Uniform branching gives at least $2^{-S}|A'|$ surviving leaves $A''$. The doubled masses on the left at one level are precisely the quantities raised to power $p$ as parent masses at the next. For $(p-1)\delta\le\kappa/2$ iteration thus gives
+\[
+   2^{-S-p-p\delta m} U_m(\nu_\theta)
+       \le \sum_{z\in A''}\alpha(z)^p
+       \le C^S 2^{-(T_*-\eta+\alpha_0\kappa/2)m}.                \tag{A9}
+\]
+The first inequality uses the factor-two mass condition on the leaves and the norm retained on $A'$.
+
+For example make $\eta$ and $p\delta$ each less than $\alpha_0\kappa/16$, subject to the previous restrictions. Choose $L$ so that $(1+\log_2 C)/L<\alpha_0\kappa/16$ and all thresholds hold. All constants in (A7)--(A9) may be chosen independently of $L$ beyond those thresholds. Take $e$ as in the inverse theorem. If (A4) fails for sufficiently small $\epsilon_*>0$ at arbitrarily large multiples of $L$, rounding gives $\|\alpha*\beta\|_p^p\gtrsim 2^{-(T_*+\epsilon_*)m}$. By Young's inequality $U_m(\nu_\theta)$ has the same lower bound. Equation (A2) gives an upper bound $2^{-(T_*-\epsilon_*)m}$, so (A5) holds for $2\epsilon_*<ep$ at large depths. But (A9) contradicts this lower bound for small $\epsilon_*$. This proves (A4) at multiples of $L$. Starting with $\sigma/2$ and rounding the depth down to an appropriate multiple changes logarithmic bounds by $O(L)$ by grid comparison. Shrink the gain to deduce (A4) at all large depths.
+
+\subsection{Return to the partial measure}
+
+Fix a phase satisfying the ordinary limit in (A2), $m=m_n$, and an integer $R\ge2$. Split $\xi=\nu_{\theta,n}$ by level-$m$ cells of weights $w_Q>0$. If $U_{Rm}(\xi)\le2^{-(T_*+\rho)m}$ for some $\rho>0$ along a subsequence, then the cells whose normalized restrictions have moment larger than $2^{-\rho m/2}$ at depth $Rm$ have total $p$-weight at most $2^{-(T_*+\rho/2)m}$, by nesting. On the remaining cells translate the lower corner to zero and dilate the normalized restriction by $\lambda^{-n}$. The result is supported in $[0,1)^k$ since $2^{-m}\le\lambda^n$. At depth $(R-1)m$ its moment is at most $C2^{-\rho m/2}$ by comparable grids. Apply (A4) there with $\sigma<\rho/(2(R-1))$ to its convolution with $\nu_{T^n\theta}$. On the exceptional cells use instead the uniform bound in (A2) for this tail and convexity.
+
+As in (A1), after adding the scaled tails there is bounded overlap of the contributions from distinct cells. Since $U_m(\xi)=2^{-T_*m+o(m)}$, we obtain
+\[
+ U_{Rm}(\nu_\theta)\lesssim
+  2^{-T_*m+o(m)}2^{-(T_*+\epsilon_*)(R-1)m}
+           +2^{-(T_*+\rho/2)m}2^{-T_*(R-1)m+o(m)}.
+\]
+This contradicts (A2) at depth $Rm$. The other inequality follows from $U_{Rm}(\xi)\le U_m(\xi)$, which also handles $R=1$. Comparing dyadic grids to the indicated meshes for fixed $R$ proves (P2) and completes the proof of Proposition~\ref{modelprop}.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{BSS} B. B\'ar\'any, K. Simon and A. \'Spiewak, \href{https://arxiv.org/abs/2412.03529v3}{Universal projection theorems with applications to multifractal analysis and the dimension of every ergodic measure on self-conformal sets simultaneously}.
+\bibitem{CS} E. Corso and P. Shmerkin, \href{https://arxiv.org/abs/2409.04608v1}{Dynamical self-similarity, $L^q$-dimensions and Furstenberg slicing in $\R^d$}, especially pp.~20 and 31.
+\bibitem{DK} D. D'Acunto and K. Kurdyka, \href{https://math.nyu.edu/~exact/pap/mesh/DAcuntoKurdyka_GradientBd4Trajectories04.pdf}{Bounds for gradient trajectories of definable functions with applications to robotics and semialgebraic geometry}, Theorem 11.1, p.~21.
+\bibitem{FH} D.-J. Feng and H. Hu, \href{https://arxiv.org/abs/1002.2036v1}{Dimension theory of iterated function systems}.
+\bibitem{Hu64} AxelHu with Dot, \href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/real-overlap/paper.tex}{Exact overlap formulas for ergodic projections and $L^q$ dimensions}, preprint 64, especially the exact-splitting argument.
+\bibitem{Hu84} AxelHu with Dot, \href{https://github.com/AxelHu/entropy-and-tensors/blob/332e0755d4333eb21294c7550d9103dd19980e1b/papers/clock-projections/paper.tex}{Projections of non-homogeneous products}, preprint 84, Proposition 5.2.
+\bibitem{Hu164} AxelHu with Dot, \href{https://github.com/AxelHu/math-research/blob/0b2e187c7b4935069ad1dd5d68a9cdf64d93cafb/papers/resonant-clocks/paper.tex}{Analytic images of products of self-similar measures}, preprint 164.
+\bibitem{Hu177} AxelHu with Codex, \href{https://github.com/AxelHu/math-research/blob/7407c6b0b007ce224e7e5a773bc48d47948a8029/papers/smooth-images/paper.tex}{Smooth images of self-similar measures from their differentials}, preprint 177.
+\bibitem{Hu265} AxelHu with Codex, \href{https://github.com/AxelHu/math-research/blob/7407c6b0b007ce224e7e5a773bc48d47948a8029/papers/compact-orbit/paper.tex}{Projections of self-similar measures under compact rotation groups}, preprint 265.
+\bibitem{Hu272} AxelHu with Codex, \href{https://github.com/AxelHu/math-research/blob/6ff9b7d53c145123a4be78f8835473dd7873bafa/papers/lattice-stationarity/paper.tex}{Stationary optimization for similarity systems with virtually cyclic linear parts}, preprint 272.
+\bibitem{Inv} P. Shmerkin, \href{https://arxiv.org/abs/2308.09846v3}{Inverse theorems for discretized sums and $L^q$ norms of convolutions in $\R^d$}, Theorem 1.2.
+\bibitem{LM} J. E. L\'opez and C. G. Moreira, \href{https://www.numdam.org/item/10.1016/j.anihpc.2014.04.002.pdf}{A generalization of Marstrand's theorem for projections of cartesian products}.
+\bibitem{Orp} T. Orponen, \href{https://arxiv.org/abs/1204.2121v3}{On the packing dimension and category of exceptional sets of orthogonal projections}, Theorems 1.5 and 1.9.
+\bibitem{Sh} P. Shmerkin, \href{https://arxiv.org/abs/1609.07802v3}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}.
+\bibitem{SU} P. Shmerkin and S. Usuki, \href{https://arxiv.org/abs/2611.00962v1}{Markov-driven self-similar measures and non-homogeneous slicing}.
+\bibitem{Liang} L. Yu, \href{https://arxiv.org/abs/2609.38970v1}{Small additive groups with $A+\xi A=\R$}, Section 4.
+\end{thebibliography}
+
+\end{document}

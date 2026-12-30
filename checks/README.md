@@ -2,6 +2,12 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Frobenius comparisons and canonical coordinates
+
+Run `python3 -B heun_comparison.py` for [M0042](../CONTENTS.md#m0042). The program checks the displaced truncation identities at three through the fourth power of the displacement for all 243 length-five words at two depths and two longer words at two further depths. It also compares the exponentials of the logarithmic quotients through degree 26 for all 81 length-four representatives. An incorrect shift provides a negative control.
+
+Run `python3 -B cartier_comparison.py` for [M0043](../CONTENTS.md#m0043). The script computes both columns of the normalized matrix using rational coefficients. It tests the Legendre changes of cyclic vector at five odd primes and three delay lengths with two choices of divisibility. It also checks the fixed irreducible example at the 19 odd primes through 71. These finite tests do not establish the general results in either paper.
+
 ## Apéry-like recurrence
 
 For [M0040](../CONTENTS.md#m0040), run the following commands from this directory.
@@ -77,6 +83,8 @@ These calculations are separate from Lean. The computational reports on size and
 ## Manuscript records
 
 - [M0040 · Frobenius shifts and dyadic rigidity in an Apéry-like recurrence](../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/README.md) — dyadic_checks.py, recurrence_roots.py, shift_checks.py, exp_checks.py, height_check.py
+- [M0042 · Spectral words and bounded Frobenius matrices for a Heun equation](../preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/README.md) — heun_comparison.py
+- [M0043 · Cartier invariance does not determine the canonical coordinate](../preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/README.md) — cartier_comparison.py
 - [M0002 · Smith forms and Frobenius lifts for cyclotomic jets](../preprints/smith-forms-and-frobenius-lifts-for-cyclotomic-jets-2026-12-28/README.md) — jets.py
 - [M0003 · Frobenius lifting between unequal cyclotomic thickenings](../preprints/frobenius-lifting-between-unequal-cyclotomic-thickenings-2026-12-29/README.md) — unequal_jets.py
 - [M0041 · Smith spectra of ramified jets and the cyclotomic Chinese remainder theorem](../preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/README.md) — ramified_jets.py

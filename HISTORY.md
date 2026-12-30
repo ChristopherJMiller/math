@@ -2,6 +2,9 @@
 
 ## 30 December 2026
 
+- Added [M0042](CONTENTS.md#m0042) on spectral words and bounded Frobenius matrices for a Heun equation.
+- Added [M0043](CONTENTS.md#m0043) on Cartier invariance and integrality of canonical coordinates.
+
 - Added [M0040](CONTENTS.md#m0040) on Frobenius shifts in the Beukers–Zagier recurrence and the complete dyadic integrality criterion.
 - Added [M0041](CONTENTS.md#m0041) on the Smith spectrum of cyclotomic jets for arbitrary fixed order, including the interacting pair at two.
 

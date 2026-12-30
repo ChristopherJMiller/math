@@ -10,6 +10,10 @@
 
 [M0040](../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/README.md) · [Frobenius shifts and dyadic rigidity in an Apéry-like recurrence](../preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/paper.pdf)
 
+[M0042](../preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/README.md) · [Spectral words and bounded Frobenius matrices for a Heun equation](../preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/paper.pdf)
+
+[M0043](../preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/README.md) · [Cartier invariance does not determine the canonical coordinate](../preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/paper.pdf)
+
 <a name="congruences-and-prime-products"></a>
 
 ## Cyclotomic rings and Frobenius

@@ -1,0 +1,287 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Spectral words and bounded Frobenius matrices for a Heun equation}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\vv}{v_p}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{2em}
+\title[Spectral words and bounded Frobenius matrices]{Spectral words and bounded Frobenius matrices\\for a Heun equation}
+\date{30 December 2026}
+\thanks{ChatGPT generated the arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We propose a criterion for a rank-two logarithmic differential equation to admit a horizontal comparison with an iterated Frobenius pullback whose entries have bounded denominators on the open unit disc. Under simple reduction of the accessory spectrum, this happens precisely for eventually periodic spectral words. Equivalently the initial solution is algebraic after reduction modulo $p$. A comparison with a different parameter along the shift always exists. Its divided column detects the shift, and exactly $p$ words give integral canonical coordinates. The key estimate is a Dwork congruence with a formal displacement of the exponent.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{The question and the results}
+Fix an odd prime $p$. Let $\OO=W(\overline{\F}_p)$ with fraction field $K$ and Witt Frobenius $\sigma$. Put $\TT f(z)=(\sigma f)(z^p)$, acting on coefficients as well as the variable. Fix $A\in\OO$, $B\in\Z_p^\times$. Write $P=1-Az+Bz^2$ and $\theta=z\,d/dz$. We consider
+\begin{equation}\label{ode}
+ \theta(P\theta F)+z(Bz-\lambda)F=0,\qquad F_\lambda(0)=1.
+\end{equation}
+For $F_\lambda=\sum u_n z^n$ we have $u_{-1}=0$, $u_0=1$ and
+\[
+ (n+1)^2u_{n+1}=(An(n+1)+\lambda)u_n-Bn^2u_{n-1}.
+\]
+The set $\SSS$ consists of $\lambda$ for which $F_\lambda\in\OO[[z]]$. Assume the polynomial $(p!)^2 u_p(T)$ in the accessory parameter has $p$ distinct residue roots. Under the coding of \cite{B,M}, the word of $\lambda\in\SSS$ has letters
+$l_j=(u_{p^j}\bmod p)^{1/p^j}$. Every infinite word on the roots occurs once. Denote deletion of the first letter by $D$.
+
+Set $M_\lambda=\left(\begin{smallmatrix}0&P^{-1}\\z(\lambda-Bz)&0\end{smallmatrix}\right)$, so that a solution vector is $(F,P\theta F)^t$. A comparison of order $d\ge1$ from $\mu$ to $\lambda$ means a matrix over $K[[z]]$ of nonzero determinant satisfying
+\begin{equation}\label{comp}
+ \theta C=M_\lambda C-p^d C\,\TT^d M_\mu.
+\end{equation}
+We call it bounded if $p^h C$ is integral for some fixed $h\ge0$. This is a local boundedness condition at zero. We make no claim of overconvergence or extension over the punctured projective line.
+
+\begin{theorem}\label{main}
+For $\lambda,\mu\in\SSS$ an order-$d$ bounded comparison exists exactly when $D^{r+d}\lambda=D^r\mu$ for some $r\ge0$. The solution $C$ normalized by $C(0)=\diag(1,p^d)$ has the more precise property
+\[
+   p^r C\text{ is integral with second column in }p\OO[[z]]^2
+          \quad\Longleftrightarrow\quad D^{r+d}\lambda=D^r\mu .
+\]
+In particular a comparison from $D\lambda$ to $\lambda$ always exists at order one with integral entries and divisible second column.
+\end{theorem}
+
+\begin{corollary}\label{equal}
+For $\lambda\in\SSS$ the following are equivalent.
+\begin{enumerate}
+\item The word of $\lambda$ is eventually periodic.
+\item A bounded comparison from $\lambda$ to itself exists at some positive order.
+\item $F_\lambda\bmod p$ is algebraic over $\overline{\F}_p(z)$.
+\item For every $h\ge1$ the coefficients modulo $p^h$ form a $p$-automatic sequence.
+\end{enumerate}
+\end{corollary}
+Here automatic means that a finite automaton with output reads the base-$p$ digits of the index. A separate automaton is allowed at each precision.
+
+Write the normalized second solution as $F_\lambda\log z+G_\lambda$, $G_\lambda(0)=0$, and put $V_\lambda=G_\lambda/F_\lambda$.
+\begin{corollary}\label{mirror}
+The canonical coordinate $z\exp V_\lambda$ and its compositional inverse are integral for exactly $p$ points of $\SSS$, those with constant words. More generally, for $0\ne c\in\Z_p$, $\exp(cV_\lambda)$ is integral on exactly $p^{1+\vv(c)}$ points of $\SSS$.
+\end{corollary}
+
+\subsection*{Context}
+Beukers's tree \cite{B} describes the spectrum when $B=-1$ in the nondegenerate case. The sign of the accessory parameter in that article is reversed. The earlier note \cite{M} compares coefficients at indices $pn$ and $n$ along the shift and studies $\exp(\sum_{n>0}u_n z^n/n)$. The logarithmic solution in the present paper is different. We use its shifted recurrence, as in \cite{P}. Integral Frobenius structures and canonical coordinates have been related in \cite{BV,VM}, and \cite{P} treats the fifteen fixed sporadic rows by other methods. The question here is which pairs of arbitrary spectral parameters admit bounded comparison, even if neither is periodic.
+
+\section{A displaced Dwork congruence}
+Introduce the formal exponent $X$. Define $U_{-1}=0$, $U_0=1$ and
+\[
+ (n+1+X)^2U_{n+1}=(A(n+X)(n+1+X)+\lambda)U_n
+                         -B(n+X)^2U_{n-1}.
+\]
+All quantities are expanded at $X=0$ over $K$. The residual in \eqref{ode} on $z^X\sum U_n(X)z^n$ is $X^2z^X$, so $G_\lambda=\sum U_n'(0)z^n$.
+
+For $a,k\ge0$ define
+\[
+ F_{a,k}(X,z)=\sum_{0\le n<p^k}
+       (\sigma^a U_n^{D^a\lambda})(X/p^a)z^n,\qquad
+ R_{a,k}=\frac{F_{a,k}(X,z)}{F_{a+1,k-1}(X,z^p)}\quad(k\ge1).
+\]
+The superscript selects the parameter. Here $\sigma$ acts on the whole coefficient, including $A$, and fixes formal variables. Let $F_{a,\infty}$ be the series without truncation.
+
+\begin{theorem}\label{dwork}
+For $a\ge0$ and $k\ge1$, after substituting $X=p^{a+k}Y$ one has
+\[
+                    R_{a,k+1}-R_{a,k}\in p^k\OO[[Y,z]].
+\]
+Consequently at $X=0$ the full ratio $F_{a,\infty}(0,z)/F_{a+1,\infty}(0,z^p)$ is congruent to $R_{a,k}(0,z)$ modulo $p^k$.
+\end{theorem}
+Our proof uses the principle of decomposing consecutive digit words into pieces at a valuation cost, as in \cite{MV,RV}. We derive the needed estimates from shifted recurrence blocks, without a constant-term presentation. Keeping the displacement is essential for differentiating.
+
+\section{Locality on an interval of digits}
+We recall the exact input from \cite[\S\S2--3]{M}. On $p^s$ consecutive sites starting at $p^s x$, take the continuant with singleton weights $Aj(j+1)+\lambda$ and adjacent-pair weights $-Bj^4$ ending at site $j$. Divide the sum of tiling weights by $p^{w_s}$ with $w_s=2\vv(p^s!)$. Call this polynomial $P_s(x)$. Omit the last site for $Q_s$, or both ends for $R_s^{\rm end}$, subtracting $2s$ from the normalization exponent per omission. Both omissions on a singleton give zero. The first-site omission is $Q_s(-1-x)$ by reflection. These polynomials are integral for parameters in $\SSS$. In this section the block notation is separate from the polynomial $P$ of the differential equation and the truncation ratio $R_{a,k}$.
+
+For $j\ge a$ write $Z_{a,j}$ for the triple of level $j-a$ at $D^a\lambda$, twisted by $\sigma^a$. Assign each starting index $a$ one sign multiplying the $Q$ coordinate at every level. It has no effect on the full tiling sum since a chosen set of crossing pairs leaves an even number of singly omitted blocks. Starting with sign $+1$ at zero choose signs successively so that
+\begin{equation}\label{match}
+ Z_{a,j}-Z_{a+1,j}\in p^{j-a}\OO[x]^3\qquad(j>a).
+\end{equation}
+This is the coefficientwise contraction in \cite[Lemma 3.3 and proof of Theorem 1.1]{M}. In fact the two orbits start one level apart, with the sign aligning the omission constants modulo $p$. The factor is $p^{j-a}$ at matched level $j-a-1$. We require the polynomial statement, since a bound only at integer arguments would not control the exponent derivative.
+
+Fix $[a,b)$ and digits $n_j\in\{0,\ldots,p-1\}$ there, least significant digit first. Write
+\[
+  N_{j,b}=\sum_{i=j}^{b-1}n_i p^{i-j},\qquad X_j=X/p^j .
+\]
+Use $X=p^{b-1}Y$, so $X_j$ is integral for $a\le j<b$. For each subinterval use the same $X$ and absolute indices. Weights may first be viewed as series in $K[[X]]$ and evaluated after this substitution.
+
+Write $C_{a,b}$ for the coefficient of $z^{N_{a,b}}$ in $F_{a,b-a}$. Its exact expansion is as follows.
+\begin{enumerate}
+\item Place $n_j$ blocks at digit $j$, of length $p^{j-a}$, in descending order of $j$. Within a digit use indices $u=0,\ldots,n_j-1$. For each subset of the boundaries between adjacent blocks, mark a crossing pair there. The weight inside a block is the appropriate entry of $Z_{a,j}$ at
+\[
+                       x=pN_{j+1,b}+u+X_j ,
+\]
+with the omission rule above.
+\item A marked boundary following this block and preceding one at $i\le j$ has normalized weight
+\[
+                   -B p^{2(j-i)}(pN_{j+1,b}+u+1+X_j)^4 .
+\]
+\item Multiply by the inverse unit factorial factors, one per digit,
+\[
+ W_{j,b}=\prod_{\substack{1\le l\le N_{j,b}\\p\nmid l}}(l+X_j)^{-2}.
+\]
+\end{enumerate}
+Indeed clearing $\prod_{l=1}^{N_{a,b}}(l+X_a)^2$ gives the shifted continuant with all site and boundary arguments translated by $X_a$. Grouping the denominator by $v_p(l)$ gives the factors $W_{j,b}$ after the powers of $p$ cancel by the base-$p$ factorial formula. At a crossing the numerator contributes $4(j-a)$ powers explicitly, and the omitted endpoints cost $2(j-a)+2(i-a)$. This proves the expansion, including the empty word convention $C_{a,a}=1$.
+
+\begin{lemma}\label{cluster}
+There are weights $I_{a,b}$, depending only on the indicated digits, absolute positions and $X$, such that
+\[
+ C_{a,b}=\sum_{a=i_0<\cdots<i_t=b}
+                \prod_{\nu=1}^t I_{i_{\nu-1},i_\nu},\qquad
+ I_{a,b}\big|_{X=p^{b-1}Y}\in p^{b-a-1}\OO[[Y]]
+ \quad (b>a).
+\]
+\end{lemma}
+\begin{proof}
+Expand every factor as a sum of terms supported on closed integer intervals $[l,h]\subset[a,b)$. Each term will cost at least $h-l$ powers of $p$, and will have the same formula if the outer word is shortened without touching its support.
+
+For a block at $j$ write
+\[
+               Z_{a,j}=Z_{j,j}+\sum_{l=a}^{j-1}(Z_{l,j}-Z_{l+1,j}).
+\]
+The summand beginning at $l$ costs $j-l$ by \eqref{match}. In its argument first omit all digits above $j$, then add the successive differences from restoring digits $h>j$ one at a time. The argument changes by $n_h p^{h-j}$. Polynomial evaluation, also at the reflected argument, contributes the additional $h-j$ powers. This gives the required interval $[l,h]$.
+
+For a selected crossing from $j$ to $i$, include $[i,j]$ in its support, even if all the intervening digits are zero. The explicit power pays for this span. The same upper-digit differences extend its support to $[i,h]$ at total cost at least $h-i$. For $W_{j,b}$ start with $W_{j,j+1}$ and successively restore higher digits. Restoring digit $h>j$ adds complete periods of length $p^{h-j}$. Since $X_j\in p^{h-j}\OO[[Y]]$, each period contributes one modulo $p^{h-j}$, by squaring the product of the units and pairing inverses. Each difference therefore has the required cost on $[j,h]$.
+
+Cut the word at all gaps not covered by a chosen interval, where $[l,h]$ covers exactly the gaps from $l$ through $h-1$. In each resulting piece every internal gap is covered. No selected crossing goes across a cut. Conversely arbitrary such choices on the pieces concatenate uniquely by leaving the new block boundaries unselected. This remains true with intervening zero digits, since a selected crossing includes its entire span. Omission choices are determined locally by the selected boundaries. Thus the expansion factors over the pieces. Define $I_{a,b}$ by the sum of terms covering every internal gap. The sum of the interval lengths is at least $b-a-1$ in each such term, proving the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dwork}]
+Let $I_{a,j}^*(X,z)$ be the polynomial summing $I_{a,a+j}z^{N_{a,a+j}}$ over all $j$-digit strings. Grouping by the first piece in Lemma~\ref{cluster} gives
+\[
+ F_{a,k}=\sum_{j=1}^k I_{a,j}^* F_{a+j,k-j}(X,z^{p^j}),\qquad
+ R_{a,k}=\sum_{j=1}^k \frac{I_{a,j}^*}
+ {\prod_{i=1}^{j-1}R_{a+i,k-i}(X,z^{p^i})}.
+\]
+All denominators are units after the stated substitution, with constant term one in $z$. In passing to $k+1$ the extra term costs $k$. For the other terms use induction on $k$, simultaneously at every $a$. Factor $i$ changes by a multiple of $p^{k-i}$ since $(a+i)+(k-i)=a+k$. Thus for $j>1$ the change in the inverse product costs at least $k-j+1$ powers, in addition to $j-1$ from $I_{a,j}^*$. The term $j=1$ is unchanged. This also gives the base case. At zero displacement the full-ratio assertion follows by coefficientwise stabilization.
+\end{proof}
+
+\section{The logarithmic column}
+For the rest of the proof take $a=0$. Theorem~\ref{dwork} gives
+\[
+ \partial_X(R_{0,k+1}-R_{0,k})\big|_{X=0}\in\OO[[z]]
+\]
+by extracting the coefficient of $Y$ and cancelling $p^k$. The initial ratio $R_{0,1}$ has integral derivative, since its denominators involve only $1,\ldots,p-1$. Each coefficient of the ratio stabilizes exactly as a function of $X$ for large $k$. Thus the derivative of the full ratio is integral. Divide by its value at zero displacement, which is a unit. This proves
+\begin{equation}\label{log}
+              pV_\lambda-\TT V_{D\lambda}\in pz\OO[[z]] .
+\end{equation}
+
+For $d\ge1$ telescope \eqref{log} to obtain $p^dV_\lambda-\TT^d V_{D^d\lambda}\in pz\OO[[z]]$. Also
+\[
+ V_\alpha-V_\beta\in pz\OO[[z]]
+               \quad\Longleftrightarrow\quad\alpha=\beta
+               \qquad(\alpha,\beta\in\SSS).
+\]
+Indeed the coefficient of $z$ in $V_\alpha$ is $A-2\alpha$, so the first letters agree. Equation~\eqref{log} propagates divisibility to the shifted difference since $\TT$ reflects divisibility. All letters therefore agree. Telescoping $r$ more times gives the exact criterion
+\begin{equation}\label{logtest}
+ p^r(p^dV_\lambda-\TT^dV_\mu)\in pz\OO[[z]]
+     \quad\Longleftrightarrow\quad D^{r+d}\lambda=D^r\mu.
+\end{equation}
+In detail, discard $p^r(p^dV_\lambda-\TT^d V_{D^d\lambda})$ and strip off $\TT^d$. Modulo $pz\OO[[z]]$ the remaining $p^r(V_{D^d\lambda}-V_\mu)$ agrees with $\TT^r(V_{D^{r+d}\lambda}-V_{D^r\mu})$.
+
+\begin{proof}[Proof of Corollary~\ref{mirror}]
+For $E\in1+zK[[z]]$ the Dieudonn\'e--Dwork criterion says $E$ is integral exactly when $E^p/\TT E\in1+pz\OO[[z]]$. Necessity follows by reduction. For sufficiency successively divide by the known integral truncation. The first remaining coefficient $e$ contributes $pe$ to the ratio at that degree and must be integral. Taking the logarithm of the ratio for $E=\exp(cV_\lambda)$ gives precisely the condition in \eqref{logtest} with $\mu=\lambda$, $d=1$, $r=\vv(c)$. The word is constant from position $r$ onward, giving $p^{r+1}$ choices. Inversion of a series tangent to the identity preserves integrality in both directions.
+\end{proof}
+
+\section{Bounded matrices}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $N=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$. The fundamental matrix can be written $Y_\lambda(I+N\log z)$ with
+\[
+ Y_\lambda=\begin{pmatrix}F_\lambda&G_\lambda\\
+            P\theta F_\lambda&P(F_\lambda+\theta G_\lambda)\end{pmatrix}
+   =L_\lambda\begin{pmatrix}1&V_\lambda\\0&1\end{pmatrix},
+ \qquad
+ L_\lambda=\begin{pmatrix}F_\lambda&0\\P\theta F_\lambda&1/F_\lambda\end{pmatrix}.
+\]
+Indeed the trace of the system is zero, so the determinant is its initial value one. Both $L_\lambda$ and its inverse are integral. For any comparison the matrix $C_*=Y_\lambda^{-1}C(\TT^dY_\mu)$ satisfies
+$\theta C_*=NC_*-p^d C_*N$. The right side is a nilpotent linear operator on matrices. Subtraction of any positive integer is invertible over $K$, forcing $C_*$ to be constant. Consequently $C_*=C(0)=\left(\begin{smallmatrix}a&b\\0&p^d a\end{smallmatrix}\right)$ with $a\ne0$, and
+\[
+ C=L_\lambda\begin{pmatrix}
+ a& b+a(p^dV_\lambda-\TT^d V_\mu)\\0&p^d a
+ \end{pmatrix}(\TT^d L_\mu)^{-1}.
+\]
+Boundedness of any such matrix is equivalent to boundedness of the logarithmic difference. This is equivalent to \eqref{logtest} for some $r$. For $a=1,b=0$, integrality after multiplying by $p^r$ and divisibility of the second column by $p$ are preserved in both directions by the two lower triangular integral changes of basis with unit diagonal entries in the sense of units of $\OO[[z]]$. Thus \eqref{logtest} also gives the precise normalized assertion.
+\end{proof}
+
+\begin{corollary}
+If the word has least preperiod $r_0$ and least eventual period $d_0$, bounded self-comparisons occur exactly at positive multiples of $d_0$. At each such order the least exponent clearing the normalized matrix is $\max(0,r_0-1)$, and the least exponent also making its second column divisible by $p$ is $r_0$.
+\end{corollary}
+\begin{proof}
+The condition $D^{r+d}\lambda=D^r\lambda$ is equivalent to $r\ge r_0$ and $d_0\mid d$. Clearing denominators alone amounts to testing \eqref{logtest} at $r+1$.
+\end{proof}
+
+\section{Algebraicity and digit complexity}
+\begin{proof}[Proof of Corollary~\ref{equal}]
+The first two conditions are equivalent by Theorem~\ref{main}. Suppose the word is eventually periodic. Fix $h$. Lemma~\ref{cluster} at zero displacement expresses a word's weight modulo $p^h$ as a sum over partitions into pieces of length at most $h$. For fixed piece length the table of piece weights at position $a$ is eventually periodic in $a$. Indeed the unpartitioned table uses only $D^a\lambda$ and the twist $\sigma^a$ on its coefficients. The former ranges over an eventually periodic list. Each of the resulting finitely many coefficients has finite Frobenius orbit modulo $p^h$, since its first $h$ Witt digits lie in a finite field. Subtracting the contributions of proper partitions gives the assertion inductively for piece weights. All these tables lie in a common finite ring.
+
+Read digits from the least significant end. Remember the last $h-1$ digits, the last $h$ prefix sums of weights over partitions, and the position up to the finite preperiod and common period of the tables. The value for the extended prefix is the sum, over last pieces of length at most $h$, of the preceding prefix value times the piece weight. Start with value one on the empty word. This finite-state computation proves automaticity. The usual reversal equivalence for finite automata allows either reading direction.
+
+Automaticity at $h=1$ gives algebraicity by Christol's theorem \cite{CKMR}. Conversely the coefficients modulo $p$ lie in a finite field even for arbitrary words. Indeed by the length-one formula they are products of single-digit coefficients over the residue field of $A,B$ and the finitely many roots and their Frobenius conjugates. If the series is algebraic over $\overline{\F}_p(z)$, the coefficients of an algebraic relation also lie in some finite field after clearing denominators. Christol's theorem gives automaticity of the reduction. Reading the expansions of $p^j$ then gives an eventually periodic sequence of outputs. Inverse Frobenius to the $j$th power is periodic on the finite field, so the word itself is eventually periodic.
+\end{proof}
+
+\subsection{An explicit bound over a finite unramified field}
+The $p$-kernel of a sequence consists of its subsequences $n\mapsto u_{p^s n+r}$, $s\ge0$, $0\le r<p^s$. For previous bounds in the setting of rational diagonals see \cite{RY,Sh}. We need no diagonal presentation.
+\begin{proposition}
+Suppose $A$ and all residue roots are defined over an unramified extension of degree $f$ and its residue field respectively. Let $T$ be the number of distinct tails of the spectral word, assumed finite. Modulo $p^h$ the size of the $p$-kernel is at most
+\[
+                  \frac{p^{2h}-1}{p-1}+fT p^{(2f+1)h}.
+\]
+\end{proposition}
+\begin{proof}
+The digit lifting in \cite[Lemma 3.2]{M} stays in this extension. Pay the first term for $s<2h$. Otherwise put $t=s-h$, $r=p^t d+e$, $0\le d<p^h$, $0\le e<p^t$. Split the descending block expansion of $p^t H+e$, $H=p^h n+d$, at digit $t$. Modulo $p^h$ the normalized factors involving only positions $j<t$ are independent of $n$. Indeed their arguments change by multiples of $p^{s-j}$, and the unit factorial factors obey the same periodicity. This applies also when the first endpoint of the lower segment is omitted.
+
+There is at most one crossing of this split. If both segments are nonempty let $j=t+v_p(H)$ be the level of the last upper block and $i<t$ the level of the first lower block. The crossing factor splits as
+\[
+ \left[-B p^{2(j-t)}(H/p^{j-t})^4\right]p^{2(t-i)} .
+\]
+Put the bracket on the upper side and the other factor on the lower side. Use zero for the corresponding omitted-end contribution of an empty side. Thus the subsequence is a linear combination of two upper functions of $H$, with two scalars in a ring of size $p^{fh}$.
+
+Finally shift the starting index for every upper block from zero to $a=t-h+1$. Successive uses of \eqref{match} cost no precision modulo $p^h$, since $j'-l\ge h$ for $j'\ge t$ and $l<a$. A common sign on the upper $Q$ factors affects only the omitted-end function, so it can be absorbed in the second scalar. The upper functions use only the relative levels $j'-a=(j'-t)+h-1$, the tail $D^a\lambda$, and $\sigma^a$ on this extension. All normalized crossing factors and unit factorial products are unchanged under translation of these levels. Hence the pair of functions is determined by $d$, one of $T$ tails, and $a\bmod f$. Counting the choices proves the bound.
+\end{proof}
+
+\section{Exclusion of nonintegral solutions and examples}
+The self-comparison and canonical-coordinate tests have no additional parameters in $K$ outside $\SSS$. We give the details since boundedness of a formal matrix allows denominators.
+
+\begin{lemma}\label{radius}
+For $\lambda\in K$ the series $F_\lambda$ has radius at least one if and only if $\lambda\in\SSS$.
+\end{lemma}
+\begin{proof}
+For $\vv(\lambda)<0$ the singleton-only tiling uniquely minimizes the valuation, giving $\vv(u_n)=n\vv(\lambda)-2\vv(n!)$. Otherwise suppose some test fails. By digit assembly in \cite[\S2]{M} the first failure is at $L=p^s$. Write $\vv(u_L)=-e<0$. At level $s$ the omitted-end polynomials and all nonconstant coefficients of $P_s$ are integral. Thus every uncut block of length $L$ at an integral normalized start has valuation $-e$ after normalization. For $m$ such blocks a nonempty set of crossings costs strictly more than the uncut term. Each touched block now gives integral normalized weight with endpoints omitted, while each crossing after normalization costs at least zero. The factorial for $mL$ has additional valuation $\vv(m!)$ beyond $m$ copies of $L!$, giving $\vv(u_{mL})=-em-2\vv(m!)$. The radius is therefore less than one. The converse is immediate.
+\end{proof}
+
+If a bounded self-comparison exists, it takes the Frobenius pullback of the first solution vector to a nonzero constant multiple of itself. This follows by the constant intertwiner calculation, which required no integrality. If the radius of that vector is $0<R<1$, its pullback has radius $R^{1/p^d}>R$, and multiplication by a bounded matrix cannot reduce this below $R^{1/p^d}$. This is impossible. The vector and its first entry have equal radii below one since differentiation and multiplication by $P$ do not lower the radius. Positivity of the radius follows from the continuant formula and the factorial bound. Thus Lemma~\ref{radius} applies.
+
+If $E=\exp(cV_\lambda)$ is integral for $0\ne c\in\Z_p$, then $\theta E/E=c\theta V_\lambda$ is integral. Hence $H=F_\lambda^{-2}=P(1+\theta V_\lambda)$ has bounded coefficients by the Wronskian. From \eqref{ode} it satisfies
+\[
+ -2PH\theta^2H+3P(\theta H)^2-2(\theta P)H\theta H
+                       +4z(Bz-\lambda)H^2=0 .
+\]
+It has no zero in the open disc, even over the completed algebraic closure. Indeed at a nonzero zero $z_0$ of order $k>0$ the coefficient in degree $2k-2$ in $z-z_0$ is $k(k+2)z_0^2 P(z_0)$ times the square of the leading coefficient. Here $P(z_0)$ is a unit. Since $H(0)=1$, a nonintegral coefficient would force a zero in that disc by the Newton polygon theorem, applied on a closed disc of radius less than one where that term exceeds one in norm. Hence $H$ is integral. Taking the unique square root of $H^{-1}$ with constant term one gives integral $F_\lambda$ since $2$ is a unit. Thus the count in Corollary~\ref{mirror} holds over all $K$.
+
+\subsection{The rational case}
+Let $A,B,\lambda\in\Q_p$ satisfy our hypotheses and $\lambda\in\SSS$. The Cartier condition $u_{pn}\equiv u_n\bmod p$ for all $n$ is equivalent to integrality of the canonical coordinate. Indeed it forces every letter to be the first one by specializing to $n=p^j$. Conversely the constant word gives the asserted congruence by \cite[Theorem 1.1]{M}. Moreover a bounded comparison of order one alone guarantees only an eventually constant word. The column divisibility records the distinction.
+
+\subsection{Two controls}
+At $p=3$, $A=\lambda=0$, $B=-1$, the residue polynomial is $T^3-T$ and the zero word is fixed. The displaced even coefficients are
+$\prod_{j=1}^m((2j-1+X)/(2j+X))^2$. At $a=0,k=1$ the coefficient of $Yz^6$ in Theorem~\ref{dwork} is $3(185/1536)-1/4=57/512$, of valuation one. Thus a uniform extra digit is impossible.
+For the same equation let $\mu$ have word $1000\ldots$ and keep $\lambda=0$. Since $D\mu=0$ the order-one normalized matrix is integral. Its upper right entry has unit coefficient at degree three, since $V_0$ is even and $[z]V_\mu=-2\mu$. Thus integrality alone misses the first letter.
+
+\begin{thebibliography}{99}
+\bibitem{B} F. Beukers, \href{https://doi.org/10.1007/s00209-002-0424-8}{On Dwork's accessory parameter problem}, Math. Z. 241 (2002).
+\bibitem{BV} F. Beukers and M. Vlasenko, \href{https://arxiv.org/abs/2109.10427v4}{On $p$-integrality of instanton numbers}.
+\bibitem{CKMR} G. Christol, T. Kamae, M. Mend\`es France and G. Rauzy, \href{https://doi.org/10.24033/bsmf.1926}{Suites alg\'ebriques, automates et substitutions}.
+\bibitem{M} \href{https://github.com/muaddiberrant/math/blob/7d0a8fe26750e9d24f0dc7c9f9282f855b9f9359/preprints/frobenius-shifts-and-dyadic-rigidity-in-an-apery-like-recurrence-2026-12-30/paper.pdf}{Frobenius shifts and dyadic rigidity in an Ap\'ery-like recurrence}, M0040, 30 December 2026.
+\bibitem{MV} A. Mellit and M. Vlasenko, \href{https://arxiv.org/abs/1306.5811}{Dwork's congruences for the constant terms of powers of a Laurent polynomial}.
+\bibitem{P} S. Pineda Montoya, \href{https://arxiv.org/abs/2612.16252v1}{Higher Gessel--Lucas congruences and logarithmic columns for the fifteen sporadic Ap\'ery-like sequences}.
+\bibitem{RY} E. Rowland and R. Yassawi, \href{https://arxiv.org/abs/1310.8635v2}{Automatic congruences for diagonals of rational functions}.
+\bibitem{Sh} A. Shvets, \href{https://arxiv.org/abs/2611.01481v2}{Linear-exponent bounds for the automatic complexity of rational diagonals modulo prime powers}.
+\bibitem{VM} D. Vargas-Montoya, \href{https://arxiv.org/abs/2306.03495v3}{$p$-Integrality of canonical coordinates}.
+\bibitem{RV} A. Varchenko and W. Zudilin, \href{https://arxiv.org/abs/2107.08548v3}{Ghosts and congruences for $p^s$-approximations of hypergeometric periods}.
+\end{thebibliography}
+\end{document}

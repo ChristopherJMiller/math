@@ -1,11 +1,12 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-84f07a86667f883805b7d4593905a7063cd6e1ae20dea0d03821db57808215d0  CONTENTS.md
-8c336a73864cac75d9b843a1bd6fdbdc233a634c42fbf3a8adff26165c58baa0  HISTORY.md
+c71589e605afaa9d66291a7cdf31a663ba044a9c721b7e135924a647a96d72e1  CONTENTS.md
+7180f5e6adf8649b4ad4bcad878e43f0a62e0164d7fa023ea8c97de25d2b1553  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-d16e56a3292d030fcf0158f85117ed286c62416c7abfe76d740693aa2a292f2a  README.md
-4485b2b52effd55bb882e69409bd460f00ac28da526be9b86f0f1b5cabc19c0c  catalogue.json
-02455cd5901a976fcf55829bcbbe9cf2b6cf202862eff15e6de7fdb03f9529fa  checks/README.md
+52125ec9e88e8a6670e760026d63a39082976ba7c8765f9e25e0c25674713618  README.md
+d42f06ae6c1829dbce07c95d5ad975408ae0ec893a9a53eb2e9ecf96ed3b4c38  catalogue.json
+f9b723e45e489fcc0634266d586b1d17d6d46284ef1a44417e2a1fccd86c11ac  checks/README.md
+da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 c3cdb4df51388926af7824ae15b571a8365dd6ad75db8419f83979e274d6169e  checks/collatz_windows.csv
 7d1def647dc68fa9fa2b49959217109066ebbef1680fa5eb5b6e539947f7da0b  checks/collatz_windows.py
 31116697caf1d45f74813564b68c4a418ab230c384e7c3dd7bd05b77eb6f53fe  checks/confined_collatz.csv
@@ -16,6 +17,7 @@ c3cdb4df51388926af7824ae15b571a8365dd6ad75db8419f83979e274d6169e  checks/collatz
 79463ab18b7eefa7fe501feb90dba073af24c60a50cc9cfb032dc1f601c02b3e  checks/gaussian_kernels.py
 a4f794193dcff0ad89a548eb8dbe48b10c57f7c5f556510e2e223ab87e48bd8d  checks/giuga.py
 0dd91c484716d935f373e69cdd957426e8577636aa9db4217fd4558f9d647fd5  checks/height_check.py
+71f22be74ec295a7aee09bd55aefaa6c0162504b711a182892f678cdbe6c55b5  checks/heun_comparison.py
 ac894816869b3c5e7df657d093ec17b5c51db395d17de447b9a4be385891ed59  checks/jets.py
 d5603be615327e940c23de5e31a062eeb950b7a2c826a0912d25f76e910bedea  checks/optimal_splits.py
 c2cf5b4b522cfa4b2ba9f657ce7e9e2e3b4f4a3657f87209b7991ad7c379f62f  checks/parity.py
@@ -79,7 +81,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-aba80abb3ad46f03572dcc4f1a36f3777d73eac8208dbdfe06b17c0868f24733  preprints/README.md
+a8163e72d3284d9472d0d2425b96ebb3c5df1104467568bdbad39a5e0c9ab258  preprints/README.md
 e48817c4e1bbe750022ec3de530a6acde8aace177c1296195554378ac7f5365b  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/README.md
 c782e83a15687d14ca44cc1de7fb6cff9ce0f02a5934a82a791d51bf2322ebd3  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/archive/source.typ
 32de280f6a63977dc57d70e4dac2ef2110c54d491875c02b0926311b61f00dcc  preprints/a-common-divisor-bound-for-two-agoh-giuga-congruences-2026-12-28/build/main.tex
@@ -108,6 +110,9 @@ dd9996ac99093c3e36a474c1b50718ff2a526459d14475af7c50bf2207f9939c  preprints/an-a
 9781056c40c440ea3403f75d77eccf557bfe5208b0b2f78478b7591ddf5607ad  preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/archive/source.typ
 a68a80f44274e0039bc321b588882ef5bc42d3d678782ae79e16b59fd7082b3f  preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/build/main.tex
 e6b70dac76a40805f9185688ea9e5562784b9d98bb19a0eadc57bb59c2dc7ae5  preprints/carmichael-numbers-satisfying-almost-all-giuga-congruences-2026-12-28/paper.pdf
+3c286156d44155d6913aa56e75eff1f787e27efdc4e3f6b317857eaed719c2c9  preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/README.md
+0be0d485a0504af63a9be061036e4fce74848e751ed939401e2dc300afeefe8b  preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/build/main.tex
+05ba11c35a5b5de96a5f43d7b5d0a3c112e64b3fc702b3a75c9e651952f36aa8  preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/paper.pdf
 ce68872f8d1fbe7982729689d873a824fc342139173ba7fb354b1ccdc571c014  preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/README.md
 e08112bd775c5d89b53e43e859d8efb907d554d093514ebaad5c8c02a5153d68  preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/archive/source.typ
 de382abda5080bb015abc8bbb0de9bcbe2477ee078e46aa51b95730553bd3499  preprints/counting-integers-with-near-integral-sums-of-prime-reciprocals-2026-12-28/build/main.tex
@@ -213,6 +218,9 @@ f0b43eaa857050897663cf48b3310fa0ffb8226b80ea88d2ac8adcecfc58933e  preprints/smit
 77e3b11e9b4eacf3022de1c3400fbaac66f63b3cf4931c7ebdfd9ef7e2e058af  preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/README.md
 696d99043b9a3e70940e01c7afe58f0bdfca7f2ed94df0ee5f68633256079d6a  preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/build/main.tex
 c9f7ca2acd78b8939b198608c26596ffaa210a154c9491691b81d19748094c11  preprints/smith-spectra-of-ramified-jets-and-the-cyclotomic-chinese-remainder-theorem-2026-12-30/paper.pdf
+489be69828941a85f14e1d2910b22984b38e7b1b6a67b2b442b5fd2b2efacdfa  preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/README.md
+f61eb82992f0e2b708feeeeca36a3438670baeb4d2a2eb1f22e6159519da3d78  preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/build/main.tex
+72d1363662c1501e76ae604f9ccd1571eeffaea22be70664b7a6c11dd35018fc  preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/paper.pdf
 ebbfa799e1b7a73af35818c126abe1b6df812492304dda6274c683384a147e86  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/README.md
 6d9dfcad944a73bf6d75a37abbe2fed1abf34bcbe367f5c5080c0d283dc7776a  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/build/main.tex
 472c5598457f4d983d85ae8ff58abe1432a1de25cfe258b50b174d6d342c580f  preprints/square-classes-from-one-and-two-prime-divisors-of-a-giuga-number-2026-12-28/paper.pdf

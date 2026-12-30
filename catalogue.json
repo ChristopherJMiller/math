@@ -935,6 +935,46 @@
       ],
       "report": false,
       "versions": []
+    },
+    "M0042": {
+      "family": "Logarithmic connections",
+      "directory": "spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30",
+      "title": "Spectral words and bounded Frobenius matrices for a Heun equation",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "For a Heun equation at an odd prime with simple residue spectrum, the paper characterizes bounded comparisons with a Frobenius pullback by eventual agreement of the two spectral words after a shift.",
+      "result": "An integral solution admits a bounded self-comparison at some positive order precisely when its word is eventually periodic. This is equivalent to algebraicity modulo $p$ and to automaticity at every finite precision.",
+      "note": "The bound concerns the open unit disc at zero. No overconvergence or global classification is asserted. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0040",
+        "M0043"
+      ],
+      "lean": [],
+      "checks": [
+        "heun_comparison.py"
+      ],
+      "report": false,
+      "versions": []
+    },
+    "M0043": {
+      "family": "Logarithmic connections",
+      "directory": "cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30",
+      "title": "Cartier invariance does not determine the canonical coordinate",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "For order-two equations with maximal unipotent monodromy at zero, the paper gives proposed counterexamples to the conjecture following Theorem 1.3 of Vargas-Montoya on $p$-integrality of canonical coordinates.",
+      "result": "The paper identifies an exceptional case in part (2) of that theorem and proposes a corrected equivalence. At each odd prime a change of cyclic vector in the Legendre equation preserves the first solution modulo $p$ and destroys integrality of the coordinate.",
+      "note": "The comparison uses formal integral Frobenius matrices under Definition 1.2 of the cited paper. The change of cyclic vector may depend on the prime. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.",
+      "related": [
+        "M0040",
+        "M0042"
+      ],
+      "lean": [],
+      "checks": [
+        "cartier_comparison.py"
+      ],
+      "report": false,
+      "versions": []
     }
   }
 }

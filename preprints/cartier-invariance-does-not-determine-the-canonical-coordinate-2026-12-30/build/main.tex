@@ -1,0 +1,184 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=0.94in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Cartier invariance does not determine the canonical coordinate}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tht}{\theta}
+\setlength{\emergencystretch}{2em}
+\title[Cartier invariance and canonical coordinates]{Cartier invariance does not determine\\the canonical coordinate}
+\date{30 December 2026}
+\thanks{ChatGPT generated the arguments, manuscript and checks. Review was internal. No independent human peer review or claim of priority.}
+\begin{document}
+\begin{abstract}
+We give proposed counterexamples to the reduction conjecture following Theorem 1.3 of Vargas-Montoya. A fixed elementary example works at every odd prime. For each fixed odd prime a change of cyclic vector in the irreducible Legendre equation preserves the entire first solution modulo the prime, including its Lucas property, while destroying integrality of the canonical coordinate. We characterize the changes of cyclic vector that preserve coordinate integrality. We also isolate an exceptional case in Theorem 1.3(2) and give a corrected rank-two equivalence.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{The proposed implication and an example}
+Use the notation $\theta=z\,d/dz$, and take $p$ odd. A monic operator in $\Q(z)[\theta]$ is of maximal unipotent monodromy type at zero in the sense of \cite[p. 229]{VM} if the lower coefficients vanish there and are regular. We consider order two and coefficients in $\Z_p[[z]]$. Write its normalized solutions as $f$ and $f\log z+g$, with $f(0)=1$ and $g(0)=0$. Write $q=z\exp(g/f)$ and $\Lambda_p\sum a_nz^n=\sum a_{pn}z^n$. In companion coordinates $(y,\theta y)^t$, an integral Frobenius matrix in Definition 1.2 of \cite{VM} satisfies
+\[
+  \theta\Psi=A(z)\Psi-p\Psi A(z^p),\qquad
+  \Psi\in M_2(\Z_p[[z]]),\quad \det\Psi\ne0 ,
+\]
+where $A$ is the companion matrix. We impose $\Psi(0)=\diag(1,p)$, so the top left initial entry is a unit. In order two the associated operator $L^{(2)}$ of \cite{VM} is the operator itself.
+
+The unnumbered conjecture on \href{https://www.impan.pl/shop/publication/transaction/download/product/116069\#page=5}{p. 233 of the published paper}, following Theorem 1.3, would give
+\begin{equation}\label{claim}
+     \bar\Psi=\begin{pmatrix}\bar f_{<p}&0\\
+                    \theta\bar f_{<p}&0\end{pmatrix}
+       \quad\text{if}\quad \Lambda_p\bar f=\bar f .
+\end{equation}
+Bars mean reduction and $f_{<p}$ retains degrees zero through $p-1$. The text states this under the theorem's hypotheses. The motivation from special geometric operators is separate.
+
+\begin{theorem}\label{simple}
+For every odd prime the operator $L=(\theta-z/(1+z))\theta$ contradicts \eqref{claim}.
+\end{theorem}
+\begin{proof}
+The solutions are $1$ and $\log z+z$. The monic operator has vanishing lower coefficients at zero and is integral there. Direct substitution gives
+\[
+ \Psi=\begin{pmatrix}
+ 1&(pz-z^p)/(1+z^p)\\
+ 0&p(1+z)/(1+z^p)
+ \end{pmatrix}.
+\]
+This has the required initial value, integral entries and nonzero determinant. The solution $1$ is Cartier fixed. The upper right entry reduces to $-z^p/(1+z^p)$, which is nonzero. Also $q=z\exp z$ has nonintegral coefficient $1/p!$ in degree $p+1$.
+\end{proof}
+There is no freedom in the choice of normalized matrix. Indeed $A(0)$ is the elementary nilpotent with its single one above the diagonal. At degree $n>0$ the linear operator determining the coefficient of the matrix is $nI$ minus a nilpotent, hence invertible over $\Q_p$.
+
+\section{The two obstructions}
+Put $V=g/f$, $\rho=1+\theta V$. The determinant of the logarithm-free fundamental matrix is $f^2\rho$ and its initial value is one. Suppose $f$ and $\rho$ are integral, so both have integral inverses. Use
+\[
+ K=\begin{pmatrix} f&0\\ \theta f&f\rho\end{pmatrix},\qquad
+ Y=K\begin{pmatrix}1&\log z+V\\0&1\end{pmatrix}.
+\]
+Taking the formal pullback $\log(z^p)=p\log z$ gives
+\begin{equation}\label{gauge}
+ \Psi=Y(z)\diag(1,p)Y(z^p)^{-1}
+      =K(z)\begin{pmatrix}1&pV(z)-V(z^p)\\0&p\end{pmatrix}K(z^p)^{-1}.
+\end{equation}
+In particular its upper right entry is $f(z)(pV(z)-V(z^p))/(f(z^p)\rho(z^p))$.
+
+\begin{proposition}\label{iff}
+Under these hypotheses \eqref{claim}'s displayed matrix equality holds exactly when $q$ is integral and $\bar f=\bar f_{<p}\bar f(z^p)$.
+\end{proposition}
+\begin{proof}
+For a series $E\in 1+z\Q_p[[z]]$, integrality is equivalent to $E^p/E(z^p)\in1+pz\Z_p[[z]]$. Necessity is reduction. For sufficiency, divide $E$ by its known integral truncation below degree $n$. The ratio condition persists. If the new series starts $1+cz^n+\cdots$, the degree $n$ coefficient of the ratio is $pc$, proving integrality by induction. With $E=\exp V$, taking logarithms gives the criterion $pV-V(z^p)\in pz\Z_p[[z]]$, equivalent to a divisible upper right entry in \eqref{gauge}. In this case the first column reduces to $(\bar f,\theta\bar f)^t/\bar f(z^p)$ and the second vanishes. The top entry is $\bar f_{<p}$ precisely under the stated Lucas identity. The lower entry follows by differentiation.
+\end{proof}
+
+Even Cartier invariance alone need not give the Lucas identity here. Take $h=(1+z)/(1-z)$ and the operator $h\theta^2 h^{-1}$, where conjugation means multiplication by rational functions. It is monic and of the specified type since it equals $(\theta-\theta h/h)^2$, where $(\theta h)/h$ denotes multiplication by the logarithmic derivative. Its normalized solutions are $h,h\log z$, so $\rho=1$, $q=z$ and \eqref{gauge} is integral. Every positive coefficient of $h$ is two, so $\Lambda_p h=h$. But $[z^{p+1}]h=2$ and $[z^{p+1}]h_{<p}h(z^p)=4$. Thus the two tests can fail separately.
+
+
+\subsection{A corrected equivalence}
+In order two assume only a monic operator with coefficients integral at zero in the above MUM sense, and an integral normalized matrix $\Psi$ with initial value $\diag(1,p)$. Put $Tf=f(z^p)$. We retain the labels of \cite[Theorem 1.3(2)]{VM} for the following three conditions.
+\[
+ \mathrm{(a)}\ q\in z\Z_p[[z]],\qquad
+ \mathrm{(b)}\ \bar f=\bar\psi_{11} T\bar f,\qquad
+ \mathrm{(c)}\ \Lambda_p(\bar f)=\Lambda_p(\bar\psi_{11})\bar f .
+\]
+\begin{theorem}\label{repair}
+In this setting $f,\rho$ are integral units and
+\begin{align*}
+ \mathrm{(a)}&\Longleftrightarrow\bar\psi_{12}=0
+              \Longleftrightarrow\Lambda_p(\bar\psi_{12})=0,\\
+ \mathrm{(b)}&\Longleftrightarrow\mathrm{(c)}
+              \Longleftrightarrow \big(\mathrm{(a)}\ \text{or}\ \theta\bar f=0\big).
+\end{align*}
+\end{theorem}
+\begin{proof}
+The logarithm-free part of $Y$ at zero is the identity. Factoring off the formal logarithm gives \eqref{gauge} over $\Q_p[[z]]$ before any integrality is asserted, by uniqueness. Thus $(f,\theta f)^t=\Psi\,T(f,\theta f)^t$ gives integrality by induction on degree.
+
+Modulo $p$ both columns satisfy $\theta U=\bar A U$. For a nonzero column its top entry determines the lower by differentiation, and the lowest degree $m$ of the top entry satisfies $m^2=0$ in $\F_p$ by the scalar equation at zero. Hence $\Lambda_p$ detects a nonzero top entry. Subtract from the second column the first one times $cz^m$, with $c$ the leading coefficient of the second top entry. This preserves the equation because $p\mid m$ and raises the order since $\bar\psi_{11}(0)=1$. Iteration in the $z$-adic topology shows that $\det\bar\Psi=0$.
+
+Now $W=f^2\rho$, the determinant of $Y$, satisfies $W=(\det\Psi/p)TW$ by \eqref{gauge}. The first factor is integral by the preceding paragraph and $W(0)=1$. The same coefficient induction gives integrality of $W$, hence of $\rho$. Proposition~\ref{iff}'s proof gives the first line. Finally
+\[
+ \bar f=\bar\psi_{11}T\bar f+\bar\psi_{12}T(\theta\bar f),\qquad
+ \Lambda_p\bar f=\Lambda_p(\bar\psi_{11})\bar f+
+                           \Lambda_p(\bar\psi_{12})\theta\bar f.
+\]
+Use the first line and the absence of zero divisors to conclude.
+\end{proof}
+The step at issue in the published proof of (c) implying (a) on \href{https://www.impan.pl/shop/publication/transaction/download/product/116069\#page=30}{p. 258} cancels $\theta\bar f$. In Theorem~\ref{simple} that derivative vanishes, while $\Lambda_p(\bar\psi_{12})=-z/(1+z)$. Conditions (b) and (c) hold even before reduction but (a) fails. Under Cartier invariance, $\theta\bar f=0$ forces $\bar f=1$ by repeatedly dividing an index by $p$. Thus the equivalence is restored if $\bar f$ is Cartier fixed and nonconstant. This correction also applies to the associated order-two operator whenever the integral objects of part (1) are available.
+
+\section{Changing the cyclic vector}
+Consider an equation $\theta^2y=a y+b\theta y$ with $a,b\in\Q(z)\cap z\Z_p[[z]]$ and $f,\rho,q$ integral. For $\alpha,\beta\in\Q(z)\cap\Z_p[[z]]$, $\alpha(0)=1$, $\beta(0)=0$, use
+\[
+ w=\alpha y+\beta\theta y,\quad
+ \binom{w}{\theta w}=H\binom{y}{\theta y},\qquad
+ H=\begin{pmatrix}
+ \alpha&\beta\\
+ \theta\alpha+a\beta&\alpha+\theta\beta+b\beta
+ \end{pmatrix}.
+\]
+Since $H(0)=I$, its inverse is integral at zero. The new system has matrix $(\theta H+HA)H^{-1}$ with first row $(0,1)$ and the same residue as the old companion matrix. This constructs a monic rational operator with the required local properties. Its normalized integral Frobenius matrix is $H\Psi H(z^p)^{-1}$. The transformed solutions satisfy
+\[
+ f_*=fU,\quad V_*=V+\frac{\beta\rho}{U},\qquad
+ U=\alpha+\beta\,\theta f/f .
+\]
+Here $U$ is an integral unit of constant one, and $V_*$ has constant zero.
+
+\begin{theorem}\label{criterion}
+For this change the new canonical coordinate is integral if and only if $\beta\equiv0\bmod p$. If $\bar f$ has the Lucas property, the choices
+\[
+  \beta=z^m,\qquad \alpha=1-\beta\frac{\theta f_{<p}}{f_{<p}},
+       \qquad m\ge1,
+\]
+preserve the entire solution modulo $p$ but contradict \eqref{claim}, provided $f_{<p}$ is rational over $\Q$.
+\end{theorem}
+\begin{proof}
+Since $q/z$ is an integral unit, integrality is equivalent to that of $\exp W$ with $W=\beta\rho/U\in z\Z_p[[z]]$. The exponential criterion in Proposition~\ref{iff} reduces to $W(z^p)\equiv0\bmod p$, equivalent to $\beta\equiv0$. Under Lucas, $\theta f/f\equiv\theta f_{<p}/f_{<p}$ modulo $p$, giving $U\equiv1$. In particular $\bar f_*=\bar f$ and the Cartier condition holds. The upper right entry of the new matrix reduces to
+\[
+             -\frac{\bar f_*(z)\bar\beta(z^p)}
+                      {\bar f(z^p)\det\bar H(z^p)} .
+\]
+Indeed this follows by multiplying $H\Psi H(z^p)^{-1}$ using the reduction of \eqref{gauge}. Its first nonzero term is $-z^{mp}$ for the stated choices.
+\end{proof}
+
+\section{An irreducible family}
+For any fixed odd prime apply Theorem~\ref{criterion} to the Legendre equation
+\[
+       (1-16z)\theta^2y-16z\theta y-4zy=0,
+\]
+divided by $1-16z$. Here
+\[
+ f=\sum_{n\ge0}\binom{2n}n^2 z^n,\qquad
+ g=4\sum_{n\ge1}\binom{2n}n^2(H_{2n}-H_n)z^n,\qquad
+ \rho=(1-16z)^{-1}f^{-2},
+\]
+where $H_n=\sum_{j=1}^n1/j$. The first two formulas follow by the coefficient recurrence and its exponent derivative, the third by the determinant. The integrality $q\in z\Z[[z]]$ follows from Krattenthaler and Rivoal \cite[Theorem 1 and \S1.3, (1.6)--(1.9)]{KR}, taking two copies of $N_j=2$ in the factorial-ratio notation. The Lucas property follows from the binomial Lucas theorem, with a zero on both sides when doubling the last digit entails a carry.
+
+For clarity, irreducibility holds even over $\mathbb C(z)$. A first-order right factor would give a nonzero solution with rational ordinary logarithmic derivative $R=y'/y$. Its Riccati equation is
+\[
+ z(1-16z)(R'+R^2)+(1-32z)R-4=0.
+\]
+At an ordinary finite point a pole is simple of residue one by balancing the two leading terms. At $0$ or $1/16$ a higher pole is again impossible, and the simple-pole balance forces residue zero. At infinity a nonzero polynomial part is impossible. Thus $R=c/z+O(1/z^2)$, with $c$ a nonnegative integer by partial fractions. The constant term gives $-16(c+1/2)^2=0$, a contradiction. The rational invertible matrix $H$ preserves irreducibility, since it carries invariant lines in either direction.
+
+We obtain irreducible counterexamples for every chosen odd prime. The scalar presentation in this construction can depend on the prime. Taking $m$ arbitrarily large postpones the first nonzero term of the upper right reduction while the first solution stays unchanged modulo $p$. Our counterexamples concern Definition 1.2. They do not address the separate conjecture on special Calabi--Yau operators.
+
+
+\subsection{An irreducible example for the exceptional case}
+At any chosen odd prime use the Legendre equation with argument $pz$, rescaling the second solution to have logarithmic part $\log z$ and regular part zero at zero. Its initial solution is $f(pz)\equiv1$ and its coordinate $q(pz)/p$ is integral. Now take $\alpha=1,\ \beta=z$ in the change of cyclic vector. The transformed first solution is still one modulo $p$, but Theorem~\ref{criterion} gives a nonintegral coordinate. Thus the exception in Theorem~\ref{repair} occurs for irreducible operators too. This equation depends on $p$.
+
+\subsection{One irreducible operator at all odd primes}
+In the opposite direction let $u=1-4z$, $v=1-8z$, $s=zu$. Take $F=f(s)/u$ with $f$ the Legendre solution above. Its monic operator is
+\[
+                 (u^2v)^{-1}\big(\theta\circ(uv)\circ\theta-4zv\big)\circ u ,
+\]
+where functions in compositions multiply. This follows from $1-16s=v^2$ and $\theta s/s=v/u$. The operator has the required form at zero and the canonical coordinate $q(s)$ is integral. Its logarithmic derivative is $1/(u^3vF^2)$, also integral, so \eqref{gauge} gives an integral matrix. The two Legendre monodromies around zero and $1/16$ are unipotent with distinct fixed lines. Indeed a common line would have eigenvalue one around both and hence around infinity, where the local exponents are $1/2,1/2$. Taking the branch over the interval from zero to $1/16$ starting at $z=0$, the lifted loops at zero and $1/8$ have the first monodromy and the square of the second. Squaring preserves its unique fixed line. This proves irreducibility.
+
+Write $h=\bar f_{<p}$. In the residue field
+\[
+              \bar F/(T\bar F)=R=h(s)u^{p-1}=(1-4z^p)h(s)/u .
+\]
+Here $\deg h(s)=p-1$ by Lucas. Since $h(s)=1$ at $z=1/4$, the coefficient of $z^n$ in $h(s)/u$ is $4^n$ for $n\ge p-1$. It follows that $[z^p]R=0$ and $[z^{p+1}]R=16-4(4+4)=-16$. Since $\deg R=2p-2$, $\Lambda_p R=1$ and $\Lambda_p\bar F=\bar F$. But $\bar\psi_{11}=R$ is not the required truncation. In particular Cartier invariance and coordinate integrality can coexist with failure of Lucas for one irreducible operator at every odd prime.
+
+\begin{thebibliography}{9}
+\bibitem{KR} C. Krattenthaler and T. Rivoal, \href{https://arxiv.org/abs/0907.2577}{On the integrality of the Taylor coefficients of mirror maps}, Theorem 1 and \S1.3.
+\bibitem{VM} D. Vargas-Montoya, \href{https://doi.org/10.4064/aa240806-11-3}{$p$-Integrality of canonical coordinates}, Acta Arith. 220 (2025), 229--261. See Definition 1.2, Theorem 1.3 and the conjecture on p. 233.
+\end{thebibliography}
+\end{document}

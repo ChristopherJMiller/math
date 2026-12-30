@@ -6,7 +6,7 @@ Titles open the published PDF. Each permanent identifier links to a record with 
 
 Lean labels describe the [recorded checks](lean/README.md) for individual statements. Finite calculations cover only the indicated cases. The Agoh–Giuga conjecture remains open.
 
-- [Logarithmic connections](#logarithmic-connections) (2)
+- [Logarithmic connections](#logarithmic-connections) (4)
 - [Cyclotomic rings and Frobenius](#cyclotomic-rings-and-frobenius) (3)
 - [Lattices and cyclic symmetry](#lattices-and-cyclic-symmetry) (4)
 - [Prime products and digit permutations](#prime-products-and-digit-permutations) (3)
@@ -54,6 +54,36 @@ The continuous extension outside the spectrum depends on choices. The full globa
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [dyadic_checks.py](checks/dyadic_checks.py), [recurrence_roots.py](checks/recurrence_roots.py), [shift_checks.py](checks/shift_checks.py), [exp_checks.py](checks/exp_checks.py), [height_check.py](checks/height_check.py)
+
+### M0042
+
+**[Spectral words and bounded Frobenius matrices for a Heun equation](preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For a Heun equation at an odd prime with simple residue spectrum, the paper characterizes bounded comparisons with a Frobenius pullback by eventual agreement of the two spectral words after a shift. An integral solution admits a bounded self-comparison at some positive order precisely when its word is eventually periodic. This is equivalent to algebraicity modulo $p$ and to automaticity at every finite precision.
+
+The bound concerns the open unit disc at zero. No overconvergence or global classification is asserted. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0042 record and build](preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/README.md) · [LaTeX](preprints/spectral-words-and-bounded-frobenius-matrices-for-a-heun-equation-2026-12-30/build/main.tex) · Related [M0040](#m0040) · [M0043](#m0043)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [heun_comparison.py](checks/heun_comparison.py)
+
+### M0043
+
+**[Cartier invariance does not determine the canonical coordinate](preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For order-two equations with maximal unipotent monodromy at zero, the paper gives proposed counterexamples to the conjecture following Theorem 1.3 of Vargas-Montoya on $p$-integrality of canonical coordinates. The paper identifies an exceptional case in part (2) of that theorem and proposes a corrected equivalence. At each odd prime a change of cyclic vector in the Legendre equation preserves the first solution modulo $p$ and destroys integrality of the coordinate.
+
+The comparison uses formal integral Frobenius matrices under Definition 1.2 of the cited paper. The change of cyclic vector may depend on the prime. ChatGPT generated the arguments, manuscript and checks. Internal AI review only. No priority claim.
+
+[M0043 record and build](preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/README.md) · [LaTeX](preprints/cartier-invariance-does-not-determine-the-canonical-coordinate-2026-12-30/build/main.tex) · Related [M0040](#m0040) · [M0042](#m0042)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [cartier_comparison.py](checks/cartier_comparison.py)
 
 ## Cyclotomic rings and Frobenius
 

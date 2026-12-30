@@ -25,7 +25,7 @@
 \thanks{ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim. The general existence assertion remains open.}
 \begin{document}
 \begin{abstract}
-For a smooth complex projective variety we give an equivalent condition for Kimura finiteness involving the action of one correspondence on algebraically trivial cycles below the middle dimension. No cohomological requirement on the unknown correspondence is imposed in the mixed case. We bound the nilpotence exponent by the larger parity dimension and give an explicit parity projector. For finiteness one can restrict the test to cycles with zero Abel--Jacobi invariant. We give conditions for this weaker test to recover parity and an elliptic example where it fails to do so. For K3 surfaces we give a generic-point criterion for the mixed zero-cycle relation.
+For a smooth complex projective variety we give an equivalent condition for Kimura finiteness involving the action of one correspondence on algebraically trivial cycles below the middle dimension. No cohomological requirement on the unknown correspondence is imposed in the mixed case. We bound the nilpotence exponent by the larger parity dimension and give an explicit parity projector. For finiteness one can restrict the test to cycles with zero Abel--Jacobi invariant. We give conditions for this weaker test to recover parity and an elliptic example where it fails to do so. In odd tensor degree, numerical cycle classes detect the obstruction and give a correction on the original variety. For K3 surfaces we give a generic-point criterion for the mixed zero-cycle relation.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -288,7 +288,7 @@ For an elliptic curve $X=E$ we have $b=2$. Taking $u=0$ gives $B=\Sym_n$.
 Its image motive is $h(E^{(n)})$ by pull-push for the symmetric
 quotient, and $E^{(n)}$ is a projective bundle over $E$ by Abel's map.
 Thus (ii) holds, yet $B$ fixes the tensor power of the unit and the
-formula for $p$ gives zero. Thus this witness passes the weaker test without recovering parity.
+formula for $p$ gives zero. This witness passes the weaker test without recovering parity.
 
 \smallskip\noindent\emph{Recovering parity with one elliptic factor.} Suppose $b>0$.
 Fix an elliptic curve $E$ with origin $o$ and put
@@ -304,6 +304,119 @@ $T=B(u)\otimes\pi_1$, $T^L=fg$ as in (ii). Then $gT^sf$ is homologically
 trivial on a finite motive, hence nilpotent. Thus
 $(T^{L+s})^{j+1}=f(gT^sf)^jgT^s$ vanishes for large $j$. Closing the elliptic leg of a vanishing power
 gives $-2$ times the same power of $B(u)$, proving \eqref{point}.
+
+\section{Removing the Tate summands in odd tensor degree}
+
+The elliptic example leaves a concrete question. Can one detect and
+correct the failure of parity on $X$ itself? For odd $n$, the pairing
+of $n-1$ tensor factors reduces this question to intersection numbers.
+Write $N^*(X)$ for rational cycles modulo numerical equivalence,
+in all codimensions.
+
+\begin{prop}\label{tate}
+Let $e$ be a self-transpose Chow projector on $X$ (possibly $1$),
+$M=(X,e)$, and $\alpha,\beta$ its even and odd Betti dimensions.
+Take an odd $n\ge3$ larger than both dimensions. For $u=eue=u^t$
+put $U=e-u$ and
+\[
+ T=\Alt_n u^{\otimes n}+\Sym_n U^{\otimes n}
+ \quad\text{on }Y=X^n .
+\]
+Assume Proposition~\ref{curves}(i) for $T$. Then
+\[
+ T\text{ is nilpotent in Chow}
+ \quad\Longleftrightarrow\quad
+ U^\alpha_*\,e_*N^*(X)=0 .
+\]
+More precisely the stable image $W$ of $H(U)$ on $H^{\rm ev}(M)$
+consists of algebraic classes, and passage to numerical equivalence
+identifies it with $U^\alpha_*\,e_*N^*(X)$.
+\end{prop}
+\begin{proof}
+Write $T^L=fg$ through the sum in Proposition~\ref{curves}(ii).
+As in Corollary~\ref{weaker}, $H(u)$ is nilpotent on $H^{\rm odd}(M)$
+by the Hodge types of the alternating summand. The even image of
+$H(T^L)$ consists of algebraic classes because the even cohomology
+of curves and Tate motives, including twists, is algebraic.
+
+The Poincar\'e pairing is nondegenerate and symmetric on $H^{\rm ev}(M)$
+by self-transposition of $e$. The stable image
+$W=H(U)^\alpha H^{\rm ev}(M)$ is nondegenerate. Indeed $U=U^t$,
+so $W^\perp=\ker H(U)^\alpha$ inside the even part, complementary
+to $W$ by stabilization in dimension $\alpha$.
+Given $x\in W$, choose $y\in W$ with $H(U)^L y=x$. Then
+$H(T^L)y^{\otimes n}=x^{\otimes n}$ since $y$ is even and $n>1$.
+Thus $x^{\otimes n}$ is algebraic. Pulling back along pairwise diagonals
+in the last $n-1$ factors and pushing forward to the first gives the
+algebraic class
+\[
+                  \langle x,x\rangle^{(n-1)/2}x .
+\]
+Here $x$ may have several even degrees. Rational vectors of nonzero
+square span $W$ by diagonalization, so $W$ is algebraic.
+Sending a class to the numerical class of a representative is well
+defined since homological equivalence implies numerical equivalence.
+Testing against $W$ itself proves injectivity by nondegeneracy. Its image is precisely the stated space, since
+$H(U)^\alpha$ maps algebraic classes of $M$ into $W$ and maps $W$
+onto itself. We need no identification of numerical and homological
+equivalence on the rest of $X$.
+
+If $W\ne0$, the symmetric summand survives every positive power on
+$W^{\otimes n}$. Otherwise the two dimension bounds give $H(T^s)=0$
+for large $s$. Then $gT^sf$ is nilpotent by \cite[Theorem 14.6.2]{KMP},
+so $T$ is nilpotent as in the elliptic factor argument.
+\end{proof}
+
+\smallskip\noindent\emph{Correcting a given witness.}
+Apply Proposition~\ref{tate} with $e=1$ and $b>0$.
+Choose homogeneous cycles $z_i$ lifting a basis
+of $U^a_*N^*(X)$ inside $U^a_*\CH^*(X)$.
+Their Betti classes form a basis of $W$. With $G_{ij}=\int_X z_i z_j$
+(zero outside complementary degrees), set
+\[
+       F=\sum_{i,j}(G^{-1})_{ij}z_i\times z_j,\qquad
+       \widetilde u=F+(1-F)u(1-F).
+\]
+Take $F=0$ for the empty basis. The composition formula makes $F$
+a self-transpose Chow idempotent projecting in Betti realization
+onto $W$ along its orthogonal complement. Thus $\widetilde u$ differs
+from $u$ by exterior products and acts in realization as the identity
+on $W$ and as $H(u)$ on its orthogonal complement in total cohomology,
+which $H(u)$ preserves by self-adjointness. Consequently $H(B(\widetilde u)^s)=0$
+for large $s$. Finiteness from Corollary~\ref{weaker} gives \eqref{point}
+by nilpotence, so Theorem~\ref{test} gives the explicit projector for
+$\widetilde u$. For $u=0$ on an elliptic curve the point and fundamental
+class give $F=o\times E+E\times o$.
+
+\smallskip\noindent\emph{Reducing the test in advance.}
+Instead form $F$ by the same formula with lifts of a homogeneous basis
+of \emph{all} $N^*(X)$, of size $\rho$. The pairing is perfect by definition
+of numerical equivalence and finite-dimensionality follows from Betti
+realization. The cycles and their intersection-dual cycles give
+inclusions and retractions of $\rho$ Tate summands with projector $F$.
+Set $e=1-F$,
+so $\alpha=a-\rho$, $\beta=b$ and $e_*N^*(X)=0$.
+For every odd $n\ge3$ exceeding $\max(a-\rho,b)$, finiteness of $h(X)$
+is equivalent to the existence of $u=eue=u^t$ passing
+Proposition~\ref{curves}(i) for $T$. Indeed, for necessity average
+an even Kimura projector on $M$ with its transpose as in
+Theorem~\ref{test}. Conversely Proposition~\ref{tate} gives nilpotence
+of $T$. On $M$, $H(u)$ is nilpotent on the odd part and $H(U)$
+on the even part by the proof above. For $m'=\max(\alpha,\beta)>0$ the two traces and polynomial
+argument of Theorem~\ref{test} in $\End(M)$ now give
+$u^\beta U^\alpha=0$, $T^{m'}=0$ and the same parity projector formula
+with unit $e$ and dimensions $\alpha,\beta$. Add $F$ for the full
+even projector. The sum is empty on $M$ if $\alpha=0$.
+If both dimensions vanish the two traces give nilpotence of both
+$u$ and $U$, forcing $e=0$. This direction uses no hook criterion.
+
+For example, blowing up $\mathbb P^3$ along a smooth plane cubic
+adds the motive of the cubic with one Tate twist by the blow-up
+formula \cite[Theorem 5.3]{Fib}. All even classes come from the four
+Tate summands of $\mathbb P^3$ and the two of the twisted curve.
+Thus $(a,b,\rho)=(6,2,6)$ and the least allowed odd tensor degree
+drops from seven to three. Finiteness here is already known from the
+same decomposition.
 
 \section{A geometric obstruction already on zero-cycles}
 
@@ -382,6 +495,7 @@ This diagram category is not a category of Chow motives. It has no geometric gen
 \bibitem{H} M0051, \href{https://github.com/muaddiberrant/math/blob/12d2418930b8a0ef43488170679a4c14e69276f6/preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf}{Detecting Kimura finiteness with a single hook Schur functor}, December 30, 2026.
 \bibitem{KMP} B. Kahn, J. Murre and C. Pedrini, \href{https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf}{On the transcendental part of the motive of a surface}.
 \bibitem{S} M0049, \href{https://github.com/muaddiberrant/math/blob/fcfb2ee510457d516ceb52ab423bc9cf36799b9e/preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf}{Spectral multiplicities and Chow identities for K3 surfaces}, December 30, 2026.
+\bibitem{Fib} C. Vial, \href{https://arxiv.org/pdf/1203.2650}{Algebraic cycles and fibrations}, \S5.
 \bibitem{Vial} C. Vial, \href{https://arxiv.org/pdf/1112.1080}{Remarks on motives of abelian type}, Lemma 1.2 and \S3, especially Theorem 3.11.
 \end{thebibliography}
 \end{document}

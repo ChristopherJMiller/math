@@ -1,10 +1,10 @@
 547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b  .gitattributes
-99683dfaf7b656d8192063bd981c88b62f28415b84452f0c5cb0b528cf96dc76  CONTENTS.md
-601e4b9d5248666c5beba6ba08fdd5c2e712bc5e2f31af0536bbf5a30fdcd47f  HISTORY.md
+f21729d8e853dd2eec0a4dc4bfafdf15adc706e3e5bd9a029c19ad450249e4ce  CONTENTS.md
+c220340504de92c657d907445a387d29835071c413fe7321b19c7b7a3883580f  HISTORY.md
 b927d95d79142c2e1261547df4d57cc4fc9dceef242d2fb9110a13f14794ff73  MIGRATION.md
 cb2c540c7de566b7ddb9ec3929b1de3ba2dd8c372dcbb62df1b0e86064c0fc71  PUBLICATION.md
-bd8fb85770f9cd4a1393a0d48509ff19c799b9a4fae1d2240913ba90a3660fb3  README.md
-aa8ba3ed65b146ff1ce9f31393f96ec1a3a9fa1f9f6182448e815dd03660646c  catalogue.json
+b2ec37345b92c0570ed1d3b5b55089f8883c7a62d5623c110c8ce8bc4d0821e2  README.md
+da2b02517ac38f7c4f45938b50500254479e349617a241275fe37545b2e80813  catalogue.json
 25dcdef8d2cdca85283383848f7e6ed0734f0e9551f22a686d9c4430da1ed842  checks/README.md
 da56264d56f7deacb711da8fd60cbd1f5f50e0396ba0f9ae37aeee93f5696e4a  checks/cartier_comparison.py
 e6ce3988538bcd1ad75acc455072516440e42fe50555b32839f930ce5e106888  checks/chow_spectral.py
@@ -89,7 +89,7 @@ c1bad856558cf8878b993f839ea5436c3e7f2916cd85430df11068b30090faa4  lean/Winding.l
 a3779745ab53466686fe7627c930d757744f86830f5e95f9ff0789f9845e3e9e  lean/check.sh
 bb2c56096a6b2984b5e7d4bd21e138e46a13bde33f750866199ec38f3edf5c74  lean/lakefile.toml
 db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean/lean-toolchain
-e3bb3e243fb5aa7d705e81f4d28c38d9e111946bb65d7e6f55407cec9f791d05  preprints/README.md
+d1d9ccab737ff66566afd63eb78c0afd50bc61b045a32b6d21dce33a7e448af2  preprints/README.md
 b66c1c251c2e855ce8b7c9a48227b98fe785e204ca41addc4f0a3f4d83991c64  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/README.md
 d7faf83f25571f70556e36a8cc19c9d4ee5f1e6e9f6041260c4342902753c0f5  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/build/main.tex
 5e9cac51e02feef7d9af42c658154ad8c2c0186350c9654ca389db3237bc8ca3  preprints/a-chow-action-test-without-a-given-parity-projector-2026-12-30/paper.pdf
@@ -198,6 +198,9 @@ aa4b5b7b50ce5ab06b92e37a7c7d9707608eca4eabe68ea7af538107e485cefe  preprints/mult
 432be0baec322364c0000b2f0705487dc63a3c0aebf1bd1a12107141000b2f40  preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/README.md
 ee0d63167cabbf807e98011261a1ee3fb20bec7f891837be20a282f56e820bc2  preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/build/main.tex
 9863fc4829cf8b63899447fd3dc14d7b4bdfa1e2e991a225db5f350f1e1c6d5e  preprints/predicting-collatz-labels-from-leading-digits-2026-12-29/paper.pdf
+0468a4f1cac6538fcdf366a8e8d9f911b6bc25cf9268459d093e41f579ccc8e8  preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/README.md
+50d39fc10a7ca38420858864fa14c48b0e5c3c55267e0fe07402c4421f92e8bc  preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/build/main.tex
+03389be5abb74d08eab1c6ead727fc438a3ef0dd9c8209e4804d7e55a116284d  preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/paper.pdf
 38c42abfdee33890b2ebfe6926e82b3799abe181c7b67c732265144fa4d9de04  preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/README.md
 a36384c43668a8e8465213f9a3e61d25fdbb40c38122ed65c3809d6e225b04e8  preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/archive/source.typ
 d07b6229e0c2dc318d3ec7b451342719013556b7816ed9dfe576f8ca5b2a82d5  preprints/prime-divisors-at-fixed-gaps-in-giugas-congruence-2026-12-28/build/main.tex
@@ -263,6 +266,9 @@ ebbfa799e1b7a73af35818c126abe1b6df812492304dda6274c683384a147e86  preprints/squa
 7d5f0b8bc15c1b176942681087489131f598a2b000a14c02a02ca86015dff7c6  preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/README.md
 6ce0bf998acd777e85391de179640fa2dae2bcff4db7166a0246e46f6de08a64  preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/build/main.tex
 e007739d6c550b212cc27a93079ee8b87f5a01bb0f5a1d4294fdf28f562b31ea  preprints/unique-pair-products-of-primes-and-giuga-numbers-2026-12-28/paper.pdf
+641f77cd45cf3c8344c8d39bc54ed9429f497a5aef5587c9d0385cfcf6d89f89  preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md
+42f4ed998113386e75b5849665692eb9605a3b6bbfc1774a2f608acdd8a836cd  preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/build/main.tex
+47d033dde7bbb4ba74157f83aff888a812bf6af8eaa37c2e58517ad1a9da49c2  preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf
 12c929c7fbf98121194826182e7dcfe5a68cad24f47313ce46ade6232c2ddf2a  tools/catalogue.py
 2503e20edfd93f2a1fbede2ac386ecf4177b2e0a326234fddca78735e9e6d77d  tools/checksums.py
 511c66b740e89ca622afafeab1b4b92c5441bd88c6272a4840785c16c759c7e4  tools/links.py

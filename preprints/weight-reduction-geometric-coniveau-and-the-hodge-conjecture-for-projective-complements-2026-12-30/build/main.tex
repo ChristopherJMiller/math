@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[hmargin=1.02in,vmargin=0.96in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\BM}{\mathrm{BM}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\MHS}{\mathrm{MHS}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\pr}{\operatorname{pr}}
+\setlength{\emergencystretch}{2em}
+\title[Geometric coniveau of projective complements]{Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements}
+\date{30 December 2026}
+\thanks{A contributor supplied the residue reduction, the closure argument and the tangent-plane example. ChatGPT developed the further arguments, wrote the manuscript and performed internal checks. Research preprint. No independent human review or claim of priority.}
+\begin{document}
+\begin{abstract}
+Let $X$ be a smooth closed subvariety of codimension $c>0$ in complex projective space. We show that inversion of the residue map on the kernel of ambient pushforward increases geometric coniveau by exactly $c-1$. A linear projection sweeps any prescribed support of dimension $r$ into a support of dimension at most $r+1$ with degree at most $(r+1)$ times the original degree. We give higher Chow lifts of algebraic residues and a construction with fixed vertices. For every smooth cubic of dimension $d\ge3$, a single hypersurface of degree at most five supports the entire cohomology in degree $d+1$ of its complement. For all smooth $X$ together, the assertion that every rational $(m,m)$-class in degree $2m-1$ on the complement has geometric coniveau at least $m-1$ is equivalent to the rational Hodge conjecture.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{Introduction}
+Fix a smooth closed complex subvariety $i:X\hookrightarrow P=\PP^N$ of pure dimension $d$ and codimension $c=N-d>0$. Write $U=P\setminus X$. Use rational singular cohomology and write $h$ for the hyperplane class on $X$. For smooth $V$, let $N^aH^b(V)$ be the classes vanishing on the complement of some closed algebraic set of codimension at least $a$. This is the geometric coniveau filtration. A finite union of supports is allowed. For a projective closed set $W$ write $\delta(W)$ for the sum of the projective degrees of its distinct irreducible components, including components of smaller dimension. Set $\delta(\varnothing)=0$.
+
+For $0\le j\le 2d$ put
+\[
+ b=j+2c-1,\qquad K^j=\ker\bigl(i_*:H^j(X)\longrightarrow H^{j+2c}(P)(c)\bigr).
+\]
+This kernel depends on the embedding. In middle degree it may be larger than the Lefschetz primitive subspace.
+
+\begin{thm}\label{main}
+The residue $\Res:H^b(U)\to K^j(-c)$ is an isomorphism of mixed Hodge structures. For $0\le s\le d$ it gives
+\[
+ \Res\bigl(N^{s+c-1}H^b(U)\bigr)
+      =\bigl(K^j\cap N^sH^j(X)\bigr)(-c).
+\]
+If $W\subset X$ has dimension $r$, there exists a closed $Z\subset U$ with
+\[
+ \dim Z\le r+1,\qquad \delta(\overline Z)\le(r+1)\delta(W)
+\]
+supporting the inverse residues of \emph{all} classes in $K^j$ supported on $W$, simultaneously in all degrees. Conversely, a closed support $Z$ in $U$ gives the support $\overline Z\cap X$ for all its residues, of dimension at most $\dim Z-1$ and degree sum at most $\deg(X)\,\delta(\overline Z)$.
+\end{thm}
+
+Thus every nonzero class gains exactly $c-1$ in geometric coniveau under inverse residue. Indeed no nonzero class of $H^b(U)$ can have coniveau greater than $\lfloor b/2\rfloor\le d+c-1$, by duality and dimension. The shift in the two Hodge indices is $c$. In particular the Hodge indices alone do not supply the claimed supports for classes that have no known support on $X$.
+
+\begin{thm}\label{equiv}
+Put $j=2p$, $0\le p\le d$, and $m=p+c$. For $\beta\in H^{2m-1}(U,\Q(m))$ let $\alpha=\Res\beta\in H^{2p}(X,\Q(p))$. The following are equivalent.
+\begin{enumerate}
+\item $\beta$ has a closed support in $U$ of codimension at least $m-1$.
+\item $\alpha$ is the class of a rational algebraic cycle.
+\item $\alpha$ is the class of the localization boundary of an element of $\CH^m(U,1)_\Q$.
+\item $\beta$ is the Betti class of an element of $\CH^m(U,1)_\Q$.
+\end{enumerate}
+Given a cycle for $\alpha$, one can take that very cycle as boundary at the level of cycle complexes. The higher cycle can be supported over the sweep in Theorem~\ref{main}.
+\end{thm}
+
+Consequently, requiring (1) or (4) for every rational class of type $(0,0)$ after twisting, as $X,p$ vary, is equivalent to the rational Hodge conjecture. We give the details in Section~\ref{cycles}. The assertions here use the projective-space ambient variety in an essential way.
+
+\subsection{Relation to weight reduction}
+The starting point is a question suggested by the period construction in \cite[\S\S2--3]{Weight}. In that setting a weight-lowering argument on a monodromy quotient proposes to replace a lowest-limit-weight representative $\gamma$ by $\gamma'$ in
+\[
+                      M_bH\cap W_{b+n}H
+\]
+with the same image in the quotient. Here $M$ is the limit weight filtration, $W$ the ordinary weight filtration and the $(n+1)$st power of the logarithm of local monodromy vanishes on the quotient. The local torus argument there works on $M_{-2k}$ in degree-$k$ homology.
+
+For our complement, $H^b(U)$ is pure of weight $b+1$. When $b=2m-1$ the difference from the largest allowed cohomological weight $2b$ is $2m-2$. For $m>1$ the constant family has no corresponding extremal contribution $M_{-2b}$ in homology. Setting the logarithm of monodromy to zero does not change this. Moreover an operation on period quotients would have to preserve the given residue. The arguments here use the uniqueness of its inverse and work in relative homology. They do not depend on the assertions of \cite{Weight}.
+
+\subsection{Context}
+We use the mixed Hodge structures and Gysin maps of \cite{Del}, the geometric formulation of coniveau in \cite{Gro}, and the higher cycle formalism of \cite{MVW,KL}. For the broader Hodge problem for higher Chow groups see \cite{Saito}. Projection and coning are classical tools in moving cycles, as in \cite{FL}. Our focus is the explicit support on the open complement, including the degree of its projective closure and its dependence on a prescribed support on $X$. The proof of Theorem~\ref{main} uses no regulator comparison. Section~\ref{fixed} gives a second construction with vertices fixed before the class is chosen. Section~\ref{examples} treats quadrics and cubic hypersurfaces.
+
+\section{Relative homology and the projection sweep}\label{sweep}
+
+\subsection{Residue and closure}
+The Gysin sequence contains
+\[
+ H^{j-1}(X)(-c)\xrightarrow{i_*} H^b(P)\longrightarrow
+ H^b(U)\xrightarrow{\Res} H^j(X)(-c)
+ \xrightarrow{i_*} H^{j+2c}(P).
+\]
+The first map is onto. For even $j$ its target vanishes. For odd $j$ the image of $h^{(j-1)/2}$ is $\deg(X)$ times the ambient hyperplane power of degree $b$. This gives the residue isomorphism and purity asserted in Theorem~\ref{main}.
+
+Let $k=2d-j$. Under Poincar\'e duality, and suppressing the twists, the residue map is the Borel--Moore boundary
+\[
+               H^{\BM}_{k+1}(U)=H_{k+1}(P,X)\longrightarrow H_k(X).
+\]
+We use the compatible boundary orientation throughout. For a smooth variety $V$ of dimension $n$, a class in $H^a(V)$ vanishes off a closed $D$ precisely when its dual comes from $H_{2n-a}^{\BM}(D)$. This is the localization sequence for Borel--Moore homology and requires no smoothness of $D$.
+
+Suppose that $\beta$ has support $Z\subset U$. Lift its dual to
+$H_{k+1}^{\BM}(Z)=H_{k+1}(\overline Z,\overline Z\cap X)$. By the proper map of pairs to $(P,X)$, the boundary comes from $H_k(\overline Z\cap X)$. Every component of $\overline Z$ meets $U$, so the intersection has dimension at most $\dim Z-1$. Equivalently, one may restrict the original Gysin sequence to $P\setminus\overline Z$ and use naturality of residues.
+
+\subsection{The inverse on a prescribed support}
+Let $W\subset X$ be nonempty of dimension $r$. Choose a direct sum decomposition of the vector space underlying $P$ into $V_0\oplus V_1$ with $\dim V_0=r+1$ and $\PP(V_1)\cap W=\varnothing$. A general center has this property since $\dim\PP(V_1)=N-r-1$. Write $L=\PP(V_0)$. On $W\times\A^1$ use the morphism
+\[
+    F_t([v_0+v_1])=[v_0+t v_1],\qquad v_i\in V_i .
+\]
+At $t=0$ this is the linear projection $\pi:W\to L$. The map is finite, since it is projective and the pullback of $\OO_L(1)$ is ample, excluding a positive-dimensional fibre. In particular every $r$-dimensional component maps onto $L$. Set
+\[
+              B=\overline{F(W\times\A^1)}\subset P .
+\]
+It contains $L$ and $W$, and $\dim B\le r+1$.
+
+Take the dual of a class $\alpha\in K^j$ supported on $W$ and lift it to $a\in H_k(W)$. Its image in $H_k(P)$ is zero, so $\pi_*a=0$ in $H_k(L)$ by injectivity of the homology of a linear subspace in projective space. The real interval $0\le t\le1$ gives a homotopy inside $B$ between projection to $L$ and inclusion of $W$. Hence $a$ dies in $H_k(B)$. Its image in $H_k(B\cap X)$ is therefore the boundary of a class in
+\[
+             H_{k+1}(B,B\cap X)= H^{\BM}_{k+1}(B\setminus X).
+\]
+Push forward to $H^{\BM}_{k+1}(U)$. This gives the specified inverse residue by uniqueness. The set $Z=B\setminus X$ works for every such $\alpha$. In particular if $r\le d-s$ the support has codimension at least $s+c-1$. Together with the closure argument this proves the filtration identity.
+
+\subsection{Degree estimates}
+We record the bounds for reduced projective supports, without charging multiplicities. Intersecting with a linear space cannot increase $\delta$. Indeed cut one hyperplane at a time. An irreducible component contained in the hyperplane can be retained, and the remaining components contribute at most their degrees by the hyperplane degree formula. Taking unions and discarding redundant components only decreases the sum.
+
+Let $D^\prime$ be the closure of a linear projection of an irreducible projective variety $D$, possibly with a base locus. Then $\deg D^\prime\le\deg D$. Indeed, a general linear space of complementary dimension cuts $D^\prime$ in $\deg D^\prime$ distinct points of the image of the domain of definition. Lift its equations to linear equations on the source. Each point needs a distinct irreducible component of the section meeting the domain of definition, since the image of such a component there is irreducible. The preceding linear section bound applies.
+
+For each component $W_i$ of dimension $r_i$, its sweep closure is a linear projection of the Segre product $W_i\times\PP^1$. In homogeneous coordinates $[u:v]$ the map is given by $[uv_0+vv_1]$. The degree of this Segre product is $(r_i+1)\deg W_i$ by the binomial formula. Summing gives $\delta(\overline Z)\le(r+1)\delta(W)$, as $L$ required no extra component.
+
+For the other bound let $D$ be a component of $\overline Z$. Embed $X$ and $D$ in disjoint coordinate blocks in $\PP^{2N+1}$ and take their join. It has degree $\deg X\deg D$. For irreducible $X$ this follows by multiplying Hilbert series of the homogeneous coordinate rings, since the equations in the two blocks are independent. One may also sum over the components of $X$. Cutting by the linear diagonal in the two blocks gives $X\cap D$ in a linearly embedded copy of $P$. Thus $\delta(X\cap\overline Z)\le\deg X\,\delta(\overline Z)$ even if the intersections are improper. This completes the proof of Theorem~\ref{main}.
+
+\begin{cor}\label{cost}
+For a nonzero $\alpha\in K^j$ and its inverse residue $\beta$, let $D_X$ be the minimum degree sum of a support of $\alpha$ in codimension at least $s$. Define $D_U$ using the projective closures of supports of $\beta$ in codimension at least $s+c-1$. Whenever one is finite, both are finite and
+\[
+                  \frac{D_X}{\deg X}\le D_U\le (d-s+1)D_X.
+\]
+\end{cor}
+\begin{proof}
+Apply the two support estimates to minimizing supports. A minimum exists in each nonempty set of positive integers.
+\end{proof}
+
+\section{Algebraic residues and higher cycles}\label{cycles}
+We work in degree $j=2p$ with $m=p+c$. The Betti realization used here is the fundamental class map
+\[
+ \cl_B:\CH^m(U,1)_\Q\longrightarrow
+     \Hom_{\MHS}(\Q(0),H^{2m-1}(U,\Q(m))).
+\]
+We identify the target with its image under evaluation at $1$. The group is in higher Chow degree one. Only the Betti image of a regulator is prescribed here. Prescribing a class in Deligne cohomology would require additional data.
+
+\subsection{Compatibility of the two boundaries}
+Bloch's localization sequence \cite[Lecture 17, Properties 17.4(2)]{MVW} gives
+\[
+ \CH^m(P,1)_\Q\longrightarrow\CH^m(U,1)_\Q
+ \xrightarrow{\partial_X}\CH^p(X)_\Q\xrightarrow{i_*}\CH^m(P)_\Q .
+\]
+With compatible orientations one has
+\begin{equation}\label{compat}
+                \Res\cl_B(\zeta)=\cl_X(\partial_X\zeta).
+\end{equation}
+Here $\cl_X$ takes values in $H^{2p}(X,\Q(p))$. We recall the reduction to the divisor version of compatibility in \cite[\S3.1, following Remark 3.2]{KL}. In their realization diagram use Betti realization, codimension $m$ and higher degree one. For $c>1$ blow up $P$ along $X$. The boundary is the smooth exceptional divisor $E$ with projection $\rho:E\to X$ of relative dimension $c-1$. The interior is still $U$. Apply divisor compatibility and push down by the blowup. On the algebraic boundary this uses
+$\rho_*:\CH^{m-1}(E)\to\CH^p(X)$, and on the Betti boundary it uses
+\[
+ \rho_*:H^{2m-2}(E,\Q(m-1))\longrightarrow H^{2p}(X,\Q(p)).
+\]
+Both localization maps commute with proper pushforward, by the naturality of the localization sequences of cycle complexes and Borel--Moore chains. This proves \eqref{compat} with the required twist.
+
+\begin{proof}[Proof of Theorem~\ref{equiv}]
+Theorem~\ref{main} reduces (1) to support of $\alpha$ in codimension at least $p$. Put $r=d-p$. The dual class then comes from $H_{2r}(W)$ for some closed $W\subset X$ of dimension at most $r$. This group is generated by the fundamental classes of its $r$-dimensional irreducible components, as one sees by removing lower-dimensional strata and using Borel--Moore localization. Conversely a cycle class has the indicated support. This proves the equivalence with (2). For this $s=p$ the minimum $D_X$ of Corollary~\ref{cost} is exactly the minimum total degree of distinct components in a cycle representing $\alpha$, without a bound on the coefficients.
+
+If $A$ represents $\alpha$, then $i_*A$ is homologically trivial in $P$, hence rationally trivial in $\CH^m(P)_\Q$ by the projective space formula. Localization gives (3), which immediately implies (2). Finally \eqref{compat} and injectivity of $\Res$ give the equivalence of (3) and (4).
+
+For the chain-level assertion write $A=\sum a_i[W_i]$ with $\dim W_i=r$. Choose one projection as in Section~\ref{sweep} for the entire union of these components. The map
+\[
+ W_i\times\A^1\longrightarrow P\times\A^1,\qquad
+           (w,t)\longmapsto(F_t(w),t)
+\]
+is proper, since its source is proper over the parameter line and its target separated over that line. Push forward the fundamental cycle to obtain a codimension-$m$ chain $B_i$ on $P\times\Delta^1$, identifying the algebraic simplex with $\A^1$ and orienting its boundary as $[1]-[0]$. It meets both faces properly. Intersection with either face commutes with this proper pushforward by the Cartier divisor projection formula. At $1$ the face is $W_i$ and at $0$ it is $(\deg W_i)[L]$ because $\pi|_{W_i}$ is finite and pulls back the hyperplane bundle to $\OO_{W_i}(1)$. Thus
+\[
+ \partial\sum_i a_i B_i
+       =i_* A-\Big(\sum_i a_i\deg W_i\Big)[L]=i_*A
+\]
+as cycles. The last equality is precisely the ambient degree condition. Restriction to $U$ is a closed higher cycle with localization boundary $A$. Its projection lies in the sweep of Section~\ref{sweep}. Negate the chain if the opposite boundary orientation is used.
+\end{proof}
+
+\begin{cor}\label{hc}
+For fixed $X,p$ the following are equivalent.
+\begin{enumerate}
+\item Every rational Hodge class in $H^{2p}(X,\Q(p))$ is algebraic.
+\item All rational Hodge classes in $H^{2m-1}(U,\Q(m))$ have geometric coniveau at least $m-1$.
+\item The map $\cl_B$ above is surjective.
+\end{enumerate}
+Consequently the last two statements, each quantified over all such embeddings and $p$, are equivalent to the rational Hodge conjecture.
+\end{cor}
+
+\begin{proof}
+Residue identifies the Hodge classes in the target of $\cl_B$ with the Hodge classes of $K^{2p}(p)$. Given an arbitrary rational Hodge class $\lambda$ on $X$, the difference
+\[
+                     \lambda-\frac{\int_X\lambda h^{d-p}}{\deg X}\,h^p
+\]
+is in that kernel, and the subtracted summand is algebraic. Apply Theorem~\ref{equiv}.
+\end{proof}
+
+\subsection{Coefficients}
+For a given integral kernel class in even degree $j$, residue is still injective integrally, and the homotopy and simplex constructions work integrally whenever the corresponding support or integral cycle is given. Division by $\deg X$ in Corollary~\ref{hc} need not preserve integral classes. For odd $j$, even residue injectivity can fail integrally. For a smooth conic in $\PP^2$ and $j=1$ the preceding Gysin map is multiplication by two, giving $H^2(U,\Z)=\Z/2$. Regulator comparisons and the fixed-vertex correspondence below use rational coefficients. No assertion on integral Hodge classes follows from Corollary~\ref{hc}.
+
+\section{Fixed vertices and a correspondence}\label{fixed}
+The center of the projection in Section~\ref{sweep} must avoid the prescribed support. There is a different construction in which a single flag of vertices suffices for all supports. It also realizes the inverse on the kernel by a higher Chow correspondence. We give the chain details to distinguish this assertion from the existence of a class lift for one cycle.
+
+Choose independent points $v_1,\ldots,v_{d+1}$ of $P$, with $v_1\notin X$, and choose vector representatives. Write $S_j=\langle v_1,\ldots,v_j\rangle$. Thus $S_j$ has dimension $j-1$. Choose successively general hyperplanes $H_j=(\ell_j=0)$ containing $S_j$ and missing $v_{j+1}$ for $j\le d$, and take a general $H_{d+1}$ containing $S_{d+1}$. Write $D_0=X$ and $D_j=X\cap H_1\cap\cdots\cap H_j$. For all $j$ we have
+\[
+                    D_{j-1}\cap S_j=\varnothing .
+\]
+Indeed the preceding hyperplanes cut out just $v_1$ on $S_j$ by triangularity. Hence the system through $S_j$ has no base points on $D_{j-1}$, even at the last step. We may cut $X$ and any given finite collection of subvarieties of $X$ properly at all stages. Only the hyperplanes may depend on the collection.
+
+\begin{prop}\label{vertices}
+For each nonempty support $W\subset X$ of dimension $r$, the support in Theorem~\ref{main} can be taken to be
+\[
+          U\ \cap\ \bigcup_{j=1}^{r+1} S_j*(W\cap D_{j-1}),
+\]
+where $*$ denotes the projective join and an empty term is omitted. This choice retains the degree estimate. For a cycle supported on $W$ in Theorem~\ref{equiv} there is a lift over this same union.
+\end{prop}
+\begin{proof}
+We first construct chains, using the cubical description of higher Chow groups in degree one, with boundary zero minus infinity. For a pure $s$-cycle $A$ on $X$, put $A_j=A\cdot H_1\cdots H_j$, taking all cuts properly. Work componentwise, with multiplicities. At stage $j=1,\ldots,s+1$ take the bundle of lines
+\[
+ B_j(A)=\PP_{A_{j-1}}\big(\OO^{\oplus j}\oplus\OO(-1)\big).
+\]
+Map this bundle to $P$ by
+\[
+       (x;u_1,\ldots,u_j,w)\longmapsto
+                 [u_1v_1+\cdots+u_jv_j+w],
+\]
+where $w$ belongs to the tautological line of $x$. This is everywhere defined by the disjointness above. On the bundle take the rational function $f_j=u_j/\ell_j(w)$. Its graph closure gives a degree-one chain, restricted to the cube $\PP^1\setminus\{1\}$. The face difference pushed back to the bundle is its principal divisor. Indeed numerator and denominator are sections of the same line bundle with no common divisorial component. Over the common zero set the face terms push to zero by dimension. Equivalently, one may normalize before computing divisors and push back.
+
+The zero divisor $u_j=0$ is the preceding bundle over $A_{j-1}$, giving $A$ at $j=1$. The poles are the bundle with the same $j$ trivial factors over $A_j$, and the locus $w=0$ mapping from $A_{j-1}\times S_j$. The first pole cancels the next zero. After projection to $P$ the second contributes only at $j=s+1$, by dimension. Consequently the sum of the pushed graph chains, denoted by $T(A)$, satisfies
+\[
+                \partial T(A)=i_*A-\deg(A)[S_{s+1}].
+\]
+This proves the cycle assertion for degree-zero $A$ after restriction to $U$.
+
+For the cohomological statement keep the point $x$ as a first coordinate when applying the construction to $X$. The resulting chain $\widetilde T$ on $X\times P$ has
+\[
+                  \partial\widetilde T=\Gamma_i-\sum_{s=0}^d D_s\times S_{s+1},
+\]
+since now all the terms with $w=0$ survive. Here $\Gamma_i$ is the graph of $i$. Before choosing the hyperplanes, pick effective $s$-cycles $A'_s$ of positive degree on $X$ for $0\le s\le d$, choosing them inside $W$ for $s\le r$ by cutting a largest component. Include these cycles in the proper-cut requirements. Subtract the correction chains
+\[
+           \widetilde\Xi=\widetilde T-
+                \sum_{s=0}^d D_s\times T(A'_s)/\deg A'_s .
+\]
+Their boundaries give
+\[
+        \partial\widetilde\Xi
+          =\Gamma_i-\sum_{s=0}^d D_s\times i_*A'_s/\deg A'_s .
+\]
+Restricting to $X\times U$ yields $\Xi\in\CH^N(X\times U,1)_\Q$ with boundary
+\[
+                     \Delta_X-\sum_{s=0}^d D_s\times A'_s/\deg A'_s
+             \quad\text{on }X\times X .
+\]
+This correspondence acts by the identity on $K^j$. Each correction pairs the input with a hyperplane power on $X$, hence vanishes by the projection formula.
+
+Let $\xi=\cl_B(\Xi)$, in degree $2N-1$ with twist $N$. For $\alpha\in K^j$, take
+\[
+             (\pr_2)_*\big(\xi\smile\pr_1^*\alpha\big)
+                       \in H^{j+2c-1}(U,\Q(c)).
+\]
+Its residue is $\alpha$. Indeed \eqref{compat} applies to the pair $(X\times P,X\times X)$ by the same blowup argument, and localization commutes with proper pushforward and with multiplication on the right by the restriction of an ambient class. Placing $\xi$ first fixes the sign for odd $j$ as well. This computes the inverse of the twisted residue map.
+
+When $\alpha$ has support $W$, take a lift to cohomology with supports. The class $\xi$ has support in the union of the projected bundles and corrections by restriction to their complement. The cup product with supports therefore only uses their intersections with $W\times U$. Over $W$, stage $j$ of $\widetilde T$ maps into $S_j*(W\cap D_{j-1})$. The corrections with $s>r$ disappear since $D_s$ misses $W$. Those with $s\le r$ already lie over the indicated joins because $A'_s$ lies in $W$. Proper projection gives the stated support.
+
+Finally, for a component $C$ of $W\cap D_{j-1}$, the bundle map giving its join pulls the hyperplane bundle back to the tautological dual. Its top self-intersection is $\deg C$ by the projective bundle formula applied to $\OO^{\oplus j}\oplus\OO_C(-1)$. Thus the image has dimension $\dim C+j$ and degree at most $\deg C$. Summing over components and stages gives the bound of Theorem~\ref{main}.
+\end{proof}
+
+The correspondence produces the inverse on classes of every Hodge type. Its boundary contains the diagonal of $X$, so it gives no automatic algebraicity of the input to which that diagonal is applied.
+
+\section{Quadrics and cubic hypersurfaces}\label{examples}
+
+\subsection{A linear support on a quadric}
+Consider a smooth quadric $X=Q^{2p}\subset\PP^{2p+1}$, $p\ge1$. Use a hyperbolic basis $e_0,\ldots,e_p,f_0,\ldots,f_p$ with equation $\sum x_iy_i=0$. Put
+\[
+    L_+=\PP\langle e_0,\ldots,e_p\rangle,\qquad
+    L_-=\PP\langle e_0,\ldots,e_{p-1},f_p\rangle .
+\]
+Their difference has ambient degree zero and is nonzero in cohomology. Indeed $\PP\langle f_0,\ldots,f_p\rangle$ misses $L_+$ and meets $L_-$ transversely in a point on the quadric. The cell decomposition of a smooth even-dimensional quadric gives middle Betti number two, so the difference spans $K^{2p}$. The span $B=\langle L_+,L_-\rangle$ is a $(p+1)$-plane cutting out exactly $L_+\cup L_-$. On $B$ the ratio $y_p/x_p$ has divisor $L_+-L_-$. Its graph restricted over $U$ gives the required higher Chow lift. Thus $D_U=1$, $D_X=2$, attaining the lower bound in Corollary~\ref{cost}.
+
+For $p=1$, $B$ is the tangent plane $y_0=0$ at $[e_0]$. In the chart $y_0=1$, the coordinates $x_1,y_1,x_0+x_1y_1$ identify $P\setminus(X\cup B)$ with $\A^2\times\mathbb G_m$. Its third cohomology vanishes. This realizes the support directly for the class in $H^3(U)=\Q(-2)$, whose weight four lies two below the extremal weight six.
+
+\subsection{A simultaneous support on cubic complements}
+Projection of a cubic from a line gives the classical family of residual conics. We use the discriminant in the projection space to obtain a support in the original complement. For related geometry of lines meeting a fixed line see \cite[\S2]{Shen}.
+
+\begin{thm}\label{cubic}
+Let $X\subset P=\PP^{d+1}$ be any smooth complex cubic hypersurface of dimension $d\ge3$. For any line $L\subset X$, the cone with vertex $L$ over the discriminant of the residual conics is a hypersurface of degree at most five after reduction. Its intersection with $U=P\setminus X$ supports all of $H^{d+1}(U)$.
+\end{thm}
+\begin{proof}
+Such lines exist. The directions of lines on $X$ through a smooth point are cut out in the projectivized tangent space $\PP^{d-1}$ by the remaining quadratic and cubic coefficients, which have a common zero since $d\ge3$.
+
+Let $\pi:\widetilde P=\operatorname{Bl}_L P\to P$ be the blowup and let $\widetilde X=\operatorname{Bl}_L X$ be the strict transform, with $q:\widetilde X\to X$. Projection from $L$ gives a $\PP^2$-bundle $f:\widetilde P\to\PP^{d-1}$. In coordinates $[s:t:y]$ with $y$ a vector of length $d$ and $L=(y=0)$, the equation of $X$ has the form
+\[
+ A(y)s^2+2B(y)st+C(y)t^2+2D(y)s+2E(y)t+F(y)=0
+\]
+with respective degrees $1,1,1,2,2,3$. In the plane over $[y]$ substitute $uy$ for $y$ and divide by $u$. The residual conic in $[s:t:u]$ has discriminant
+\[
+             \Delta(y)=\det
+          \begin{pmatrix}A&B&D\\B&C&E\\D&E&F\end{pmatrix}.
+\]
+Its degree is five. The map $\widetilde X\to\PP^{d-1}$ is dominant since every plane fibre meets this transform. Its general fibre is a smooth conic by generic smoothness and the dimension formula. In particular $\Delta$ is not identically zero.
+
+Take $\beta\in H^{d+1}(U)$ with residue $\alpha\in K^d$. We claim that it extends to $\widetilde P\setminus\widetilde X$, an open set containing $U$. First $q^*\alpha$ has zero Gysin pushforward to $\widetilde P$. Test against $H^d(\widetilde P)$ by duality. Classes pulled back from $P$ give zero by the projection formula and $i_*\alpha=0$. All other terms in the blowup formula are supported on the exceptional divisor. The exceptional divisor meets $\widetilde X$ transversely, as is seen in local coordinates adapted to $L\subset X\subset P$. On their intersection, the class $q^*\alpha$ factors by restriction through $H^d(L)=0$. Hence those pairings also vanish. The Gysin sequence supplies a class upstairs with residue $q^*\alpha$. Away from $L$ the blowup is an isomorphism. The residue of its restriction to $U$ therefore agrees with $\alpha$ on $X\setminus L$, hence on $X$ since $d<2\operatorname{codim}_X L=2(d-1)$. By injectivity of residue this restriction is the prescribed $\beta$.
+
+Over $T=\PP^{d-1}\setminus V(\Delta)$ the complement of the strict transform is a locally trivial topological bundle of complements of smooth plane conics. Indeed the proper smooth family of pairs is locally trivial there, or one can reduce the nonsingular quadratic forms to a fixed form analytically locally. The complement of a smooth conic in $\PP^2$ has only $H^0$ over $\Q$ by Gysin. Thus the cohomology of this open bundle equals that of $T$, which vanishes above degree $d-1$ by affine vanishing. The extension restricts to zero there. Intersecting with $U$ gives precisely the complement in $U$ of $\Delta(y)=0$. This proves the assertion for all the classes at once.
+\end{proof}
+
+
+\begin{cor}
+For a smooth cubic fourfold the full $H^5(U)$ has coniveau one. Its subspace of coniveau two consists exactly of the rational classes of type $(3,3)$, and each has a higher Chow lift with rational coefficients.
+\end{cor}
+\begin{proof}
+Here $H^5(U)=K^4(-1)$ has a nonzero $(4,2)$ part since $h^{3,1}(X)=1$ \cite{Hassett}. Thus the whole space cannot have coniveau two by Theorem~\ref{equiv}. For the converse on the Hodge classes we recall the classical algebraicity argument. Write $F_1$ for the fourfold of lines, $g$ for its Pl\"ucker class and $p:I\to F_1$, $q:I\to X$ for incidence. The Beauville--Donagi isomorphism $p_*q^*$ sends $H^4(X)$ onto $H^2(F_1)(-1)$ over $\Q$, including $h^2\mapsto g$ \cite[\S2.1]{Hassett}. Transpose this isomorphism and use hard Lefschetz on $F_1$. The resulting isomorphism
+\[
+          H^2(F_1)(-1)\longrightarrow H^4(X),\qquad
+                    v\longmapsto q_*p^*(g^2v)
+\]
+takes a rational divisor class to any prescribed rational Hodge class, by Lefschetz $(1,1)$ on $F_1$. If the target lies in $K^4$, the resulting surface cycle has signed degree zero. Apply Theorem~\ref{equiv} or its three-stage construction in Section~\ref{fixed}. A finite basis gives simultaneous codimension-two support for this rational subspace.
+\end{proof}
+
+This example separates the two support questions in one family. The cone over the discriminant supplies the divisor needed for the full cohomology. The extra codimension for the Hodge classes uses the geometry of the variety of lines. For general smooth $X$, Theorem~\ref{main} transports whatever coniveau is known on $X$. The existence of the initial supports required by Corollary~\ref{hc} remains open in general.
+
+\begin{thebibliography}{99}
+\bibitem{Del} P. Deligne, \emph{Th\'eorie de Hodge II, III}, Publ. Math. IH\'ES 40 (1971) and 44 (1974).
+\bibitem{FL} E. M. Friedlander and H. B. Lawson, Jr., \href{https://dornsife.usc.edu/ericmfriedlander/wp-content/uploads/sites/233/2023/06/14.pdf}{Moving algebraic cycles of bounded degree}.
+\bibitem{Gro} A. Grothendieck, \emph{Hodge's general conjecture is false for trivial reasons}, Topology 8 (1969), 299--303.
+\bibitem{Hassett} B. Hassett, \href{https://www.math.brown.edu/bhassett/papers/cubics/cubic.pdf}{Special cubic fourfolds}, especially \S2.1.
+\bibitem{KL} M. Kerr and J. D. Lewis, \href{https://arxiv.org/abs/math/0611333}{The Abel--Jacobi map for higher Chow groups, II}, \S\S3.1--3.2.
+\bibitem{Weight} \href{https://github.com/muaddiberrant/math/blob/efa2741dcec2ef5f78cef25f79aad64c016969db/CONTENTS.md\#m0044}{Logarithms at the origin and the number of variables of a rational diagonal}, research preprint M0044, \S\S2--3.
+\bibitem{MVW} C. Mazza, V. Voevodsky and C. Weibel, \href{https://www.claymath.org/library/monographs/cmim02.pdf}{Lecture notes on motivic cohomology}, Clay Mathematics Monographs 2 (2006), Lecture 17.
+\bibitem{Saito} M. Saito, \href{https://arxiv.org/abs/math/0201113}{Hodge-type conjecture for higher Chow groups}.
+\bibitem{Shen} M. Shen, \href{https://arxiv.org/abs/1111.6327}{Prym--Tjurin constructions on cubic hypersurfaces}, Doc. Math. 19 (2014), 867--903.
+\end{thebibliography}
+\end{document}

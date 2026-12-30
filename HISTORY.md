@@ -2,6 +2,9 @@
 
 ## 30 December 2026
 
+- Added [M0052](CONTENTS.md#m0052) on coniveau, higher Chow lifts and quintic supports for cubic complements.
+- Added [M0053](CONTENTS.md#m0053) on prescribing the dimensions of the regulator image and the two successive quotients for surface complements.
+
 - Added [M0047](CONTENTS.md#m0047) on divisor support, a CM Hodge application and a conditional reduction for hypergeometric diagonals.
 - Added [M0048](CONTENTS.md#m0048) on an explicit family from the Morris identity and an obstruction to factorization on progressions.
 

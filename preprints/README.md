@@ -146,6 +146,12 @@
 
 [M0051](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/README.md) · [Detecting Kimura finiteness with a single hook Schur functor](../preprints/detecting-kimura-finiteness-with-a-single-hook-schur-functor-2026-12-30/paper.pdf)
 
+## Hodge classes and algebraic support
+
+[M0052](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](../preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)
+
+[M0053](../preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/README.md) · [Prescribing support and regulator ranks on complements of smooth surfaces](../preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/paper.pdf)
+
 ## Building the preprints
 
 From a manuscript directory run `cd build && latexmk -pdf -halt-on-error main.tex` with TeX Live. Each identifier links to detailed instructions.

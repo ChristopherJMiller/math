@@ -23,6 +23,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (4)
 - [Chow motives](#chow-motives) (3)
+- [Hodge classes and algebraic support](#hodge-classes-and-algebraic-support) (2)
 
 ## Logarithmic connections
 
@@ -800,3 +801,35 @@ The nonhook counterexample concerns complexes outside Chow motives. The required
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [hook_checks.py](checks/hook_checks.py)
+
+## Hodge classes and algebraic support
+
+The geometric support of a rational class and its realization by an algebraic cycle can be tested separately on an open variety.
+
+### M0052
+
+**[Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements](preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For a smooth closed subvariety of codimension $c$ in complex projective space, inverse residue on the kernel of ambient pushforward increases geometric coniveau by exactly $c-1$. The proposed construction preserves the specified class and bounds the degree of its support. On complements of smooth cubic hypersurfaces of dimension $d$ at least three, a single hypersurface of degree at most five supports all the cohomology in degree $d+1$.
+
+A contributor supplied the projective residue reduction, the closure argument and the tangent plane example. The general support assertion for rational Hodge classes is equivalent to the rational Hodge conjecture and remains open. ChatGPT developed the further arguments and prepared the manuscript. Internal AI review only. No priority claim.
+
+[M0052 record and build](preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/README.md) · [LaTeX](preprints/weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30/build/main.tex) · Related [M0053](#m0053) · [M0044](#m0044) · [M0047](#m0047)
+
+- No associated Lean proof.
+
+### M0053
+
+**[Prescribing support and regulator ranks on complements of smooth surfaces](preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/paper.pdf)**
+
+Preprint · 30 December 2026
+
+For a smooth fourfold minus a smooth complete intersection surface, consider the rational Tate classes in degree five, the subspace supported in codimension two and the higher Chow regulator image. The paper proposes that the three successive dimensions can be prescribed independently. It constructs a single surface realizing a finite list of classes in the Abel–Jacobi kernel with no extra Tate classes. The fourfold can be the fourth power of a curve that varies with the list.
+
+The question arose from a contributor’s proposed support test. The examples distinguish algebraic equivalence from rational equivalence on general ambient varieties. They leave the rational Hodge conjecture for smooth projective varieties open. ChatGPT developed the further arguments and prepared the manuscript. Internal AI review only. No priority claim.
+
+[M0053 record and build](preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/README.md) · [LaTeX](preprints/prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30/build/main.tex) · Related [M0052](#m0052) · [M0047](#m0047)
+
+- No associated Lean proof.

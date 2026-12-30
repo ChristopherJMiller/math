@@ -16,7 +16,8 @@
     "Polynomial congruences over finite fields": "The cofactor and shifted congruences over polynomial rings admit exact classifications in small cases.",
     "Free algebra": "Finite matrix evaluations test when a polynomial map in noncommuting variables has a polynomial inverse.",
     "Diagonals and monodromy": "Local monodromy constrains the number of variables needed to represent a power series as a diagonal.",
-    "Chow motives": "Permutation projectors and the action of correspondences on cycles give criteria for Kimura finite-dimensionality."
+    "Chow motives": "Permutation projectors and the action of correspondences on cycles give criteria for Kimura finite-dimensionality.",
+    "Hodge classes and algebraic support": "The geometric support of a rational class and its realization by an algebraic cycle can be tested separately on an open variety."
   },
   "papers": {
     "M0001": {
@@ -1135,6 +1136,43 @@
       "checks": [
         "hook_checks.py"
       ],
+      "report": false,
+      "versions": []
+    },
+    "M0052": {
+      "family": "Hodge classes and algebraic support",
+      "directory": "weight-reduction-geometric-coniveau-and-the-hodge-conjecture-for-projective-complements-2026-12-30",
+      "title": "Weight reduction, geometric coniveau, and the Hodge conjecture for projective complements",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "For a smooth closed subvariety of codimension $c$ in complex projective space, inverse residue on the kernel of ambient pushforward increases geometric coniveau by exactly $c-1$.",
+      "result": "The proposed construction preserves the specified class and bounds the degree of its support. On complements of smooth cubic hypersurfaces of dimension $d$ at least three, a single hypersurface of degree at most five supports all the cohomology in degree $d+1$.",
+      "note": "A contributor supplied the projective residue reduction, the closure argument and the tangent plane example. The general support assertion for rational Hodge classes is equivalent to the rational Hodge conjecture and remains open. ChatGPT developed the further arguments and prepared the manuscript. Internal AI review only. No priority claim.",
+      "related": [
+        "M0053",
+        "M0044",
+        "M0047"
+      ],
+      "lean": [],
+      "checks": [],
+      "report": false,
+      "versions": []
+    },
+    "M0053": {
+      "family": "Hodge classes and algebraic support",
+      "directory": "prescribing-support-and-regulator-ranks-on-complements-of-smooth-surfaces-2026-12-30",
+      "title": "Prescribing support and regulator ranks on complements of smooth surfaces",
+      "published": "2026-12-30",
+      "edition": "30 December 2026",
+      "abstract": "For a smooth fourfold minus a smooth complete intersection surface, consider the rational Tate classes in degree five, the subspace supported in codimension two and the higher Chow regulator image.",
+      "result": "The paper proposes that the three successive dimensions can be prescribed independently. It constructs a single surface realizing a finite list of classes in the Abel–Jacobi kernel with no extra Tate classes. The fourfold can be the fourth power of a curve that varies with the list.",
+      "note": "The question arose from a contributor’s proposed support test. The examples distinguish algebraic equivalence from rational equivalence on general ambient varieties. They leave the rational Hodge conjecture for smooth projective varieties open. ChatGPT developed the further arguments and prepared the manuscript. Internal AI review only. No priority claim.",
+      "related": [
+        "M0052",
+        "M0047"
+      ],
+      "lean": [],
+      "checks": [],
       "report": false,
       "versions": []
     }

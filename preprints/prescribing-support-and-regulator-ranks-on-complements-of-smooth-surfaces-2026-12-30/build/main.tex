@@ -1,0 +1,328 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=0\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Prescribing support and regulator ranks on complements of smooth surfaces}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Griff}{\operatorname{Griff}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\MHS}{\mathrm{MHS}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\hml}{\mathrm{hom}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\setlength{\emergencystretch}{2em}
+\title[Support and regulator ranks]{Prescribing support and regulator ranks\\ on complements of smooth surfaces}
+\date{30 December 2026}
+\thanks{The question arose from a contributor's proposed support criterion for projective complements. ChatGPT generated the mathematical arguments, manuscript and checks. Internal review only. No independent human peer review or priority claim.}
+\begin{document}
+\begin{abstract}
+For a smooth projective fourfold minus a smooth complete intersection surface, we study rational Tate classes in degree five. We propose that three dimensions can be prescribed independently. They are the dimension of the higher Chow regulator image, its codimension among Tate classes supported in codimension two, and the codimension of these supported classes among all Tate classes. The fourfold can be taken to be the fourth power of a smooth curve, varying with the prescribed dimensions. The argument realizes finite lists in the kernel of the Abel--Jacobi map by a single surface, removes extra divisor classes by a Noether--Lefschetz argument and uses a nonvanishing theorem of Voisin for plane quintics.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The three spaces}
+All varieties are over $\C$. Chow groups, homology, cohomology and mixed Hodge structures have rational coefficients. Write $\Gamma H=\Hom_{\MHS}(\Q(0),H)$.
+For a smooth connected projective $n$-fold $M$, $n\ge3$, and a smooth connected closed surface $i:X\hookrightarrow M$, put $U=M\setminus X$. Define
+\begin{align*}
+ B_X&=\Gamma H^{2n-3}(U,\Q(n-1)),\\
+ S_X&=B_X\cap N^{n-2}H^{2n-3}(U,\Q(n-1)),\\
+ R_X&=\im\big(\CH^{n-1}(U,1)\longrightarrow B_X\big).
+\end{align*}
+Here $N^a$ means vanishing off a closed algebraic subset of codimension at least $a$, and the last map is the Betti realization of Bloch's higher Chow group. We identify a Tate morphism with its value at one. The supports defining $S_X$ have dimension at most two. A representative of a higher cycle of degree one projects into a closed subset of dimension at most two after taking closure. Thus $R_X\subset S_X\subset B_X$ by functoriality for restriction.
+
+\begin{thm}[Prescribed dimensions]\label{triple}
+For every triple of nonnegative integers $(u,v,w)$ there are a smooth connected projective curve $D$ and a smooth connected complete intersection surface $X\subset M=D^4$ such that
+\[
+  \dim R_X=u,\qquad \dim(S_X/R_X)=v,\qquad \dim(B_X/S_X)=w.
+\]
+The two cutting divisors can be taken from positive powers of a single very ample line bundle on $M$.
+\end{thm}
+
+Thus even a one-dimensional space of Tate classes can exhibit either failure separately. With $(0,1,0)$ the class has the requested support but no higher Chow lift. With $(0,0,1)$ the residue is algebraic on $X$ yet the class has no support of dimension two. In the latter case the class has coniveau exactly one, as shown below. These are open varieties. The examples give no counterexample to the rational Hodge conjecture for smooth projective varieties, or to its reformulation using complements \emph{in projective space}.
+
+\subsection{A fixed ambient variety}
+Write
+\[
+ K_M=\ker\big(\AJ_M:\CH_1(M)_{\hml}\longrightarrow
+       \Ext^1_{\MHS}(\Q(0),H_3(M)(-1))\big),\qquad
+ A_M=\CH_1(M)_{\alg}.
+\]
+The subscript $\hml$ denotes cycles with zero homology class and $\alg$ denotes algebraically trivial cycles. The Abel--Jacobi map is rational, so torsion is ignored. For a prescribed list $z_1,\ldots,z_t\in K_M$ write $f:\Q^t\to K_M$ for the map taking the standard basis to the list. Zero entries and dependencies are allowed.
+
+\begin{thm}[Realization of a list]\label{list}
+Fix $M$ and a very ample divisor $H$. For each finite list as above, there is a smooth connected surface $X$ cut successively by smooth ample sections of positive multiples of $H$ and an identification
+\[
+                (B_X,S_X,R_X)\ \simeq\
+                (\Q^t, f^{-1}(A_M),\ker f).
+\]
+In particular no additional Tate classes are required to realize the list.
+\end{thm}
+
+More precisely the sections give smooth successive intersections, and each defining hypersurface may also be chosen smooth on $M$. All sections can be taken in $|mH|$ for any sufficiently large common $m$ depending on the list.
+
+\subsection{Relation with earlier work}
+Jannsen gave the original failure of the higher Chow surjectivity statement in degree one \cite{Jan}. Kang and Lewis \cite[Proposition 3.4, proof of Proposition 3.5 and Remarks 3.7]{KL} study the fixed-support cokernel, a limit over supports and coniveau on cycle groups. De Jeu and Lewis \cite[Example 4.11]{dJL} describe, under a cycle map hypothesis for their boundary, the degree-one obstruction using the Abel--Jacobi map modulo the part contributed by the boundary. We give the argument directly in a setting where the correction by boundary divisors is unique. The geometric distinction between algebraic and rational equivalence is crucial. Our objective is to realize the \emph{entire} filtered space on a single complement, including prescribed dimensions even if some are zero. No general regulator surjectivity assumption is made.
+
+\section{Support and the corrected divisor}
+Let $X$ be a smooth successive complete intersection as in Theorem~\ref{list}. Write $I_X=i_*\CH_1(X)\subset\CH_1(M)$. With the convention of geometric supports above put
+\[
+ B_X^a=B_X\cap N^a H^{2n-3}(U,\Q(n-1))\qquad(0\le a\le n-2).
+\]
+Write $N^a_{\cyc}\CH_1(M)$ for the subgroup of $\CH_1(M)_{\hml}$ generated by curve cycles homologous to zero on a closed projective subset of $M$ of dimension at most $n-a$.
+
+\begin{prop}\label{filter}
+There is a canonical map $\rho_X:B_X\to K_M$ inducing
+\[
+ B_X/R_X\simeq I_X\cap K_M,\qquad
+ B_X^a/R_X\simeq I_X\cap K_M\cap N^a_{\cyc}\CH_1(M).
+\]
+In particular $S_X/R_X$ corresponds to $I_X\cap K_M\cap A_M$.
+\end{prop}
+
+\begin{proof}
+\emph{The boundary.}
+Poincar\'e duality for the open manifold identifies the cohomology in question with $H_3(M,X)(-1)$, using Borel--Moore homology. Put
+\[
+ V=H_3(M)(-1),\quad I=i_*H_3(X)(-1),\quad
+ P=\ker\big(H_2(X)(-1)\longrightarrow H_2(M)(-1)\big).
+\]
+The sequence
+\[
+ 0\longrightarrow V/I\longrightarrow H_3(M,X)(-1)
+              \xrightarrow{\partial}P\longrightarrow0
+\]
+is exact in mixed Hodge structures. The first term is pure of weight $-1$ and the last of weight zero. Thus $\partial$ is injective on Tate classes. Each $b\in B_X$ has boundary represented by a divisor $D_b$ on $X$ by Lefschetz $(1,1)$.
+
+\emph{Correction by a divisor of degree zero in cohomology.}
+Set $J(W)=\Ext^1_{\MHS}(\Q(0),W)$ for a pure structure of weight $-1$. For a divisor $D$ with class in $P$, the obstruction to a Tate lift is the image in $J(V/I)$ of $\AJ_M(i_*D)$. Indeed, take the union $T\subset X$ of the curves occurring in $D$. Then $H_3(T)=0$ and $H_2(T)$ is generated by their fundamental classes. Pullback of the relative extension for $(M,T)$ along the class of $D$ gives the Abel--Jacobi extension in the homological description \cite[Proposition 9]{Cha}. Mapping the pair to $(M,X)$ pushes that extension out by $V\to V/I$. This also explains why taking the ordinary Abel--Jacobi image without a correction would be insufficient.
+
+The map $H_3(X)\to H_3(M)$ is injective. By weak Lefschetz and duality this is cup product on $H^1(M)$ by the class of $X$, a positive multiple of $H^{n-2}$, and one more cup product gives an isomorphism by hard Lefschetz. The inclusion $I\subset V$ splits by polarizability. The divisor Abel--Jacobi isomorphism
+\[
+             \Pic^0(X)\otimes_{\Z}\Q
+            \ \simeq\ J(H_3(X)(-1))\simeq J(I)
+\]
+identifies its pushforward with the kernel of $J(V)\to J(V/I)$. We can thus adjust $D_b$ uniquely in $\CH_1(X)$ to have $\AJ_M(i_*D_b)=0$. Denote the resulting divisor class by $\widehat D_b$. Then
+\[
+                             \rho_X(b)=i_*\widehat D_b.
+\]
+Every element of $I_X\cap K_M$ comes from a divisor for which the obstruction vanishes, proving surjectivity onto this intersection.
+
+\emph{The regulator.}
+The higher Chow sequence contains
+\[
+ \CH^{n-1}(U,1)\longrightarrow\CH_1(X)
+                    \xrightarrow{i_*}\CH_1(M).
+\]
+The Betti class map commutes with the boundary \cite{Blo,Ker}. One can also pass to the blowup of $M$ along $X$, apply divisor compatibility and push down on the two localization sequences. A higher Chow boundary with residue $\partial b$ already has Abel--Jacobi zero after pushforward, so it must equal $\widehat D_b$. Conversely if $i_*\widehat D_b=0$, lift this divisor by localization. Its realization equals $b$ by injectivity on Tate classes. This proves $\ker\rho_X=R_X$.
+
+\emph{The support filtration.}
+If $b$ vanishes off a support of dimension at most $n-a$, let $Y$ be its projective closure. By Borel--Moore localization the relative class comes from $H_3(Y,Y\cap X)(-1)$. If $X\subset Y$, the boundary is nullhomologous on $Y$ and the assertion follows. Otherwise $Y\cap X$ has dimension at most one. A preimage of the boundary in $H_2(Y\cap X)$ which dies in $H_2(Y)$ is represented by a curve cycle there. It differs from $\widehat D_b$ by a cycle homologous to zero on $X$ and $\dim X=2\le n-a$.
+
+Conversely suppose $\rho_X(b)$ lies in the indicated cycle subgroup. Take the union $Y$ of $X$ with the closed supports witnessing the homology relations and the surfaces or lower-dimensional sets witnessing the rational equivalences. Rational equivalences of curves can be witnessed on surfaces, where the principal divisor has zero homology class. Thus $Y$ has dimension at most $n-a$ and the boundary of $b$ dies in $H_2(Y)(-1)$. Put
+\[
+ C=\im\big(H_3(Y,X)(-1)\longrightarrow H_3(M,X)(-1)\big).
+\]
+Then $b$ lies in $C+V/I$ by relative exactness. Its projection to $(C+V/I)/C$ is zero, since the latter is a quotient of a pure structure of weight $-1$ and $b$ is Tate. Hence $b$ itself belongs to $C$ and $Y\setminus X$ supplies the required support. This step preserves the given class even if a chosen lifting chain has no Hodge property.
+\end{proof}
+
+For completeness we give the argument identifying the last cycle subgroup used in the proposition, compare the discussion of Jannsen's Lemma 5.7 in \cite[\S3]{KL}.
+\begin{lem}\label{alg}
+$N^{n-2}_{\cyc}\CH_1(M)=A_M$.
+\end{lem}
+\begin{proof}
+Algebraic equivalences are generated by differences of fibres of families over smooth connected curves. These differences are homologous to zero on the projective swept subsets of dimension at most two, by taking closures and using the fibre classes on the family. Alternatively use a smooth projective parameter curve and push the homology relation between two point classes through the correspondence with target the swept subset.
+
+Conversely let a curve cycle on a projective $Y$ of dimension at most two be homologous to zero there. Take a disjoint resolution $\widetilde Y$ of the components and a closed exceptional set $T\subset Y$ of dimension at most one off which the resolution is an isomorphism. Its inverse image $E$ has dimension at most one, taking $T$ to avoid the generic points of the curve components. Lift the cycle to $\widetilde Y$ and $T$ by proper transforms and the curves in $T$. The proper excision sequence contains
+\[
+ H_2(E)\longrightarrow H_2(\widetilde Y)\oplus H_2(T)
+                                  \longrightarrow H_2(Y).
+\]
+It follows, for instance, by comparing the pairs, whose quotients after collapsing the exceptional loci agree. The homology relation comes from a rational combination of components of $E$. Subtract their opposite pushforwards on the two sides, leaving the cycle on $Y$ unchanged. The remaining cycles are homologous to zero separately. On a curve this is the zero cycle in dimension one. On each smooth surface this is an algebraically trivial divisor. Push forward to $M$.
+\end{proof}
+
+\begin{cor}\label{sharp}
+For every smooth successive complete intersection surface as above, $B_X^{n-3}=B_X$. Thus every Tate class outside $S_X$ has geometric coniveau exactly $n-3$.
+\end{cor}
+\begin{proof}
+Let $V$ be the smooth threefold at the penultimate step of the given complete intersection, using $M$ itself in dimension three. By weak Lefschetz $H_2(V)\to H_2(M)$ is an isomorphism. Thus $i_*\widehat D_b$ is represented by a curve cycle homologous to zero already on $V$. Apply Proposition~\ref{filter}. In fact the relative argument there gives the common support $V\setminus X$.
+\end{proof}
+
+\section{Realizing the entire list}
+We need exactly one curve for each input, including a zero input.
+
+\begin{lem}\label{one}
+For $z\in\CH_1(M)$ there is a smooth connected curve $C\subset M$ with
+\[
+                     [C]=bH^{n-1}+az\quad\text{in }\CH_1(M),
+                  \qquad a,b\in\Q,\quad a\ne0.
+\]
+For finitely many inputs the curves can be chosen pairwise disjoint.
+\end{lem}
+\begin{proof}
+By the rational Chern character isomorphism \cite[\S15]{Ful} take vector bundles $A,B$ with $\operatorname{ch}(A)-\operatorname{ch}(B)=\ell z$, in the full graded Chow ring, for a positive integer $\ell$. For large $m$ the bundle $B^\vee(mH)$ is globally generated. Dualizing an evaluation gives an exact sequence
+\[
+              0\to B\to\mathcal O_M(mH)^N\to Q\to0
+\]
+of vector bundles. Put $E=(A\oplus Q)(-mH)$, adding trivial summands so that its rank $e$ is at least $n-1$.
+
+Then $\operatorname{ch}(E)=e+\ell z\exp(-mH)$. Newton's identities give $c_j(E)=0$ for $0<j<n-1$ and $c_{n-1}(E)=(-1)^{n-2}(n-2)!\ell z$. Hence
+\[
+ c_{n-1}(E(kH))=\binom e{n-1}k^{n-1}H^{n-1}
+                                 +(-1)^{n-2}(n-2)!\ell z.
+\]
+For fixed $E$ and sufficiently large $k$, take $s=e-n+2$ general sections of $E(kH)$. Their dependence locus has the displayed class by the degeneracy locus formula \cite[\S14]{Ful}. The first rank drop has expected codimension $n-1$ and a second drop has expected codimension $2n$ if possible. Global generation makes evaluation submersive in the parameters, so the general locus is smooth of dimension one or empty, with no second drop. Independent choices make any two of the finitely many loci disjoint because $2(n-1)>n$.
+
+Here connectedness matters. The incidence of a kernel line is the zero scheme on $M\times\PP^{s-1}$ of the resulting section of $E(kH)\boxtimes\mathcal O(1)$. It projects isomorphically to the dependence locus since the kernel is everywhere a line there, as is seen by inverting a maximal nonvanishing minor. For $1\le j\le e$ the Koszul term
+\[
+ \big(\textstyle\bigwedge^j E^\vee\big)(-jkH)
+                           \boxtimes\mathcal O_{\PP^{s-1}}(-j)
+\]
+has no cohomology below degree $n+s-1=e+1$, by Serre duality and vanishing on $M$ and projective space cohomology. Take $k$ large enough for all these finitely many vanishings. The Koszul resolution now gives $H^0(\mathcal O_{\rm incidence})=\C$, proving nonemptiness and connectedness.
+\end{proof}
+
+\begin{lem}[Control of extra divisor classes]\label{nl}
+Let $C_1,\ldots,C_t$ be disjoint smooth connected curves in $M$ with union $Z$. For each sufficiently large integer $m$ there are smooth successive complete intersection surfaces $X$ through $Z$ cut by $n-2$ divisors in $|mH|$ with
+\[
+                    \NS(X)_{\Q}=i^*\NS(M)_{\Q}\oplus
+                                      \bigoplus_{j=1}^t\Q[C_j].
+\]
+\end{lem}
+\begin{proof}
+This is a Noether--Lefschetz argument with a base locus. Compare Di Gennaro--Franco \cite[Theorem 1.1]{DGF} for the final cut in a fixed threefold. We give the argument on a single blowup to keep the same degree for all the cuts.
+
+On $\pi:\widetilde M=\operatorname{Bl}_Z M\to M$ let $E=\sum E_j$ be the exceptional divisor. For $Z$ empty use $M$ itself. For $m\gg0$ the divisor $m\pi^*H-E$ is very ample, and its sections correspond to degree-$m$ sections vanishing on $Z$. General such sections downstairs meet smoothly off $Z$ by Bertini. Along $Z$ the full space $H^0(M,\mathcal I_Z(mH))$ surjects onto every twisted conormal fibre since $\mathcal I_Z(mH)$ is globally generated. For $j$ sections, rank less than $j$ has codimension $n-j$ in the space of matrices with $n-1$ rows. For $j\le n-2$ this exceeds $\dim Z$, so general choices have rank $j$ everywhere on $Z$. This applies to every initial tuple as well as each single defining divisor.
+
+The upstairs surface maps isomorphically onto the downstairs surface $X$. Locally along $Z$ the sections can be used as the first $n-2$ of $n-1$ normal coordinates, and the remaining coordinate cuts out $Z$ on $X$. In the corresponding blowup chart the strict transforms simply set the $n-2$ ratios to zero. The rank condition excludes points in the other directions. In particular $E_j|_X=C_j$ with multiplicity one. All the smooth successive intersections are connected by weak Lefschetz.
+
+Fix general first $n-3$ hyperplanes upstairs, giving a smooth embedded threefold $V$. Weak Lefschetz identifies $H^2(V)$ with $H^2(\widetilde M)$. The variable cohomology of its last hyperplane section has nonzero $(2,0)$ part for $m\gg0$. Indeed $h^{2,0}(V)=h^{2,0}(M)$ by the blowup formula. Downstairs, adjunction gives
+\[
+                  K_X=(K_M+(n-2)mH)|_X.
+\]
+With $l=\lfloor m/2\rfloor$, the sections of $lH$ on $M$ restrict injectively to $X$. The Koszul resolution of its ideal twisted by $lH$ uses only negative line bundles with cohomology vanishing below degree $n$ by Kodaira vanishing and duality. The bundle $K_M+((n-2)m-l)H$ is globally generated for large $m$, so multiplication by a section nonzero on the integral surface injects these restricted sections into $H^0(X,K_X)$. Their number grows without bound.
+
+We may now apply Moishezon's Noether--Lefschetz theorem in the strict geometric genus case \cite[Theorem 1.11 in Nollet]{PL}. On a very general hyperplane section of the embedded threefold $V$, restriction induces an isomorphism of Picard groups. This criterion uses hyperplanes of the given embedding. It does not require the restriction to $V$ of the space of linear forms to be the complete linear series. Choose such a section in the open locus satisfying the smoothness conditions above. The assertion follows by Lefschetz $(1,1)$ and the blowup formula in degree two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{list}]
+Choose the curves by Lemma~\ref{one}, so $[C_j]=b_jH^{n-1}+a_jz_j$ in Chow on $M$. Apply Lemma~\ref{nl} and let $\lambda=m^{n-2}$. In degree two the ambient summand pushes forward in cohomology by cup product with $\lambda H^{n-2}$ and this is injective by hard Lefschetz. Since $i_*i^*H=\lambda H^{n-1}$ already in Chow, the divisors
+\[
+                 D_j=\frac1{a_j}\left(C_j-\frac{b_j}{\lambda}i^*H\right)
+                    \quad\text{on }X
+\]
+give a basis of the kernel on rational divisor classes modulo algebraic equivalence. Each pushes to $z_j$ in Chow, so its Abel--Jacobi obstruction vanishes. Each therefore gives one Tate lift and is already the corrected divisor of that lift. This gives the required basis of $B_X$ since the boundary is injective on Tate classes. In this basis $\rho_X=f$, so Proposition~\ref{filter} proves the theorem. In fact every $B_X^a$ is identified with $f^{-1}(N^a_{\cyc}\CH_1(M))$ for $0\le a\le n-2$.
+\end{proof}
+
+\begin{cor}
+For a fixed $M$, the equality $R_X=B_X$ on every such complement is equivalent to $K_M=0$. The equality $S_X=B_X$ on every such complement is equivalent to $K_M\subset A_M$. For either equivalence it suffices to test surfaces cut by sections of a common very ample degree, allowed to vary, with $\dim B_X=1$.
+\end{cor}
+\begin{proof}
+Use Proposition~\ref{filter} in one direction and apply Theorem~\ref{list} to one element in the other.
+\end{proof}
+
+\section{Independent obstructions from a plane quintic}
+We construct fourfolds where the image of $K_M$ in the Griffiths group has arbitrarily large dimension. Throughout,
+$\Griff_1(M)=\CH_1(M)_{\hml}/A_M$.
+
+\subsection{One class}
+Let $C$ be a very general smooth plane quintic and $a\in C$. For nonempty $I\subset\{1,2,3,4\}$ let $\Delta_I$ be the copy of $C$ with coordinates in $I$ equal to the moving point and all others equal to $a$. Set
+\[
+                  G=\sum_{I\ne\varnothing}(-1)^{4-|I|}[\Delta_I]
+                               \quad\text{in }\CH_1(C^4).
+\]
+This is the fourth modified diagonal. We recall the argument giving the two properties we need.
+
+\begin{lem}\label{fourth}
+$G\in K_{C^4}$ and $G\notin A_{C^4}$.
+\end{lem}
+\begin{proof}
+For each index $i$ let $e_i$ replace that coordinate by $a$. Then $P=\prod_i(1-e_{i*})$ is an idempotent and takes the small diagonal to $G$, the fully collapsed term pushing to zero. By K\"unneth it kills $H_2(C^4)$ and $H_3(C^4)$, as every surviving factor must have positive homological degree. Hence $G$ is homologically trivial. Apply Abel--Jacobi functoriality to $G=PG$ to see that its Abel--Jacobi class is zero as well.
+
+Under the sum map $C^4\to J(C)$ with base point $a$, the pushforward of $G$ equals
+\[
+            \sum_{j=1}^4(-1)^{4-j}\binom4j [j]_*[C]
+\]
+where $[j]$ denotes multiplication by $j$. The grade-two part of the Abel curve in the Beauville decomposition modulo algebraic equivalence is nonzero by Voisin \cite[Theorem 1.6]{Voi} with plane degree five. On that part $[j]_*$ acts by $j^4$ since these are one-cycles of grade two. Its coefficient in the displayed sum is $4!=24$. This rules out algebraic triviality.
+\end{proof}
+
+\subsection{Separating the copies}
+For $l\ge1$ choose a smooth connected curve $D\subset C^l$ as follows. When $l=1$ use $D=C$. Otherwise cut by $l-1$ general members of a sufficiently large multiple $m$ of the ample class $\sum h_i$, with $h_i=\pr_i^*[a]$. Write $f_i:D\to C$ for the projections, and put $e=(l-1)!\,m^{l-1}$, with $e=1$ for $l=1$. The identity
+\[
+               [D]=e\sum_{j=1}^l\prod_{i\ne j}h_i
+                    \quad\text{in }\CH^{l-1}(C^l)
+\]
+follows from $h_i^2=0$. Each $f_i$ has degree $e$ and is finite flat. Moreover
+\[
+ (f_i,f_j)_*[D]=
+ \begin{cases}
+ e[\Delta_C],&i=j,\\
+ e\big([a]\times C+C\times[a]\big),&i\ne j
+ \end{cases}
+ \qquad\text{in }\CH_1(C\times C).
+\]
+For different indices only the two terms omitting one of them survive projection.
+
+For a word $\sigma\in\{1,\ldots,l\}^4$ use the product map
+$F_\sigma:D^4\to C^4$ given by $f_{\sigma_i}$ in coordinate $i$, and put $G_\sigma=F_\sigma^*G\in K_{D^4}$. The pullback here is between smooth varieties of the same dimension, with the Abel--Jacobi map functorial for correspondences.
+
+\begin{prop}\label{copies}
+For all words $\sigma,\tau$,
+\[
+         F_{\tau*}G_\sigma=
+          \begin{cases}e^4 G,&\tau=\sigma,\\0,&\tau\ne\sigma\end{cases}
+                   \qquad\text{in }\CH_1(C^4).
+\]
+Consequently the $l^4$ classes $G_\sigma$ are independent in $\Griff_1(D^4)$.
+\end{prop}
+
+\begin{proof}
+The push-pull is the external product of the four calculated correspondences. Actions in distinct coordinates commute. A mismatch in coordinate $i$ gives two terms. Replacing the coordinate by $a$ kills $G$ since $e_{i*}P=0$. The other term restricts at $a$ and inserts a free copy of $C$. The refined restriction of $G$ is zero. For $I$ containing $i$ every restriction gives the same point in $C^3$ with coefficients summing to zero. For $I$ omitting $i$ the restricted divisor line bundle on the constant coordinate is trivial, so self-intersection gives zero. This proves the formula. Apply each pushforward to a putative relation modulo algebraic equivalence and use Lemma~\ref{fourth}.
+\end{proof}
+\subsection{The second gap}
+Fix the same $D$ and put $T=D^2$. The kernel of the Albanese map on degree-zero cycles of $T$ has infinite rational dimension. Otherwise the two coordinate curves through a fixed base point, which supply the Albanese, together with the supports of finitely many zero-cycles would support $\CH_0(T)$ rationally. This contradicts the theorem of Mumford in its support form \cite{Mum,BS}, since $H^{2,0}(T)\ne0$. Here $D$ has positive genus because it maps finitely to $C$.
+
+For $o\in D$ take the map
+\[
+             \CH_0(T)\longrightarrow\CH_1(D^4),\qquad
+                   z\longmapsto z\times D\times[o].
+\]
+It is injective by intersecting with the point divisor on the third factor and projecting to the first two. Its restriction to the Albanese kernel lands in $K_{D^4}\cap A_{D^4}$. Indeed degree-zero zero-cycles are algebraically trivial, and the Abel--Jacobi map for zero-cycles is the Albanese map. The indicated construction is a correspondence.
+
+\begin{proof}[Proof of Theorem~\ref{triple}]
+Take $l\ge1$ with $l^4\ge w$. On $M=D^4$ form a list of $u$ zero entries, $v$ independent images of elements of the Albanese kernel just described, and $w$ distinct classes $G_\sigma$. The last $w$ entries are independent modulo algebraic equivalence by Proposition~\ref{copies}. The last $v+w$ entries are therefore independent in Chow. Apply Theorem~\ref{list}. The kernel of $f$ is exactly the first $u$ coordinates and the inverse image of $A_M$ is exactly the first $u+v$. This gives the three dimensions. Corollary~\ref{sharp} gives the coniveau assertion.
+\end{proof}
+
+\section{Scope}
+The fourfold can vary with $w$. For fixed $D$ the dimension of $S_X/R_X$ can still be made arbitrarily large by changing the surface. Every individual complement has finite-dimensional cohomology. We do not claim this behavior for the unrestricted very general surface of a fixed multidegree. Our surfaces are selected through prescribed curves. The construction uses neither a failure of algebraicity for rational Hodge classes on a smooth projective variety nor an implication from numerical period identities to algebraic support.
+
+\begin{thebibliography}{99}
+\bibitem{BS} S. Bloch and V. Srinivas, \emph{Remarks on correspondences and algebraic cycles}, Amer. J. Math. 105 (1983), 1235--1253.
+\bibitem{Blo} S. Bloch, \emph{The moving lemma for higher Chow groups}, J. Algebraic Geom. 3 (1994), 537--568. See also C. Mazza, V. Voevodsky and C. Weibel, \href{https://www.claymath.org/library/monographs/cmim02.pdf}{Lecture notes on motivic cohomology}, Lecture 17.
+\bibitem{Cha} F. Charles, \href{https://arxiv.org/abs/0902.1948}{On the zero locus of normal functions and the \'etale Abel--Jacobi map}, Proposition 9.
+\bibitem{dJL} R. de Jeu and J. D. Lewis, \href{https://arxiv.org/abs/1104.4364}{Beilinson's Hodge conjecture for smooth varieties}, Example 4.11.
+\bibitem{DGF} V. Di Gennaro and D. Franco, \href{https://arxiv.org/abs/1205.4528v2}{Noether--Lefschetz theory with base locus}, Theorem 1.1.
+\bibitem{Ful} W. Fulton, \emph{Intersection Theory}, second edition, Springer, 1998.
+\bibitem{Jan} U. Jannsen, \href{https://link.springer.com/book/10.1007/BFb0085080}{Mixed Motives and Algebraic K-Theory}, Lecture Notes in Mathematics 1400, Springer.
+\bibitem{KL} S.-J. Kang and J. D. Lewis, \href{https://arxiv.org/abs/0801.3236v1}{Beilinson's Hodge conjecture for $K_1$ revisited}, especially \S3.
+\bibitem{Ker} M. Kerr and J. D. Lewis, \href{https://arxiv.org/abs/math/0611333}{The Abel--Jacobi map for higher Chow groups, II}, \S3.1 following Remark 3.2.
+\bibitem{Mum} D. Mumford, \emph{Rational equivalence of $0$-cycles on surfaces}, J. Math. Kyoto Univ. 9 (1969), 195--204.
+\bibitem{PL} C. Voisin, \emph{Hodge Theory and Complex Algebraic Geometry II}, Chapter 3, Cambridge University Press. For the hyperplane criterion of Moishezon see also S. Nollet, \href{https://faculty.tcu.edu/snollet/I-70.pdf}{Noether--Lefschetz theory and questions of Srinivas}, Theorem 1.11.
+\bibitem{Voi} C. Voisin, \href{https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/jacobiansfinal.pdf}{Infinitesimal invariants for cycles modulo algebraic equivalence and $1$-cycles on Jacobians}, Theorem 1.6.
+\end{thebibliography}
+\end{document}

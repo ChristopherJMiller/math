@@ -22,6 +22,7 @@ Lean labels describe the [recorded checks](lean/README.md) for individual statem
 - [Polynomial congruences over finite fields](#polynomial-congruences-over-finite-fields) (1)
 - [Free algebra](#free-algebra) (1)
 - [Diagonals and monodromy](#diagonals-and-monodromy) (4)
+- [Chow motives](#chow-motives) (1)
 
 ## Logarithmic connections
 
@@ -751,3 +752,22 @@ These two results do not use Okechukwu’s progression theorem. The further conc
 
 - No associated Lean proof.
 - [Finite checks and commands](checks/README.md) · [morris.py](checks/morris.py)
+
+## Chow motives
+
+Permutation projectors and the action of correspondences on cycles give criteria for Kimura finite-dimensionality.
+
+### M0049
+
+**[Spectral multiplicities and Chow identities for K3 surfaces](preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/paper.pdf)**
+
+Preprint · December 30, 2026
+
+Given an endomorphism with disjoint even and odd Betti spectra, the paper proposes a criterion for Kimura finiteness on the $(m+1)$st tensor power, where $m$ is the largest algebraic multiplicity. It gives a lifting test for families of correspondences and proves a sixth-power identity for complex projective K3 surfaces with a non-symplectic automorphism of order eleven. For a fixed finite automorphism group on a K3 surface, it relates finiteness to injectivity of the cycle class map on the divisor and graph rings of all powers.
+
+The K3 argument uses the invariant lattice classification, a product-of-curves construction and Kawabe’s Jacobian theorem. The general Kimura conjecture remains open. ChatGPT generated the arguments, manuscript and finite checks. Internal AI review only. No priority claim.
+
+[M0049 record and build](preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) · [LaTeX](preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/build/main.tex) · Related [M0039](#m0039)
+
+- No associated Lean proof.
+- [Finite checks and commands](checks/README.md) · [chow_spectral.py](checks/chow_spectral.py)

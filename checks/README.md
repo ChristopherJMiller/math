@@ -2,6 +2,10 @@
 
 Run the Python scripts from this directory with assertions enabled, using Python 3.11 or later.
 
+## Spectral multiplicities and K3 surfaces
+
+Run `python3 -B chow_spectral.py` for [M0049](../CONTENTS.md#m0049). The standard-library script checks 264 evaluations of the partial trace formula for maximum multiplicities 1 through 5 and powers 1 through 3. It enumerates 37 possible coefficient supports for the order-eleven Weierstrass calculation and compares all 1,331 Fourier coefficients in the sixth-power identity. The script checks finite algebraic identities. It does not establish rational equivalence of cycles.
+
 ## Hypergeometric diagonals
 
 ~~~sh
@@ -129,3 +133,4 @@ These calculations are separate from Lean. The computational reports on size and
 - [M0045 · Minimal rational diagonals for symmetric powers and the four-puncture recurrence](../preprints/minimal-rational-diagonals-for-symmetric-powers-and-the-four-puncture-recurrence-2026-12-30/README.md) — four_punctures.py
 - [M0047 · Divisor support and hypergeometric diagonals](../preprints/divisor-support-and-hypergeometric-diagonals-2026-12-30/README.md) — primitive.py
 - [M0048 · Hypergeometric diagonals from the Morris identity and an obstruction to factorization in height three](../preprints/hypergeometric-diagonals-from-the-morris-identity-and-an-obstruction-to-factorization-in-height-three-2026-12-30/README.md) — morris.py
+- [M0049 · Spectral multiplicities and Chow identities for K3 surfaces](../preprints/spectral-multiplicities-and-chow-identities-for-k3-surfaces-2026-12-30/README.md) — chow_spectral.py

@@ -2,7 +2,7 @@
 
 ## Unpublished
 
-- [M0050](CONTENTS.md#m0050), revision 1. Theorem 1 now gives the witness annihilator, a uniform power bound and an explicit self-transpose projector unique among parity lifts commuting with the witness. Added finite trace and polynomial checks. The geometric existence question remains open.
+- [M0050](CONTENTS.md#m0050), revision 1. Theorem 1 now gives the witness annihilator, a uniform power bound and an explicit self-transpose projector unique among parity lifts commuting with the witness. The test now permits odd tensor degrees and separate alternating and symmetric degrees. Proposition 2 and Corollary 3 give a weaker test on the Abel–Jacobi kernel, with an elliptic exception to parity recovery. Proposition 4 treats the K3 zero-cycle condition at a generic tuple. Added finite trace, polynomial and graded permutation checks. The geometric existence question remains open.
 
 ## 30 December 2026
 

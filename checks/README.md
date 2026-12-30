@@ -4,7 +4,7 @@ Run the Python scripts from this directory with assertions enabled, using Python
 
 ## Chow parity projector
 
-Run `python3 -B chow_parity.py` for [M0050](../CONTENTS.md#m0050). The standard-library script enumerates permutations in 54 signed trace cases through seven letters. It checks 360 polynomial cases by exact Euclidean division up to scalars and binomial expansion, including zero odd dimension and the extra common roots at multiples of six. These calculations do not check the geometric hypothesis or establish identities in Chow.
+Run `python3 -B chow_parity.py` for [M0050](../CONTENTS.md#m0050). The standard-library script enumerates permutations in 54 signed trace cases through seven letters. It checks 480 polynomial cases by exact Euclidean division up to scalars and binomial expansion, including unequal tensor degrees, zero odd dimension and the extra common roots at multiples of six. In degrees 2 through 6 it computes graded projector ranks by Hodge type, comparing the symmetric powers for an elliptic curve with the projective bundle formula and testing the odd letters used in Corollary 3. These calculations do not establish the support arguments, the geometric hypotheses or identities in Chow.
 
 ## Hook Schur functors
 
